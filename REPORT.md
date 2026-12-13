@@ -4,7 +4,7 @@
 
 ## Decision so far
 
-There is no basis yet for recommending a technique on cost or defect yield. The pilot has 24 planned audits and no completed agent audits. Calibration establishes that the benchmark can distinguish two historical versions of the port parser. It does not measure independent bug discovery.
+There is no basis yet for recommending a technique on cost or defect yield. The pilot has 24 planned audits and no completed agent audits. Targeted local checks distinguished the affected versions from the controls for all five defects. These checks were written with knowledge of the bugs. They do not measure independent discovery.
 
 ## Calibration results
 
@@ -17,9 +17,20 @@ All four filtered snapshots compiled locally with Go 1.27.4 on macOS arm64. The 
 | Hooks | 1cc089e | Accepted | Accepted |
 | Hooks control | 97fa6a4 | Rejected | Rejected |
 
-The two failing rows represent one root cause, B4. Four scheduler and lifecycle targets still require independent calibration. Public case history may contaminate discovery, so use these results only to calibrate the study.
+The two failing rows represent one root cause, B4. The coordinator also ran [held-out scheduler checks](scheduler_checks.py) on fresh copies from a clean local clone. All 24 regenerated assignment digests matched the manifest. Public case history may contaminate discovery, so use these results only to calibrate the study.
+
+| Target | Affected revision | Control | Evidence and scope |
+|---|---|---|---|
+| B1 duplicate dispatch | Two successes for one child | One success | Two parent goroutines wait for both successes. The child waits until the loop handles both events. A separate job delays shutdown. |
+| B2 stall overwrite | Final phase stalled | Final phase succeeded | Replay the extracted callback with completion between the split operations or before the atomic update. This checks the overwrite, not the downstream hang. |
+| B3 UI disabled | Goroutines blocked in the status send | Completed | Request 110 skipped tasks with UI off. Require a channel-send stack at the specific source line before cancellation. The number blocked varies with scheduling. |
+| B5 hook cancellation | Marker absent after return | Marker present | A successful job runs a delayed hook. This tests completion on normal shutdown, not every cancellation path. |
+
+Run `python3 scheduler_checks.py ~/kit` with Go dependencies cached. B1 and B2 use instrumentation in temporary copies. B3 and B5 exercise unmodified scheduler code. The committed pilot jobs contain none of these probes.
 
 ## Planned comparison
+
+The approved ceiling for new model and compute charges is **$25 total** across 24 pilot jobs, including failures and retries. No paid audits have run. Reserve at most $1 per first attempt and hold $1 for contingencies. If a rate or metering limit is unknown, do not dispatch the job. Record human time separately. The ceiling is not a cost estimate.
 
 Compare TLA+ against unaided review and Go testing separately. Each arm gets four blind and four guided assignments. At the caps the pilot allows up to 12 agent-hours and 2.4 million combined tokens, excluding retries. These are ceilings, not measured spend. The full 220-job design would allow up to 110 agent-hours and 22 million tokens before any new fixtures.
 

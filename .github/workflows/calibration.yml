@@ -1,0 +1,46 @@
+name: Kit calibration
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/calibration.yml'
+      - 'scheduler_checks.py'
+      - 'calibrate.py'
+      - 'bench.py'
+      - 'key.json'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.0'
+          cache: false
+      - name: Fetch the four pinned Kit commits
+        run: |
+          git init kit
+          git -C kit remote add origin https://github.com/kitproj/kit.git
+          for sha in $(python3 -c 'import bench; print(*[v[0] for v in bench.CASES.values()])'); do
+            git -C kit fetch --depth=1 origin "$sha"
+            git -C kit cat-file -e "$sha^{commit}"
+          done
+      - name: Compare all 24 job digests
+        run: |
+          python3 bench.py prepare kit runs/check --arms ABE --seed 42
+          diff -u key.json runs/check/key.json
+      - name: Cache Go dependencies
+        run: |
+          for id in r0001 r0002 r0003 r0010; do
+            (cd runs/check/jobs/$id && go build ./internal/...)
+          done
+      - name: Replay offline
+        run: |
+          python3 calibrate.py kit
+          python3 scheduler_checks.py kit

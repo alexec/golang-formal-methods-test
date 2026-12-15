@@ -1,0 +1,21 @@
+{
+  "start_utc": null,
+  "seconds": 14.8,
+  "exit_code": null,
+  "stop_reason": "coordinator_interrupted",
+  "usage": {
+    "input_tokens": 22086,
+    "cached_input_tokens": 17589,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 287,
+    "reasoning_output_tokens": 45,
+    "total_tokens": 22373
+  },
+  "attempt": 1,
+  "stopping_rule": "new_tokens>=100000 or seconds>=1800",
+  "new_tokens": 4784,
+  "incremental_usd": 0,
+  "operator_human_minutes": 0,
+  "scored": false,
+  "note": "The coordinator session restarted and killed the run. Last observed usage. Alex chose to score attempt 2 (2026-12-15)."
+}

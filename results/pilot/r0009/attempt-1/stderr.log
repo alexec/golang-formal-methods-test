@@ -1,0 +1,3 @@
+WARNING: proceeding, even though we could not create PATH aliases: Cannot create Codex helper binaries because CODEX_HOME resolves to "/private/tmp/formal.yzLQ9BHZ/records/r0009/attempt-1/auth-and-config" under the system temporary directory "/private/tmp". Set CODEX_HOME to an existing writable directory outside the system temporary directory.
+2026-12-15T16:31:58.404852Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /private/tmp/formal.yzLQ9BHZ/isolates/r0009/internal/types/audit_port_test.go:
+	wrapper := uint16(int(70000))

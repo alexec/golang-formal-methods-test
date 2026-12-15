@@ -1,0 +1,1 @@
+WARNING: proceeding, even though we could not create PATH aliases: Cannot create Codex helper binaries because CODEX_HOME resolves to "/private/tmp/formal.yzLQ9BHZ/records/r0011/attempt-1/auth-and-config" under the system temporary directory "/private/tmp". Set CODEX_HOME to an existing writable directory outside the system temporary directory.

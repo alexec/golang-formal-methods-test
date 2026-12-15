@@ -1,0 +1,17 @@
+{
+  "start_utc": "2026-12-15T15:33:49.139303+00:00",
+  "seconds": 56.1,
+  "exit_code": 1,
+  "stop_reason": "token_threshold",
+  "usage": {
+    "input_tokens": 105979,
+    "cached_input_tokens": 80985,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1646,
+    "reasoning_output_tokens": 870,
+    "total_tokens": 107625
+  },
+  "incremental_usd": 0,
+  "operator_human_minutes": 0,
+  "api_equivalent_usd_standard_rates": 0.0085937
+}

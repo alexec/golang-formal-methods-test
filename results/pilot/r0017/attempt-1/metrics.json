@@ -1,0 +1,20 @@
+{
+  "start_utc": "2026-12-15T21:00:17.817033+00:00",
+  "seconds": 168.6,
+  "exit_code": 0,
+  "stop_reason": null,
+  "usage": {
+    "input_tokens": 603940,
+    "cached_input_tokens": 565250,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 8166,
+    "reasoning_output_tokens": 2986,
+    "total_tokens": 612106
+  },
+  "attempt": 1,
+  "stopping_rule": "new_tokens>=100000 or seconds>=1800",
+  "new_tokens": 46856,
+  "incremental_usd": 0,
+  "operator_human_minutes": 0,
+  "api_equivalent_usd_standard_rates": 0.0288422
+}

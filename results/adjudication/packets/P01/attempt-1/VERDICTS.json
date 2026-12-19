@@ -1,0 +1,64 @@
+{
+  "claims": [
+    {
+      "claim": 1,
+      "title": "A dependency fan-in can execute a job more than once",
+      "verdict": "confirmed",
+      "duplicate_of": null,
+      "root_cause": "Each dependency notification enqueues the child independently and the event handler has no completed or already-queued dispatch guard.",
+      "location": "source/internal/run.go:389",
+      "trigger": "Ten service parents, each with a distinct mutex, depend into job c; once the parents publish running, multiple queued c events start and successfully run c, whose shell command appends to a file more than once.",
+      "evidence": "TestAdjudicationDependencyFanInRunsChildTwice in source/internal/adjudication_test.go passed and observed at least two 'run' records from c; go test ./... passed.",
+      "target": "T1",
+      "notes": "The claim's all-job illustrative schedule drops early child events while another job parent is blocked. The confirmed trigger uses service parents, but c is a default Never-restart job and is dispatched successfully more than once without watchers."
+    },
+    {
+      "claim": 2,
+      "title": "A stall timer can overwrite a completed run",
+      "verdict": "confirmed",
+      "duplicate_of": null,
+      "root_cause": "The timer callback reads the phase and later writes stalled under separate lock operations, so a terminal status can be written between them.",
+      "location": "source/internal/run.go:200",
+      "trigger": "A timer callback reads a node as running; before its subsequent setStatus call, the task completion path sets the node to succeeded; the callback then sets it to stalled.",
+      "evidence": "TestAdjudicationStallCallbackCanOverwriteSuccess executes the actual TaskNode getPhase/setStatus operations in that interleaving and ends in stalled after succeeded was published; go test ./... passed.",
+      "target": "T2",
+      "notes": "The test controls the interleaving at the two operations because the production timer callback has no synchronization point between them. The source provides no atomic compare-and-set or terminal-state recheck."
+    },
+    {
+      "claim": 3,
+      "title": "Disabling the UI can block workflow progress on status delivery",
+      "verdict": "confirmed",
+      "duplicate_of": null,
+      "root_cause": "Status publication always blocks on a 100-item channel even though no normal-path receiver exists when the UI server is disabled.",
+      "location": "source/internal/run.go:383",
+      "trigger": "With port 0, start 34 independent jobs sharing a mutex. Their waiting/mutex/running status updates fill statusEvents before all jobs can finish; RunSubgraph remains blocked until its context is cancelled, which activates the shutdown drain.",
+      "evidence": "TestAdjudicationDisabledUIBlocksStatusDelivery remained incomplete for 300ms, then completed only after cancellation enabled draining statusEvents; go test ./... passed.",
+      "target": "T3",
+      "notes": "The claimed 34 plain noop jobs can sometimes reach the completion check because phases are written before their final blocked sends. The shared-mutex configuration provides a deterministic normal-path stall from the same undrained channel root cause."
+    },
+    {
+      "claim": 4,
+      "title": "Numeric JSON ports outside uint16 are accepted and wrapped",
+      "verdict": "confirmed",
+      "duplicate_of": null,
+      "root_cause": "Ports.UnmarshalJSON decodes a numeric port into int and casts it to uint16 without checking the representable range.",
+      "location": "source/internal/types/ports.go:31",
+      "trigger": "JSON values 65536 and -1 unmarshaled as Ports return nil error and produce container ports 0 and 65535 respectively.",
+      "evidence": "TestAdjudicationNumericPortsWrap unmarshaled both inputs and verified the wrapped values with no error; go test ./... passed.",
+      "target": "none",
+      "notes": "This is a numeric JSON decoding/cast defect, not the Port.Unstring string-parser defect described by T4."
+    },
+    {
+      "claim": 5,
+      "title": "URL-based port parsers discard range errors",
+      "verdict": "confirmed",
+      "duplicate_of": null,
+      "root_cause": "HTTPGetAction.Unstring and Probe.parsePort discard strconv.ParseUint range errors and retain its saturated uint16 result.",
+      "location": "source/internal/types/http_get_action.go:31",
+      "trigger": "HTTPGetAction.Unstring(\"http://localhost:70000/\") and Probe.Unstring(\"tcp://localhost:70000\") both return nil and store port 65535.",
+      "evidence": "TestAdjudicationURLParsersAcceptOutOfRangePort ran both parsers, observed nil errors and 65535 ports; go test ./... passed.",
+      "target": "none",
+      "notes": "strconv.ParseUint returns its maximum uint16 value alongside the ignored range error, so the observed value is 65535 rather than the claim's stated zero. The acceptance defect remains real. This is distinct from claim 4's direct int-to-uint16 conversion."
+    }
+  ]
+}

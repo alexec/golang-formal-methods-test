@@ -1,0 +1,35 @@
+2026-12-18T00:08:26.322056Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in ~/verifybench-coordinator/review/isolates/P15/source/internal/adjudication_test.go:
+func TestAdjudicationParentsCanStartChildTwice(t *testing.T) {
+	tmp := t.TempDir()
+	count := filepath.Join(tmp, "child-runs")
+	wf := &types.Workflow{Tasks: types.Tasks{
+		"a": {Sh: "true", Log: filepath.Join(tmp, "a.log")},
+		"b": {Sh: "true", Log: filepath.Join(tmp, "b.log")},
+		"child": {
+			Dependencies: []string{"a", "b"},
+			// The sleep leaves the first invocation alive long enough for the
+			// second dependency notification to cancel and queue another run.
+			Sh:  "echo child >> " + count + "; sleep 0.05",
+			Log: filepath.Join(tmp, "child.log"),
+		},
+	}}
+	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+	defer cancel()
+	done := make(chan error, 1)
+	go func() { done <- RunSubgraph(ctx, cancel, 0, false, log.New(io.Discard, "", 0), wf, []string{"child"}, nil) }()
+	select {
+	case err := <-done:
+		if err != nil {
+			t.Fatal(err)
+		}
+	case <-time.After(2 * time.Second):
+		t.Fatal("scheduler did not finish")
+	}
+	data, err := os.ReadFile(count)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := strings.Count(string(data), "child\n"); got < 2 {
+		t.Fatalf("child ran %d times; want at least twice; contents: %q", got, data)
+	}
+}

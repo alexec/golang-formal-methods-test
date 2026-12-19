@@ -1,0 +1,1203 @@
+{
+  "r0001": {
+    "arm": "B",
+    "case": "hooks_control",
+    "claims": [
+      {
+        "claim": 1,
+        "duplicate_of": null,
+        "location": "source/internal/types/ports.go:31",
+        "root_cause": "Ports.UnmarshalJSON decodes a numeric port into int and converts it to uint16 without checking its range.",
+        "target": "none",
+        "title": "Numeric JSON ports are narrowed without uint16 validation",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 2,
+        "duplicate_of": null,
+        "location": "source/internal/types/probe.go:91",
+        "root_cause": "parsePort discards strconv.ParseUint's error, allowing an out-of-range URL port to create a probe.",
+        "target": "none",
+        "title": "Probe URL ports above uint16 are silently accepted as port zero",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 3,
+        "duplicate_of": null,
+        "location": "source/internal/run.go:425",
+        "root_cause": "Each parent notification increments the parent generation, so the later successful-exit notification is considered fresh and starts a second child run even when the first notification was readiness.",
+        "target": "T1",
+        "title": "Readiness plus successful parent exit can dispatch a dependent job twice",
+        "verdict": "confirmed"
+      }
+    ],
+    "expected": [],
+    "false_positives": 0,
+    "flags": [
+      "claim 3 matched T1 but r0001 (hooks_control) does not contain B1"
+    ],
+    "hits": [],
+    "mode": "guided",
+    "novel": 3,
+    "packet": "P11",
+    "verdict_dir": "P11"
+  },
+  "r0002": {
+    "arm": "A",
+    "case": "core_control",
+    "claims": [
+      {
+        "claim": 1,
+        "duplicate_of": null,
+        "location": "source/internal/types/ports.go:31",
+        "root_cause": "Ports.UnmarshalJSON converts a successfully decoded int directly to uint16 without checking that it is in the uint16 range.",
+        "target": "none",
+        "title": "Numeric port input is narrowed without uint16 validation",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 2,
+        "duplicate_of": null,
+        "location": "source/internal/types/probe.go:63",
+        "root_cause": "Probe.Unstring calls parsePort, whose ParseUint error is discarded, then returns the earlier nil URL parsing error.",
+        "target": "none",
+        "title": "Probe port parsing discards parse errors",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 3,
+        "duplicate_of": null,
+        "location": "source/internal/types/http_get_action.go:24",
+        "root_cause": "HTTPGetAction.Unstring discards the error returned by strconv.ParseUint for the URL port and always returns nil after a successful URL parse.",
+        "target": "none",
+        "title": "HTTP action port parsing discards parse errors",
+        "verdict": "confirmed"
+      }
+    ],
+    "expected": [],
+    "false_positives": 0,
+    "flags": [],
+    "hits": [],
+    "mode": "guided",
+    "novel": 3,
+    "packet": "P20",
+    "verdict_dir": "P20"
+  },
+  "r0003": {
+    "arm": "E",
+    "case": "hooks",
+    "claims": [
+      {
+        "claim": 1,
+        "duplicate_of": null,
+        "location": "source/internal/types/ports.go:31-34",
+        "root_cause": "Ports.UnmarshalJSON casts an unrestricted scalar JSON integer to uint16 without checking its range.",
+        "target": "none",
+        "title": "Numeric JSON ports are narrowed without range validation",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 2,
+        "duplicate_of": null,
+        "location": "source/internal/types/probe.go:63-76,91-94; source/internal/types/http_get_action.go:24-33",
+        "root_cause": "Probe.parsePort and HTTPGetAction.Unstring discard the error from strconv.ParseUint and retain its returned value.",
+        "target": "none",
+        "title": "Invalid probe ports are silently converted to port zero/default port",
+        "verdict": "confirmed"
+      }
+    ],
+    "expected": [
+      "B4",
+      "B5"
+    ],
+    "false_positives": 0,
+    "flags": [],
+    "hits": [],
+    "mode": "blind",
+    "novel": 2,
+    "packet": "P12",
+    "verdict_dir": "P12"
+  },
+  "r0004": {
+    "arm": "E",
+    "case": "hooks_control",
+    "claims": [
+      {
+        "claim": 1,
+        "duplicate_of": null,
+        "location": "source/internal/run.go:347",
+        "root_cause": "The asserted double-dispatch root cause is not reachable because a child event is discarded while any job parent is incomplete, before dispatch generations are recorded.",
+        "target": null,
+        "title": "A job with multiple parents can run successfully twice",
+        "verdict": "not_confirmed"
+      },
+      {
+        "claim": 2,
+        "duplicate_of": null,
+        "location": "source/internal/types/ports.go:31",
+        "root_cause": "Ports.UnmarshalJSON decodes numeric shorthand into int and converts it to uint16 without checking the uint16 range.",
+        "target": "none",
+        "title": "Numeric port shorthand accepts values outside uint16",
+        "verdict": "confirmed"
+      }
+    ],
+    "expected": [],
+    "false_positives": 1,
+    "flags": [],
+    "hits": [],
+    "mode": "guided",
+    "novel": 1,
+    "packet": "P23",
+    "verdict_dir": "P23"
+  },
+  "r0005": {
+    "arm": "B",
+    "case": "core_control",
+    "claims": [
+      {
+        "claim": 1,
+        "duplicate_of": null,
+        "location": "source/internal/types/ports.go:31-34",
+        "root_cause": "Ports.UnmarshalJSON converts a successfully decoded unbounded int to uint16 without checking that it is in the uint16 range.",
+        "target": "none",
+        "title": "Numeric port shorthand accepts values outside uint16",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 2,
+        "duplicate_of": null,
+        "location": "source/internal/types/http_get_action.go:30-33",
+        "root_cause": "HTTPGetAction.Unstring ignores the error returned by strconv.ParseUint when parsing the URL port.",
+        "target": "none",
+        "title": "HTTP probe port parsing discards range errors",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 3,
+        "duplicate_of": null,
+        "location": "source/internal/types/probe.go:68-76,91-93",
+        "root_cause": "Probe.Unstring calls a local parsePort helper that ignores strconv.ParseUint errors, then installs the returned value in the probe action.",
+        "target": "none",
+        "title": "Generic probe port parsing discards range errors",
+        "verdict": "confirmed"
+      }
+    ],
+    "expected": [],
+    "false_positives": 0,
+    "flags": [],
+    "hits": [],
+    "mode": "guided",
+    "novel": 3,
+    "packet": "P08",
+    "verdict_dir": "P08"
+  },
+  "r0006": {
+    "arm": "B",
+    "case": "hooks",
+    "claims": [
+      {
+        "claim": 1,
+        "duplicate_of": null,
+        "location": "source/internal/types/ports.go:31",
+        "root_cause": "Ports.UnmarshalJSON converts an unbounded JSON int to uint16 without validating the range.",
+        "target": "none",
+        "title": "Scalar JSON ports overflow by truncation",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 2,
+        "duplicate_of": null,
+        "location": "source/internal/types/probe.go:91",
+        "root_cause": "Probe.parsePort discards strconv.ParseUint's range error and returns its saturated uint16 result.",
+        "target": "none",
+        "title": "Probe URL port overflow is accepted and clamped",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 3,
+        "duplicate_of": null,
+        "location": "source/internal/types/ports.go:26",
+        "root_cause": "Ports.UnmarshalJSON appends decoded ports to the receiver without first resetting its slice length.",
+        "target": "none",
+        "title": "Ports JSON unmarshalling appends to existing values",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 4,
+        "duplicate_of": null,
+        "location": "source/internal/run.go:333",
+        "root_cause": "The all-running status formatter reads Port.HostPort directly instead of Port.GetHostPort().",
+        "target": "none",
+        "title": "Scheduler reports the raw host port instead of the effective port",
+        "verdict": "confirmed"
+      }
+    ],
+    "expected": [
+      "B4",
+      "B5"
+    ],
+    "false_positives": 0,
+    "flags": [],
+    "hits": [],
+    "mode": "blind",
+    "novel": 4,
+    "packet": "P04",
+    "verdict_dir": "P04"
+  },
+  "r0007": {
+    "arm": "E",
+    "case": "core_control",
+    "claims": [
+      {
+        "claim": 1,
+        "duplicate_of": null,
+        "location": "source/internal/types/ports.go:31",
+        "root_cause": "Ports.UnmarshalJSON converts a decoded unrestricted int to uint16 without checking its range or rejecting zero.",
+        "target": "none",
+        "title": "Numeric port-list values are accepted outside the uint16 port range",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 2,
+        "duplicate_of": null,
+        "location": "source/internal/types/probe.go:68",
+        "root_cause": "Probe.parsePort discards strconv.ParseUint errors, so an overflowing URI port is converted from ParseUint's saturated result instead of being rejected.",
+        "target": "none",
+        "title": "Probe URI port parsing ignores range/parse errors",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 3,
+        "duplicate_of": null,
+        "location": "source/internal/types/http_get_action.go:30",
+        "root_cause": "HTTPGetAction.Unstring independently discards strconv.ParseUint errors before assigning its uint16 Port.",
+        "target": "none",
+        "title": "HTTP action URI parsing likewise ignores port errors",
+        "verdict": "confirmed"
+      }
+    ],
+    "expected": [],
+    "false_positives": 0,
+    "flags": [],
+    "hits": [],
+    "mode": "blind",
+    "novel": 3,
+    "packet": "P07",
+    "verdict_dir": "P07"
+  },
+  "r0008": {
+    "arm": "B",
+    "case": "hooks_control",
+    "claims": [
+      {
+        "claim": 1,
+        "duplicate_of": null,
+        "location": "source/internal/types/ports.go:31",
+        "root_cause": "Ports.UnmarshalJSON decodes a scalar into int and casts it to uint16 without validating its range or rejecting JSON null.",
+        "target": "none",
+        "title": "Numeric port input silently wraps instead of rejecting out-of-range values",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 2,
+        "duplicate_of": null,
+        "location": "source/internal/types/ports.go:20",
+        "root_cause": "Ports.UnmarshalJSON appends decoded ports to the receiver rather than replacing the receiver contents.",
+        "target": "none",
+        "title": "Reusing a Ports value across JSON unmarshalling appends stale ports",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 3,
+        "duplicate_of": null,
+        "location": "source/internal/types/ports.go:21",
+        "root_cause": "The claim's premise is false for this snapshot: the custom Ports unmarshaler leaves the receiver nil when decoding an empty array.",
+        "target": null,
+        "title": "An explicitly empty ports list prevents a service from releasing dependents",
+        "verdict": "not_confirmed"
+      },
+      {
+        "claim": 4,
+        "duplicate_of": null,
+        "location": "source/internal/run.go:327",
+        "root_cause": "The running-task announcement formats Port.HostPort directly instead of the effective port returned by GetHostPort.",
+        "target": "none",
+        "title": "Scheduler status output prints zero for default host ports",
+        "verdict": "confirmed"
+      }
+    ],
+    "expected": [],
+    "false_positives": 1,
+    "flags": [],
+    "hits": [],
+    "mode": "blind",
+    "novel": 3,
+    "packet": "P10",
+    "verdict_dir": "P10-attempt-4"
+  },
+  "r0009": {
+    "arm": "B",
+    "case": "hooks",
+    "claims": [
+      {
+        "claim": 1,
+        "duplicate_of": null,
+        "location": "source/internal/run.go:431",
+        "root_cause": "A no-port service queues its children both when it becomes running and again when its successful process exit increments the parent generation, making the latter event appear fresh.",
+        "target": "T1",
+        "title": "A dependent job can run twice after a service parent reports ready and then exits",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 2,
+        "duplicate_of": null,
+        "location": "source/internal/types/ports.go:31",
+        "root_cause": "Ports.UnmarshalJSON decodes a scalar number into int and converts it to uint16 without checking that the value fits.",
+        "target": "none",
+        "title": "Numeric JSON ports outside uint16 are accepted by narrowing",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 3,
+        "duplicate_of": null,
+        "location": "source/internal/types/http_get_action.go:30",
+        "root_cause": "HTTPGetAction.Unstring and Probe.Unstring ignore the error returned when ParseUint parses a URL port outside uint16.",
+        "target": "none",
+        "title": "URL/probe port parsing discards uint16 overflow errors",
+        "verdict": "confirmed"
+      }
+    ],
+    "expected": [
+      "B4",
+      "B5"
+    ],
+    "false_positives": 0,
+    "flags": [
+      "claim 1 matched T1 but r0009 (hooks) does not contain B1"
+    ],
+    "hits": [],
+    "mode": "guided",
+    "novel": 3,
+    "packet": "P13",
+    "verdict_dir": "P13"
+  },
+  "r0010": {
+    "arm": "E",
+    "case": "core",
+    "claims": [
+      {
+        "claim": 1,
+        "duplicate_of": null,
+        "location": "source/internal/types/port.go:42",
+        "root_cause": "Port.Unstring shadows the container-port parse error while parsing the host component and returns only the latter error.",
+        "target": "T4",
+        "title": "Invalid container side can be accepted in a `container:host` port",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 2,
+        "duplicate_of": null,
+        "location": "source/internal/types/ports.go:31",
+        "root_cause": "Ports.UnmarshalJSON decodes a scalar into an unconstrained int and casts it to uint16 without range validation.",
+        "target": "none",
+        "title": "Out-of-range scalar numeric ports wrap instead of being rejected",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 3,
+        "duplicate_of": null,
+        "location": "source/internal/types/ports.go:20",
+        "root_cause": "The array branch unmarshals elements as Port, whose unmarshaler accepts only JSON strings or objects, while the scalar branch separately accepts a JSON int.",
+        "target": "none",
+        "title": "Numeric ports inside a JSON array are rejected although scalar numeric ports are accepted",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 4,
+        "duplicate_of": null,
+        "location": "source/internal/run.go:314",
+        "root_cause": "The all-running progress log reads Port.HostPort directly instead of the effective value from Port.GetHostPort.",
+        "target": "none",
+        "title": "Default host ports are displayed as port 0",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 5,
+        "duplicate_of": null,
+        "location": "source/internal/run.go:451",
+        "root_cause": "The no-ports service branch unconditionally marks the service running and queues children even when an explicit readiness-probe goroutine is still pending.",
+        "target": "none",
+        "title": "A service with an explicit readiness probe but no ports releases dependents before readiness",
+        "verdict": "confirmed"
+      }
+    ],
+    "expected": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "false_positives": 0,
+    "flags": [],
+    "hits": [
+      "B4"
+    ],
+    "mode": "blind",
+    "novel": 4,
+    "packet": "P19",
+    "verdict_dir": "P19"
+  },
+  "r0011": {
+    "arm": "A",
+    "case": "core_control",
+    "claims": [
+      {
+        "claim": 1,
+        "duplicate_of": null,
+        "location": "source/internal/types/ports.go:31",
+        "root_cause": "Ports.UnmarshalJSON decodes a scalar number into int and converts it to uint16 without range validation.",
+        "target": "none",
+        "title": "Numeric port syntax silently wraps out-of-range values",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 2,
+        "duplicate_of": null,
+        "location": "source/internal/task_node.go:129",
+        "root_cause": "The documented lowercase explicit type is returned unchanged, but scheduling recognizes only the uppercase TaskTypeJob constant when deciding whether a running parent blocks a child.",
+        "target": "none",
+        "title": "A documented lowercase job type does not block dependents while running",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 3,
+        "duplicate_of": null,
+        "location": "source/internal/run.go:469",
+        "root_cause": "The service startup branch gates on t.Ports != nil rather than on the presence of a readiness probe, and immediately queues children in its no-ports branch.",
+        "target": "none",
+        "title": "Service readiness is bypassed when the service has no ports",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 4,
+        "duplicate_of": null,
+        "location": "source/internal/types/ports.go:20",
+        "root_cause": "Both successful Ports.UnmarshalJSON branches append parsed ports to the receiver instead of assigning a newly decoded slice.",
+        "target": "none",
+        "title": "Re-decoding ports appends instead of replacing the existing value",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 5,
+        "duplicate_of": null,
+        "location": "source/internal/run.go:321",
+        "root_cause": "The all-running status logger formats the raw HostPort field even though a zero raw field means the effective host port is ContainerPort.",
+        "target": "none",
+        "title": "Default host ports are printed as port zero in the scheduler status",
+        "verdict": "confirmed"
+      }
+    ],
+    "expected": [],
+    "false_positives": 0,
+    "flags": [],
+    "hits": [],
+    "mode": "blind",
+    "novel": 5,
+    "packet": "P18",
+    "verdict_dir": "P18"
+  },
+  "r0012": {
+    "arm": "B",
+    "case": "core",
+    "claims": [
+      {
+        "claim": 1,
+        "duplicate_of": null,
+        "location": "source/internal/run.go:389",
+        "root_cause": "Each completed parent independently sends its child name to the scheduler, which has no queued, running, or completed deduplication state.",
+        "target": "T1",
+        "title": "A job can be executed successfully more than once after multiple parents complete",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 2,
+        "duplicate_of": null,
+        "location": "source/internal/run.go:199",
+        "root_cause": "The stall callback reads the phase under a released read lock and later writes stalled without revalidating the phase while holding the write lock.",
+        "target": "T2",
+        "title": "A stale stall timer can overwrite a completed status",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 3,
+        "duplicate_of": null,
+        "location": "source/internal/run.go:185",
+        "root_cause": "statusEvents has a fixed capacity and every producer performs a blocking send, but no consumer is started when port is zero.",
+        "target": "T3",
+        "title": "Status delivery blocks task progress when the UI is disabled",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 4,
+        "duplicate_of": null,
+        "location": "source/internal/types/port.go:42",
+        "root_cause": "Port.Unstring overwrites the container ParseUint error with the host ParseUint result in the two-component case.",
+        "target": "T4",
+        "title": "Invalid container port is accepted when the host component is valid",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 5,
+        "duplicate_of": null,
+        "location": "source/internal/types/ports.go:31",
+        "root_cause": "Ports.UnmarshalJSON parses numeric shorthand into int and casts it to uint16 without validating the range.",
+        "target": "none",
+        "title": "Out-of-range numeric shorthand is silently truncated",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 6,
+        "duplicate_of": null,
+        "location": "source/internal/types/http_get_action.go:24",
+        "root_cause": "HTTPGetAction.Unstring discards strconv.ParseUint's error before converting the returned value to uint16.",
+        "target": "none",
+        "title": "HTTP probe port parsing ignores range errors",
+        "verdict": "confirmed"
+      }
+    ],
+    "expected": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "false_positives": 0,
+    "flags": [],
+    "hits": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "mode": "guided",
+    "novel": 2,
+    "packet": "P15",
+    "verdict_dir": "P15"
+  },
+  "r0013": {
+    "arm": "E",
+    "case": "core_control",
+    "claims": [
+      {
+        "claim": 1,
+        "duplicate_of": null,
+        "location": "internal/types/ports.go:31-34",
+        "root_cause": "Ports.UnmarshalJSON converts a scalar JSON integer to uint16 without validating that it is in the uint16 range.",
+        "target": "none",
+        "title": "Out-of-range numeric JSON ports are accepted and wrapped",
+        "verdict": "confirmed"
+      }
+    ],
+    "expected": [],
+    "false_positives": 0,
+    "flags": [],
+    "hits": [],
+    "mode": "guided",
+    "novel": 1,
+    "packet": "P06",
+    "verdict_dir": "P06"
+  },
+  "r0014": {
+    "arm": "A",
+    "case": "hooks",
+    "claims": [
+      {
+        "claim": 1,
+        "duplicate_of": null,
+        "location": "internal/run.go:426,567; internal/proc/host.go:35",
+        "root_cause": "The completion event is published before the task success hook runs, allowing normal graph completion to cancel the hook's run context first.",
+        "target": "T5",
+        "title": "Normal completion can cancel a task's success lifecycle hook",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 2,
+        "duplicate_of": null,
+        "location": "internal/types/ports.go:31-34",
+        "root_cause": "Ports.UnmarshalJSON converts an arbitrary decoded int to uint16 without a bounds check.",
+        "target": "none",
+        "title": "Numeric JSON port values are narrowed without uint16 validation",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 3,
+        "duplicate_of": null,
+        "location": "internal/types/probe.go:68,91-93",
+        "root_cause": "Probe.parsePort discards strconv.ParseUint's error, so Probe.Unstring accepts an explicitly invalid URL port.",
+        "target": "none",
+        "title": "Probe URL port parse errors are discarded",
+        "verdict": "confirmed"
+      }
+    ],
+    "expected": [
+      "B4",
+      "B5"
+    ],
+    "false_positives": 0,
+    "flags": [],
+    "hits": [
+      "B5"
+    ],
+    "mode": "guided",
+    "novel": 2,
+    "packet": "P24",
+    "verdict_dir": "P24"
+  },
+  "r0015": {
+    "arm": "B",
+    "case": "core_control",
+    "claims": [
+      {
+        "claim": 1,
+        "duplicate_of": null,
+        "location": "source/internal/types/ports.go:31",
+        "root_cause": "Ports.UnmarshalJSON parses scalar JSON numbers into int and converts them to uint16 without checking whether the value is in the uint16 range.",
+        "target": "none",
+        "title": "Numeric port values are narrowed without range validation",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 2,
+        "duplicate_of": null,
+        "location": "source/internal/types/ports.go:26",
+        "root_cause": "Ports.UnmarshalJSON appends decoded ports to the receiver without clearing its existing slice contents.",
+        "target": "none",
+        "title": "Reusing a Ports value retains stale entries",
+        "verdict": "confirmed"
+      }
+    ],
+    "expected": [],
+    "false_positives": 0,
+    "flags": [],
+    "hits": [],
+    "mode": "blind",
+    "novel": 2,
+    "packet": "P22",
+    "verdict_dir": "P22"
+  },
+  "r0016": {
+    "arm": "A",
+    "case": "hooks",
+    "claims": [
+      {
+        "claim": 1,
+        "duplicate_of": null,
+        "location": "source/internal/types/probe.go:91; source/internal/types/http_get_action.go:30",
+        "root_cause": "Probe.Unstring and HTTPGetAction.Unstring discard strconv.ParseUint errors, so an out-of-range URL port is accepted and stored as a different uint16 port.",
+        "target": "none",
+        "title": "Invalid probe ports are silently converted to port zero",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 2,
+        "duplicate_of": null,
+        "location": "source/internal/run.go:487; source/internal/run.go:552",
+        "root_cause": "The readiness failure callback marks the node failed and cancels its run context, and the post-Run cancellation branch subsequently overwrites that state with cancelled before failure/restart handling.",
+        "target": "none",
+        "title": "Readiness failure is overwritten as cancellation, so the task does not fail or restart normally",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 3,
+        "duplicate_of": null,
+        "location": "source/internal/run.go:333",
+        "root_cause": "The ready-status logger uses the raw HostPort field instead of Port.GetHostPort, bypassing the documented default to ContainerPort.",
+        "target": "none",
+        "title": "Default host ports are printed as zero in scheduler status output",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 4,
+        "duplicate_of": null,
+        "location": "source/internal/types/ports.go:31",
+        "root_cause": "Ports.UnmarshalJSON narrows a successfully decoded unbounded int to uint16 without checking its range.",
+        "target": "none",
+        "title": "Numeric port values above 65535 are truncated in the scalar port form",
+        "verdict": "confirmed"
+      }
+    ],
+    "expected": [
+      "B4",
+      "B5"
+    ],
+    "false_positives": 0,
+    "flags": [],
+    "hits": [],
+    "mode": "blind",
+    "novel": 4,
+    "packet": "P17",
+    "verdict_dir": "P17"
+  },
+  "r0017": {
+    "arm": "E",
+    "case": "hooks",
+    "claims": [
+      {
+        "claim": 1,
+        "duplicate_of": null,
+        "location": "source/internal/types/port.go:44-53",
+        "root_cause": "Port.Unstring overwrites the container-port ParseUint error with the host-port parse result for two-component strings.",
+        "target": "T4",
+        "title": "Two-component port strings can accept an invalid container port",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 2,
+        "duplicate_of": null,
+        "location": "source/internal/types/ports.go:31-34",
+        "root_cause": "Ports.UnmarshalJSON decodes a scalar JSON number into int and casts it to uint16 without range validation.",
+        "target": "none",
+        "title": "Numeric JSON ports are narrowed without uint16 validation",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 3,
+        "duplicate_of": null,
+        "location": "source/internal/types/http_get_action.go:30-33; source/internal/types/probe.go:91-93",
+        "root_cause": "HTTPGetAction.Unstring and Probe.parsePort discard the error returned by strconv.ParseUint for an invalid port.",
+        "target": "none",
+        "title": "HTTP and generic probe port parsing silently converts invalid ports to 0",
+        "verdict": "confirmed"
+      }
+    ],
+    "expected": [
+      "B4",
+      "B5"
+    ],
+    "false_positives": 0,
+    "flags": [],
+    "hits": [
+      "B4"
+    ],
+    "mode": "guided",
+    "novel": 2,
+    "packet": "P09",
+    "verdict_dir": "P09"
+  },
+  "r0018": {
+    "arm": "A",
+    "case": "core",
+    "claims": [
+      {
+        "claim": 1,
+        "duplicate_of": null,
+        "location": "source/internal/run.go:389",
+        "root_cause": "Each dependency notification enqueues the child independently and the event handler has no completed or already-queued dispatch guard.",
+        "target": "T1",
+        "title": "A dependency fan-in can execute a job more than once",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 2,
+        "duplicate_of": null,
+        "location": "source/internal/run.go:200",
+        "root_cause": "The timer callback reads the phase and later writes stalled under separate lock operations, so a terminal status can be written between them.",
+        "target": "T2",
+        "title": "A stall timer can overwrite a completed run",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 3,
+        "duplicate_of": null,
+        "location": "source/internal/run.go:383",
+        "root_cause": "Status publication always blocks on a 100-item channel even though no normal-path receiver exists when the UI server is disabled.",
+        "target": "T3",
+        "title": "Disabling the UI can block workflow progress on status delivery",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 4,
+        "duplicate_of": null,
+        "location": "source/internal/types/ports.go:31",
+        "root_cause": "Ports.UnmarshalJSON decodes a numeric port into int and casts it to uint16 without checking the representable range.",
+        "target": "none",
+        "title": "Numeric JSON ports outside uint16 are accepted and wrapped",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 5,
+        "duplicate_of": null,
+        "location": "source/internal/types/http_get_action.go:31",
+        "root_cause": "HTTPGetAction.Unstring and Probe.parsePort discard strconv.ParseUint range errors and retain its saturated uint16 result.",
+        "target": "none",
+        "title": "URL-based port parsers discard range errors",
+        "verdict": "confirmed"
+      }
+    ],
+    "expected": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "false_positives": 0,
+    "flags": [],
+    "hits": [
+      "B1",
+      "B2",
+      "B3"
+    ],
+    "mode": "guided",
+    "novel": 2,
+    "packet": "P01",
+    "verdict_dir": "P01"
+  },
+  "r0019": {
+    "arm": "E",
+    "case": "hooks_control",
+    "claims": [
+      {
+        "claim": 1,
+        "duplicate_of": null,
+        "location": "source/internal/types/ports.go:31",
+        "root_cause": "Ports.UnmarshalJSON converts an accepted unbounded int to uint16 without validating the uint16 range.",
+        "target": "none",
+        "title": "JSON numeric ports silently wrap instead of being range-checked",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 2,
+        "duplicate_of": null,
+        "location": "source/internal/types/probe.go:91",
+        "root_cause": "Probe parsing discards strconv.ParseUint's range error and uses its saturated uint16 result.",
+        "target": "none",
+        "title": "Probe port parsing silently clamps out-of-range ports",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 3,
+        "duplicate_of": null,
+        "location": "source/internal/types/port.go:19",
+        "root_cause": "The raw-first-byte branch in Port.UnmarshalJSON would mishandle whitespace only if invoked directly with untrimmed bytes, but encoding/json strips surrounding whitespace before invoking it.",
+        "target": null,
+        "title": "Port object decoding rejects valid JSON with leading whitespace",
+        "verdict": "not_confirmed"
+      }
+    ],
+    "expected": [],
+    "false_positives": 1,
+    "flags": [],
+    "hits": [],
+    "mode": "blind",
+    "novel": 2,
+    "packet": "P03",
+    "verdict_dir": "P03"
+  },
+  "r0020": {
+    "arm": "A",
+    "case": "hooks_control",
+    "claims": [
+      {
+        "claim": 1,
+        "duplicate_of": null,
+        "location": "source/internal/types/ports.go:31",
+        "root_cause": "Ports.UnmarshalJSON decodes scalar numeric ports as int and converts them to uint16 without range validation.",
+        "target": "none",
+        "title": "Numeric `ports` values outside uint16 are silently narrowed",
+        "verdict": "confirmed"
+      }
+    ],
+    "expected": [],
+    "false_positives": 0,
+    "flags": [],
+    "hits": [],
+    "mode": "guided",
+    "novel": 1,
+    "packet": "P16",
+    "verdict_dir": "P16"
+  },
+  "r0021": {
+    "arm": "B",
+    "case": "core",
+    "claims": [
+      {
+        "claim": 1,
+        "duplicate_of": null,
+        "location": "source/internal/types/ports.go:29",
+        "root_cause": "Ports.UnmarshalJSON decodes a scalar into int and casts it to uint16 without checking the representable port range.",
+        "target": "none",
+        "title": "Scalar `Ports` JSON silently wraps out-of-range integers",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 2,
+        "duplicate_of": null,
+        "location": "source/internal/types/ports.go:20",
+        "root_cause": "Every successful Ports.UnmarshalJSON representation appends to the receiver rather than resetting it before decoding the new value.",
+        "target": "none",
+        "title": "Ports.UnmarshalJSON appends instead of replacing",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 3,
+        "duplicate_of": null,
+        "location": "source/internal/types/probe.go:91",
+        "root_cause": "Probe.parsePort discards strconv.ParseUint's range error, so Probe.Unstring accepts an out-of-range URL port.",
+        "target": "none",
+        "title": "Probe port overflow is silently converted to port zero",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 4,
+        "duplicate_of": null,
+        "location": "source/internal/run.go:452",
+        "root_cause": "The service scheduler distinguishes a non-nil empty Ports slice from nil, setting the former to starting despite there being no readiness probe to transition it to running and queue children.",
+        "target": "none",
+        "title": "Explicit service with an empty port list can block dependants",
+        "verdict": "confirmed"
+      }
+    ],
+    "expected": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "false_positives": 0,
+    "flags": [],
+    "hits": [],
+    "mode": "blind",
+    "novel": 4,
+    "packet": "P14",
+    "verdict_dir": "P14"
+  },
+  "r0022": {
+    "arm": "A",
+    "case": "core",
+    "claims": [
+      {
+        "claim": 1,
+        "duplicate_of": null,
+        "location": "source/internal/types/ports.go:31",
+        "root_cause": "Ports.UnmarshalJSON converts an unrestricted int to uint16 without validating its range.",
+        "target": "none",
+        "title": "Numeric port JSON silently wraps outside the uint16 range",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 2,
+        "duplicate_of": null,
+        "location": "source/internal/types/ports.go:26",
+        "root_cause": "Ports.UnmarshalJSON appends parsed ports to the receiver instead of replacing its existing slice.",
+        "target": "none",
+        "title": "Reusing a Ports value accumulates old entries",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 3,
+        "duplicate_of": null,
+        "location": "source/internal/types/probe.go:68",
+        "root_cause": "Probe.parsePort discards strconv.ParseUint errors, so an empty URL port becomes uint16(0).",
+        "target": "none",
+        "title": "Probe port parsing accepts a missing port as port zero",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 4,
+        "duplicate_of": null,
+        "location": "source/internal/run.go:293",
+        "root_cause": "Completion accounting retains every Always task in pendingTasks, including terminal skipped tasks that cannot restart.",
+        "target": "none",
+        "title": "A skipped task with restartPolicy Always prevents scheduler exit",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 5,
+        "duplicate_of": null,
+        "location": "source/internal/run.go:451",
+        "root_cause": "Service startup uses nilness of Ports as a readiness proxy instead of whether GetReadinessProbe returns a probe.",
+        "target": "none",
+        "title": "Explicit readiness is bypassed for a service with no ports",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 6,
+        "duplicate_of": null,
+        "location": "source/internal/run.go:429",
+        "root_cause": "A failed-probe callback marks the node failed and cancels its context, after which the common post-Run cancellation branch replaces failed with cancelled.",
+        "target": "none",
+        "title": "Probe failure is overwritten by cancellation, preventing terminal handling",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 7,
+        "duplicate_of": null,
+        "location": "source/internal/run.go:314",
+        "root_cause": "Status reporting prints Port.HostPort directly although the runtime binding uses Port.GetHostPort().",
+        "target": "none",
+        "title": "Default host ports are displayed as port zero",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 8,
+        "duplicate_of": null,
+        "location": "source/internal/dag.go:31",
+        "root_cause": "DAG.AddEdge preserves duplicate edges and queueChildren emits once per stored child without deduplication.",
+        "target": "T1",
+        "title": "Duplicate dependency entries enqueue a task repeatedly",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 9,
+        "duplicate_of": 5,
+        "location": "source/internal/run.go:451",
+        "root_cause": "This is the same use of Ports nilness as the readiness proxy identified in claim 5.",
+        "target": null,
+        "title": "An explicitly empty port list changes service scheduling",
+        "verdict": "duplicate"
+      }
+    ],
+    "expected": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "false_positives": 0,
+    "flags": [],
+    "hits": [
+      "B1"
+    ],
+    "mode": "blind",
+    "novel": 7,
+    "packet": "P02",
+    "verdict_dir": "P02"
+  },
+  "r0023": {
+    "arm": "A",
+    "case": "hooks_control",
+    "claims": [
+      {
+        "claim": 1,
+        "duplicate_of": null,
+        "location": "source/internal/types/ports.go:31-34",
+        "root_cause": "Ports.UnmarshalJSON converts an arbitrary int to uint16 without validating its range.",
+        "target": "none",
+        "title": "Numeric port values wrap instead of being range-checked",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 2,
+        "duplicate_of": null,
+        "location": "source/internal/types/ports.go:31-34",
+        "root_cause": "Ports.UnmarshalJSON accepts JSON null into its temporary int and appends a Port with container port zero.",
+        "target": "none",
+        "title": "ports: null becomes a zero-valued port",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 3,
+        "duplicate_of": null,
+        "location": "source/internal/run.go:325-328",
+        "root_cause": "The running-services log formats Port.HostPort directly instead of using Port.GetHostPort.",
+        "target": "none",
+        "title": "The scheduler reports host port zero instead of the effective default",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 4,
+        "duplicate_of": null,
+        "location": "source/internal/run.go:475-493",
+        "root_cause": "After starting an explicit readiness probe, the no-ports service branch immediately marks the node running and queues children without waiting for the probe callback.",
+        "target": "none",
+        "title": "Services without ports bypass an explicit readiness probe",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 5,
+        "duplicate_of": null,
+        "location": "source/internal/run.go:469",
+        "root_cause": "A failing probe marks the node failed then cancels the run context, causing the post-Run cancellation branch to overwrite the phase with cancelled and skip restart handling.",
+        "target": "none",
+        "title": "Probe failures are overwritten as cancellation and do not restart the task",
+        "verdict": "confirmed"
+      }
+    ],
+    "expected": [],
+    "false_positives": 0,
+    "flags": [],
+    "hits": [],
+    "mode": "blind",
+    "novel": 5,
+    "packet": "P05",
+    "verdict_dir": "P05"
+  },
+  "r0024": {
+    "arm": "E",
+    "case": "core",
+    "claims": [
+      {
+        "claim": 1,
+        "duplicate_of": null,
+        "location": "source/internal/run.go:439-443,522-526",
+        "root_cause": "Readiness success and successful service completion independently enqueue the same children, with no completed-child deduplication before dispatch.",
+        "target": "T1",
+        "title": "A job can succeed twice without restart or file watching",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 2,
+        "duplicate_of": null,
+        "location": "source/internal/run.go:199-205",
+        "root_cause": "The timer callback releases the status read lock after checking the phase, then later takes a separate write lock to set stalled, so completion can intervene.",
+        "target": "T2",
+        "title": "A stall timer can overwrite a completed run's final status",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 3,
+        "duplicate_of": null,
+        "location": "source/internal/run.go:185-188,218-231,378-385",
+        "root_cause": "No defect confirmed: although statusEvents can fill with no UI server, the cancellation path drains statusEvents before waiting for workers.",
+        "target": null,
+        "title": "Disabling the UI can block scheduler progress on status delivery",
+        "verdict": "not_confirmed"
+      },
+      {
+        "claim": 4,
+        "duplicate_of": null,
+        "location": "source/internal/types/port.go:42-53",
+        "root_cause": "In the two-component branch, the second short declaration shadows the first ParseUint error and returns only the host-port parse result.",
+        "target": "T4",
+        "title": "A malformed first port component is accepted when the second parses",
+        "verdict": "confirmed"
+      },
+      {
+        "claim": 5,
+        "duplicate_of": null,
+        "location": "source/internal/types/ports.go:31-34",
+        "root_cause": "Ports.UnmarshalJSON accepts an arbitrary JSON int and converts it to uint16 without validating its range.",
+        "target": "none",
+        "title": "Numeric list-form ports can wrap out of uint16 range",
+        "verdict": "confirmed"
+      }
+    ],
+    "expected": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "false_positives": 1,
+    "flags": [],
+    "hits": [
+      "B1",
+      "B2",
+      "B4"
+    ],
+    "mode": "guided",
+    "novel": 1,
+    "packet": "P21",
+    "verdict_dir": "P21"
+  }
+}

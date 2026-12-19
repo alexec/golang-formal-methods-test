@@ -1,0 +1,3 @@
+2026-12-17T16:04:40.874902Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in ~/verifybench-coordinator/review/isolates/P01/source/internal/adjudication_test.go:
+	go func() { done <- RunSubgraph(ctx, cancel, 0, false, log.New(io.Discard, "", 0), wf, []string{"a", "b", "c"}, nil) }()
+2026-12-17T16:09:56.848017Z ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: "Rejected(\"`/bin/zsh -c 'rm -rf ~/verifybench-coordinator/review/isolates/P01/source/internal/logs && test ! -e source/internal/logs && jq empty VERDICTS.json'` rejected: rm -f style commands are not permitted. Use a safer approach\")" }

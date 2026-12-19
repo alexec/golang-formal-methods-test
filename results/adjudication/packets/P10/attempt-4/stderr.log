@@ -1,0 +1,2 @@
+2026-12-17T23:25:46.777269Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in ~/verifybench-coordinator/review/isolates/P10/source/internal/claims_adjudication_test.go:
+	if err := json.Unmarshal([]byte(`{

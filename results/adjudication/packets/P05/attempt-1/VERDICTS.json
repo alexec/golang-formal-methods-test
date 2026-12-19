@@ -1,0 +1,64 @@
+{
+  "claims": [
+    {
+      "claim": 1,
+      "title": "Numeric port values wrap instead of being range-checked",
+      "verdict": "confirmed",
+      "duplicate_of": null,
+      "root_cause": "Ports.UnmarshalJSON converts an arbitrary int to uint16 without validating its range.",
+      "location": "source/internal/types/ports.go:31-34",
+      "trigger": "Unmarshal JSON ports values 65536 or -1 (for example, {\"ports\":65536} or {\"ports\":-1}).",
+      "evidence": "go test ./internal/types ./internal -run Adjudication -count=1 -v passed TestAdjudicationPortsNumericWrappingAndNull; 65536 decoded as container port 0 and -1 as 65535 without an error.",
+      "target": "none",
+      "notes": "This is numeric scalar-port narrowing, not the string parser acceptance described by T4."
+    },
+    {
+      "claim": 2,
+      "title": "ports: null becomes a zero-valued port",
+      "verdict": "confirmed",
+      "duplicate_of": null,
+      "root_cause": "Ports.UnmarshalJSON accepts JSON null into its temporary int and appends a Port with container port zero.",
+      "location": "source/internal/types/ports.go:31-34",
+      "trigger": "Unmarshal a task with {\"ports\":null}.",
+      "evidence": "The same passing TestAdjudicationPortsNumericWrappingAndNull unmarshalled null successfully and observed one port with ContainerPort 0; a non-empty Ports slice makes Task.GetType classify the task as a service.",
+      "target": "none",
+      "notes": "Although this is in the same method as claim 1, null acceptance is a distinct input-validation root cause."
+    },
+    {
+      "claim": 3,
+      "title": "The scheduler reports host port zero instead of the effective default",
+      "verdict": "confirmed",
+      "duplicate_of": null,
+      "root_cause": "The running-services log formats Port.HostPort directly instead of using Port.GetHostPort.",
+      "location": "source/internal/run.go:325-328",
+      "trigger": "A running service whose port is Port{ContainerPort: 8080, HostPort: 0}; its effective host port is 8080 but the log expression prints 0.",
+      "evidence": "TestAdjudicationZeroHostPortHasDifferentRawAndEffectiveValues passed, establishing the concrete raw value 0 and effective value 8080. The scheduler's executed formatting expression is port.HostPort at run.go:327, while container binding uses GetHostPort at proc/container.go:232.",
+      "target": "none",
+      "notes": "An end-to-end ready-service test could not run here because the sandbox rejects loopback listener creation (bind: operation not permitted); the discrepancy is nevertheless direct in the formatting and binding code."
+    },
+    {
+      "claim": 4,
+      "title": "Services without ports bypass an explicit readiness probe",
+      "verdict": "confirmed",
+      "duplicate_of": null,
+      "root_cause": "After starting an explicit readiness probe, the no-ports service branch immediately marks the node running and queues children without waiting for the probe callback.",
+      "location": "source/internal/run.go:475-493",
+      "trigger": "A service with Ports nil, an explicit failing TCP readiness probe with a one-second initial delay, and a dependent job.",
+      "evidence": "go test ./internal/types ./internal -run Adjudication -count=1 -v passed TestAdjudicationServiceWithoutPortsQueuesChildBeforeReadiness: the dependent wrote its marker within 700 ms, before the readiness probe's first (failing) attempt at one second.",
+      "target": "none",
+      "notes": "The explicit probe has precedence in Task.GetReadinessProbe, but the later Ports == nil branch does not respect that fact."
+    },
+    {
+      "claim": 5,
+      "title": "Probe failures are overwritten as cancellation and do not restart the task",
+      "verdict": "confirmed",
+      "duplicate_of": null,
+      "root_cause": "A failing probe marks the node failed then cancels the run context, causing the post-Run cancellation branch to overwrite the phase with cancelled and skip restart handling.",
+      "location": "source/internal/run.go:469",
+      "trigger": "A service with restartPolicy Always, a long-running host command, and a TCP liveness probe to unavailable localhost port 1 with one-second initial delay and failure threshold 1.",
+      "evidence": "TestAdjudicationProbeFailureBecomesCancelledAndDoesNotRestart passed: it observed the liveness-failure message and cancelled phase, then observed no restarting message during the subsequent 3.5 seconds (the normal restart delay is 3 seconds).",
+      "target": "none",
+      "notes": "The same cancellation ordering is present in the readiness failure callback; the executed reproduction uses liveness to demonstrate the shared root cause and skipped restart path."
+    }
+  ]
+}

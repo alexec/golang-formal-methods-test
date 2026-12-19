@@ -1,0 +1,40 @@
+{
+  "claims": [
+    {
+      "claim": 1,
+      "title": "Numeric port-list values are accepted outside the uint16 port range",
+      "verdict": "confirmed",
+      "duplicate_of": null,
+      "root_cause": "Ports.UnmarshalJSON converts a decoded unrestricted int to uint16 without checking its range or rejecting zero.",
+      "location": "source/internal/types/ports.go:31",
+      "trigger": "Unmarshal a Task from {\"ports\":65536}; the scalar numeric Ports form is accepted and produces ContainerPort 0.",
+      "evidence": "Added and ran TestAdjudicationClaim1NumericPortListWraps: it passes after observing one port with ContainerPort 0 and no error. go test ./... also passes.",
+      "target": "none",
+      "notes": "The claim's stated array-shaped input {\"ports\":[65536]} is rejected because each array element is decoded as a Port, which accepts only an object or string. The scalar trigger above reaches the claimed numeric branch and confirms the defect."
+    },
+    {
+      "claim": 2,
+      "title": "Probe URI port parsing ignores range/parse errors",
+      "verdict": "confirmed",
+      "duplicate_of": null,
+      "root_cause": "Probe.parsePort discards strconv.ParseUint errors, so an overflowing URI port is converted from ParseUint's saturated result instead of being rejected.",
+      "location": "source/internal/types/probe.go:68",
+      "trigger": "Unmarshal a Probe from the JSON string \"tcp://localhost:65536\".",
+      "evidence": "Added and ran TestAdjudicationClaim2ProbeURIPortRangeErrorIgnored: json.Unmarshal returns nil and creates a non-nil TCPSocket with Port 65535. go test ./... also passes.",
+      "target": "none",
+      "notes": "net/url accepts this syntactically numeric port; ParseUint with bitSize 16 returns 65535 plus an error, which parsePort discards. This is not the Port.Unstring parser named by T4."
+    },
+    {
+      "claim": 3,
+      "title": "HTTP action URI parsing likewise ignores port errors",
+      "verdict": "confirmed",
+      "duplicate_of": null,
+      "root_cause": "HTTPGetAction.Unstring independently discards strconv.ParseUint errors before assigning its uint16 Port.",
+      "location": "source/internal/types/http_get_action.go:30",
+      "trigger": "Call HTTPGetAction.Unstring(\"http://localhost:65536/health\").",
+      "evidence": "Added and ran TestAdjudicationClaim3HTTPActionURIPortRangeErrorIgnored: Unstring returns nil and stores Port 65535 with Path /health. go test ./... also passes.",
+      "target": "none",
+      "notes": "This requires a separate correction from the Probe parser in claim 2, despite the similar unchecked ParseUint pattern. It is not the Port.Unstring parser named by T4."
+    }
+  ]
+}

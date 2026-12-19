@@ -1,0 +1,40 @@
+{
+  "claims": [
+    {
+      "claim": 1,
+      "title": "Two-component port strings can accept an invalid container port",
+      "verdict": "confirmed",
+      "duplicate_of": null,
+      "root_cause": "Port.Unstring overwrites the container-port ParseUint error with the host-port parse result for two-component strings.",
+      "location": "source/internal/types/port.go:44-53",
+      "trigger": "Port.Unstring(\"bad:80\"), Port.Unstring(\":8080\"), or Port.Unstring(\"70000:80\") returns nil although the container component is invalid.",
+      "evidence": "go test ./internal/types -run Adjudication -v passed TestAdjudicationClaim1InvalidContainerPortIsAccepted; it observed (0,80), (0,8080), and (65535,80), respectively, with no error.",
+      "target": "T4",
+      "notes": "The out-of-range conversion is saturated to 65535 by strconv.ParseUint before the error is lost; malformed input is nevertheless accepted."
+    },
+    {
+      "claim": 2,
+      "title": "Numeric JSON ports are narrowed without uint16 validation",
+      "verdict": "confirmed",
+      "duplicate_of": null,
+      "root_cause": "Ports.UnmarshalJSON decodes a scalar JSON number into int and casts it to uint16 without range validation.",
+      "location": "source/internal/types/ports.go:31-34",
+      "trigger": "json.Unmarshal of scalar JSON 65536 or -1 into types.Ports returns nil and yields container ports 0 and 65535, respectively; this is reachable through a task's scalar ports field.",
+      "evidence": "go test ./internal/types -run Adjudication -v passed TestAdjudicationClaim2UncheckedScalarAndArrayBehavior, which observed those accepted, narrowed scalar values.",
+      "target": "none",
+      "notes": "The claim's bracketed examples [65536] and [-1] are rejected: the array branch unmarshals each item as Port. The scalar branch is still a concrete unchecked numeric-input defect."
+    },
+    {
+      "claim": 3,
+      "title": "HTTP and generic probe port parsing silently converts invalid ports to 0",
+      "verdict": "confirmed",
+      "duplicate_of": null,
+      "root_cause": "HTTPGetAction.Unstring and Probe.parsePort discard the error returned by strconv.ParseUint for an invalid port.",
+      "location": "source/internal/types/http_get_action.go:30-33; source/internal/types/probe.go:91-93",
+      "trigger": "HTTPGetAction.Unstring(\"http://localhost:99999/\") and Probe.Unstring(\"tcp://localhost:99999\") both return nil instead of rejecting the out-of-range port.",
+      "evidence": "go test ./internal/types -run Adjudication -v passed TestAdjudicationClaim3InvalidProbePortsAreAccepted; both calls succeeded and stored port 65535.",
+      "target": "none",
+      "notes": "The stated resulting value of 0 is inaccurate for 99999: strconv.ParseUint with bitSize 16 returns the saturated value 65535 along with an error, which these paths ignore. The acceptance defect is confirmed."
+    }
+  ]
+}

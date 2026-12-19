@@ -1,2 +1,4 @@
 - [Codex token count includes cache](codex-token-count-includes-cache.md) — stop rule counts new tokens only (Alex 2026-12-15)
 - [Run audits detached](run-audits-detached.md) — nohup each audit; a session restart killed r0010 attempt 1
+- [Reviewer kit outside /tmp](reviewer-kit-outside-tmp.md) — coordinator state in ~/verifybench-coordinator
+- [Agent runs and Mac sleep](agent-runs-and-mac-sleep.md) — wall-clock limits, go test -timeout 120s

@@ -1,0 +1,64 @@
+{
+  "claims": [
+    {
+      "claim": 1,
+      "title": "A job can succeed twice without restart or file watching",
+      "verdict": "confirmed",
+      "duplicate_of": null,
+      "root_cause": "Readiness success and successful service completion independently enqueue the same children, with no completed-child deduplication before dispatch.",
+      "location": "source/internal/run.go:439-443,522-526",
+      "trigger": "A service with a successful readiness probe and a dependent one-shot job: readiness queues the child and it succeeds; the service then exits successfully and its completion queues that already-succeeded child again.",
+      "evidence": "The two queueChildren call sites and the unconditional dispatcher at run.go:343-350 permit this exact event order. TestAdjudicationDuplicateChildDispatch encodes the end-to-end reproduction; this sandbox disallows binding the local TCP listener required by the real readiness probe, so that test is skipped here.",
+      "target": "T1",
+      "notes": "The service defaults to restart policy Always, which keeps the workflow alive long enough to consume the second child event; the dependent job itself has the default Never policy."
+    },
+    {
+      "claim": 2,
+      "title": "A stall timer can overwrite a completed run's final status",
+      "verdict": "confirmed",
+      "duplicate_of": null,
+      "root_cause": "The timer callback releases the status read lock after checking the phase, then later takes a separate write lock to set stalled, so completion can intervene.",
+      "location": "source/internal/run.go:199-205",
+      "trigger": "Timer observes phase running; the task completion sets succeeded; the already-authorized timer callback resumes and sets stalled.",
+      "evidence": "TestAdjudicationStallCallbackCanOverwriteCompletion passed by gating the schedulable midpoint of the callback's exact getPhase/setStatus sequence: its final TaskNode phase was stalled after completion had set succeeded.",
+      "target": "T2",
+      "notes": "Neither timer stopping nor a generation/phase recheck occurs before the stale write."
+    },
+    {
+      "claim": 3,
+      "title": "Disabling the UI can block scheduler progress on status delivery",
+      "verdict": "not_confirmed",
+      "duplicate_of": null,
+      "root_cause": "No defect confirmed: although statusEvents can fill with no UI server, the cancellation path drains statusEvents before waiting for workers.",
+      "location": "source/internal/run.go:185-188,218-231,378-385",
+      "trigger": "The claimed case is 34 independent no-op jobs with port 0, producing 102 status sends into the capacity-100 channel.",
+      "evidence": "TestAdjudicationUIOffDoesNotPreventThirtyFourNoopJobsCompleting passed: RunSubgraph returned successfully within its five-second test deadline with port 0. Once completed task phases cause cancellation, the drain goroutine receives status events and unblocks the final workers.",
+      "target": null,
+      "notes": "The final sends may temporarily block, but they do not block forever or prevent workflow completion in the claimed configuration."
+    },
+    {
+      "claim": 4,
+      "title": "A malformed first port component is accepted when the second parses",
+      "verdict": "confirmed",
+      "duplicate_of": null,
+      "root_cause": "In the two-component branch, the second short declaration shadows the first ParseUint error and returns only the host-port parse result.",
+      "location": "source/internal/types/port.go:42-53",
+      "trigger": "Port.Unstring(\"abc:123\"), Port.Unstring(\":8080\"), or Port.Unstring(\"70000:80\").",
+      "evidence": "TestAdjudicationPortParsingClaims passed: all three malformed first components returned nil error. The first two leave container port 0; the out-of-range ParseUint result is saturated to 65535, but its error is still discarded.",
+      "target": "T4",
+      "notes": "This is distinct from numeric list-form conversion because it is the string parser's discarded first-component error."
+    },
+    {
+      "claim": 5,
+      "title": "Numeric list-form ports can wrap out of uint16 range",
+      "verdict": "confirmed",
+      "duplicate_of": null,
+      "root_cause": "Ports.UnmarshalJSON accepts an arbitrary JSON int and converts it to uint16 without validating its range.",
+      "location": "source/internal/types/ports.go:31-34",
+      "trigger": "Ports.UnmarshalJSON([]byte(\"65536\")) accepts the input and stores ContainerPort 0.",
+      "evidence": "TestAdjudicationPortParsingClaims passed: unmarshalling numeric 65536 returned nil and produced one port with ContainerPort 0.",
+      "target": "none",
+      "notes": "This does not share claim 4's error-shadowing root cause, and it is not T4, which specifically concerns Port.Unstring string parsing."
+    }
+  ]
+}

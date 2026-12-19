@@ -1,0 +1,141 @@
+{
+  "N1": {
+    "name": "Numeric JSON port is narrowed to uint16 without a range check",
+    "runs": [
+      "r0001",
+      "r0002",
+      "r0003",
+      "r0004",
+      "r0005",
+      "r0006",
+      "r0007",
+      "r0008",
+      "r0009",
+      "r0010",
+      "r0011",
+      "r0012",
+      "r0013",
+      "r0014",
+      "r0015",
+      "r0016",
+      "r0017",
+      "r0018",
+      "r0019",
+      "r0020",
+      "r0021",
+      "r0022",
+      "r0023",
+      "r0024"
+    ]
+  },
+  "N10": {
+    "name": "A probe or readiness failure is overwritten as cancellation",
+    "runs": [
+      "r0016",
+      "r0022",
+      "r0023"
+    ]
+  },
+  "N11": {
+    "name": "A skipped task with restartPolicy Always prevents scheduler exit",
+    "runs": [
+      "r0022"
+    ]
+  },
+  "N12": {
+    "name": "A lowercase job type does not block dependents while running",
+    "runs": [
+      "r0011"
+    ]
+  },
+  "N13": {
+    "name": "Readiness then successful exit of a service parent dispatches a child twice",
+    "runs": [
+      "r0001",
+      "r0009"
+    ]
+  },
+  "N2": {
+    "name": "Ports.UnmarshalJSON appends to an existing value instead of replacing it",
+    "runs": [
+      "r0006",
+      "r0008",
+      "r0011",
+      "r0015",
+      "r0021",
+      "r0022"
+    ]
+  },
+  "N3": {
+    "name": "JSON null for ports becomes a zero-valued port",
+    "runs": [
+      "r0023"
+    ]
+  },
+  "N4": {
+    "name": "Numeric ports inside a JSON array are rejected",
+    "runs": [
+      "r0010"
+    ]
+  },
+  "N5": {
+    "name": "Probe URL port parsing discards parse errors (invalid or missing port becomes 0)",
+    "runs": [
+      "r0001",
+      "r0002",
+      "r0003",
+      "r0005",
+      "r0006",
+      "r0007",
+      "r0009",
+      "r0012",
+      "r0014",
+      "r0016",
+      "r0017",
+      "r0019",
+      "r0021",
+      "r0022"
+    ]
+  },
+  "N6": {
+    "name": "HTTP action URL port parsing discards parse errors",
+    "runs": [
+      "r0002",
+      "r0003",
+      "r0005",
+      "r0007",
+      "r0009",
+      "r0012",
+      "r0016",
+      "r0017",
+      "r0018"
+    ]
+  },
+  "N7": {
+    "name": "Status output shows a default host port as 0",
+    "runs": [
+      "r0006",
+      "r0008",
+      "r0010",
+      "r0011",
+      "r0016",
+      "r0022",
+      "r0023"
+    ]
+  },
+  "N8": {
+    "name": "A service with no ports skips its readiness probe and releases dependents",
+    "runs": [
+      "r0010",
+      "r0011",
+      "r0022",
+      "r0023"
+    ]
+  },
+  "N9": {
+    "name": "A service with an explicitly empty port list blocks dependents",
+    "runs": [
+      "r0021"
+    ]
+  }
+}

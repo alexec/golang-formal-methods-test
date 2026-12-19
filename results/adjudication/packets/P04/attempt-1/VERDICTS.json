@@ -1,0 +1,52 @@
+{
+  "claims": [
+    {
+      "claim": 1,
+      "title": "Scalar JSON ports overflow by truncation",
+      "verdict": "confirmed",
+      "duplicate_of": null,
+      "root_cause": "Ports.UnmarshalJSON converts an unbounded JSON int to uint16 without validating the range.",
+      "location": "source/internal/types/ports.go:31",
+      "trigger": "Unmarshal JSON 70000 into a types.Ports value.",
+      "evidence": "TestAdjudicationScalarPortOverflowIsTruncated passed: json.Unmarshal returned nil and stored container port 4464.",
+      "target": "none",
+      "notes": "This is distinct from the URL probe parser: it is the scalar JSON Ports branch."
+    },
+    {
+      "claim": 2,
+      "title": "Probe URL port overflow is accepted and clamped",
+      "verdict": "confirmed",
+      "duplicate_of": null,
+      "root_cause": "Probe.parsePort discards strconv.ParseUint's range error and returns its saturated uint16 result.",
+      "location": "source/internal/types/probe.go:91",
+      "trigger": "Unmarshal JSON string \"tcp://localhost:70000\" into a types.Probe.",
+      "evidence": "TestAdjudicationProbeOverflowPortIsAccepted passed: unmarshal returned nil and the TCP socket port was 65535.",
+      "target": "none",
+      "notes": "T4 concerns Port.Unstring; this independent parser is Probe.parsePort."
+    },
+    {
+      "claim": 3,
+      "title": "Ports JSON unmarshalling appends to existing values",
+      "verdict": "confirmed",
+      "duplicate_of": null,
+      "root_cause": "Ports.UnmarshalJSON appends decoded ports to the receiver without first resetting its slice length.",
+      "location": "source/internal/types/ports.go:26",
+      "trigger": "Start with types.Ports containing port 80, then unmarshal JSON [\"443\"] into the same value.",
+      "evidence": "TestAdjudicationPortsUnmarshalAppendsInsteadOfReplacing passed and observed two entries, 80 followed by 443.",
+      "target": "none",
+      "notes": "The behavior affects both array and string-list representations; the repro uses the array branch."
+    },
+    {
+      "claim": 4,
+      "title": "Scheduler reports the raw host port instead of the effective port",
+      "verdict": "confirmed",
+      "duplicate_of": null,
+      "root_cause": "The all-running status formatter reads Port.HostPort directly instead of Port.GetHostPort().",
+      "location": "source/internal/run.go:333",
+      "trigger": "A service port decoded from {\"containerPort\":8080} becomes stalled while an independent requested job completes, causing the all-running port list to be emitted.",
+      "evidence": "TestAdjudicationSchedulerLogsRawInsteadOfEffectiveHostPort passed: the object port had raw/effective values 0/8080 and RunSubgraph logged http://localhost:0, not http://localhost:8080.",
+      "target": "none",
+      "notes": "This is a status-reporting defect; the port helper supplies 8080 to the normal effective-port consumers."
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+2026-12-18T00:59:58.159601Z ERROR codex_core::tools::router: error=apply_patch verification failed: invalid hunk at line 89, 'the claimed workflow. On cancellation, `RunSubgraph` starts a goroutine that' is not a valid hunk header. Valid hunk headers: '*** Add File: {path}', '*** Delete File: {path}', '*** Update File: {path}'

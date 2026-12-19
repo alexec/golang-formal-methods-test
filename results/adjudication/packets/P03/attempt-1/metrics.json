@@ -1,0 +1,22 @@
+{
+  "packet": "P03",
+  "attempt": 1,
+  "model": "gpt-5.6-terra",
+  "effort": "high",
+  "codex_cli": "0.177.4",
+  "go": "1.27.4",
+  "start_utc": "2026-12-17T16:18:19.137868+00:00",
+  "seconds": 127.7,
+  "exit_code": 0,
+  "stop_reason": null,
+  "usage": {
+    "input_tokens": 133850,
+    "cached_input_tokens": 112073,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3950,
+    "reasoning_output_tokens": 1451
+  },
+  "new_tokens": 25727,
+  "stopping_rule": "new_tokens>=200000 or seconds>=1800",
+  "incremental_usd": 0
+}

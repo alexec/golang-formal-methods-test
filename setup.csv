@@ -1,4 +1,4 @@
 arm,setup_usd,setup_minutes,source
-A,,,
-B,,,
-E,,,
+A,0,0,"Agent-performed setup on an existing Codex subscription; no paid tools. Human approval minutes not measured (missing), so 0 is a lower bound. Issue 2, 2026-12-13 to 2026-12-15."
+B,0,0,"Agent-performed setup (offline Go 1.27.4 toolchain and module cache) on an existing Codex subscription. Human approval minutes not measured (missing), so 0 is a lower bound. Issue 2."
+E,0,0,"Agent-performed setup (JRE 21.0.13.1+2, TLC 1.7.4) on an existing Codex subscription. Human approval minutes not measured (missing), so 0 is a lower bound. Issue 2."

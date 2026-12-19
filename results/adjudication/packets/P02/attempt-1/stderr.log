@@ -1,0 +1,31 @@
+2026-12-17T16:15:10.726309Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in ~/verifybench-coordinator/review/isolates/P02/source/internal/run_adjudication_test.go:
+func TestAdjudicationDefaultHostPortIsReportedAsZero(t *testing.T) {
+	listener, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer listener.Close()
+	port := uint16(listener.Addr().(*net.TCPAddr).Port)
+	zero := int32(0)
+	wf := &types.Workflow{TerminationGracePeriodSeconds: &zero, Tasks: types.Tasks{
+		"A": {
+			Type: types.TaskTypeService,
+			Ports: types.Ports{{ContainerPort: port}}, // HostPort is its documented default, zero.
+			Command: types.Strings{"sh", "-c", "sleep 10"},
+			ReadinessProbe: &types.Probe{TCPSocket: &types.TCPSocketAction{Port: port}, InitialDelaySeconds: 1, PeriodSeconds: 1},
+		},
+	}}
+	cancel, done, output := adjudicationRun(t, wf, []string{"A"}, nil)
+	time.Sleep(1300 * time.Millisecond)
+	cancel()
+	select {
+	case <-done:
+	case <-time.After(time.Second):
+		t.Fatal("shutdown timed out")
+	}
+	if !strings.Contains(output.String(), "http://localhost:0") {
+		t.Fatalf("status output did not use raw zero host port:\n%s", output.String())
+	}
+	if got := wf.Tasks["A"].Ports[0].GetHostPort(); got != port {
+		t.Fatalf("GetHostPort() = %d, want default %d", got, port)
+	}

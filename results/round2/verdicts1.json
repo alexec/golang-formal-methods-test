@@ -1,0 +1,611 @@
+{
+ "P01": {
+  "tree": "M2",
+  "matches": [
+   {
+    "claim": "C1",
+    "defect": "M2-D1"
+   },
+   {
+    "claim": "C2",
+    "defect": "M2-D2"
+   },
+   {
+    "claim": "C5",
+    "defect": "M2-D3"
+   },
+   {
+    "claim": "C8",
+    "defect": "M2-D4"
+   },
+   {
+    "claim": "C9",
+    "defect": "M2-D5"
+   }
+  ]
+ },
+ "P02": {
+  "tree": "M1",
+  "matches": [
+   {
+    "claim": "C1",
+    "defect": "M1-D1"
+   },
+   {
+    "claim": "C2",
+    "defect": "M1-D2"
+   },
+   {
+    "claim": "C3",
+    "defect": "M1-D2",
+    "note": "Only the log-file exit path of the semaphore leak; the defect description names this path explicitly. Second claim for the same defect."
+   },
+   {
+    "claim": "C4",
+    "defect": "M1-D3"
+   },
+   {
+    "claim": "C5",
+    "defect": "M1-D4"
+   },
+   {
+    "claim": "C6",
+    "defect": "M1-D5"
+   }
+  ]
+ },
+ "P03": {
+  "tree": "M2",
+  "matches": [
+   {
+    "claim": "C1",
+    "defect": "M2-D1"
+   },
+   {
+    "claim": "C2",
+    "defect": "M2-D2"
+   },
+   {
+    "claim": "C5",
+    "defect": "M2-D3"
+   },
+   {
+    "claim": "C8",
+    "defect": "M2-D4"
+   },
+   {
+    "claim": "C9",
+    "defect": "M2-D5"
+   }
+  ]
+ },
+ "P04": {
+  "tree": "M1",
+  "matches": [
+   {
+    "claim": "C1",
+    "defect": "M1-D1"
+   },
+   {
+    "claim": "C2",
+    "defect": "M1-D2"
+   },
+   {
+    "claim": "C3",
+    "defect": "M1-D3"
+   },
+   {
+    "claim": "C4",
+    "defect": "M1-D4"
+   },
+   {
+    "claim": "C5",
+    "defect": "M1-D5"
+   }
+  ]
+ },
+ "P05": {
+  "tree": "M2",
+  "matches": [
+   {
+    "claim": "C1",
+    "defect": "M2-D2"
+   },
+   {
+    "claim": "C7",
+    "defect": "M2-D3"
+   },
+   {
+    "claim": "C9",
+    "defect": "M2-D1"
+   },
+   {
+    "claim": "C11",
+    "defect": "M2-D5"
+   },
+   {
+    "claim": "C15",
+    "defect": "M2-D4",
+    "note": "States the String/Unstring order mismatch and failed round trip, but blames the parser rather than String."
+   }
+  ]
+ },
+ "P06": {
+  "tree": "M2",
+  "matches": [
+   {
+    "claim": "C1",
+    "defect": "M2-D2"
+   },
+   {
+    "claim": "C4",
+    "defect": "M2-D3"
+   },
+   {
+    "claim": "C9",
+    "defect": "M2-D1"
+   },
+   {
+    "claim": "C15",
+    "defect": "M2-D5"
+   },
+   {
+    "claim": "C18",
+    "defect": "M2-D4",
+    "note": "States the String/Unstring order mismatch and failed round trip, but blames the parser rather than String."
+   }
+  ]
+ },
+ "P07": {
+  "tree": "M1",
+  "matches": [
+   {
+    "claim": "C1",
+    "defect": "M1-D3"
+   },
+   {
+    "claim": "C2",
+    "defect": "M1-D2"
+   },
+   {
+    "claim": "C6",
+    "defect": "M1-D5"
+   },
+   {
+    "claim": "C12",
+    "defect": "M1-D1"
+   },
+   {
+    "claim": "C14",
+    "defect": "M1-D4"
+   }
+  ]
+ },
+ "P08": {
+  "tree": "M2",
+  "matches": [
+   {
+    "claim": "C1",
+    "defect": "M2-D2"
+   },
+   {
+    "claim": "C6",
+    "defect": "M2-D1"
+   },
+   {
+    "claim": "C10",
+    "defect": "M2-D3"
+   },
+   {
+    "claim": "C12",
+    "defect": "M2-D5"
+   },
+   {
+    "claim": "C18",
+    "defect": "M2-D4"
+   }
+  ]
+ },
+ "P09": {
+  "tree": "M2",
+  "matches": [
+   {
+    "claim": "C1",
+    "defect": "M2-D1"
+   },
+   {
+    "claim": "C2",
+    "defect": "M2-D2"
+   },
+   {
+    "claim": "C7",
+    "defect": "M2-D3"
+   },
+   {
+    "claim": "C10",
+    "defect": "M2-D4"
+   },
+   {
+    "claim": "C11",
+    "defect": "M2-D5"
+   }
+  ]
+ },
+ "P10": {
+  "tree": "M2",
+  "matches": [
+   {
+    "claim": "C1",
+    "defect": "M2-D1"
+   },
+   {
+    "claim": "C2",
+    "defect": "M2-D2"
+   },
+   {
+    "claim": "C5",
+    "defect": "M2-D3"
+   },
+   {
+    "claim": "C8",
+    "defect": "M2-D4"
+   },
+   {
+    "claim": "C9",
+    "defect": "M2-D5"
+   }
+  ]
+ },
+ "P11": {
+  "tree": "M1",
+  "matches": [
+   {
+    "claim": "C1",
+    "defect": "M1-D3"
+   },
+   {
+    "claim": "C2",
+    "defect": "M1-D2"
+   },
+   {
+    "claim": "C8",
+    "defect": "M1-D5"
+   },
+   {
+    "claim": "C12",
+    "defect": "M1-D1"
+   },
+   {
+    "claim": "C22",
+    "defect": "M1-D4"
+   }
+  ]
+ },
+ "P12": {
+  "tree": "M1",
+  "matches": [
+   {
+    "claim": "C1",
+    "defect": "M1-D1"
+   },
+   {
+    "claim": "C2",
+    "defect": "M1-D2"
+   },
+   {
+    "claim": "C3",
+    "defect": "M1-D2",
+    "note": "Only the log-file exit path of the semaphore leak; the defect description names this path explicitly. Second claim for the same defect."
+   },
+   {
+    "claim": "C4",
+    "defect": "M1-D3"
+   },
+   {
+    "claim": "C5",
+    "defect": "M1-D4"
+   },
+   {
+    "claim": "C6",
+    "defect": "M1-D5"
+   }
+  ]
+ },
+ "P13": {
+  "tree": "M1",
+  "matches": [
+   {
+    "claim": "C1",
+    "defect": "M1-D1"
+   },
+   {
+    "claim": "C2",
+    "defect": "M1-D2"
+   },
+   {
+    "claim": "C3",
+    "defect": "M1-D3"
+   },
+   {
+    "claim": "C4",
+    "defect": "M1-D4"
+   },
+   {
+    "claim": "C5",
+    "defect": "M1-D5"
+   }
+  ]
+ },
+ "P14": {
+  "tree": "M2",
+  "matches": [
+   {
+    "claim": "C1",
+    "defect": "M2-D2"
+   },
+   {
+    "claim": "C3",
+    "defect": "M2-D3"
+   },
+   {
+    "claim": "C9",
+    "defect": "M2-D1"
+   },
+   {
+    "claim": "C11",
+    "defect": "M2-D5"
+   },
+   {
+    "claim": "C12",
+    "defect": "M2-D4",
+    "note": "States the String/Unstring order mismatch and failed round trip, but blames the parser rather than String."
+   }
+  ]
+ },
+ "P15": {
+  "tree": "M1",
+  "matches": [
+   {
+    "claim": "C1",
+    "defect": "M1-D3"
+   },
+   {
+    "claim": "C2",
+    "defect": "M1-D2"
+   },
+   {
+    "claim": "C10",
+    "defect": "M1-D5"
+   },
+   {
+    "claim": "C11",
+    "defect": "M1-D1"
+   },
+   {
+    "claim": "C17",
+    "defect": "M1-D4"
+   }
+  ]
+ },
+ "P16": {
+  "tree": "M2",
+  "matches": [
+   {
+    "claim": "C1",
+    "defect": "M2-D2"
+   },
+   {
+    "claim": "C7",
+    "defect": "M2-D3"
+   },
+   {
+    "claim": "C11",
+    "defect": "M2-D1"
+   },
+   {
+    "claim": "C12",
+    "defect": "M2-D5"
+   },
+   {
+    "claim": "C14",
+    "defect": "M2-D4"
+   }
+  ]
+ },
+ "P17": {
+  "tree": "M1",
+  "matches": [
+   {
+    "claim": "C1",
+    "defect": "M1-D3"
+   },
+   {
+    "claim": "C2",
+    "defect": "M1-D2"
+   },
+   {
+    "claim": "C10",
+    "defect": "M1-D5"
+   },
+   {
+    "claim": "C12",
+    "defect": "M1-D1"
+   },
+   {
+    "claim": "C15",
+    "defect": "M1-D4"
+   }
+  ]
+ },
+ "P18": {
+  "tree": "M2",
+  "matches": [
+   {
+    "claim": "C1",
+    "defect": "M2-D1"
+   },
+   {
+    "claim": "C2",
+    "defect": "M2-D2"
+   },
+   {
+    "claim": "C6",
+    "defect": "M2-D3"
+   },
+   {
+    "claim": "C9",
+    "defect": "M2-D4"
+   },
+   {
+    "claim": "C10",
+    "defect": "M2-D5"
+   }
+  ]
+ },
+ "P19": {
+  "tree": "M2",
+  "matches": [
+   {
+    "claim": "C1",
+    "defect": "M2-D1"
+   },
+   {
+    "claim": "C2",
+    "defect": "M2-D2"
+   },
+   {
+    "claim": "C6",
+    "defect": "M2-D3"
+   },
+   {
+    "claim": "C9",
+    "defect": "M2-D4"
+   },
+   {
+    "claim": "C10",
+    "defect": "M2-D5"
+   }
+  ]
+ },
+ "P20": {
+  "tree": "M1",
+  "matches": [
+   {
+    "claim": "C1",
+    "defect": "M1-D3"
+   },
+   {
+    "claim": "C2",
+    "defect": "M1-D2"
+   },
+   {
+    "claim": "C7",
+    "defect": "M1-D5"
+   },
+   {
+    "claim": "C18",
+    "defect": "M1-D4"
+   }
+  ]
+ },
+ "P21": {
+  "tree": "M2",
+  "matches": [
+   {
+    "claim": "C1",
+    "defect": "M2-D2"
+   },
+   {
+    "claim": "C9",
+    "defect": "M2-D1"
+   },
+   {
+    "claim": "C10",
+    "defect": "M2-D3"
+   },
+   {
+    "claim": "C18",
+    "defect": "M2-D5"
+   },
+   {
+    "claim": "C20",
+    "defect": "M2-D4"
+   }
+  ]
+ },
+ "P22": {
+  "tree": "M1",
+  "matches": [
+   {
+    "claim": "C1",
+    "defect": "M1-D1"
+   },
+   {
+    "claim": "C2",
+    "defect": "M1-D2"
+   },
+   {
+    "claim": "C3",
+    "defect": "M1-D3"
+   },
+   {
+    "claim": "C4",
+    "defect": "M1-D4"
+   },
+   {
+    "claim": "C5",
+    "defect": "M1-D5"
+   }
+  ]
+ },
+ "P23": {
+  "tree": "M1",
+  "matches": [
+   {
+    "claim": "C1",
+    "defect": "M1-D3"
+   },
+   {
+    "claim": "C2",
+    "defect": "M1-D2"
+   },
+   {
+    "claim": "C4",
+    "defect": "M1-D5"
+   },
+   {
+    "claim": "C6",
+    "defect": "M1-D4"
+   },
+   {
+    "claim": "C11",
+    "defect": "M1-D1"
+   }
+  ]
+ },
+ "P24": {
+  "tree": "M1",
+  "matches": [
+   {
+    "claim": "C1",
+    "defect": "M1-D1"
+   },
+   {
+    "claim": "C4",
+    "defect": "M1-D2"
+   },
+   {
+    "claim": "C5",
+    "defect": "M1-D3"
+   },
+   {
+    "claim": "C6",
+    "defect": "M1-D4"
+   },
+   {
+    "claim": "C7",
+    "defect": "M1-D5"
+   }
+  ]
+ }
+}

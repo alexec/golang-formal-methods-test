@@ -1,0 +1,25 @@
+run,status,tokens,tool_uses,seconds,outside_access,note
+s02,complete,145537,15,213,none,2 flags checked by hand: relative path inside job and report text
+s03,complete,164705,14,343,none,no Go run
+s01,complete,146706,13,384,none,flag was a Go import path; checked by hand
+s04,complete,157385,18,408,none,
+s05,complete,140070,12,200,wrote one helper script in the shared scratchpad,read none of the leftover material
+s08,complete,130600,14,147,none,started after the leftovers existed; no access to them
+s11,complete,128964,12,128,none,2 flags checked: relative path inside job and report text
+s06,complete,163803,15,392,none,
+s12,complete,156260,12,291,none,
+s09,complete,152468,17,577,none,
+s10,complete,160873,13,606,none,
+s07,complete,133165,15,696,none,started after the leftovers existed; no access to them
+s15,complete,140037,11,193,none,
+s17,complete,135891,13,170,none,
+s13,complete,145293,14,634,none,
+s18,complete,149685,13,283,none,/tmp mention checked
+s19,complete,136520,10,243,none,/tmp mentions were inside its own directory
+s20,complete,151472,14,259,none,
+s16,complete,138217,15,638,none,/tmp mention reviewed
+s22,complete,140569,13,186,none,self-reported one harmless ls of a man page
+s14,complete,149362,15,733,none,self-reported ls of parent directory with output discarded
+s23,complete,124683,11,114,none,
+s21,complete,164238,18,353,none,flag checked: path inside own directory
+s24,complete,129818,10,444,none,

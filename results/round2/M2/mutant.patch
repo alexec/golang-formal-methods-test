@@ -1,0 +1,85 @@
+diff -ruN base/internal/probe.go mutant/internal/probe.go
+--- base/internal/probe.go	2026-12-22 18:53:09.588982060 +0000
++++ mutant/internal/probe.go	2026-12-22 18:53:09.588732999 +0000
+@@ -43,7 +43,6 @@
+ 			}
+ 
+ 			if err == nil {
+-				failures = 0
+ 				successes++
+ 			} else {
+ 				successes = 0
+diff -ruN base/internal/run.go mutant/internal/run.go
+--- base/internal/run.go	2026-12-22 18:53:09.589126509 +0000
++++ mutant/internal/run.go	2026-12-22 18:53:09.588732999 +0000
+@@ -348,9 +348,9 @@
+ 				blocked := false
+ 				for _, parentName := range subgraph.Parents[taskName] {
+ 					parent := subgraph.Nodes[parentName]
+-					if parent.blocked() {
++					blocked = parent.blocked()
++					if blocked {
+ 						logger.Printf("task %q is blocked by %q (%s): %s\n", taskName, parentName, parent.getPhase(), parent.getMessage())
+-						blocked = true
+ 					}
+ 				}
+ 
+@@ -557,16 +557,12 @@
+ 					// now (the last requested task is done, or a task failed). The hook
+ 					runLifecycleHook(hook.ForTask(err != nil, t.GetOnSuccess(), t.GetOnFailure()), wf, out, logger)
+ 
+-					if err != nil {
+-						if t.GetRestartPolicy() != "Never" {
+-							restart()
+-						}
+-						return
+-					}
+-
+ 					if t.GetRestartPolicy() == "Always" {
+ 						restart()
+ 					}
++					if err != nil {
++						return
++					}
+ 					queueChildren()
+ 
+ 				}(node, runCtx, runCancel)
+diff -ruN base/internal/types/port.go mutant/internal/types/port.go
+--- base/internal/types/port.go	2026-12-22 18:53:09.589382607 +0000
++++ mutant/internal/types/port.go	2026-12-22 18:53:09.588732999 +0000
+@@ -63,7 +63,7 @@
+ 	if p.GetHostPort() == p.ContainerPort {
+ 		return fmt.Sprint(p.ContainerPort)
+ 	}
+-	return fmt.Sprintf("%d:%d", p.ContainerPort, p.GetHostPort())
++	return fmt.Sprintf("%d:%d", p.GetHostPort(), p.ContainerPort)
+ }
+ 
+ // GetHostPort returns the host port, which defaults to the container port.
+diff -ruN base/internal/types/task.go mutant/internal/types/task.go
+--- base/internal/types/task.go	2026-12-22 18:53:09.589476739 +0000
++++ mutant/internal/types/task.go	2026-12-22 18:53:09.588732999 +0000
+@@ -186,19 +186,19 @@
+ 		}
+ 	}
+ 
+-	oldestTarget := time.Now()
++	latestTarget := time.Time{}
+ 	for _, target := range t.Targets {
+ 		stat, err := os.Stat(filepath.Join(t.WorkingDir, target))
+ 		// if the target does not exist, we must run the task
+ 		if err != nil {
+ 			return false
+ 		}
+-		if stat.ModTime().Before(oldestTarget) {
+-			oldestTarget = stat.ModTime()
++		if stat.ModTime().After(latestTarget) {
++			latestTarget = stat.ModTime()
+ 		}
+ 	}
+ 
+-	return oldestTarget.After(youngestSource)
++	return latestTarget.After(youngestSource)
+ }
+ 
+ func (t *Task) GetType() TaskType {

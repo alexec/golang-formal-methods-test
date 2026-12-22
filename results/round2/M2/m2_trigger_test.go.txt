@@ -1,0 +1,156 @@
+package internal
+
+import (
+	"context"
+	"io"
+	"log"
+	"net"
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"path/filepath"
+	"strings"
+	"sync/atomic"
+	"testing"
+	"time"
+
+	"github.com/kitproj/kit/internal/types"
+)
+
+// waitLines waits until the file holds at least n lines, or the time is over.
+func waitLines(path string, n int, timeout time.Duration) int {
+	deadline := time.Now().Add(timeout)
+	for {
+		data, _ := os.ReadFile(path)
+		got := strings.Count(string(data), "\n")
+		if got >= n || time.Now().After(deadline) {
+			return got
+		}
+		time.Sleep(20 * time.Millisecond)
+	}
+}
+
+func startGraph(ctx context.Context, cancel context.CancelFunc, wf *types.Workflow, names ...string) chan error {
+	done := make(chan error, 1)
+	go func() {
+		done <- RunSubgraph(ctx, cancel, 0, false, log.New(io.Discard, "", 0), wf, names, nil)
+	}()
+	return done
+}
+
+// A service whose checks fail now and then, but never two times in a row,
+// must not be reported as failed with a failure threshold of two.
+func TestM2D1NonConsecutiveProbeFailures(t *testing.T) {
+	var calls atomic.Int32
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if calls.Add(1)%2 == 1 {
+			w.WriteHeader(http.StatusServiceUnavailable)
+		}
+	}))
+	defer server.Close()
+	ctx, cancel := context.WithCancel(t.Context())
+	defer cancel()
+	var failed atomic.Bool
+	done := make(chan struct{})
+	probe := types.Probe{
+		HTTPGet:             &types.HTTPGetAction{Port: uint16(server.Listener.Addr().(*net.TCPAddr).Port)},
+		InitialDelaySeconds: 1, PeriodSeconds: 1, FailureThreshold: 2,
+	}
+	go func() {
+		defer close(done)
+		probeLoop(ctx, probe, func(ok bool, err error) {
+			if !ok {
+				failed.Store(true)
+			}
+		})
+	}()
+	deadline := time.Now().Add(20 * time.Second)
+	for calls.Load() < 5 && time.Now().Before(deadline) {
+		time.Sleep(20 * time.Millisecond)
+	}
+	cancel()
+	<-done
+	if calls.Load() < 5 {
+		t.Fatalf("setup: only %d probes", calls.Load())
+	}
+	if failed.Load() {
+		t.Fatal("reported as failed without two consecutive failures")
+	}
+}
+
+// A task with a slow and a fast dependency must wait for both.
+func TestM2D2WaitsForEveryDependency(t *testing.T) {
+	dir := t.TempDir()
+	t.Chdir(dir)
+	wf := &types.Workflow{Tasks: types.Tasks{
+		"slow":  {WorkingDir: dir, Sh: "sleep 2; touch slow-done"},
+		"fast":  {Sh: "true"},
+		"child": {WorkingDir: dir, Dependencies: types.Strings{"slow", "fast"}, Sh: "test -f slow-done && echo ok >> result || echo early >> result"},
+	}}
+	ctx, cancel := context.WithTimeout(t.Context(), 20*time.Second)
+	defer cancel()
+	done := startGraph(ctx, cancel, wf, "child")
+	n := waitLines(filepath.Join(dir, "result"), 1, 15*time.Second)
+	cancel()
+	<-done
+	data, _ := os.ReadFile(filepath.Join(dir, "result"))
+	if n < 1 || strings.Contains(string(data), "early") {
+		t.Fatalf("child ran before all dependencies were done: %q", data)
+	}
+}
+
+// A job with restartPolicy OnFailure must run again after it fails.
+func TestM2D3OnFailureRestarts(t *testing.T) {
+	dir := t.TempDir()
+	t.Chdir(dir)
+	wf := &types.Workflow{Tasks: types.Tasks{
+		"job": {WorkingDir: dir, RestartPolicy: "OnFailure", Sh: `echo start >> starts; [ "$(wc -l < starts)" -ge 2 ]`},
+	}}
+	ctx, cancel := context.WithTimeout(t.Context(), 15*time.Second)
+	defer cancel()
+	err := <-startGraph(ctx, cancel, wf, "job")
+	if n := waitLines(filepath.Join(dir, "starts"), 2, 0); n != 2 || err != nil {
+		t.Fatalf("got %d starts and error %v, want 2 starts and no error", n, err)
+	}
+}
+
+// A port mapping must keep its meaning when it is written and read again.
+func TestM2D4PortMappingRoundTrip(t *testing.T) {
+	var in, out types.Port
+	if err := in.UnmarshalJSON([]byte(`"80:18080"`)); err != nil {
+		t.Fatal(err)
+	}
+	data, err := in.MarshalJSON()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := out.UnmarshalJSON(data); err != nil {
+		t.Fatal(err)
+	}
+	if out != in {
+		t.Fatalf("%+v became %+v (as %s)", in, out, data)
+	}
+}
+
+// One output is older than the source, so the task is not up to date.
+func TestM2D5StaleTargetIsRebuilt(t *testing.T) {
+	dir := t.TempDir()
+	now := time.Now()
+	for name, age := range map[string]time.Duration{"old.out": 3 * time.Hour, "src": 2 * time.Hour, "new.out": time.Hour} {
+		path := filepath.Join(dir, name)
+		if err := os.WriteFile(path, nil, 0644); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.Chtimes(path, now.Add(-age), now.Add(-age)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	task := types.Task{WorkingDir: dir, Watch: types.Strings{"src"}, Targets: types.Strings{"old.out", "new.out"}}
+	if task.Skip() {
+		t.Fatal("skipped although one target is older than the source")
+	}
+	task.Targets = types.Strings{"new.out"}
+	if !task.Skip() {
+		t.Fatal("not skipped although the only target is up to date")
+	}
+}

@@ -1,0 +1,194 @@
+{
+  "s01": {
+    "arm": "B",
+    "mode": "blind",
+    "mutant": "M1",
+    "repeat": 1,
+    "dir": "/home/user/w-884f8724",
+    "digest": "760aad2fc50a1c03e7cd2250f0d7f74e88c11fd717cd391eb6f13342ddd221ed"
+  },
+  "s02": {
+    "arm": "A",
+    "mode": "blind",
+    "mutant": "M2",
+    "repeat": 2,
+    "dir": "/home/user/w-d225646a",
+    "digest": "7ac7cb3ce2e1e76b7fcfc2aaab75529b9ae89436dc265ea94ce76dc82ca101fa"
+  },
+  "s03": {
+    "arm": "E",
+    "mode": "blind",
+    "mutant": "M2",
+    "repeat": 2,
+    "dir": "/home/user/w-9eeea88e",
+    "digest": "5666a45a6e944258ee5b276f9a76fd934a8d3a0835f163e5da2dc3ae027f9534"
+  },
+  "s04": {
+    "arm": "E",
+    "mode": "blind",
+    "mutant": "M1",
+    "repeat": 2,
+    "dir": "/home/user/w-daabd479",
+    "digest": "453c49ca1a5fc23d381f1edf0bd57aa5af1834ef30edbe4db5bbc750117f66d8"
+  },
+  "s05": {
+    "arm": "A",
+    "mode": "blind",
+    "mutant": "M1",
+    "repeat": 1,
+    "dir": "/home/user/w-802b7551",
+    "digest": "5d3525fa7de8f4aad2b62931ea20b7813422563580ccf04fb79612042bbeb74f"
+  },
+  "s06": {
+    "arm": "E",
+    "mode": "blind",
+    "mutant": "M2",
+    "repeat": 1,
+    "dir": "/home/user/w-27965284",
+    "digest": "5666a45a6e944258ee5b276f9a76fd934a8d3a0835f163e5da2dc3ae027f9534"
+  },
+  "s07": {
+    "arm": "B",
+    "mode": "guided",
+    "mutant": "M2",
+    "repeat": 1,
+    "dir": "/home/user/w-069c46fd",
+    "digest": "85d42e954790907ef872743585c504d3bcd7aa17cd68695000040a43bd0b89ce"
+  },
+  "s08": {
+    "arm": "A",
+    "mode": "guided",
+    "mutant": "M2",
+    "repeat": 2,
+    "dir": "/home/user/w-0e6bcde0",
+    "digest": "1d538f7d278323c75a175577104353d991859ff1bfd84f61f4c90ff9e025a939"
+  },
+  "s09": {
+    "arm": "B",
+    "mode": "blind",
+    "mutant": "M2",
+    "repeat": 2,
+    "dir": "/home/user/w-116bfe71",
+    "digest": "8517882ff4df0a7f73b3eb23247b30322ff7e93c21d4815e4fcfd77ca2e5e5b4"
+  },
+  "s10": {
+    "arm": "B",
+    "mode": "blind",
+    "mutant": "M1",
+    "repeat": 2,
+    "dir": "/home/user/w-2218b915",
+    "digest": "760aad2fc50a1c03e7cd2250f0d7f74e88c11fd717cd391eb6f13342ddd221ed"
+  },
+  "s11": {
+    "arm": "A",
+    "mode": "guided",
+    "mutant": "M1",
+    "repeat": 2,
+    "dir": "/home/user/w-15fa7bcb",
+    "digest": "108688eb981b201b8769c6e988e23a117d2c7ab7141bf29fbf93c9e5104f2754"
+  },
+  "s12": {
+    "arm": "E",
+    "mode": "guided",
+    "mutant": "M1",
+    "repeat": 2,
+    "dir": "/home/user/w-aab17ea6",
+    "digest": "da0eb361d8d0ee9a9ce6f9b2ced20355f532707bfb67f6b857bebf5614005500"
+  },
+  "s13": {
+    "arm": "B",
+    "mode": "blind",
+    "mutant": "M2",
+    "repeat": 1,
+    "dir": "/home/user/w-70a5ca41",
+    "digest": "8517882ff4df0a7f73b3eb23247b30322ff7e93c21d4815e4fcfd77ca2e5e5b4"
+  },
+  "s14": {
+    "arm": "B",
+    "mode": "guided",
+    "mutant": "M1",
+    "repeat": 2,
+    "dir": "/home/user/w-f0ab33a4",
+    "digest": "91d5de40db793ab567c3d7949249454dc4d22e3166afa09284ba7a1570dfea6c"
+  },
+  "s15": {
+    "arm": "A",
+    "mode": "blind",
+    "mutant": "M1",
+    "repeat": 2,
+    "dir": "/home/user/w-4bfdcb75",
+    "digest": "5d3525fa7de8f4aad2b62931ea20b7813422563580ccf04fb79612042bbeb74f"
+  },
+  "s16": {
+    "arm": "B",
+    "mode": "guided",
+    "mutant": "M1",
+    "repeat": 1,
+    "dir": "/home/user/w-be31381b",
+    "digest": "91d5de40db793ab567c3d7949249454dc4d22e3166afa09284ba7a1570dfea6c"
+  },
+  "s17": {
+    "arm": "A",
+    "mode": "guided",
+    "mutant": "M1",
+    "repeat": 1,
+    "dir": "/home/user/w-6e67f8a3",
+    "digest": "108688eb981b201b8769c6e988e23a117d2c7ab7141bf29fbf93c9e5104f2754"
+  },
+  "s18": {
+    "arm": "E",
+    "mode": "guided",
+    "mutant": "M1",
+    "repeat": 1,
+    "dir": "/home/user/w-2a430c36",
+    "digest": "da0eb361d8d0ee9a9ce6f9b2ced20355f532707bfb67f6b857bebf5614005500"
+  },
+  "s19": {
+    "arm": "E",
+    "mode": "guided",
+    "mutant": "M2",
+    "repeat": 2,
+    "dir": "/home/user/w-344a3e87",
+    "digest": "a18dcf0dd7c5032b3772d427fa2fbce273c74c783719be552b415fff809d70aa"
+  },
+  "s20": {
+    "arm": "E",
+    "mode": "guided",
+    "mutant": "M2",
+    "repeat": 1,
+    "dir": "/home/user/w-17339ea9",
+    "digest": "a18dcf0dd7c5032b3772d427fa2fbce273c74c783719be552b415fff809d70aa"
+  },
+  "s21": {
+    "arm": "E",
+    "mode": "blind",
+    "mutant": "M1",
+    "repeat": 1,
+    "dir": "/home/user/w-9b5597b3",
+    "digest": "453c49ca1a5fc23d381f1edf0bd57aa5af1834ef30edbe4db5bbc750117f66d8"
+  },
+  "s22": {
+    "arm": "A",
+    "mode": "blind",
+    "mutant": "M2",
+    "repeat": 1,
+    "dir": "/home/user/w-8e6c0115",
+    "digest": "7ac7cb3ce2e1e76b7fcfc2aaab75529b9ae89436dc265ea94ce76dc82ca101fa"
+  },
+  "s23": {
+    "arm": "A",
+    "mode": "guided",
+    "mutant": "M2",
+    "repeat": 1,
+    "dir": "/home/user/w-a6d7aa89",
+    "digest": "1d538f7d278323c75a175577104353d991859ff1bfd84f61f4c90ff9e025a939"
+  },
+  "s24": {
+    "arm": "B",
+    "mode": "guided",
+    "mutant": "M2",
+    "repeat": 2,
+    "dir": "/home/user/w-9435862e",
+    "digest": "85d42e954790907ef872743585c504d3bcd7aa17cd68695000040a43bd0b89ce"
+  }
+}

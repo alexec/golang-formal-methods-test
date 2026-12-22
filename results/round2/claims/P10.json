@@ -1,0 +1,116 @@
+[
+ {
+  "id": "C1",
+  "status": "confirmed",
+  "location": "internal/probe.go:45-49",
+  "claim": "Failed health checks need not be in a row to declare failure (`types/probe.go:23` documents consecutive failures). The success branch does `successes++` but never `failures = 0`; the total since start is compared. Input: `failureThreshold: 3`, probe results FAIL, ok, FAIL, FAIL: declared failed after 2 in a row. With enough uptime, isolated failures eventually kill any healthy service."
+ },
+ {
+  "id": "C2",
+  "status": "confirmed",
+  "location": "internal/run.go:348-355",
+  "claim": "The dependency check is overwritten by the last parent. The loop assigns `blocked = parent.blocked()` for every parent without `break` or OR, so only the last dependency decides whether a task is blocked. Schedule: `C.dependencies: [A, B]`. B succeeds while A is still pending or running; B queues C; the loop gets true for A and then false for B; C starts."
+ },
+ {
+  "id": "C3",
+  "status": "confirmed",
+  "location": "internal/verified/phase/phase.go:10-11",
+  "claim": "\"stalled\" hides that a service was never ready, so a service that stalls while starting counts as ready. `markStalled` (`task_node.go:53-63`) also turns \"starting\" into \"stalled\", and `phase.Blocked` treats a stalled service as up. The same assumption is in the completion check at `run.go:299-302`, so kit can also announce \"all requested tasks are running\". Schedule: `C.dependencies: [S, J]`, S is a service with a port. S prints nothing for 30 s (default stall timeout) and is not listening yet; then job J succeeds and queues C. C starts. The default readiness limit is 20 probes x 5 s, longer than 30 s, so defaults allow this."
+ },
+ {
+  "id": "C4",
+  "status": "confirmed",
+  "location": "internal/run.go:488-494",
+  "claim": "A readiness probe is ignored when a service has no `ports`. `if t.Ports != nil {starting} else {running; queueChildren()}` never looks at `GetReadinessProbe()`. Input: `S: {command: ..., readinessProbe: \"http://localhost:8080/ready\"}` (no ports; the probe makes it a Service, `task.go:208`), `C.dependencies: [S]`. C is queued before S's process is even started. Needs no special timing."
+ },
+ {
+  "id": "C5",
+  "status": "confirmed",
+  "location": "internal/run.go:560-565",
+  "claim": "The `OnFailure` restart policy (documented at `task.go:85`) is not implemented. Only `\"Always\"` calls `restart()`; on error the goroutine then returns. Input: `J: {sh: \"exit 1\", restartPolicy: OnFailure}`. J runs once and stays \"failed\". Since the main loop exits only for policy `Never` (`run.go:288`), kit then waits forever."
+ },
+ {
+  "id": "C6",
+  "status": "confirmed",
+  "location": "internal/run.go:466-486, 545-549",
+  "claim": "Failure by a liveness or readiness probe prevents the restart (`types/probe.go:11`, `task.go:47`: \"it will be restarted if not\"; services default to `Always`), and the failure is erased. The callbacks set \"failed\" and call `cancel()`. When the process ends, `ctx.Err()` is `Canceled`, so the code takes the \"normal exit\" branch: phase becomes \"cancelled\" and it returns before the hook and `restart()`. Schedule: service S, policy `Always`, probe reaches its failure limit, process is terminated. S stays \"cancelled\". The `onFailure` hook is also skipped, and the final exit no longer lists S as failed."
+ },
+ {
+  "id": "C7",
+  "status": "confirmed",
+  "location": "internal/run.go:510-514",
+  "claim": "A log-file error bypasses the restart policy. When `os.Create(node.logFile)` fails, the task is set to \"failed\" and returns before the policy check. Input: service S with `restartPolicy: Always` and `log: missing-dir/s.log`; creating `missing-dir` afterwards does not help. S is never retried. The cause is often permanent; it is a defect under a literal reading of the requirement."
+ },
+ {
+  "id": "C8",
+  "status": "confirmed",
+  "location": "internal/types/port.go:42-59, 66",
+  "claim": "A port mapping is swapped by write and read. `String` emits `host:container` (line 66). `Unstring` reads `parts[0]` as container and `parts[1]` as host. Input: `{containerPort: 80, hostPort: 8080}` -> `\"8080:80\"` -> `{containerPort: 8080, hostPort: 80}`. JSON marshalling and unmarshalling of `Ports` use the same two functions. If users write Docker-style `\"8080:80\"`, the container binding is also wrong."
+ },
+ {
+  "id": "C9",
+  "status": "confirmed",
+  "location": "internal/types/task.go:189-201",
+  "claim": "One fresh output is enough to skip. `latestTarget` is the maximum output time, and only that is compared with the sources; the oldest output should be. Input: source mtime 2, `targets: [a, b]` with mtimes 1 and 3. Skipped although `a` is out of date."
+ },
+ {
+  "id": "C10",
+  "status": "confirmed",
+  "location": "internal/types/task.go:179-187",
+  "claim": "Files inside a watched directory are not considered by `Skip`. It uses only `os.Stat(source).ModTime()`; for a directory this is the directory's own mtime, which an in-place edit of a contained file does not change. The watcher, by contrast, handles directories recursively (`run.go:127-142`). Input: `watch: src`, `targets: out`; build, then edit `src/main.c` in place. The watcher re-queues the task, and `Skip` reports it as up to date."
+ },
+ {
+  "id": "C11",
+  "status": "confirmed",
+  "location": "internal/types/ports.go:31-34",
+  "claim": "Integer ports are silently truncated to 16 bits (`Port{ContainerPort: uint16(i)}` on an unchecked `int`), whereas the string form rejects out-of-range ports (`ParseUint(..., 16)`). Input: `ports: 65616` becomes port 80; `ports: -1` becomes 65535."
+ },
+ {
+  "id": "C12",
+  "status": "confirmed",
+  "location": "internal/run.go:425-426, 554-566",
+  "claim": "A child can be started twice for one set of parent runs, contrary to the stated purpose of `dispatches.fresh` (`dispatch.go:12-15`). A parent becomes \"succeeded\" first and increments `gen` only later in `queueChildren`; the `onSuccess` hook (and the 3 s restart delay for `Always`) runs in between. Schedule: `C.dependencies: [A, B]`. B is \"succeeded\" and runs its hook; A's event for C arrives, C starts with B's old gen; B's hook ends, gen increases, B queues C; C looks fresh, so the running C is cancelled and started again."
+ },
+ {
+  "id": "C13",
+  "status": "confirmed",
+  "location": "internal/run.go:456-458",
+  "claim": "A run cancelled while waiting for a semaphore is \"failed\" (instead of \"cancelled\", as at `run.go:546`) and can abort the workflow. `sema.Acquire(ctx, 1)` returns the context error and the code sets \"failed\". Schedule: job J (default policy `Never`) waits for a semaphore; a file it watches changes, so its run is replaced; the old run sets \"failed\" and sends a poison pill; if the main loop reads the phase before the new run sets \"waiting\", it cancels the whole workflow (`run.go:288-291`). Ctrl-C during such a wait also reports \"failed tasks\"."
+ },
+ {
+  "id": "C14",
+  "status": "hypothesis",
+  "location": "internal/probe.go:22-56; internal/run.go:467-484",
+  "claim": "`probeLoop` checks `ctx` only before a probe. A probe in flight when its run is replaced can still call the callback and write \"running\" or \"failed\" to the new run. The window is narrow."
+ },
+ {
+  "id": "C15",
+  "status": "hypothesis",
+  "location": "internal/probe.go:52-53; internal/run.go:477-479",
+  "claim": "After a short readiness failure, `successes` reaches the threshold again, so `queueChildren` runs again and restarts all children. This may be intended."
+ },
+ {
+  "id": "C16",
+  "status": "hypothesis",
+  "location": "scheduler (no lines given)",
+  "claim": "Dependencies are checked at dispatch, not when the command starts. A child waiting for a mutex or semaphore can start after its dependency was itself re-run and is no longer complete."
+ },
+ {
+  "id": "C17",
+  "status": "hypothesis",
+  "location": "internal/run.go (restart/queueChildren; no lines given)",
+  "claim": "For a job with policy `Always`, `restart()` queues the job before `queueChildren()`. The children's events can arrive when the job is already \"waiting\" again and be dropped as blocked."
+ },
+ {
+  "id": "C18",
+  "status": "hypothesis",
+  "location": "internal/types/ports.go:31-34",
+  "claim": "`ports: null` may produce one entry `{0 0}`: `json.Unmarshal` of `null` into an `int` succeeds."
+ },
+ {
+  "id": "C19",
+  "status": "hypothesis",
+  "location": "internal/run.go:327",
+  "claim": "Integer ports leave `HostPort` 0, so the \"all tasks running\" list may print `http://localhost:0`."
+ }
+]

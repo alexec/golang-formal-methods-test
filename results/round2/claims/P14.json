@@ -1,0 +1,164 @@
+[
+ {
+  "id": "C1",
+  "status": "confirmed",
+  "location": "internal/run.go:351",
+  "claim": "Only the last dependency decides whether a task is blocked: `blocked = parent.blocked()` overwrites the previous result, so the last parent wins. Expected: a task starts only when all its parents allow it (comment at line 347). Schedule: c has `dependencies: [a, b]`; b succeeds while a is still pending, running or failed; b queues c, and c starts."
+ },
+ {
+  "id": "C2",
+  "status": "confirmed",
+  "location": "internal/run.go:466-486,546-549,500-508",
+  "claim": "A probe failure is treated as a deliberate cancel: no restart, and the failure is lost. The callback sets `failed` and calls cancel(); Run then returns, line 546 sees a cancelled context, overwrites the phase with `cancelled` and returns before the hook and the restart. Expected: restart after a failed liveness probe (types/task.go:47), and with `restartPolicy: Never` an exit with an error. Schedules: policy Always (service default), the probe fails, phase becomes `cancelled` and the service stays down; policy Always, the process crashes and the probe reaches its threshold during the 3 s restart delay, cancel() makes restart() take ctx.Done(), so no restart; policy Never, `cancelled` is written before the main loop reads the pill, so kit never exits; policy Never, the main loop sees `failed` and shuts down, but the phase is `cancelled` when failures are collected (line 253), so kit returns nil as if it had succeeded."
+ },
+ {
+  "id": "C3",
+  "status": "confirmed",
+  "location": "internal/run.go:560,288",
+  "claim": "`restartPolicy: OnFailure` never restarts, and kit hangs. Only \"Always\" restarts, and only \"Never\" makes kit exit on failure; an OnFailure task gets neither, although the policy is documented (types/task.go:85). Input: a job with `sh: exit 1` and `restartPolicy: OnFailure` stays `failed` and kit waits for ever."
+ },
+ {
+  "id": "C4",
+  "status": "confirmed",
+  "location": "internal/run.go:456-459",
+  "claim": "A run cancelled while it waits for a semaphore is marked `failed`: Acquire returns the context error and the phase becomes `failed`, although a cancelled run is not a failure (compare lines 545-549). With a job (policy Never) waiting for a full semaphore: on Ctrl-C, kit returns `failed tasks: [...]` and runs the graph onFailure hook; on a watched file change, the old run writes `failed`, the main loop reads its pill before the new run writes `waiting`, and the whole workflow exits."
+ },
+ {
+  "id": "C5",
+  "status": "confirmed",
+  "location": "internal/run.go:554-566,425-426,361-369; internal/dispatch.go:16",
+  "claim": "A child can run twice for one completion of each parent. The phase becomes `succeeded` before nextGen() increments the gen, and the onSuccess hook runs between them, so the window can be long. Expected: `fresh` stops the second run (comment at dispatch.go:12-15). Schedule: a finishes and queues c; b sets `succeeded` but has not reached nextGen; the main loop starts c and records {a:1, b:0}; b then increments its gen and queues c; 1 > 0 is \"fresh\", so c is cancelled and started again."
+ },
+ {
+  "id": "C6",
+  "status": "confirmed",
+  "location": "internal/verified/phase/phase.go:10; internal/task_node.go:56-61; internal/run.go:299-302",
+  "claim": "A service that stalls while starting counts as ready. `starting` becomes `stalled` after 30 s without output, `stalled` does not block for a service, and the completion check also counts it as complete. Expected: a `starting` service blocks its children until its readiness probe passes. Schedule: c depends on service a (with ports) and job b; a is silent for 30 s and not ready (the default probe allows about 100 s); b succeeds, and c starts."
+ },
+ {
+  "id": "C7",
+  "status": "confirmed",
+  "location": "internal/run.go:488-494",
+  "claim": "The readiness probe is ignored for a service without ports: the code checks `t.Ports != nil`, not whether a probe exists. Input: service a with `readinessProbe: http://localhost:8080/ready` and no `ports`, and a child of a. Expected: a becomes `running` only when the probe passes. Effect: the service is `running` and queues its children at once; when the probe passes, it queues them again with a new gen, so they are cancelled and restarted."
+ },
+ {
+  "id": "C8",
+  "status": "confirmed",
+  "location": "internal/run.go:560-566",
+  "claim": "An `Always` job restarts before it queues its children, so they can be dropped. restart() waits 3 s and queues the job itself, and only then does queueChildren() run. Children are always at least 3 s late. The new run can set `waiting` before the main loop reads the child event, which is then dropped as blocked; the same race recurs on each cycle."
+ },
+ {
+  "id": "C9",
+  "status": "confirmed",
+  "location": "internal/probe.go:45-50",
+  "claim": "Probe failures accumulate and are not consecutive: a success never resets `failures`, although failureThreshold is the \"minimum consecutive failures\" (types/probe.go:23). Input: threshold 3, outcomes fail, ok, fail, fail; the failure callback runs after 2 consecutive failures. Effect: a long-lived healthy service is stopped after enough isolated failures (20 by default), and the probe-failure path then keeps it down."
+ },
+ {
+  "id": "C10",
+  "status": "confirmed",
+  "location": "internal/probe.go:21-56; internal/run.go:476-483",
+  "claim": "A probe in flight from a cancelled run changes the state of the new run. The context is checked only before the dial. Schedule: the probe connects, a watched file changes, run 1 ends, run 2 sets `starting`, and then the callback of run 1 sets `running` and queues children while the new instance is still `starting`. A late failure similarly writes `failed`. Expected: callbacks of a cancelled run have no effect."
+ },
+ {
+  "id": "C11",
+  "status": "confirmed",
+  "location": "internal/types/task.go:189-201; internal/run.go:437",
+  "claim": "A task is skipped although one target is out of date: the code compares the newest target, not the oldest. Expected: skip only if all targets are newer than the newest source (comment at line 171). Input: source mtime 1, targets with mtimes 1 and 2; the task is skipped. A target older than the source gives the same result."
+ },
+ {
+  "id": "C12",
+  "status": "confirmed",
+  "location": "internal/types/port.go:44-55",
+  "claim": "`host:container` strings are parsed the wrong way round: the first number becomes the container port and the second the host port, while String writes `host:container` (line 66), the usual Docker order. Input: \"8080:80\" gives container 8080 and host 80; container 80, host 443 is written as `443:80` and read back as container 443, host 80. The default readiness probe then uses the wrong port too."
+ },
+ {
+  "id": "C13",
+  "status": "confirmed",
+  "location": "internal/types/ports.go:31-34",
+  "claim": "Out-of-range port numbers are accepted silently: a bare number is truncated by uint16(i), so `ports: 70000` gives 4464 and `-1` gives 65535. Expected: an error, as Port.Unstring gives."
+ },
+ {
+  "id": "C14",
+  "status": "confirmed",
+  "location": "internal/types/probe.go:91-93; internal/types/http_get_action.go:30",
+  "claim": "Out-of-range ports in a probe URL are accepted silently. The ParseUint error is discarded, and ParseUint returns its maximum on a range error: `tcp://localhost:70000` probes port 65535. Expected: an error. http_get_action.go:30 has the same code."
+ },
+ {
+  "id": "C15",
+  "status": "confirmed",
+  "location": "internal/run.go:327",
+  "claim": "The \"running\" list prints `http://localhost:0`: the code prints the raw HostPort, which is 0 for `ports: 8080` and for `{containerPort: 8080}`, instead of the effective host port from GetHostPort()."
+ },
+ {
+  "id": "C16",
+  "status": "hypothesis",
+  "location": "internal/run.go:299-318",
+  "claim": "Kit exits as soon as a service with `restartPolicy: Never` (or `OnFailure`) is ready. A `running` service counts as complete and is removed from pendingTasks unless its policy is `Always`; if it is the only requested task, kit cancels it once it is ready. Intent is unclear: the comment at line 276 speaks only of succeeded or skipped jobs, but the comment at line 300 calls a running service complete."
+ },
+ {
+  "id": "C17",
+  "status": "hypothesis",
+  "location": "internal/probe.go:45-53; internal/run.go:476-479",
+  "claim": "One failed probe followed by a success restarts all children. `successes` returns to 0 and reaches the threshold again, so readyFunc(true) runs again, the gen increases and the children are re-run, although the service never became unready. Sequence: ok, fail, ok. Intent is unclear: re-running children could be meant for a real recovery, but not obviously for a failure below the threshold."
+ },
+ {
+  "id": "C18",
+  "status": "hypothesis",
+  "location": "internal/proc/host.go:35,71",
+  "claim": "exec.CommandContext sends SIGKILL to the leader as soon as the context is cancelled, in a race with the SIGTERM at line 71. The grace period would then not apply to the main process."
+ },
+ {
+  "id": "C19",
+  "status": "hypothesis",
+  "location": "internal/proc/container.go:190-195",
+  "claim": "The stop goroutine of an old run finds the container by name. After a restart it could stop the container that the new run has just started."
+ },
+ {
+  "id": "C20",
+  "status": "hypothesis",
+  "location": "internal/types/ports.go:59-65; internal/proc/container.go:233",
+  "claim": "Two host ports for one container port (`8080:80 8081:80`) keep only the last."
+ },
+ {
+  "id": "C21",
+  "status": "hypothesis",
+  "location": "internal/types/port.go:31",
+  "claim": "A list of numbers (`ports: [8080]`) is rejected, although `ports: 8080` works."
+ },
+ {
+  "id": "C22",
+  "status": "hypothesis",
+  "location": "internal/probe.go:27",
+  "claim": "The TCP probe connection is never closed explicitly."
+ },
+ {
+  "id": "C23",
+  "status": "hypothesis",
+  "location": "internal/probe.go:30",
+  "claim": "HTTP probes have no timeout or context, so an endpoint that hangs is never counted as a failure."
+ },
+ {
+  "id": "C24",
+  "status": "hypothesis",
+  "location": "internal/run.go:447",
+  "claim": "The mutex wait ignores cancellation. A cancelled service without ports can then still set `running` and queue its children."
+ },
+ {
+  "id": "C25",
+  "status": "hypothesis",
+  "location": "internal/run.go:510-514",
+  "claim": "If the log file cannot be created, an `Always` task is neither restarted nor makes kit exit."
+ },
+ {
+  "id": "C26",
+  "status": "hypothesis",
+  "location": "internal/run.go:307",
+  "claim": "A skipped task with policy `Always` (the service default) stays in pendingTasks, so kit does not exit when everything is skipped."
+ },
+ {
+  "id": "C27",
+  "status": "hypothesis",
+  "location": "internal/types/port.go:42-60",
+  "claim": "Port 0 is accepted."
+ }
+]

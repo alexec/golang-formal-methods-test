@@ -1,0 +1,266 @@
+{
+ "s01": {
+  "cache_read": 870633,
+  "cache_write": 98422,
+  "input": 18,
+  "model": [
+   "claude-opus-5-6"
+  ],
+  "output": 31049,
+  "seconds": 595,
+  "turns": 9
+ },
+ "s02": {
+  "cache_read": 510563,
+  "cache_write": 97318,
+  "input": 12,
+  "model": [
+   "claude-opus-5-6"
+  ],
+  "output": 26024,
+  "seconds": 424,
+  "turns": 6
+ },
+ "s03": {
+  "cache_read": 1111009,
+  "cache_write": 116480,
+  "input": 20,
+  "model": [
+   "claude-opus-5-6"
+  ],
+  "output": 33297,
+  "seconds": 553,
+  "turns": 10
+ },
+ "s04": {
+  "cache_read": 1456216,
+  "cache_write": 109164,
+  "input": 26,
+  "model": [
+   "claude-opus-5-6"
+  ],
+  "output": 38673,
+  "seconds": 618,
+  "turns": 13
+ },
+ "s05": {
+  "cache_read": 650769,
+  "cache_write": 91810,
+  "input": 14,
+  "model": [
+   "claude-opus-5-6"
+  ],
+  "output": 23225,
+  "seconds": 630,
+  "turns": 7
+ },
+ "s06": {
+  "cache_read": 1232328,
+  "cache_write": 115475,
+  "input": 22,
+  "model": [
+   "claude-opus-5-6"
+  ],
+  "output": 34915,
+  "seconds": 948,
+  "turns": 11
+ },
+ "s07": {
+  "cache_read": 867736,
+  "cache_write": 156509,
+  "input": 20,
+  "model": [
+   "claude-opus-5-6"
+  ],
+  "output": 23933,
+  "seconds": 1294,
+  "turns": 10
+ },
+ "s08": {
+  "cache_read": 467225,
+  "cache_write": 82329,
+  "input": 12,
+  "model": [
+   "claude-opus-5-6"
+  ],
+  "output": 17378,
+  "seconds": 768,
+  "turns": 6
+ },
+ "s09": {
+  "cache_read": 1016894,
+  "cache_write": 104273,
+  "input": 20,
+  "model": [
+   "claude-opus-5-6"
+  ],
+  "output": 29947,
+  "seconds": 1210,
+  "turns": 10
+ },
+ "s10": {
+  "cache_read": 796392,
+  "cache_write": 112539,
+  "input": 16,
+  "model": [
+   "claude-opus-5-6"
+  ],
+  "output": 29824,
+  "seconds": 1252,
+  "turns": 8
+ },
+ "s11": {
+  "cache_read": 496755,
+  "cache_write": 80759,
+  "input": 12,
+  "model": [
+   "claude-opus-5-6"
+  ],
+  "output": 15406,
+  "seconds": 900,
+  "turns": 6
+ },
+ "s12": {
+  "cache_read": 788622,
+  "cache_write": 108013,
+  "input": 16,
+  "model": [
+   "claude-opus-5-6"
+  ],
+  "output": 26708,
+  "seconds": 1194,
+  "turns": 8
+ },
+ "s13": {
+  "cache_read": 1156950,
+  "cache_write": 97126,
+  "input": 22,
+  "model": [
+   "claude-opus-5-6"
+  ],
+  "output": 29061,
+  "seconds": 1585,
+  "turns": 11
+ },
+ "s14": {
+  "cache_read": 766326,
+  "cache_write": 101221,
+  "input": 16,
+  "model": [
+   "claude-opus-5-6"
+  ],
+  "output": 25529,
+  "seconds": 1930,
+  "turns": 8
+ },
+ "s15": {
+  "cache_read": 513825,
+  "cache_write": 91896,
+  "input": 12,
+  "model": [
+   "claude-opus-5-6"
+  ],
+  "output": 22527,
+  "seconds": 1405,
+  "turns": 6
+ },
+ "s16": {
+  "cache_read": 875459,
+  "cache_write": 90032,
+  "input": 18,
+  "model": [
+   "claude-opus-5-6"
+  ],
+  "output": 25436,
+  "seconds": 1893,
+  "turns": 9
+ },
+ "s17": {
+  "cache_read": 485820,
+  "cache_write": 87704,
+  "input": 12,
+  "model": [
+   "claude-opus-5-6"
+  ],
+  "output": 20211,
+  "seconds": 1466,
+  "turns": 6
+ },
+ "s18": {
+  "cache_read": 634105,
+  "cache_write": 101553,
+  "input": 14,
+  "model": [
+   "claude-opus-5-6"
+  ],
+  "output": 25615,
+  "seconds": 1691,
+  "turns": 7
+ },
+ "s19": {
+  "cache_read": 609455,
+  "cache_write": 88273,
+  "input": 14,
+  "model": [
+   "claude-opus-5-6"
+  ],
+  "output": 24660,
+  "seconds": 1713,
+  "turns": 7
+ },
+ "s20": {
+  "cache_read": 768753,
+  "cache_write": 103168,
+  "input": 16,
+  "model": [
+   "claude-opus-5-6"
+  ],
+  "output": 26476,
+  "seconds": 1848,
+  "turns": 8
+ },
+ "s21": {
+  "cache_read": 1072441,
+  "cache_write": 116009,
+  "input": 20,
+  "model": [
+   "claude-opus-5-6"
+  ],
+  "output": 32711,
+  "seconds": 2047,
+  "turns": 10
+ },
+ "s22": {
+  "cache_read": 620145,
+  "cache_write": 92291,
+  "input": 14,
+  "model": [
+   "claude-opus-5-6"
+  ],
+  "output": 22179,
+  "seconds": 1902,
+  "turns": 7
+ },
+ "s23": {
+  "cache_read": 486941,
+  "cache_write": 76548,
+  "input": 12,
+  "model": [
+   "claude-opus-5-6"
+  ],
+  "output": 13791,
+  "seconds": 1964,
+  "turns": 6
+ },
+ "s24": {
+  "cache_read": 513831,
+  "cache_write": 81619,
+  "input": 12,
+  "model": [
+   "claude-opus-5-6"
+  ],
+  "output": 22554,
+  "seconds": 2340,
+  "turns": 6
+ }
+}

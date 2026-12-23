@@ -101,3 +101,11 @@ The total is about 10 million new tokens. It will probably take 2 to 4 hours.
 - The 8 screening snapshots hold 5 candidates each, grouped so that their patches apply together.
 - One sub-agent matches screening reports to candidates. Two reviewers are used for scored audits only.
 - The task asks about all of `internal/`, not only the scheduler and port parsing.
+
+## Candidate digests
+
+SHA-256 of the digest list of all candidate patches, triggers, descriptions, grouping and job map, recorded before screening:
+
+`73029b85aa57416157fab66eeb46c7663e19eb0ed43b265b0df18f984a27b198`
+
+C20 and C33 repeat the defects in C10 and C07 and were dropped before screening, which leaves 38 candidates. The lead checked the trigger rules. The two rules that need judgement were left to the screen.

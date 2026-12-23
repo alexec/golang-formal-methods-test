@@ -1,0 +1,141 @@
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=46875 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Warning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the "-XX:+UseParallelGC" property.
+(Use the -nowarning option to disable this warning.)
+Running breadth-first search Model-Checking with fp 88 and seed 2531560763117772113 with 1 worker on 4 cores with 3420MB heap and 64MB offheap memory [pid: 26103] (Linux 6.18.44-fc-v4990 amd64, Ubuntu 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /home/user/w-aab17ea6/models/Supersede.tla
+Parsing file /home/user/w-aab17ea6/models/out/Naturals.tla
+Semantic processing of module Naturals
+Semantic processing of module Supersede
+Starting... (2026-12-22 19:26:05)
+Implied-temporal checking--satisfiability problem has 1 branches.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-22 19:26:05.
+Progress(16) at 2026-12-22 19:26:05: 103 states generated, 72 distinct states found, 0 states left on queue.
+Checking temporal properties for the complete state space with 72 total distinct states at (2026-12-22 19:26:05)
+Error: Temporal properties were violated.
+
+Error: The following behavior constitutes a counter-example:
+
+State 1: <Initial predicate>
+/\ slot = 0
+/\ cancelled = <<FALSE, FALSE, FALSE>>
+/\ mpc = "idle"
+/\ reqs = 0
+/\ lock = 0
+/\ pc = <<"none", "none", "none">>
+/\ lastExec = 0
+
+State 2: <DoCancel line 11, col 13 to line 13, col 55 of module Supersede>
+/\ slot = 0
+/\ cancelled = <<FALSE, FALSE, FALSE>>
+/\ mpc = "spawn"
+/\ reqs = 0
+/\ lock = 0
+/\ pc = <<"none", "none", "none">>
+/\ lastExec = 0
+
+State 3: <Spawn line 15, col 10 to line 17, col 49 of module Supersede>
+/\ slot = 0
+/\ cancelled = <<FALSE, FALSE, FALSE>>
+/\ mpc = "idle"
+/\ reqs = 1
+/\ lock = 0
+/\ pc = <<"wait", "none", "none">>
+/\ lastExec = 0
+
+State 4: <DoCancel line 11, col 13 to line 13, col 55 of module Supersede>
+/\ slot = 0
+/\ cancelled = <<FALSE, FALSE, FALSE>>
+/\ mpc = "spawn"
+/\ reqs = 1
+/\ lock = 0
+/\ pc = <<"wait", "none", "none">>
+/\ lastExec = 0
+
+State 5: <Spawn line 15, col 10 to line 17, col 49 of module Supersede>
+/\ slot = 0
+/\ cancelled = <<FALSE, FALSE, FALSE>>
+/\ mpc = "idle"
+/\ reqs = 2
+/\ lock = 0
+/\ pc = <<"wait", "wait", "none">>
+/\ lastExec = 0
+
+State 6: <Lock line 19, col 12 to line 22, col 60 of module Supersede>
+/\ slot = 0
+/\ cancelled = <<FALSE, FALSE, FALSE>>
+/\ mpc = "idle"
+/\ reqs = 2
+/\ lock = 1
+/\ pc = <<"locked", "wait", "none">>
+/\ lastExec = 0
+
+State 7: <Install line 24, col 15 to line 26, col 63 of module Supersede>
+/\ slot = 1
+/\ cancelled = <<FALSE, FALSE, FALSE>>
+/\ mpc = "idle"
+/\ reqs = 2
+/\ lock = 1
+/\ pc = <<"check", "wait", "none">>
+/\ lastExec = 0
+
+State 8: <DoCancel line 11, col 13 to line 13, col 55 of module Supersede>
+/\ slot = 1
+/\ cancelled = <<TRUE, FALSE, FALSE>>
+/\ mpc = "spawn"
+/\ reqs = 2
+/\ lock = 1
+/\ pc = <<"check", "wait", "none">>
+/\ lastExec = 0
+
+State 9: <Check line 28, col 13 to line 31, col 52 of module Supersede>
+/\ slot = 1
+/\ cancelled = <<TRUE, FALSE, FALSE>>
+/\ mpc = "spawn"
+/\ reqs = 2
+/\ lock = 0
+/\ pc = <<"done", "wait", "none">>
+/\ lastExec = 0
+
+State 10: <Lock line 19, col 12 to line 22, col 60 of module Supersede>
+/\ slot = 1
+/\ cancelled = <<TRUE, FALSE, FALSE>>
+/\ mpc = "spawn"
+/\ reqs = 2
+/\ lock = 2
+/\ pc = <<"done", "locked", "none">>
+/\ lastExec = 0
+
+State 11: <Spawn line 15, col 10 to line 17, col 49 of module Supersede>
+/\ slot = 1
+/\ cancelled = <<TRUE, FALSE, FALSE>>
+/\ mpc = "idle"
+/\ reqs = 3
+/\ lock = 2
+/\ pc = <<"done", "locked", "wait">>
+/\ lastExec = 0
+
+State 12: <Install line 24, col 15 to line 26, col 63 of module Supersede>
+/\ slot = 2
+/\ cancelled = <<TRUE, FALSE, FALSE>>
+/\ mpc = "idle"
+/\ reqs = 3
+/\ lock = 2
+/\ pc = <<"done", "check", "wait">>
+/\ lastExec = 0
+
+State 13: <Check line 28, col 13 to line 31, col 52 of module Supersede>
+/\ slot = 2
+/\ cancelled = <<TRUE, FALSE, FALSE>>
+/\ mpc = "idle"
+/\ reqs = 3
+/\ lock = 2
+/\ pc = <<"done", "exec", "wait">>
+/\ lastExec = 2
+
+State 14: Stuttering
+Finished checking temporal properties in 00s at 2026-12-22 19:26:05
+103 states generated, 72 distinct states found, 0 states left on queue.
+Finished in 01s at (2026-12-22 19:26:05)

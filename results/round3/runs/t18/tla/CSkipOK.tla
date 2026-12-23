@@ -1,0 +1,3 @@
+---- MODULE CSkipOK ----
+EXTENDS Config
+====

@@ -1,0 +1,67 @@
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=37979 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 97 and seed 6010649616188316670 with 2 workers on 4 cores with 3040MB heap and 64MB offheap memory [pid: 19131] (Linux 6.18.44-fc-v4990 amd64, Ubuntu 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /home/user/w-900607c8/models/AlwaysJob.tla
+Parsing file /home/user/w-900607c8/models/tmp/Sequences.tla
+Parsing file /home/user/w-900607c8/models/tmp/Naturals.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module AlwaysJob
+Starting... (2026-12-23 02:01:15)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-23 02:01:15.
+Error: Invariant ChildStarts is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ ev = <<>>
+/\ c = "pending"
+/\ phase = "succeeded"
+/\ pc = "succ"
+/\ run2 = "no"
+/\ handled = FALSE
+
+State 2: <Send1 line 8, col 10 to line 8, col 118 of module AlwaysJob>
+/\ ev = <<"P">>
+/\ c = "pending"
+/\ phase = "succeeded"
+/\ pc = "mid"
+/\ run2 = "no"
+/\ handled = FALSE
+
+State 3: <Send2 line 9, col 10 to line 9, col 122 of module AlwaysJob>
+/\ ev = <<"P", "child">>
+/\ c = "pending"
+/\ phase = "succeeded"
+/\ pc = "unlocked"
+/\ run2 = "no"
+/\ handled = FALSE
+
+State 4: <Main line 11, col 9 to line 13, col 98 of module AlwaysJob>
+/\ ev = <<"child">>
+/\ c = "pending"
+/\ phase = "succeeded"
+/\ pc = "unlocked"
+/\ run2 = "queued"
+/\ handled = FALSE
+
+State 5: <Run2 line 10, col 9 to line 10, col 105 of module AlwaysJob>
+/\ ev = <<"child">>
+/\ c = "pending"
+/\ phase = "waiting"
+/\ pc = "unlocked"
+/\ run2 = "on"
+/\ handled = FALSE
+
+State 6: <Main line 11, col 9 to line 13, col 98 of module AlwaysJob>
+/\ ev = <<>>
+/\ c = "pending"
+/\ phase = "waiting"
+/\ pc = "unlocked"
+/\ run2 = "on"
+/\ handled = TRUE
+
+10 states generated, 9 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 6.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 2 and the 95th percentile is 2).
+Finished in 00s at (2026-12-23 02:01:15)

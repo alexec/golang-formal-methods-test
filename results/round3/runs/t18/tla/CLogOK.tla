@@ -1,0 +1,3 @@
+---- MODULE CLogOK ----
+EXTENDS Config
+====

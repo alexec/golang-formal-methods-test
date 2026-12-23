@@ -1,0 +1,419 @@
+package internal
+
+// Audit tests. Each test states a requirement: a FAILING test demonstrates a defect.
+
+import (
+	"bytes"
+	"context"
+	"fmt"
+	"log"
+	"net"
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"path/filepath"
+	"strings"
+	"sync"
+	"testing"
+	"testing/synctest"
+	"time"
+
+	"github.com/kitproj/kit/internal/types"
+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+)
+
+type syncBuf struct {
+	mu sync.Mutex
+	b  bytes.Buffer
+}
+
+func (s *syncBuf) Write(p []byte) (int, error) { s.mu.Lock(); defer s.mu.Unlock(); return s.b.Write(p) }
+func (s *syncBuf) String() string              { s.mu.Lock(); defer s.mu.Unlock(); return s.b.String() }
+
+type harness struct {
+	out    *syncBuf
+	cancel context.CancelFunc
+	done   chan struct{}
+	err    error
+}
+
+func start(t *testing.T, wf *types.Workflow, names ...string) *harness {
+	t.Helper()
+	ctx, cancel := context.WithCancel(context.Background())
+	h := &harness{out: &syncBuf{}, cancel: cancel, done: make(chan struct{})}
+	go func() {
+		defer close(h.done)
+		h.err = RunSubgraph(ctx, cancel, 0, false, log.New(h.out, "", log.Lmicroseconds), wf, names, nil)
+	}()
+	t.Cleanup(func() {
+		cancel()
+		select {
+		case <-h.done:
+		case <-time.After(15 * time.Second):
+			t.Log("RunSubgraph did not return within 15s of cancel")
+		}
+		if t.Failed() {
+			t.Logf("engine log:\n%s", h.out)
+		}
+	})
+	return h
+}
+
+func lines(f string) int { b, _ := os.ReadFile(f); return bytes.Count(b, []byte("\n")) }
+
+func eventually(d time.Duration, f func() bool) bool {
+	for end := time.Now().Add(d); time.Now().Before(end); time.Sleep(20 * time.Millisecond) {
+		if f() {
+			return true
+		}
+	}
+	return f()
+}
+
+func touch(t *testing.T, f string) {
+	t.Helper()
+	if err := os.WriteFile(f, []byte(time.Now().String()), 0o644); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func setup(t *testing.T) { t.Chdir(t.TempDir()); touch(t, "trig") }
+
+func closedPort(t *testing.T) uint16 {
+	l, err := net.Listen("tcp", "localhost:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer l.Close()
+	return uint16(l.Addr().(*net.TCPAddr).Port)
+}
+
+// R1
+func TestAuditQueuedRunSuperseded(t *testing.T) {
+	setup(t)
+	// run 1 leaves a TERM-ignoring child, so it needs the 3s grace period to stop
+	sh := `echo start >> runs; if [ $(wc -l < runs) = 1 ]; then (trap '' TERM; sleep 60) & wait; else sleep 1; echo done >> dones; fi`
+	h := start(t, &types.Workflow{Tasks: types.Tasks{
+		"a":    {Sh: sh, Watch: types.Strings{"trig"}},
+		"keep": {Sh: "sleep 100"},
+	}}, "a", "keep")
+	if !eventually(5*time.Second, func() bool { return lines("runs") == 1 }) {
+		t.Fatal("run 1 did not start")
+	}
+	for i := 1; i <= 2; i++ { // runs 2 and 3
+		touch(t, "trig")
+		if !eventually(2*time.Second, func() bool { return strings.Count(h.out.String(), "re-running") == i }) {
+			t.Fatal("no trigger")
+		}
+	}
+	time.Sleep(8 * time.Second)
+	if n := lines("runs"); n != 2 {
+		t.Errorf("3 runs requested, run 2 superseded while queued: want 2 executions (1 and 3), got %d, completed %d", n, lines("dones"))
+	}
+}
+
+// R2
+func TestAuditSemaphoreReleasedOnCancel(t *testing.T) {
+	setup(t)
+	start(t, &types.Workflow{Semaphores: map[string]int{"s": 1}, Tasks: types.Tasks{
+		"a": {Sh: "echo start >> runs; exec sleep 100", Watch: types.Strings{"trig"}, Semaphore: "s"},
+	}}, "a")
+	if !eventually(5*time.Second, func() bool { return lines("runs") == 1 }) {
+		t.Fatal("run 1 did not start")
+	}
+	touch(t, "trig")
+	if !eventually(8*time.Second, func() bool { return lines("runs") == 2 }) {
+		t.Error("re-run never got the semaphore slot of the cancelled run")
+	}
+}
+
+func TestAuditSemaphoreReleasedOnLogFileError(t *testing.T) {
+	setup(t)
+	start(t, &types.Workflow{Semaphores: map[string]int{"s": 1}, Tasks: types.Tasks{
+		"a": {Sh: "true", Log: "no/such/dir/a.log", Semaphore: "s", RestartPolicy: "OnFailure"},
+		"c": {Sh: "sleep 1"},
+		"b": {Sh: "echo start >> runs", Semaphore: "s", Dependencies: types.Strings{"c"}},
+	}}, "a", "b")
+	if !eventually(6*time.Second, func() bool { return lines("runs") == 1 }) {
+		t.Error("b never got the slot of failed task a")
+	}
+}
+
+func TestAuditCancelWhileWaitingForSemaphoreIsNotFailure(t *testing.T) {
+	setup(t)
+	h := start(t, &types.Workflow{Semaphores: map[string]int{"s": 1}, Tasks: types.Tasks{
+		"c": {Type: types.TaskTypeService, Sh: "exec sleep 100", Semaphore: "s"},
+		"b": {Sh: "true", Semaphore: "s", Dependencies: types.Strings{"c"}},
+	}}, "b")
+	if !eventually(5*time.Second, func() bool { return strings.Contains(h.out.String(), "[b] (waiting)  waiting for semaphore") }) {
+		t.Fatal("b not waiting")
+	}
+	h.cancel()
+	<-h.done
+	if h.err != nil {
+		t.Errorf("clean shutdown: want nil, got %v", h.err)
+	}
+}
+
+func TestAuditSupersedeWhileWaitingForSemaphore(t *testing.T) {
+	aborted := 0
+	const trials = 10
+	for i := 0; i < trials; i++ {
+		t.Run(fmt.Sprint(i), func(t *testing.T) {
+			setup(t)
+			h := start(t, &types.Workflow{Semaphores: map[string]int{"s": 1}, Tasks: types.Tasks{
+				"c": {Type: types.TaskTypeService, Sh: "exec sleep 100", Semaphore: "s"},
+				"b": {Sh: "true", Semaphore: "s", Watch: types.Strings{"trig"}, Dependencies: types.Strings{"c"}},
+			}}, "b")
+			if !eventually(5*time.Second, func() bool { return strings.Contains(h.out.String(), "[b] (waiting)  waiting for semaphore") }) {
+				t.Fatal("b not waiting")
+			}
+			touch(t, "trig")
+			select {
+			case <-h.done:
+				aborted++
+				t.Logf("workflow aborted by itself: %v", h.err)
+			case <-time.After(700 * time.Millisecond):
+			}
+		})
+	}
+	if aborted > 0 {
+		t.Errorf("re-running a waiting task aborted the workflow in %d/%d trials", aborted, trials)
+	}
+}
+
+// R3
+func TestAuditCycles(t *testing.T) {
+	d := func(s ...string) types.Task { return types.Task{Sh: "echo start >> runs", Dependencies: s} }
+	for name, c := range map[string]struct {
+		tasks types.Tasks
+		ask   string
+	}{
+		"control: cycle below a root": {types.Tasks{"r": d(), "a": d("r", "b"), "b": d("a")}, "a"},
+		"pure two-node cycle":         {types.Tasks{"a": d("b"), "b": d("a")}, "a"},
+		"self cycle":                  {types.Tasks{"a": d("a")}, "a"},
+		"disconnected cycle":          {types.Tasks{"r": d(), "a": d("b"), "b": d("a")}, "r"},
+		"cycle feeding requested task": {types.Tasks{"a": d("b"), "b": d("a"), "z": d("a")}, "z"},
+	} {
+		t.Run(name, func(t *testing.T) {
+			setup(t)
+			h := start(t, &types.Workflow{Tasks: c.tasks}, c.ask)
+			returned := true
+			select {
+			case <-h.done:
+			case <-time.After(2 * time.Second):
+				returned = false
+				h.cancel()
+				<-h.done
+			}
+			if h.err == nil || !strings.Contains(h.err.Error(), "cycle") {
+				t.Errorf("want cycle error; returned by itself=%v err=%v tasks run=%d", returned, h.err, lines("runs"))
+			}
+		})
+	}
+}
+
+// R4
+func TestAuditDefaultReadinessUsesHostPort(t *testing.T) {
+	setup(t)
+	l, err := net.Listen("tcp", "localhost:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer l.Close()
+	host := uint16(l.Addr().(*net.TCPAddr).Port)
+	h := start(t, &types.Workflow{Tasks: types.Tasks{
+		"a": {Sh: "exec sleep 100", Ports: types.Ports{{ContainerPort: closedPort(t), HostPort: host}}},
+	}}, "a")
+	if !eventually(8*time.Second, func() bool { return strings.Contains(h.out.String(), "readiness probe succeeded") }) {
+		t.Errorf("host port %d is open but service never became ready", host)
+	}
+}
+
+// R5
+func stallWf(t *testing.T, sh string) *types.Workflow {
+	p := closedPort(t)
+	return &types.Workflow{Tasks: types.Tasks{
+		"svc": {Sh: sh, Ports: types.Ports{{ContainerPort: p, HostPort: p}},
+			ReadinessProbe: &types.Probe{TCPSocket: &types.TCPSocketAction{Port: p}, FailureThreshold: 1000},
+			StalledTimeout: &metav1.Duration{Duration: 500 * time.Millisecond}},
+		"child": {Sh: "echo start >> runs", Watch: types.Strings{"trig"}, Dependencies: types.Strings{"svc"}},
+	}}
+}
+
+func TestAuditOutputAfterQuietIsNotReady(t *testing.T) {
+	setup(t)
+	h := start(t, stallWf(t, "sleep 1; echo hello; exec sleep 100"), "child", "svc")
+	eventually(4*time.Second, func() bool { return strings.Contains(h.out.String(), "output received") })
+	touch(t, "trig")
+	time.Sleep(time.Second)
+	if lines("runs") > 0 {
+		t.Error("child started although svc never passed its readiness probe")
+	}
+	if strings.Contains(h.out.String(), "(running)  output received") {
+		t.Error("svc went to running without readiness")
+	}
+}
+
+func TestAuditStalledStartingIsNotReady(t *testing.T) {
+	setup(t)
+	h := start(t, stallWf(t, "exec sleep 100"), "child", "svc")
+	eventually(4*time.Second, func() bool { return strings.Contains(h.out.String(), "starting with no output") })
+	touch(t, "trig")
+	time.Sleep(time.Second)
+	if lines("runs") > 0 {
+		t.Error("child started although svc is only stalled in starting")
+	}
+}
+
+func TestAuditUnstallSynctest(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		n := &TaskNode{Name: "svc", Task: types.Task{Type: types.TaskTypeService}}
+		n.setStatus("starting", "service starting")
+		time.AfterFunc(30*time.Second, func() { n.markStalled(30 * time.Second) })
+		time.Sleep(31 * time.Second)
+		synctest.Wait()
+		if n.getPhase() != "stalled" {
+			t.Fatal(n.getPhase())
+		}
+		if !n.blocked() {
+			t.Error("stalled-while-starting service does not block children")
+		}
+		if p, _ := n.unstall(); p != "starting" {
+			t.Errorf("unstall: want starting, got %s", p)
+		}
+	})
+}
+
+func TestAuditReadinessProbeWithoutPorts(t *testing.T) {
+	setup(t)
+	start(t, &types.Workflow{Tasks: types.Tasks{
+		"svc":   {Sh: "exec sleep 100", ReadinessProbe: &types.Probe{TCPSocket: &types.TCPSocketAction{Port: closedPort(t)}}},
+		"child": {Sh: "echo start >> runs", Dependencies: types.Strings{"svc"}},
+	}}, "child")
+	time.Sleep(1500 * time.Millisecond)
+	if lines("runs") > 0 {
+		t.Error("child started before svc's configured readiness probe ran")
+	}
+}
+
+// Other scheduler checks
+func TestAuditLivenessFailureRestarts(t *testing.T) {
+	setup(t)
+	h := start(t, &types.Workflow{Tasks: types.Tasks{
+		"svc": {Sh: "echo start >> runs; exec sleep 100", LivenessProbe: &types.Probe{
+			TCPSocket: &types.TCPSocketAction{Port: closedPort(t)}, InitialDelaySeconds: 1, PeriodSeconds: 1, FailureThreshold: 1}},
+	}}, "svc")
+	if !eventually(10*time.Second, func() bool { return lines("runs") >= 2 }) {
+		t.Errorf("policy Always: no restart within 10s of liveness failure; cancelled=%v", strings.Contains(h.out.String(), "(cancelled)"))
+	}
+}
+
+func TestAuditTwoParentsRunChildOnce(t *testing.T) {
+	doubles := 0
+	const trials = 150
+	setup(t)
+	for i := 0; i < trials; i++ {
+		ctx, cancel := context.WithCancel(context.Background())
+		out := &syncBuf{}
+		done := make(chan struct{})
+		go func() {
+			defer close(done)
+			_ = RunSubgraph(ctx, cancel, 0, false, log.New(out, "", 0), &types.Workflow{Tasks: types.Tasks{
+				"a": {}, "b": {}, "c": {Dependencies: types.Strings{"a", "b"}}, "keep": {Sh: "exec sleep 100"},
+			}}, []string{"c", "keep"}, nil)
+		}()
+		time.Sleep(40 * time.Millisecond)
+		cancel()
+		<-done
+		if strings.Count(out.String(), "[c] (running)  job running") > 1 {
+			doubles++
+		}
+	}
+	if doubles > 0 {
+		t.Errorf("child of two once-run parents ran twice in %d/%d trials", doubles, trials)
+	}
+}
+
+func TestAuditAlwaysJobChildren(t *testing.T) {
+	setup(t)
+	const n = 30
+	wf := &types.Workflow{Tasks: types.Tasks{}}
+	var names []string
+	for i := 0; i < n; i++ {
+		p, c := fmt.Sprintf("p%d", i), fmt.Sprintf("c%d", i)
+		wf.Tasks[p] = types.Task{RestartPolicy: "Always"}
+		wf.Tasks[c] = types.Task{Sh: "echo start >> run-" + c, Dependencies: types.Strings{p}}
+		names = append(names, p, c)
+	}
+	start(t, wf, names...)
+	count := func() int { m, _ := filepath.Glob("run-*"); return len(m) }
+	time.Sleep(2 * time.Second)
+	at2 := count()
+	time.Sleep(3 * time.Second)
+	at5 := count()
+	if at2 != n || at5 != n {
+		t.Errorf("parents succeeded at ~0s; children started: %d/%d at 2s, %d/%d at 5s", at2, n, at5, n)
+	}
+}
+
+func TestAuditProbeCallbackAfterCancel(t *testing.T) {
+	in, release := make(chan struct{}, 9), make(chan struct{})
+	s := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { in <- struct{}{}; <-release }))
+	defer s.Close()
+	ctx, cancel := context.WithCancel(context.Background())
+	got := make(chan bool, 9)
+	port := uint16(s.Listener.Addr().(*net.TCPAddr).Port)
+	go probeLoop(ctx, types.Probe{HTTPGet: &types.HTTPGetAction{Port: port}, InitialDelaySeconds: 1, PeriodSeconds: 1, FailureThreshold: 1}, func(ok bool, _ error) { got <- ok })
+	<-in
+	select {
+	case <-got:
+	case <-time.After(10 * time.Second):
+		t.Error("hung HTTP endpoint: no failure reported after 10s with period 1s, failureThreshold 1")
+	}
+	cancel()
+	close(release)
+	select {
+	case ok := <-got:
+		t.Errorf("callback(%v) delivered after the run was cancelled", ok)
+	case <-time.After(2 * time.Second):
+	}
+}
+
+func TestAuditTCPProbeClosesConn(t *testing.T) {
+	l, err := net.Listen("tcp", "localhost:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer l.Close()
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	go probeLoop(ctx, types.Probe{TCPSocket: &types.TCPSocketAction{Port: uint16(l.Addr().(*net.TCPAddr).Port)}, InitialDelaySeconds: 1, PeriodSeconds: 60}, func(bool, error) {})
+	c, err := l.Accept()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer c.Close()
+	_ = c.SetReadDeadline(time.Now().Add(2 * time.Second))
+	if _, err := c.Read(make([]byte, 1)); err != nil && strings.Contains(err.Error(), "timeout") {
+		t.Errorf("probe connection still open 2s after the probe: %v", err)
+	}
+}
+
+func TestAuditRunningMessagePort(t *testing.T) {
+	setup(t)
+	l, err := net.Listen("tcp", "localhost:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer l.Close()
+	var ports types.Ports
+	if err := ports.UnmarshalJSON([]byte(fmt.Sprint(l.Addr().(*net.TCPAddr).Port))); err != nil {
+		t.Fatal(err)
+	}
+	h := start(t, &types.Workflow{Tasks: types.Tasks{"a": {Sh: "exec sleep 100", Ports: ports}}}, "a")
+	eventually(8*time.Second, func() bool { return strings.Contains(h.out.String(), "- a: http") })
+	if strings.Contains(h.out.String(), "http://localhost:0\n") {
+		t.Error("numeric port is announced as http://localhost:0")
+	}
+}

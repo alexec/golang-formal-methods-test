@@ -1,0 +1,528 @@
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=37979 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Warning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the "-XX:+UseParallelGC" property.
+(Use the -nowarning option to disable this warning.)
+Running breadth-first search Model-Checking with fp 99 and seed 8345547153896384776 with 4 workers on 4 cores with 3072MB heap and 64MB offheap memory [pid: 6425] (Linux 6.18.44-fc-v4990 amd64, Ubuntu 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /home/user/w-bc55b6b7/tla/SS101.tla
+Parsing file /home/user/w-bc55b6b7/tla/Sse.tla
+Parsing file /home/user/w-bc55b6b7/tla/tmp/Integers.tla
+Parsing file /home/user/w-bc55b6b7/tla/tmp/Naturals.tla
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sse
+Semantic processing of module SS101
+Starting... (2026-12-23 02:06:11)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-23 02:06:12.
+Error: Deadlock reached.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ len = 0
+/\ n = 0
+/\ pc = "load"
+
+State 2: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 1
+/\ n = 1
+/\ pc = "load"
+
+State 3: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 2
+/\ n = 2
+/\ pc = "load"
+
+State 4: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 3
+/\ n = 3
+/\ pc = "load"
+
+State 5: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 4
+/\ n = 4
+/\ pc = "load"
+
+State 6: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 5
+/\ n = 5
+/\ pc = "load"
+
+State 7: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 6
+/\ n = 6
+/\ pc = "load"
+
+State 8: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 7
+/\ n = 7
+/\ pc = "load"
+
+State 9: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 8
+/\ n = 8
+/\ pc = "load"
+
+State 10: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 9
+/\ n = 9
+/\ pc = "load"
+
+State 11: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 10
+/\ n = 10
+/\ pc = "load"
+
+State 12: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 11
+/\ n = 11
+/\ pc = "load"
+
+State 13: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 12
+/\ n = 12
+/\ pc = "load"
+
+State 14: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 13
+/\ n = 13
+/\ pc = "load"
+
+State 15: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 14
+/\ n = 14
+/\ pc = "load"
+
+State 16: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 15
+/\ n = 15
+/\ pc = "load"
+
+State 17: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 16
+/\ n = 16
+/\ pc = "load"
+
+State 18: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 17
+/\ n = 17
+/\ pc = "load"
+
+State 19: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 18
+/\ n = 18
+/\ pc = "load"
+
+State 20: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 19
+/\ n = 19
+/\ pc = "load"
+
+State 21: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 20
+/\ n = 20
+/\ pc = "load"
+
+State 22: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 21
+/\ n = 21
+/\ pc = "load"
+
+State 23: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 22
+/\ n = 22
+/\ pc = "load"
+
+State 24: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 23
+/\ n = 23
+/\ pc = "load"
+
+State 25: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 24
+/\ n = 24
+/\ pc = "load"
+
+State 26: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 25
+/\ n = 25
+/\ pc = "load"
+
+State 27: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 26
+/\ n = 26
+/\ pc = "load"
+
+State 28: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 27
+/\ n = 27
+/\ pc = "load"
+
+State 29: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 28
+/\ n = 28
+/\ pc = "load"
+
+State 30: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 29
+/\ n = 29
+/\ pc = "load"
+
+State 31: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 30
+/\ n = 30
+/\ pc = "load"
+
+State 32: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 31
+/\ n = 31
+/\ pc = "load"
+
+State 33: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 32
+/\ n = 32
+/\ pc = "load"
+
+State 34: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 33
+/\ n = 33
+/\ pc = "load"
+
+State 35: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 34
+/\ n = 34
+/\ pc = "load"
+
+State 36: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 35
+/\ n = 35
+/\ pc = "load"
+
+State 37: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 36
+/\ n = 36
+/\ pc = "load"
+
+State 38: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 37
+/\ n = 37
+/\ pc = "load"
+
+State 39: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 38
+/\ n = 38
+/\ pc = "load"
+
+State 40: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 39
+/\ n = 39
+/\ pc = "load"
+
+State 41: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 40
+/\ n = 40
+/\ pc = "load"
+
+State 42: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 41
+/\ n = 41
+/\ pc = "load"
+
+State 43: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 42
+/\ n = 42
+/\ pc = "load"
+
+State 44: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 43
+/\ n = 43
+/\ pc = "load"
+
+State 45: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 44
+/\ n = 44
+/\ pc = "load"
+
+State 46: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 45
+/\ n = 45
+/\ pc = "load"
+
+State 47: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 46
+/\ n = 46
+/\ pc = "load"
+
+State 48: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 47
+/\ n = 47
+/\ pc = "load"
+
+State 49: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 48
+/\ n = 48
+/\ pc = "load"
+
+State 50: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 49
+/\ n = 49
+/\ pc = "load"
+
+State 51: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 50
+/\ n = 50
+/\ pc = "load"
+
+State 52: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 51
+/\ n = 51
+/\ pc = "load"
+
+State 53: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 52
+/\ n = 52
+/\ pc = "load"
+
+State 54: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 53
+/\ n = 53
+/\ pc = "load"
+
+State 55: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 54
+/\ n = 54
+/\ pc = "load"
+
+State 56: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 55
+/\ n = 55
+/\ pc = "load"
+
+State 57: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 56
+/\ n = 56
+/\ pc = "load"
+
+State 58: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 57
+/\ n = 57
+/\ pc = "load"
+
+State 59: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 58
+/\ n = 58
+/\ pc = "load"
+
+State 60: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 59
+/\ n = 59
+/\ pc = "load"
+
+State 61: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 60
+/\ n = 60
+/\ pc = "load"
+
+State 62: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 61
+/\ n = 61
+/\ pc = "load"
+
+State 63: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 62
+/\ n = 62
+/\ pc = "load"
+
+State 64: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 63
+/\ n = 63
+/\ pc = "load"
+
+State 65: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 64
+/\ n = 64
+/\ pc = "load"
+
+State 66: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 65
+/\ n = 65
+/\ pc = "load"
+
+State 67: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 66
+/\ n = 66
+/\ pc = "load"
+
+State 68: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 67
+/\ n = 67
+/\ pc = "load"
+
+State 69: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 68
+/\ n = 68
+/\ pc = "load"
+
+State 70: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 69
+/\ n = 69
+/\ pc = "load"
+
+State 71: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 70
+/\ n = 70
+/\ pc = "load"
+
+State 72: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 71
+/\ n = 71
+/\ pc = "load"
+
+State 73: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 72
+/\ n = 72
+/\ pc = "load"
+
+State 74: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 73
+/\ n = 73
+/\ pc = "load"
+
+State 75: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 74
+/\ n = 74
+/\ pc = "load"
+
+State 76: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 75
+/\ n = 75
+/\ pc = "load"
+
+State 77: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 76
+/\ n = 76
+/\ pc = "load"
+
+State 78: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 77
+/\ n = 77
+/\ pc = "load"
+
+State 79: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 78
+/\ n = 78
+/\ pc = "load"
+
+State 80: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 79
+/\ n = 79
+/\ pc = "load"
+
+State 81: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 80
+/\ n = 80
+/\ pc = "load"
+
+State 82: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 81
+/\ n = 81
+/\ pc = "load"
+
+State 83: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 82
+/\ n = 82
+/\ pc = "load"
+
+State 84: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 83
+/\ n = 83
+/\ pc = "load"
+
+State 85: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 84
+/\ n = 84
+/\ pc = "load"
+
+State 86: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 85
+/\ n = 85
+/\ pc = "load"
+
+State 87: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 86
+/\ n = 86
+/\ pc = "load"
+
+State 88: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 87
+/\ n = 87
+/\ pc = "load"
+
+State 89: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 88
+/\ n = 88
+/\ pc = "load"
+
+State 90: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 89
+/\ n = 89
+/\ pc = "load"
+
+State 91: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 90
+/\ n = 90
+/\ pc = "load"
+
+State 92: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 91
+/\ n = 91
+/\ pc = "load"
+
+State 93: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 92
+/\ n = 92
+/\ pc = "load"
+
+State 94: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 93
+/\ n = 93
+/\ pc = "load"
+
+State 95: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 94
+/\ n = 94
+/\ pc = "load"
+
+State 96: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 95
+/\ n = 95
+/\ pc = "load"
+
+State 97: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 96
+/\ n = 96
+/\ pc = "load"
+
+State 98: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 97
+/\ n = 97
+/\ pc = "load"
+
+State 99: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 98
+/\ n = 98
+/\ pc = "load"
+
+State 100: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 99
+/\ n = 99
+/\ pc = "load"
+
+State 101: <Load line 8, col 9 to line 8, col 75 of module Sse>
+/\ len = 100
+/\ n = 100
+/\ pc = "load"
+
+101 states generated, 101 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 101.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 1 and the 95th percentile is 1).
+Finished in 00s at (2026-12-23 02:06:12)

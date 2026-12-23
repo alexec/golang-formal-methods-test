@@ -1,0 +1,102 @@
+package types
+
+import (
+	"encoding/json"
+	"os"
+	"path/filepath"
+	"testing"
+	"time"
+)
+
+func TestAuditPortRoundTrip(t *testing.T) {
+	for _, in := range []Port{{80, 80}, {80, 0}, {80, 8080}, {1, 65535}} {
+		b, err := json.Marshal(Ports{in})
+		if err != nil {
+			t.Fatal(err)
+		}
+		var out Ports
+		if err := json.Unmarshal(b, &out); err != nil {
+			t.Fatal(err)
+		}
+		if len(out) != 1 || out[0].ContainerPort != in.ContainerPort || out[0].GetHostPort() != in.GetHostPort() {
+			t.Errorf("%+v -> %s -> %+v", in, b, out)
+		}
+	}
+}
+
+func FuzzAuditPortString(f *testing.F) {
+	f.Add(uint16(80), uint16(80))
+	f.Fuzz(func(t *testing.T, c, h uint16) {
+		in := Port{c, h}
+		var out Port
+		if err := out.Unstring(in.String()); err != nil {
+			t.Fatal(err)
+		}
+		if out.ContainerPort != c || out.GetHostPort() != in.GetHostPort() {
+			t.Errorf("%+v -> %q -> %+v", in, in.String(), out)
+		}
+	})
+}
+
+func TestAuditPortsOutOfRangeInteger(t *testing.T) {
+	var p Ports
+	if err := json.Unmarshal([]byte(`70000`), &p); err == nil {
+		t.Errorf("70000 accepted as %+v", p)
+	}
+	var q Ports
+	if err := json.Unmarshal([]byte(`"70000"`), &q); err == nil {
+		t.Errorf("string control accepted: %+v", q)
+	}
+}
+
+func TestAuditPortsNull(t *testing.T) {
+	var x Task
+	if err := json.Unmarshal([]byte(`{"ports":null}`), &x); err != nil {
+		t.Fatal(err)
+	}
+	if len(x.Ports) != 0 {
+		t.Errorf("ports:null gave %+v, type %s", x.Ports, x.GetType())
+	}
+}
+
+func TestAuditSkip(t *testing.T) {
+	base := time.Now().Add(-time.Hour)
+	// name -> age offset in minutes
+	mk := func(t *testing.T, files map[string]int) string {
+		d := t.TempDir()
+		for n, m := range files {
+			p := filepath.Join(d, n)
+			os.MkdirAll(filepath.Dir(p), 0o755)
+			os.WriteFile(p, nil, 0o644)
+			ts := base.Add(time.Duration(m) * time.Minute)
+			os.Chtimes(p, ts, ts)
+		}
+		return d
+	}
+	t.Run("control-all-newer", func(t *testing.T) {
+		d := mk(t, map[string]int{"src": 0, "a": 1, "b": 2})
+		if !(&Task{WorkingDir: d, Watch: Strings{"src"}, Targets: Strings{"a", "b"}}).Skip() {
+			t.Error("not skipped")
+		}
+	})
+	t.Run("one-stale-target", func(t *testing.T) {
+		d := mk(t, map[string]int{"old": 0, "src": 1, "new": 2})
+		if (&Task{WorkingDir: d, Watch: Strings{"src"}, Targets: Strings{"old", "new"}}).Skip() {
+			t.Error("skipped although target old (T+0) is older than src (T+1)")
+		}
+	})
+	t.Run("file-in-watched-dir", func(t *testing.T) {
+		d := mk(t, map[string]int{"src/main.go": 10, "out": 5})
+		os.Chtimes(filepath.Join(d, "src"), base, base) // editing a file in place leaves the dir mtime alone
+		if (&Task{WorkingDir: d, Watch: Strings{"src"}, Targets: Strings{"out"}}).Skip() {
+			t.Error("skipped although src/main.go (T+10) is newer than out (T+5)")
+		}
+	})
+}
+
+func TestAuditDocumentedLowerCaseType(t *testing.T) {
+	x := Task{Type: "service"} // spelling given in the doc comment, task.go:37
+	if x.GetRestartPolicy() != "Always" {
+		t.Errorf("type %q: Validate=%v, restart policy %q, want Always (service default)", x.Type, x.Validate(), x.GetRestartPolicy())
+	}
+}

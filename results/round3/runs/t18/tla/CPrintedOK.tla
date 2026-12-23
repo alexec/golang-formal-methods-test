@@ -1,0 +1,3 @@
+---- MODULE CPrintedOK ----
+EXTENDS Config
+====

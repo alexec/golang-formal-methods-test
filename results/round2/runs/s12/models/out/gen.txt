@@ -1,0 +1,93 @@
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=46875 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Warning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the "-XX:+UseParallelGC" property.
+(Use the -nowarning option to disable this warning.)
+Running breadth-first search Model-Checking with fp 119 and seed 8277103927085324439 with 1 worker on 4 cores with 3420MB heap and 64MB offheap memory [pid: 28136] (Linux 6.18.44-fc-v4990 amd64, Ubuntu 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /home/user/w-aab17ea6/models/Gen.tla
+Parsing file /home/user/w-aab17ea6/models/out/Naturals.tla
+Parsing file /home/user/w-aab17ea6/models/out/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module Gen
+Starting... (2026-12-22 19:26:26)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-22 19:26:26.
+Error: Invariant Once is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ seen = <<>>
+/\ runs = 0
+/\ gen = [A |-> 0, B |-> 0]
+/\ ok = [A |-> FALSE, B |-> FALSE]
+/\ q = <<>>
+/\ pc = [A |-> 1, B |-> 1]
+
+State 2: <Step line 11, col 12 to line 14, col 66 of module Gen>
+/\ seen = <<>>
+/\ runs = 0
+/\ gen = [A |-> 0, B |-> 0]
+/\ ok = [A |-> TRUE, B |-> FALSE]
+/\ q = <<>>
+/\ pc = [A |-> 2, B |-> 1]
+
+State 3: <Step line 11, col 12 to line 14, col 66 of module Gen>
+/\ seen = <<>>
+/\ runs = 0
+/\ gen = [A |-> 1, B |-> 0]
+/\ ok = [A |-> TRUE, B |-> FALSE]
+/\ q = <<>>
+/\ pc = [A |-> 3, B |-> 1]
+
+State 4: <Step line 11, col 12 to line 14, col 66 of module Gen>
+/\ seen = <<>>
+/\ runs = 0
+/\ gen = [A |-> 1, B |-> 0]
+/\ ok = [A |-> TRUE, B |-> FALSE]
+/\ q = <<"A">>
+/\ pc = [A |-> 4, B |-> 1]
+
+State 5: <Step line 11, col 12 to line 14, col 66 of module Gen>
+/\ seen = <<>>
+/\ runs = 0
+/\ gen = [A |-> 1, B |-> 0]
+/\ ok = [A |-> TRUE, B |-> TRUE]
+/\ q = <<"A">>
+/\ pc = [A |-> 4, B |-> 2]
+
+State 6: <Main line 16, col 9 to line 17, col 108 of module Gen>
+/\ seen = <<[A |-> 1, B |-> 0]>>
+/\ runs = 1
+/\ gen = [A |-> 1, B |-> 0]
+/\ ok = [A |-> TRUE, B |-> TRUE]
+/\ q = <<>>
+/\ pc = [A |-> 4, B |-> 2]
+
+State 7: <Step line 11, col 12 to line 14, col 66 of module Gen>
+/\ seen = <<[A |-> 1, B |-> 0]>>
+/\ runs = 1
+/\ gen = [A |-> 1, B |-> 1]
+/\ ok = [A |-> TRUE, B |-> TRUE]
+/\ q = <<>>
+/\ pc = [A |-> 4, B |-> 3]
+
+State 8: <Step line 11, col 12 to line 14, col 66 of module Gen>
+/\ seen = <<[A |-> 1, B |-> 0]>>
+/\ runs = 1
+/\ gen = [A |-> 1, B |-> 1]
+/\ ok = [A |-> TRUE, B |-> TRUE]
+/\ q = <<"B">>
+/\ pc = [A |-> 4, B |-> 4]
+
+State 9: <Main line 16, col 9 to line 17, col 108 of module Gen>
+/\ seen = <<[A |-> 1, B |-> 1]>>
+/\ runs = 2
+/\ gen = [A |-> 1, B |-> 1]
+/\ ok = [A |-> TRUE, B |-> TRUE]
+/\ q = <<>>
+/\ pc = [A |-> 4, B |-> 4]
+
+47 states generated, 37 distinct states found, 5 states left on queue.
+The depth of the complete state graph search is 9.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 2 and the 95th percentile is 2).
+Finished in 00s at (2026-12-22 19:26:26)

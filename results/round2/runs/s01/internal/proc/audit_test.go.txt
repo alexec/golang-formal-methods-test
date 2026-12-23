@@ -1,0 +1,15 @@
+package proc
+
+import (
+	"testing"
+
+	"github.com/kitproj/kit/internal/types"
+)
+
+func TestCreatePortsKeepsAllHostPorts(t *testing.T) {
+	c := &container{Task: types.Task{Ports: types.Ports{{ContainerPort: 80, HostPort: 8080}, {ContainerPort: 80, HostPort: 9090}}}}
+	_, b, err := c.createPorts()
+	if err != nil || len(b["80/tcp"]) != 2 {
+		t.Fatalf("bindings=%v err=%v, want host ports 8080 and 9090", b, err)
+	}
+}

@@ -1,0 +1,119 @@
+package types
+
+import (
+	"encoding/json"
+	"os"
+	"path/filepath"
+	"testing"
+	"time"
+)
+
+func TestAuditPortStringRoundTrip(t *testing.T) {
+	for _, in := range []Port{{ContainerPort: 80, HostPort: 8080}, {ContainerPort: 80}, {ContainerPort: 80, HostPort: 80}} {
+		var out Port
+		if err := out.Unstring(in.String()); err != nil {
+			t.Fatal(err)
+		}
+		if out.ContainerPort != in.ContainerPort || out.GetHostPort() != in.GetHostPort() {
+			t.Errorf("%+v -> %q -> %+v", in, in.String(), out)
+		}
+	}
+}
+
+func TestAuditPortsBareNumberRange(t *testing.T) {
+	for _, in := range []string{`70000`, `65536`, `-1`} {
+		var p Ports
+		if err := json.Unmarshal([]byte(in), &p); err == nil {
+			t.Errorf("ports: %s accepted as %+v, want range error", in, p)
+		}
+		var q Ports
+		if err := json.Unmarshal([]byte(`"`+in+`"`), &q); err == nil {
+			t.Errorf("ports: %q accepted as %+v", in, q)
+		}
+	}
+}
+
+func TestAuditPortsNull(t *testing.T) {
+	var task Task
+	if err := json.Unmarshal([]byte(`{"ports":null}`), &task); err != nil {
+		t.Fatal(err)
+	}
+	if len(task.Ports) != 0 || task.GetType() != TaskTypeJob {
+		t.Errorf("ports:null -> %+v type %s probe %v", task.Ports, task.GetType(), task.GetReadinessProbe())
+	}
+}
+
+func TestAuditPortsNumberList(t *testing.T) {
+	var p Ports
+	if err := json.Unmarshal([]byte(`[8080, 9090]`), &p); err != nil {
+		t.Errorf("list of numbers rejected although a single number is accepted: %v", err)
+	}
+}
+
+func TestAuditPortsMapKeepsBothHostPorts(t *testing.T) {
+	p := Ports{{ContainerPort: 80, HostPort: 8080}, {ContainerPort: 80, HostPort: 8081}}
+	got := map[uint16]bool{}
+	for _, h := range p.Map() {
+		got[h] = true
+	}
+	if !got[8080] || !got[8081] {
+		t.Errorf("Map()=%v loses a host port of %+v", p.Map(), p)
+	}
+}
+
+func TestAuditProbePortRange(t *testing.T) {
+	for _, in := range []string{"tcp://localhost:70000", "http://localhost:70000/x"} {
+		var p Probe
+		if err := p.Unstring(in); err == nil {
+			t.Errorf("%s accepted as %s (tcp %+v http %+v)", in, p, p.TCPSocket, p.HTTPGet)
+		}
+	}
+}
+
+func TestAuditSkipOneStaleTarget(t *testing.T) {
+	d := t.TempDir()
+	now := time.Now()
+	for n, age := range map[string]time.Duration{"old": 3 * time.Hour, "src": 2 * time.Hour, "new": time.Hour} {
+		f := filepath.Join(d, n)
+		if err := os.WriteFile(f, nil, 0600); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.Chtimes(f, now.Add(-age), now.Add(-age)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	task := Task{WorkingDir: d, Watch: Strings{"src"}, Targets: Strings{"old", "new"}}
+	if task.Skip() {
+		t.Error("skipped although target old is older than src")
+	}
+}
+
+func TestAuditSkipWatchedDirectory(t *testing.T) {
+	d := t.TempDir()
+	now := time.Now()
+	os.Mkdir(filepath.Join(d, "src"), 0700)
+	os.WriteFile(filepath.Join(d, "src", "a"), nil, 0600)
+	os.WriteFile(filepath.Join(d, "out"), nil, 0600)
+	set := func(n string, age time.Duration) {
+		if err := os.Chtimes(filepath.Join(d, n), now.Add(-age), now.Add(-age)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	set("src/a", time.Hour)
+	set("out", 2*time.Hour)
+	set("src", 3*time.Hour)
+	task := Task{WorkingDir: d, Watch: Strings{"src"}, Targets: Strings{"out"}}
+	if task.Skip() {
+		t.Error("skipped although src/a is newer than out")
+	}
+}
+
+func TestAuditDocumentedLowercaseType(t *testing.T) {
+	var task Task
+	if err := json.Unmarshal([]byte(`{"type":"service","sh":"sleep 60"}`), &task); err != nil {
+		return // rejecting it would be fine too
+	}
+	if err := task.Validate(); err == nil && task.GetType() != TaskTypeService {
+		t.Errorf("type: service accepted, but GetType=%q (service is %q), restart policy %q", task.GetType(), TaskTypeService, task.GetRestartPolicy())
+	}
+}

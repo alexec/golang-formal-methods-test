@@ -1,0 +1,15 @@
+package proc
+
+import (
+	"testing"
+
+	"github.com/kitproj/kit/internal/types"
+)
+
+func TestAuditTwoHostPortsForOneContainerPort(t *testing.T) {
+	c := &container{Task: types.Task{Ports: types.Ports{{ContainerPort: 80, HostPort: 8080}, {ContainerPort: 80, HostPort: 8081}}}}
+	_, b, err := c.createPorts()
+	if err != nil || len(b["80/tcp"]) != 2 {
+		t.Errorf("bindings = %v err=%v", b, err)
+	}
+}

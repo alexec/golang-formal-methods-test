@@ -1,0 +1,103 @@
+package types
+
+import (
+	"encoding/json"
+	"reflect"
+	"sort"
+	"testing"
+)
+
+func TestPortsAccept(t *testing.T) {
+	for in, want := range map[string][][2]uint16{
+		`8080`:                     {{8080, 8080}},
+		`"8080"`:                   {{8080, 8080}},
+		`"80:8080 90"`:             {{80, 8080}, {90, 90}},
+		`["80:8080"]`:              {{80, 8080}},
+		`[8080]`:                   {{8080, 8080}},
+		`[{"containerPort":8080}]`: {{8080, 8080}},
+		`null`:                     nil,
+	} {
+		t.Run(in, func(t *testing.T) {
+			var x struct{ Ports Ports }
+			if err := json.Unmarshal([]byte(`{"Ports":`+in+`}`), &x); err != nil {
+				t.Fatal(err)
+			}
+			var got [][2]uint16
+			for _, p := range x.Ports {
+				got = append(got, [2]uint16{p.ContainerPort, p.GetHostPort()})
+			}
+			if !reflect.DeepEqual(got, want) {
+				t.Fatalf("got %v want %v", got, want)
+			}
+		})
+	}
+}
+
+func TestPortsReject(t *testing.T) {
+	for _, in := range []string{`70000`, `65536`, `-1`, `0`, `"70000"`, `"-1"`, `"0"`, `"80:0"`, `"0:80"`, `"1:2:3"`, `"80:"`, `":80"`,
+		`[{"containerPort":70000}]`, `[{"hostPort":80}]`, `[{}]`} {
+		t.Run(in, func(t *testing.T) {
+			var p Ports
+			if err := json.Unmarshal([]byte(in), &p); err == nil {
+				t.Fatalf("accepted as %+v", []Port(p))
+			}
+		})
+	}
+}
+
+func TestPortRoundTripExhaustive(t *testing.T) {
+	for i := 1; i <= 65535; i++ {
+		for _, h := range []uint16{0, 1, uint16(i), 65535} {
+			p := Port{uint16(i), h}
+			var q Port
+			if err := q.Unstring(p.String()); err != nil || q.ContainerPort != p.ContainerPort || q.GetHostPort() != p.GetHostPort() {
+				t.Fatalf("%+v -> %+v %v", p, q, err)
+			}
+		}
+	}
+}
+
+func TestPortsNullMakesJob(t *testing.T) {
+	var task Task
+	if err := json.Unmarshal([]byte(`{"sh":"true","ports":null}`), &task); err != nil {
+		t.Fatal(err)
+	}
+	if task.GetType() != TaskTypeJob {
+		t.Fatalf("type=%s ports=%+v", task.GetType(), []Port(task.Ports))
+	}
+}
+
+func TestSameContainerPortTwice(t *testing.T) {
+	var p Ports
+	json.Unmarshal([]byte(`["80:8080","80:9090"]`), &p)
+	hosts := map[uint16]bool{}
+	for _, h := range p.Map() {
+		hosts[h] = true
+	}
+	if !hosts[8080] || !hosts[9090] {
+		t.Fatalf("Map=%v", p.Map())
+	}
+}
+
+func TestLessUsesEffectiveHostPort(t *testing.T) {
+	p := Ports{{9000, 0}, {80, 8080}}
+	sort.Sort(p)
+	if p[0].GetHostPort() != 8080 {
+		t.Fatalf("%+v", []Port(p))
+	}
+}
+
+func TestDefaultReadinessProbeUsesHostPort(t *testing.T) {
+	var task Task
+	json.Unmarshal([]byte(`{"image":"nginx","ports":["80:8080"]}`), &task)
+	if got := task.GetReadinessProbe().TCPSocket.Port; got != 8080 {
+		t.Fatalf("probe dials localhost:%d, only 8080 is published", got)
+	}
+}
+
+func TestProbePort(t *testing.T) {
+	var p Probe
+	if err := json.Unmarshal([]byte(`"tcp://localhost:70000"`), &p); err == nil {
+		t.Fatalf("accepted as port %d", p.TCPSocket.Port)
+	}
+}

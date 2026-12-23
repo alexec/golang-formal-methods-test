@@ -1,0 +1,497 @@
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=37979 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Warning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the "-XX:+UseParallelGC" property.
+(Use the -nowarning option to disable this warning.)
+Running breadth-first search Model-Checking with fp 11 and seed -7373725832707275283 with 4 workers on 4 cores with 3072MB heap and 64MB offheap memory [pid: 23853] (Linux 6.18.44-fc-v4990 amd64, Ubuntu 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /home/user/w-bc55b6b7/tla/E2c.tla
+Parsing file /home/user/w-bc55b6b7/tla/Engine.tla
+Parsing file /home/user/w-bc55b6b7/tla/tmp/Integers.tla
+Parsing file /home/user/w-bc55b6b7/tla/tmp/Sequences.tla
+Parsing file /home/user/w-bc55b6b7/tla/tmp/FiniteSets.tla
+Parsing file /home/user/w-bc55b6b7/tla/tmp/Naturals.tla
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module Engine
+Semantic processing of module E2c
+Starting... (2026-12-23 02:08:24)
+Computing initial states...
+Finished computing initial states: 2 distinct states generated at 2026-12-23 02:08:24.
+Error: Invariant MainNotStuck is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ phase = [A |-> "pending", B |-> "pending", C |-> "pending"]
+/\ completed = FALSE
+/\ canc = <<>>
+/\ ctxDone = FALSE
+/\ cur = [A |-> 0, B |-> 0, C |-> 0]
+/\ procFail = {}
+/\ alive = {}
+/\ procOK = {}
+/\ lock = [A |-> 0, B |-> 0, C |-> 0]
+/\ readyOK = [A |-> FALSE, B |-> FALSE, C |-> FALSE]
+/\ ev = <<<<"run", "B">>, <<"run", "A">>>>
+/\ mtask = ""
+/\ last = [A |-> -1, B |-> -1, C |-> -1]
+/\ sfrom = [A |-> "", B |-> "", C |-> ""]
+/\ thr = <<>>
+/\ starts = [A |-> 0, B |-> 0, C |-> 0]
+/\ mpc = "recv"
+/\ semUsed = 0
+/\ gen = [A |-> 0, B |-> 0, C |-> 0]
+/\ edits = [A |-> 0, B |-> 0, C |-> 0]
+/\ seen = [A |-> << >>, B |-> << >>, C |-> [A |-> <<-1, -1>>, B |-> <<-1, -1>>]]
+
+State 2: <MainTask line 59, col 13 to line 70, col 110 of module Engine>
+/\ phase = [A |-> "pending", B |-> "waiting", C |-> "pending"]
+/\ completed = FALSE
+/\ canc = <<>>
+/\ ctxDone = FALSE
+/\ cur = [A |-> 0, B |-> 0, C |-> 0]
+/\ procFail = {}
+/\ alive = {}
+/\ procOK = {}
+/\ lock = [A |-> 0, B |-> 0, C |-> 0]
+/\ readyOK = [A |-> FALSE, B |-> FALSE, C |-> FALSE]
+/\ ev = <<<<"run", "A">>>>
+/\ mtask = "B"
+/\ last = [A |-> -1, B |-> 0, C |-> -1]
+/\ sfrom = [A |-> "", B |-> "", C |-> ""]
+/\ thr = <<>>
+/\ starts = [A |-> 0, B |-> 0, C |-> 0]
+/\ mpc = "send"
+/\ semUsed = 0
+/\ gen = [A |-> 0, B |-> 0, C |-> 0]
+/\ edits = [A |-> 0, B |-> 0, C |-> 0]
+/\ seen = [A |-> << >>, B |-> << >>, C |-> [A |-> <<-1, -1>>, B |-> <<-1, -1>>]]
+
+State 3: <MainSend line 72, col 13 to line 77, col 118 of module Engine>
+/\ phase = [A |-> "pending", B |-> "waiting", C |-> "pending"]
+/\ completed = FALSE
+/\ canc = <<FALSE>>
+/\ ctxDone = FALSE
+/\ cur = [A |-> 0, B |-> 1, C |-> 0]
+/\ procFail = {}
+/\ alive = {}
+/\ procOK = {}
+/\ lock = [A |-> 0, B |-> 0, C |-> 0]
+/\ readyOK = [A |-> FALSE, B |-> FALSE, C |-> FALSE]
+/\ ev = <<<<"run", "A">>, <<"pill", "">>>>
+/\ mtask = ""
+/\ last = [A |-> -1, B |-> 0, C |-> -1]
+/\ sfrom = [A |-> "", B |-> "", C |-> ""]
+/\ thr = <<[t |-> "B", run |-> 1, prog |-> <<<<"lock">>>>]>>
+/\ starts = [A |-> 0, B |-> 0, C |-> 0]
+/\ mpc = "recv"
+/\ semUsed = 0
+/\ gen = [A |-> 0, B |-> 0, C |-> 0]
+/\ edits = [A |-> 0, B |-> 0, C |-> 0]
+/\ seen = [A |-> << >>, B |-> << >>, C |-> [A |-> <<-1, -1>>, B |-> <<-1, -1>>]]
+
+State 4: <MainTask line 59, col 13 to line 70, col 110 of module Engine>
+/\ phase = [A |-> "waiting", B |-> "waiting", C |-> "pending"]
+/\ completed = FALSE
+/\ canc = <<FALSE>>
+/\ ctxDone = FALSE
+/\ cur = [A |-> 0, B |-> 1, C |-> 0]
+/\ procFail = {}
+/\ alive = {}
+/\ procOK = {}
+/\ lock = [A |-> 0, B |-> 0, C |-> 0]
+/\ readyOK = [A |-> FALSE, B |-> FALSE, C |-> FALSE]
+/\ ev = <<<<"pill", "">>>>
+/\ mtask = "A"
+/\ last = [A |-> 0, B |-> 0, C |-> -1]
+/\ sfrom = [A |-> "", B |-> "", C |-> ""]
+/\ thr = <<[t |-> "B", run |-> 1, prog |-> <<<<"lock">>>>]>>
+/\ starts = [A |-> 0, B |-> 0, C |-> 0]
+/\ mpc = "send"
+/\ semUsed = 0
+/\ gen = [A |-> 0, B |-> 0, C |-> 0]
+/\ edits = [A |-> 0, B |-> 0, C |-> 0]
+/\ seen = [A |-> << >>, B |-> << >>, C |-> [A |-> <<-1, -1>>, B |-> <<-1, -1>>]]
+
+State 5: <Next line 151, col 55 to line 151, col 83 of module Engine>
+/\ phase = [A |-> "waiting", B |-> "waiting", C |-> "pending"]
+/\ completed = FALSE
+/\ canc = <<FALSE>>
+/\ ctxDone = FALSE
+/\ cur = [A |-> 0, B |-> 1, C |-> 0]
+/\ procFail = {}
+/\ alive = {}
+/\ procOK = {}
+/\ lock = [A |-> 0, B |-> 1, C |-> 0]
+/\ readyOK = [A |-> FALSE, B |-> FALSE, C |-> FALSE]
+/\ ev = <<<<"pill", "">>>>
+/\ mtask = "A"
+/\ last = [A |-> 0, B |-> 0, C |-> -1]
+/\ sfrom = [A |-> "", B |-> "", C |-> ""]
+/\ thr = << [ t |-> "B",
+     run |-> 1,
+     prog |->
+         << <<"st", "waiting">>,
+            <<"pill">>,
+            <<"st", "running">>,
+            <<"pill">>,
+            <<"exec">>,
+            <<"proc">> >> ] >>
+/\ starts = [A |-> 0, B |-> 0, C |-> 0]
+/\ mpc = "send"
+/\ semUsed = 0
+/\ gen = [A |-> 0, B |-> 0, C |-> 0]
+/\ edits = [A |-> 0, B |-> 0, C |-> 0]
+/\ seen = [A |-> << >>, B |-> << >>, C |-> [A |-> <<-1, -1>>, B |-> <<-1, -1>>]]
+
+State 6: <Next line 151, col 55 to line 151, col 83 of module Engine>
+/\ phase = [A |-> "waiting", B |-> "waiting", C |-> "pending"]
+/\ completed = FALSE
+/\ canc = <<FALSE>>
+/\ ctxDone = FALSE
+/\ cur = [A |-> 0, B |-> 1, C |-> 0]
+/\ procFail = {}
+/\ alive = {}
+/\ procOK = {}
+/\ lock = [A |-> 0, B |-> 1, C |-> 0]
+/\ readyOK = [A |-> FALSE, B |-> FALSE, C |-> FALSE]
+/\ ev = <<<<"pill", "">>>>
+/\ mtask = "A"
+/\ last = [A |-> 0, B |-> 0, C |-> -1]
+/\ sfrom = [A |-> "", B |-> "", C |-> ""]
+/\ thr = << [ t |-> "B",
+     run |-> 1,
+     prog |->
+         << <<"pill">>,
+            <<"st", "running">>,
+            <<"pill">>,
+            <<"exec">>,
+            <<"proc">> >> ] >>
+/\ starts = [A |-> 0, B |-> 0, C |-> 0]
+/\ mpc = "send"
+/\ semUsed = 0
+/\ gen = [A |-> 0, B |-> 0, C |-> 0]
+/\ edits = [A |-> 0, B |-> 0, C |-> 0]
+/\ seen = [A |-> << >>, B |-> << >>, C |-> [A |-> <<-1, -1>>, B |-> <<-1, -1>>]]
+
+State 7: <Next line 151, col 55 to line 151, col 83 of module Engine>
+/\ phase = [A |-> "waiting", B |-> "waiting", C |-> "pending"]
+/\ completed = FALSE
+/\ canc = <<FALSE>>
+/\ ctxDone = FALSE
+/\ cur = [A |-> 0, B |-> 1, C |-> 0]
+/\ procFail = {}
+/\ alive = {}
+/\ procOK = {}
+/\ lock = [A |-> 0, B |-> 1, C |-> 0]
+/\ readyOK = [A |-> FALSE, B |-> FALSE, C |-> FALSE]
+/\ ev = <<<<"pill", "">>, <<"pill", "">>>>
+/\ mtask = "A"
+/\ last = [A |-> 0, B |-> 0, C |-> -1]
+/\ sfrom = [A |-> "", B |-> "", C |-> ""]
+/\ thr = << [ t |-> "B",
+     run |-> 1,
+     prog |-> <<<<"st", "running">>, <<"pill">>, <<"exec">>, <<"proc">>>> ] >>
+/\ starts = [A |-> 0, B |-> 0, C |-> 0]
+/\ mpc = "send"
+/\ semUsed = 0
+/\ gen = [A |-> 0, B |-> 0, C |-> 0]
+/\ edits = [A |-> 0, B |-> 0, C |-> 0]
+/\ seen = [A |-> << >>, B |-> << >>, C |-> [A |-> <<-1, -1>>, B |-> <<-1, -1>>]]
+
+State 8: <Next line 151, col 55 to line 151, col 83 of module Engine>
+/\ phase = [A |-> "waiting", B |-> "running", C |-> "pending"]
+/\ completed = FALSE
+/\ canc = <<FALSE>>
+/\ ctxDone = FALSE
+/\ cur = [A |-> 0, B |-> 1, C |-> 0]
+/\ procFail = {}
+/\ alive = {}
+/\ procOK = {}
+/\ lock = [A |-> 0, B |-> 1, C |-> 0]
+/\ readyOK = [A |-> FALSE, B |-> FALSE, C |-> FALSE]
+/\ ev = <<<<"pill", "">>, <<"pill", "">>>>
+/\ mtask = "A"
+/\ last = [A |-> 0, B |-> 0, C |-> -1]
+/\ sfrom = [A |-> "", B |-> "", C |-> ""]
+/\ thr = <<[t |-> "B", run |-> 1, prog |-> <<<<"pill">>, <<"exec">>, <<"proc">>>>]>>
+/\ starts = [A |-> 0, B |-> 0, C |-> 0]
+/\ mpc = "send"
+/\ semUsed = 0
+/\ gen = [A |-> 0, B |-> 0, C |-> 0]
+/\ edits = [A |-> 0, B |-> 0, C |-> 0]
+/\ seen = [A |-> << >>, B |-> << >>, C |-> [A |-> <<-1, -1>>, B |-> <<-1, -1>>]]
+
+State 9: <Next line 151, col 55 to line 151, col 83 of module Engine>
+/\ phase = [A |-> "waiting", B |-> "running", C |-> "pending"]
+/\ completed = FALSE
+/\ canc = <<FALSE>>
+/\ ctxDone = FALSE
+/\ cur = [A |-> 0, B |-> 1, C |-> 0]
+/\ procFail = {}
+/\ alive = {}
+/\ procOK = {}
+/\ lock = [A |-> 0, B |-> 1, C |-> 0]
+/\ readyOK = [A |-> FALSE, B |-> FALSE, C |-> FALSE]
+/\ ev = <<<<"pill", "">>, <<"pill", "">>, <<"pill", "">>>>
+/\ mtask = "A"
+/\ last = [A |-> 0, B |-> 0, C |-> -1]
+/\ sfrom = [A |-> "", B |-> "", C |-> ""]
+/\ thr = <<[t |-> "B", run |-> 1, prog |-> <<<<"exec">>, <<"proc">>>>]>>
+/\ starts = [A |-> 0, B |-> 0, C |-> 0]
+/\ mpc = "send"
+/\ semUsed = 0
+/\ gen = [A |-> 0, B |-> 0, C |-> 0]
+/\ edits = [A |-> 0, B |-> 0, C |-> 0]
+/\ seen = [A |-> << >>, B |-> << >>, C |-> [A |-> <<-1, -1>>, B |-> <<-1, -1>>]]
+
+State 10: <Next line 151, col 55 to line 151, col 83 of module Engine>
+/\ phase = [A |-> "waiting", B |-> "running", C |-> "pending"]
+/\ completed = FALSE
+/\ canc = <<FALSE>>
+/\ ctxDone = FALSE
+/\ cur = [A |-> 0, B |-> 1, C |-> 0]
+/\ procFail = {}
+/\ alive = {1}
+/\ procOK = {}
+/\ lock = [A |-> 0, B |-> 1, C |-> 0]
+/\ readyOK = [A |-> FALSE, B |-> FALSE, C |-> FALSE]
+/\ ev = <<<<"pill", "">>, <<"pill", "">>, <<"pill", "">>>>
+/\ mtask = "A"
+/\ last = [A |-> 0, B |-> 0, C |-> -1]
+/\ sfrom = [A |-> "", B |-> "", C |-> ""]
+/\ thr = <<[t |-> "B", run |-> 1, prog |-> <<<<"proc">>>>]>>
+/\ starts = [A |-> 0, B |-> 1, C |-> 0]
+/\ mpc = "send"
+/\ semUsed = 0
+/\ gen = [A |-> 0, B |-> 0, C |-> 0]
+/\ edits = [A |-> 0, B |-> 0, C |-> 0]
+/\ seen = [A |-> << >>, B |-> << >>, C |-> [A |-> <<-1, -1>>, B |-> <<-1, -1>>]]
+
+State 11: <Next line 151, col 55 to line 151, col 83 of module Engine>
+/\ phase = [A |-> "waiting", B |-> "running", C |-> "pending"]
+/\ completed = FALSE
+/\ canc = <<FALSE>>
+/\ ctxDone = FALSE
+/\ cur = [A |-> 0, B |-> 1, C |-> 0]
+/\ procFail = {}
+/\ alive = {}
+/\ procOK = {1}
+/\ lock = [A |-> 0, B |-> 1, C |-> 0]
+/\ readyOK = [A |-> FALSE, B |-> FALSE, C |-> FALSE]
+/\ ev = <<<<"pill", "">>, <<"pill", "">>, <<"pill", "">>>>
+/\ mtask = "A"
+/\ last = [A |-> 0, B |-> 0, C |-> -1]
+/\ sfrom = [A |-> "", B |-> "", C |-> ""]
+/\ thr = <<[t |-> "B", run |-> 1, prog |-> <<<<"chk", "ok">>>>]>>
+/\ starts = [A |-> 0, B |-> 1, C |-> 0]
+/\ mpc = "send"
+/\ semUsed = 0
+/\ gen = [A |-> 0, B |-> 0, C |-> 0]
+/\ edits = [A |-> 0, B |-> 0, C |-> 0]
+/\ seen = [A |-> << >>, B |-> << >>, C |-> [A |-> <<-1, -1>>, B |-> <<-1, -1>>]]
+
+State 12: <Next line 151, col 55 to line 151, col 83 of module Engine>
+/\ phase = [A |-> "waiting", B |-> "running", C |-> "pending"]
+/\ completed = FALSE
+/\ canc = <<FALSE>>
+/\ ctxDone = FALSE
+/\ cur = [A |-> 0, B |-> 1, C |-> 0]
+/\ procFail = {}
+/\ alive = {}
+/\ procOK = {1}
+/\ lock = [A |-> 0, B |-> 1, C |-> 0]
+/\ readyOK = [A |-> FALSE, B |-> FALSE, C |-> FALSE]
+/\ ev = <<<<"pill", "">>, <<"pill", "">>, <<"pill", "">>>>
+/\ mtask = "A"
+/\ last = [A |-> 0, B |-> 0, C |-> -1]
+/\ sfrom = [A |-> "", B |-> "", C |-> ""]
+/\ thr = << [ t |-> "B",
+     run |-> 1,
+     prog |->
+         << <<"st", "succeeded">>,
+            <<"pill">>,
+            <<"gen">>,
+            <<"child", "C">>,
+            <<"unlock">>,
+            <<"pill">>,
+            <<"cancel">> >> ] >>
+/\ starts = [A |-> 0, B |-> 1, C |-> 0]
+/\ mpc = "send"
+/\ semUsed = 0
+/\ gen = [A |-> 0, B |-> 0, C |-> 0]
+/\ edits = [A |-> 0, B |-> 0, C |-> 0]
+/\ seen = [A |-> << >>, B |-> << >>, C |-> [A |-> <<-1, -1>>, B |-> <<-1, -1>>]]
+
+State 13: <Next line 151, col 55 to line 151, col 83 of module Engine>
+/\ phase = [A |-> "waiting", B |-> "succeeded", C |-> "pending"]
+/\ completed = FALSE
+/\ canc = <<FALSE>>
+/\ ctxDone = FALSE
+/\ cur = [A |-> 0, B |-> 1, C |-> 0]
+/\ procFail = {}
+/\ alive = {}
+/\ procOK = {1}
+/\ lock = [A |-> 0, B |-> 1, C |-> 0]
+/\ readyOK = [A |-> FALSE, B |-> FALSE, C |-> FALSE]
+/\ ev = <<<<"pill", "">>, <<"pill", "">>, <<"pill", "">>>>
+/\ mtask = "A"
+/\ last = [A |-> 0, B |-> 0, C |-> -1]
+/\ sfrom = [A |-> "", B |-> "", C |-> ""]
+/\ thr = << [ t |-> "B",
+     run |-> 1,
+     prog |->
+         << <<"pill">>,
+            <<"gen">>,
+            <<"child", "C">>,
+            <<"unlock">>,
+            <<"pill">>,
+            <<"cancel">> >> ] >>
+/\ starts = [A |-> 0, B |-> 1, C |-> 0]
+/\ mpc = "send"
+/\ semUsed = 0
+/\ gen = [A |-> 0, B |-> 0, C |-> 0]
+/\ edits = [A |-> 0, B |-> 0, C |-> 0]
+/\ seen = [A |-> << >>, B |-> << >>, C |-> [A |-> <<-1, -1>>, B |-> <<-1, -1>>]]
+
+State 14: <Next line 151, col 55 to line 151, col 83 of module Engine>
+/\ phase = [A |-> "waiting", B |-> "succeeded", C |-> "pending"]
+/\ completed = FALSE
+/\ canc = <<FALSE>>
+/\ ctxDone = FALSE
+/\ cur = [A |-> 0, B |-> 1, C |-> 0]
+/\ procFail = {}
+/\ alive = {}
+/\ procOK = {1}
+/\ lock = [A |-> 0, B |-> 1, C |-> 0]
+/\ readyOK = [A |-> FALSE, B |-> FALSE, C |-> FALSE]
+/\ ev = <<<<"pill", "">>, <<"pill", "">>, <<"pill", "">>, <<"pill", "">>>>
+/\ mtask = "A"
+/\ last = [A |-> 0, B |-> 0, C |-> -1]
+/\ sfrom = [A |-> "", B |-> "", C |-> ""]
+/\ thr = << [ t |-> "B",
+     run |-> 1,
+     prog |->
+         << <<"gen">>,
+            <<"child", "C">>,
+            <<"unlock">>,
+            <<"pill">>,
+            <<"cancel">> >> ] >>
+/\ starts = [A |-> 0, B |-> 1, C |-> 0]
+/\ mpc = "send"
+/\ semUsed = 0
+/\ gen = [A |-> 0, B |-> 0, C |-> 0]
+/\ edits = [A |-> 0, B |-> 0, C |-> 0]
+/\ seen = [A |-> << >>, B |-> << >>, C |-> [A |-> <<-1, -1>>, B |-> <<-1, -1>>]]
+
+State 15: <Next line 151, col 55 to line 151, col 83 of module Engine>
+/\ phase = [A |-> "waiting", B |-> "succeeded", C |-> "pending"]
+/\ completed = FALSE
+/\ canc = <<FALSE>>
+/\ ctxDone = FALSE
+/\ cur = [A |-> 0, B |-> 1, C |-> 0]
+/\ procFail = {}
+/\ alive = {}
+/\ procOK = {1}
+/\ lock = [A |-> 0, B |-> 1, C |-> 0]
+/\ readyOK = [A |-> FALSE, B |-> FALSE, C |-> FALSE]
+/\ ev = <<<<"pill", "">>, <<"pill", "">>, <<"pill", "">>, <<"pill", "">>>>
+/\ mtask = "A"
+/\ last = [A |-> 0, B |-> 0, C |-> -1]
+/\ sfrom = [A |-> "", B |-> "", C |-> ""]
+/\ thr = << [ t |-> "B",
+     run |-> 1,
+     prog |-> <<<<"child", "C">>, <<"unlock">>, <<"pill">>, <<"cancel">>>> ] >>
+/\ starts = [A |-> 0, B |-> 1, C |-> 0]
+/\ mpc = "send"
+/\ semUsed = 0
+/\ gen = [A |-> 0, B |-> 1, C |-> 0]
+/\ edits = [A |-> 0, B |-> 0, C |-> 0]
+/\ seen = [A |-> << >>, B |-> << >>, C |-> [A |-> <<-1, -1>>, B |-> <<-1, -1>>]]
+
+State 16: <Next line 151, col 55 to line 151, col 83 of module Engine>
+/\ phase = [A |-> "waiting", B |-> "succeeded", C |-> "pending"]
+/\ completed = FALSE
+/\ canc = <<FALSE>>
+/\ ctxDone = FALSE
+/\ cur = [A |-> 0, B |-> 1, C |-> 0]
+/\ procFail = {}
+/\ alive = {}
+/\ procOK = {1}
+/\ lock = [A |-> 0, B |-> 1, C |-> 0]
+/\ readyOK = [A |-> FALSE, B |-> FALSE, C |-> FALSE]
+/\ ev = << <<"pill", "">>,
+   <<"pill", "">>,
+   <<"pill", "">>,
+   <<"pill", "">>,
+   <<"child", "C">> >>
+/\ mtask = "A"
+/\ last = [A |-> 0, B |-> 0, C |-> -1]
+/\ sfrom = [A |-> "", B |-> "", C |-> ""]
+/\ thr = <<[t |-> "B", run |-> 1, prog |-> <<<<"unlock">>, <<"pill">>, <<"cancel">>>>]>>
+/\ starts = [A |-> 0, B |-> 1, C |-> 0]
+/\ mpc = "send"
+/\ semUsed = 0
+/\ gen = [A |-> 0, B |-> 1, C |-> 0]
+/\ edits = [A |-> 0, B |-> 0, C |-> 0]
+/\ seen = [A |-> << >>, B |-> << >>, C |-> [A |-> <<-1, -1>>, B |-> <<-1, -1>>]]
+
+State 17: <Next line 151, col 55 to line 151, col 83 of module Engine>
+/\ phase = [A |-> "waiting", B |-> "succeeded", C |-> "pending"]
+/\ completed = FALSE
+/\ canc = <<FALSE>>
+/\ ctxDone = FALSE
+/\ cur = [A |-> 0, B |-> 1, C |-> 0]
+/\ procFail = {}
+/\ alive = {}
+/\ procOK = {1}
+/\ lock = [A |-> 0, B |-> 0, C |-> 0]
+/\ readyOK = [A |-> FALSE, B |-> FALSE, C |-> FALSE]
+/\ ev = << <<"pill", "">>,
+   <<"pill", "">>,
+   <<"pill", "">>,
+   <<"pill", "">>,
+   <<"child", "C">> >>
+/\ mtask = "A"
+/\ last = [A |-> 0, B |-> 0, C |-> -1]
+/\ sfrom = [A |-> "", B |-> "", C |-> ""]
+/\ thr = <<[t |-> "B", run |-> 1, prog |-> <<<<"pill">>, <<"cancel">>>>]>>
+/\ starts = [A |-> 0, B |-> 1, C |-> 0]
+/\ mpc = "send"
+/\ semUsed = 0
+/\ gen = [A |-> 0, B |-> 1, C |-> 0]
+/\ edits = [A |-> 0, B |-> 0, C |-> 0]
+/\ seen = [A |-> << >>, B |-> << >>, C |-> [A |-> <<-1, -1>>, B |-> <<-1, -1>>]]
+
+State 18: <Next line 151, col 55 to line 151, col 83 of module Engine>
+/\ phase = [A |-> "waiting", B |-> "succeeded", C |-> "pending"]
+/\ completed = FALSE
+/\ canc = <<FALSE>>
+/\ ctxDone = FALSE
+/\ cur = [A |-> 0, B |-> 1, C |-> 0]
+/\ procFail = {}
+/\ alive = {}
+/\ procOK = {1}
+/\ lock = [A |-> 0, B |-> 0, C |-> 0]
+/\ readyOK = [A |-> FALSE, B |-> FALSE, C |-> FALSE]
+/\ ev = << <<"pill", "">>,
+   <<"pill", "">>,
+   <<"pill", "">>,
+   <<"pill", "">>,
+   <<"child", "C">>,
+   <<"pill", "">> >>
+/\ mtask = "A"
+/\ last = [A |-> 0, B |-> 0, C |-> -1]
+/\ sfrom = [A |-> "", B |-> "", C |-> ""]
+/\ thr = <<[t |-> "B", run |-> 1, prog |-> <<<<"cancel">>>>]>>
+/\ starts = [A |-> 0, B |-> 1, C |-> 0]
+/\ mpc = "send"
+/\ semUsed = 0
+/\ gen = [A |-> 0, B |-> 1, C |-> 0]
+/\ edits = [A |-> 0, B |-> 0, C |-> 0]
+/\ seen = [A |-> << >>, B |-> << >>, C |-> [A |-> <<-1, -1>>, B |-> <<-1, -1>>]]
+
+2820 states generated, 1180 distinct states found, 164 states left on queue.
+The depth of the complete state graph search is 21.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 3 and the 95th percentile is 2).
+Finished in 00s at (2026-12-23 02:08:24)

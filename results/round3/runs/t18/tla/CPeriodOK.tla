@@ -1,0 +1,3 @@
+---- MODULE CPeriodOK ----
+EXTENDS Config
+====

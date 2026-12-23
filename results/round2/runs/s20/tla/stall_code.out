@@ -1,0 +1,188 @@
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=/home/user/w-17339ea9/tla
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Warning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the "-XX:+UseParallelGC" property.
+(Use the -nowarning option to disable this warning.)
+Running breadth-first search Model-Checking with fp 39 and seed 6791944703069880245 with 1 worker on 4 cores with 3420MB heap and 64MB offheap memory [pid: 7150] (Linux 6.18.44-fc-v4990 amd64, Ubuntu 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /home/user/w-17339ea9/tla/Sched.tla
+Parsing file /home/user/w-17339ea9/tla/Naturals.tla
+Parsing file /home/user/w-17339ea9/tla/Sequences.tla
+Parsing file /home/user/w-17339ea9/tla/FiniteSets.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module Sched
+Starting... (2026-12-22 19:37:07)
+Computing initial states...
+Finished computing initial states: 2 distinct states generated at 2026-12-22 19:37:07.
+Error: Invariant DepsReady is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ phase = [S |-> "pending", C |-> "pending", J |-> "pending"]
+/\ cancelled = [S |-> "", C |-> "", J |-> ""]
+/\ events = <<<<"name", "S">>, <<"name", "J">>>>
+/\ badStart = FALSE
+/\ fails = 0
+/\ stalledFrom = [S |-> "", C |-> "", J |-> ""]
+/\ pc = [S |-> "idle", C |-> "idle", J |-> "idle"]
+/\ needRestart = [S |-> FALSE, C |-> FALSE, J |-> FALSE]
+/\ last = [S |-> <<>>, C |-> <<>>, J |-> <<>>]
+/\ next = [S |-> FALSE, C |-> FALSE, J |-> FALSE]
+/\ up = [S |-> FALSE, C |-> FALSE, J |-> FALSE]
+/\ starts = [S |-> 0, C |-> 0, J |-> 0]
+/\ gen = [S |-> 0, C |-> 0, J |-> 0]
+
+State 2: <Main line 53, col 9 to line 64, col 58 of module Sched>
+/\ phase = [S |-> "pending", C |-> "pending", J |-> "pending"]
+/\ cancelled = [S |-> "", C |-> "", J |-> ""]
+/\ events = <<<<"name", "J">>>>
+/\ badStart = FALSE
+/\ fails = 0
+/\ stalledFrom = [S |-> "", C |-> "", J |-> ""]
+/\ pc = [S |-> "idle", C |-> "idle", J |-> "idle"]
+/\ needRestart = [S |-> FALSE, C |-> FALSE, J |-> FALSE]
+/\ last = [S |-> <<<< >>>>, C |-> <<>>, J |-> <<>>]
+/\ next = [S |-> TRUE, C |-> FALSE, J |-> FALSE]
+/\ up = [S |-> FALSE, C |-> FALSE, J |-> FALSE]
+/\ starts = [S |-> 1, C |-> 0, J |-> 0]
+/\ gen = [S |-> 0, C |-> 0, J |-> 0]
+
+State 3: <Main line 53, col 9 to line 64, col 58 of module Sched>
+/\ phase = [S |-> "pending", C |-> "pending", J |-> "pending"]
+/\ cancelled = [S |-> "", C |-> "", J |-> ""]
+/\ events = <<>>
+/\ badStart = FALSE
+/\ fails = 0
+/\ stalledFrom = [S |-> "", C |-> "", J |-> ""]
+/\ pc = [S |-> "idle", C |-> "idle", J |-> "idle"]
+/\ needRestart = [S |-> FALSE, C |-> FALSE, J |-> FALSE]
+/\ last = [S |-> <<<< >>>>, C |-> <<>>, J |-> <<<< >>>>]
+/\ next = [S |-> TRUE, C |-> FALSE, J |-> TRUE]
+/\ up = [S |-> FALSE, C |-> FALSE, J |-> FALSE]
+/\ starts = [S |-> 1, C |-> 0, J |-> 1]
+/\ gen = [S |-> 0, C |-> 0, J |-> 0]
+
+State 4: <Begin line 67, col 13 to line 71, col 90 of module Sched>
+/\ phase = [S |-> "waiting", C |-> "pending", J |-> "pending"]
+/\ cancelled = [S |-> "", C |-> "", J |-> ""]
+/\ events = <<>>
+/\ badStart = FALSE
+/\ fails = 0
+/\ stalledFrom = [S |-> "", C |-> "", J |-> ""]
+/\ pc = [S |-> "launch", C |-> "idle", J |-> "idle"]
+/\ needRestart = [S |-> FALSE, C |-> FALSE, J |-> FALSE]
+/\ last = [S |-> <<<< >>>>, C |-> <<>>, J |-> <<<< >>>>]
+/\ next = [S |-> FALSE, C |-> FALSE, J |-> TRUE]
+/\ up = [S |-> FALSE, C |-> FALSE, J |-> FALSE]
+/\ starts = [S |-> 1, C |-> 0, J |-> 1]
+/\ gen = [S |-> 0, C |-> 0, J |-> 0]
+
+State 5: <Launch line 73, col 4 to line 78, col 88 of module Sched>
+/\ phase = [S |-> "starting", C |-> "pending", J |-> "pending"]
+/\ cancelled = [S |-> "", C |-> "", J |-> ""]
+/\ events = <<>>
+/\ badStart = FALSE
+/\ fails = 0
+/\ stalledFrom = [S |-> "", C |-> "", J |-> ""]
+/\ pc = [S |-> "run", C |-> "idle", J |-> "idle"]
+/\ needRestart = [S |-> FALSE, C |-> FALSE, J |-> FALSE]
+/\ last = [S |-> <<<< >>>>, C |-> <<>>, J |-> <<<< >>>>]
+/\ next = [S |-> FALSE, C |-> FALSE, J |-> TRUE]
+/\ up = [S |-> FALSE, C |-> FALSE, J |-> FALSE]
+/\ starts = [S |-> 1, C |-> 0, J |-> 1]
+/\ gen = [S |-> 0, C |-> 0, J |-> 0]
+
+State 6: <Stall line 90, col 4 to line 92, col 90 of module Sched>
+/\ phase = [S |-> "stalled", C |-> "pending", J |-> "pending"]
+/\ cancelled = [S |-> "", C |-> "", J |-> ""]
+/\ events = <<>>
+/\ badStart = FALSE
+/\ fails = 0
+/\ stalledFrom = [S |-> "starting", C |-> "", J |-> ""]
+/\ pc = [S |-> "run", C |-> "idle", J |-> "idle"]
+/\ needRestart = [S |-> FALSE, C |-> FALSE, J |-> FALSE]
+/\ last = [S |-> <<<< >>>>, C |-> <<>>, J |-> <<<< >>>>]
+/\ next = [S |-> FALSE, C |-> FALSE, J |-> TRUE]
+/\ up = [S |-> FALSE, C |-> FALSE, J |-> FALSE]
+/\ starts = [S |-> 1, C |-> 0, J |-> 1]
+/\ gen = [S |-> 0, C |-> 0, J |-> 0]
+
+State 7: <Begin line 67, col 13 to line 71, col 90 of module Sched>
+/\ phase = [S |-> "stalled", C |-> "pending", J |-> "waiting"]
+/\ cancelled = [S |-> "", C |-> "", J |-> ""]
+/\ events = <<>>
+/\ badStart = FALSE
+/\ fails = 0
+/\ stalledFrom = [S |-> "starting", C |-> "", J |-> ""]
+/\ pc = [S |-> "run", C |-> "idle", J |-> "launch"]
+/\ needRestart = [S |-> FALSE, C |-> FALSE, J |-> FALSE]
+/\ last = [S |-> <<<< >>>>, C |-> <<>>, J |-> <<<< >>>>]
+/\ next = [S |-> FALSE, C |-> FALSE, J |-> FALSE]
+/\ up = [S |-> FALSE, C |-> FALSE, J |-> FALSE]
+/\ starts = [S |-> 1, C |-> 0, J |-> 1]
+/\ gen = [S |-> 0, C |-> 0, J |-> 0]
+
+State 8: <Launch line 73, col 4 to line 78, col 88 of module Sched>
+/\ phase = [S |-> "stalled", C |-> "pending", J |-> "running"]
+/\ cancelled = [S |-> "", C |-> "", J |-> ""]
+/\ events = <<>>
+/\ badStart = FALSE
+/\ fails = 0
+/\ stalledFrom = [S |-> "starting", C |-> "", J |-> ""]
+/\ pc = [S |-> "run", C |-> "idle", J |-> "run"]
+/\ needRestart = [S |-> FALSE, C |-> FALSE, J |-> FALSE]
+/\ last = [S |-> <<<< >>>>, C |-> <<>>, J |-> <<<< >>>>]
+/\ next = [S |-> FALSE, C |-> FALSE, J |-> FALSE]
+/\ up = [S |-> FALSE, C |-> FALSE, J |-> FALSE]
+/\ starts = [S |-> 1, C |-> 0, J |-> 1]
+/\ gen = [S |-> 0, C |-> 0, J |-> 0]
+
+State 9: <ExitOK line 117, col 4 to line 121, col 92 of module Sched>
+/\ phase = [S |-> "stalled", C |-> "pending", J |-> "succeeded"]
+/\ cancelled = [S |-> "", C |-> "", J |-> ""]
+/\ events = <<>>
+/\ badStart = FALSE
+/\ fails = 0
+/\ stalledFrom = [S |-> "starting", C |-> "", J |-> ""]
+/\ pc = [S |-> "run", C |-> "idle", J |-> "postok"]
+/\ needRestart = [S |-> FALSE, C |-> FALSE, J |-> FALSE]
+/\ last = [S |-> <<<< >>>>, C |-> <<>>, J |-> <<<< >>>>]
+/\ next = [S |-> FALSE, C |-> FALSE, J |-> FALSE]
+/\ up = [S |-> FALSE, C |-> FALSE, J |-> TRUE]
+/\ starts = [S |-> 1, C |-> 0, J |-> 1]
+/\ gen = [S |-> 0, C |-> 0, J |-> 0]
+
+State 10: <PostOK line 123, col 4 to line 126, col 94 of module Sched>
+/\ phase = [S |-> "stalled", C |-> "pending", J |-> "succeeded"]
+/\ cancelled = [S |-> "", C |-> "", J |-> ""]
+/\ events = <<<<"child", "C">>>>
+/\ badStart = FALSE
+/\ fails = 0
+/\ stalledFrom = [S |-> "starting", C |-> "", J |-> ""]
+/\ pc = [S |-> "run", C |-> "idle", J |-> "idle"]
+/\ needRestart = [S |-> FALSE, C |-> FALSE, J |-> FALSE]
+/\ last = [S |-> <<<< >>>>, C |-> <<>>, J |-> <<<< >>>>]
+/\ next = [S |-> FALSE, C |-> FALSE, J |-> FALSE]
+/\ up = [S |-> FALSE, C |-> FALSE, J |-> TRUE]
+/\ starts = [S |-> 1, C |-> 0, J |-> 1]
+/\ gen = [S |-> 0, C |-> 0, J |-> 1]
+
+State 11: <Main line 53, col 9 to line 64, col 58 of module Sched>
+/\ phase = [S |-> "stalled", C |-> "pending", J |-> "succeeded"]
+/\ cancelled = [S |-> "", C |-> "", J |-> ""]
+/\ events = <<>>
+/\ badStart = TRUE
+/\ fails = 0
+/\ stalledFrom = [S |-> "starting", C |-> "", J |-> ""]
+/\ pc = [S |-> "run", C |-> "idle", J |-> "idle"]
+/\ needRestart = [S |-> FALSE, C |-> FALSE, J |-> FALSE]
+/\ last = [S |-> <<<< >>>>, C |-> <<[S |-> 0, J |-> 1]>>, J |-> <<<< >>>>]
+/\ next = [S |-> FALSE, C |-> TRUE, J |-> FALSE]
+/\ up = [S |-> FALSE, C |-> FALSE, J |-> TRUE]
+/\ starts = [S |-> 1, C |-> 1, J |-> 1]
+/\ gen = [S |-> 0, C |-> 0, J |-> 1]
+
+179 states generated, 101 distinct states found, 21 states left on queue.
+The depth of the complete state graph search is 11.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 3 and the 95th percentile is 2).
+Finished in 00s at (2026-12-22 19:37:07)

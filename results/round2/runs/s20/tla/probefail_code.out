@@ -1,0 +1,113 @@
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=/home/user/w-17339ea9/tla
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Warning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the "-XX:+UseParallelGC" property.
+(Use the -nowarning option to disable this warning.)
+Running breadth-first search Model-Checking with fp 37 and seed -6202237584681359376 with 1 worker on 4 cores with 3420MB heap and 64MB offheap memory [pid: 7504] (Linux 6.18.44-fc-v4990 amd64, Ubuntu 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /home/user/w-17339ea9/tla/Sched.tla
+Parsing file /home/user/w-17339ea9/tla/Naturals.tla
+Parsing file /home/user/w-17339ea9/tla/Sequences.tla
+Parsing file /home/user/w-17339ea9/tla/FiniteSets.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module Sched
+Starting... (2026-12-22 19:37:13)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-22 19:37:13.
+Error: Invariant Restarted is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ phase = [S |-> "pending"]
+/\ cancelled = [S |-> ""]
+/\ events = <<<<"name", "S">>>>
+/\ badStart = FALSE
+/\ fails = 0
+/\ stalledFrom = [S |-> ""]
+/\ pc = [S |-> "idle"]
+/\ needRestart = [S |-> FALSE]
+/\ last = [S |-> <<>>]
+/\ next = [S |-> FALSE]
+/\ up = [S |-> FALSE]
+/\ starts = [S |-> 0]
+/\ gen = [S |-> 0]
+
+State 2: <Main line 53, col 9 to line 64, col 58 of module Sched>
+/\ phase = [S |-> "pending"]
+/\ cancelled = [S |-> ""]
+/\ events = <<>>
+/\ badStart = FALSE
+/\ fails = 0
+/\ stalledFrom = [S |-> ""]
+/\ pc = [S |-> "idle"]
+/\ needRestart = [S |-> FALSE]
+/\ last = [S |-> <<<< >>>>]
+/\ next = [S |-> TRUE]
+/\ up = [S |-> FALSE]
+/\ starts = [S |-> 1]
+/\ gen = [S |-> 0]
+
+State 3: <Begin line 67, col 13 to line 71, col 90 of module Sched>
+/\ phase = [S |-> "waiting"]
+/\ cancelled = [S |-> ""]
+/\ events = <<>>
+/\ badStart = FALSE
+/\ fails = 0
+/\ stalledFrom = [S |-> ""]
+/\ pc = [S |-> "launch"]
+/\ needRestart = [S |-> FALSE]
+/\ last = [S |-> <<<< >>>>]
+/\ next = [S |-> FALSE]
+/\ up = [S |-> FALSE]
+/\ starts = [S |-> 1]
+/\ gen = [S |-> 0]
+
+State 4: <Launch line 73, col 4 to line 78, col 88 of module Sched>
+/\ phase = [S |-> "starting"]
+/\ cancelled = [S |-> ""]
+/\ events = <<>>
+/\ badStart = FALSE
+/\ fails = 0
+/\ stalledFrom = [S |-> ""]
+/\ pc = [S |-> "run"]
+/\ needRestart = [S |-> FALSE]
+/\ last = [S |-> <<<< >>>>]
+/\ next = [S |-> FALSE]
+/\ up = [S |-> FALSE]
+/\ starts = [S |-> 1]
+/\ gen = [S |-> 0]
+
+State 5: <ProbeFail line 85, col 4 to line 88, col 71 of module Sched>
+/\ phase = [S |-> "failed"]
+/\ cancelled = [S |-> "probe"]
+/\ events = <<>>
+/\ badStart = FALSE
+/\ fails = 1
+/\ stalledFrom = [S |-> ""]
+/\ pc = [S |-> "run"]
+/\ needRestart = [S |-> TRUE]
+/\ last = [S |-> <<<< >>>>]
+/\ next = [S |-> FALSE]
+/\ up = [S |-> FALSE]
+/\ starts = [S |-> 1]
+/\ gen = [S |-> 0]
+
+State 6: <ExitCancelled line 94, col 4 to line 99, col 96 of module Sched>
+/\ phase = [S |-> "cancelled"]
+/\ cancelled = [S |-> "probe"]
+/\ events = <<>>
+/\ badStart = FALSE
+/\ fails = 1
+/\ stalledFrom = [S |-> ""]
+/\ pc = [S |-> "idle"]
+/\ needRestart = [S |-> TRUE]
+/\ last = [S |-> <<<< >>>>]
+/\ next = [S |-> FALSE]
+/\ up = [S |-> FALSE]
+/\ starts = [S |-> 1]
+/\ gen = [S |-> 0]
+
+8 states generated, 8 distinct states found, 1 states left on queue.
+The depth of the complete state graph search is 6.
+The average outdegree of the complete state graph is 1 (minimum is 1, the maximum 2 and the 95th percentile is 2).
+Finished in 00s at (2026-12-22 19:37:13)

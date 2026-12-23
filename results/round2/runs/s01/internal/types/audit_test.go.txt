@@ -1,0 +1,82 @@
+package types
+
+import (
+	"encoding/json"
+	"testing"
+)
+
+func TestPortsRejectOutOfRangeNumbers(t *testing.T) {
+	for _, in := range []string{"65536", "70000", "-1", `"65536"`, `"-1"`, `["70000"]`, `[{"containerPort":70000}]`} {
+		var p Ports
+		if err := json.Unmarshal([]byte(in), &p); err == nil {
+			t.Errorf("%s accepted as %+v", in, p)
+		}
+	}
+}
+
+func TestPortsNullIsEmpty(t *testing.T) {
+	var task Task
+	if err := json.Unmarshal([]byte(`{"sh":"true","ports":null}`), &task); err != nil {
+		t.Fatal(err)
+	}
+	if len(task.Ports) != 0 || task.GetType() != TaskTypeJob {
+		t.Fatalf("ports=%+v type=%s probe=%v", task.Ports, task.GetType(), task.GetReadinessProbe())
+	}
+}
+
+func TestPortsForms(t *testing.T) {
+	for _, in := range []string{`8080`, `"8080"`, `"8080 9090:9091"`, `["8080"]`, `[{"containerPort":8080}]`, `[8080]`, `"0"`, `"8080:"`, `"8080:9090:1"`, `""`} {
+		var p Ports
+		err := json.Unmarshal([]byte(in), &p)
+		t.Logf("%-28s -> %+v err=%v", in, p, err)
+	}
+}
+
+func TestDefaultReadinessUsesHostPort(t *testing.T) {
+	var task Task
+	if err := json.Unmarshal([]byte(`{"image":"nginx","ports":["80:8080"]}`), &task); err != nil {
+		t.Fatal(err)
+	}
+	if got := task.GetReadinessProbe().TCPSocket.Port; got != 8080 {
+		t.Fatalf("probe dials localhost:%d; published host port is %d", got, task.Ports[0].GetHostPort())
+	}
+}
+
+func TestPortsMapKeepsAllHostPorts(t *testing.T) {
+	var p Ports
+	if err := json.Unmarshal([]byte(`"80:8080 80:9090"`), &p); err != nil {
+		t.Fatal(err)
+	}
+	seen := map[uint16]bool{}
+	for _, h := range p.Map() {
+		seen[h] = true
+	}
+	if !seen[8080] || !seen[9090] {
+		t.Fatalf("Map() = %v", p.Map())
+	}
+}
+
+func TestProbeRejectsBadPort(t *testing.T) {
+	for _, in := range []string{`"tcp://localhost:70000"`, `"http://localhost:70000/healthz"`} {
+		var p Probe
+		if err := json.Unmarshal([]byte(in), &p); err == nil {
+			if p.HTTPGet != nil {
+				t.Errorf("%s accepted, probes %s", in, p.HTTPGet.GetURL())
+			} else {
+				t.Errorf("%s accepted, probes port %d", in, p.TCPSocket.Port)
+			}
+		}
+	}
+}
+
+func TestPortStringRoundTrip(t *testing.T) {
+	for c := 1; c <= 65535; c += 97 {
+		for _, h := range []int{0, 1, c, 65535} {
+			in := Port{uint16(c), uint16(h)}
+			var out Port
+			if err := out.Unstring(in.String()); err != nil || out.ContainerPort != in.ContainerPort || out.GetHostPort() != in.GetHostPort() {
+				t.Fatalf("%+v -> %q -> %+v %v", in, in.String(), out, err)
+			}
+		}
+	}
+}

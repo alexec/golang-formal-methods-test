@@ -1,0 +1,3 @@
+---- MODULE CNullOK ----
+EXTENDS Config
+====

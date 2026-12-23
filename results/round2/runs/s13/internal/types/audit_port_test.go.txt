@@ -1,0 +1,53 @@
+package types
+
+import (
+	"encoding/json"
+	"testing"
+)
+
+func TestAuditPortRoundTrip(t *testing.T) {
+	in := Port{ContainerPort: 80, HostPort: 8080}
+	b, _ := json.Marshal(in)
+	var out Port
+	if err := json.Unmarshal(b, &out); err != nil || out != in {
+		t.Errorf("%+v -> %s -> %+v (err %v)", in, b, out, err)
+	}
+}
+
+func TestAuditPortsIntRange(t *testing.T) {
+	for _, s := range []string{"65536", "70000", "-1"} {
+		var p Ports
+		if err := json.Unmarshal([]byte(s), &p); err == nil {
+			t.Errorf("ports: %s accepted as %+v", s, p)
+		}
+		if err := json.Unmarshal([]byte(`"`+s+`"`), &p); err == nil {
+			t.Errorf("ports: %q (string) accepted", s)
+		}
+	}
+}
+
+func TestAuditPortsNull(t *testing.T) {
+	var task Task
+	if err := json.Unmarshal([]byte(`{"ports":null,"sh":"true"}`), &task); err != nil {
+		t.Fatal(err)
+	}
+	if len(task.Ports) != 0 || task.GetType() != TaskTypeJob {
+		t.Errorf("ports: null -> %+v type %s", task.Ports, task.GetType())
+	}
+}
+
+func TestAuditPortsIntList(t *testing.T) {
+	var p Ports
+	if err := json.Unmarshal([]byte(`[8080]`), &p); err != nil {
+		t.Errorf("[8080]: %v", err)
+	}
+}
+
+func TestAuditPortsIntHostPort(t *testing.T) {
+	var a, b Ports
+	_ = json.Unmarshal([]byte(`8080`), &a)
+	_ = json.Unmarshal([]byte(`"8080"`), &b)
+	if a[0] != b[0] {
+		t.Errorf("8080 -> %+v, \"8080\" -> %+v", a[0], b[0])
+	}
+}

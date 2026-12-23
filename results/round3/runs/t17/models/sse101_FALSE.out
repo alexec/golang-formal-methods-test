@@ -1,0 +1,426 @@
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=37979 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 4 and seed -1143650825146872571 with 2 workers on 4 cores with 3040MB heap and 64MB offheap memory [pid: 19558] (Linux 6.18.44-fc-v4990 amd64, Ubuntu 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /home/user/w-900607c8/models/Blocking.tla
+Parsing file /home/user/w-900607c8/models/tmp/Naturals.tla
+Semantic processing of module Naturals
+Semantic processing of module Blocking
+Starting... (2026-12-23 02:01:20)
+Implied-temporal checking--satisfiability problem has 1 branches.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-23 02:01:21.
+Progress(101) at 2026-12-23 02:01:21: 101 states generated, 101 distinct states found, 0 states left on queue.
+Checking temporal properties for the complete state space with 101 total distinct states at (2026-12-23 02:01:21)
+Error: Temporal properties were violated.
+
+Error: The following behavior constitutes a counter-example:
+
+State 1: <Initial predicate>
+/\ i = 0
+/\ pc = "send"
+
+State 2: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 1
+/\ pc = "send"
+
+State 3: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 2
+/\ pc = "send"
+
+State 4: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 3
+/\ pc = "send"
+
+State 5: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 4
+/\ pc = "send"
+
+State 6: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 5
+/\ pc = "send"
+
+State 7: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 6
+/\ pc = "send"
+
+State 8: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 7
+/\ pc = "send"
+
+State 9: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 8
+/\ pc = "send"
+
+State 10: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 9
+/\ pc = "send"
+
+State 11: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 10
+/\ pc = "send"
+
+State 12: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 11
+/\ pc = "send"
+
+State 13: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 12
+/\ pc = "send"
+
+State 14: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 13
+/\ pc = "send"
+
+State 15: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 14
+/\ pc = "send"
+
+State 16: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 15
+/\ pc = "send"
+
+State 17: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 16
+/\ pc = "send"
+
+State 18: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 17
+/\ pc = "send"
+
+State 19: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 18
+/\ pc = "send"
+
+State 20: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 19
+/\ pc = "send"
+
+State 21: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 20
+/\ pc = "send"
+
+State 22: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 21
+/\ pc = "send"
+
+State 23: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 22
+/\ pc = "send"
+
+State 24: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 23
+/\ pc = "send"
+
+State 25: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 24
+/\ pc = "send"
+
+State 26: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 25
+/\ pc = "send"
+
+State 27: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 26
+/\ pc = "send"
+
+State 28: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 27
+/\ pc = "send"
+
+State 29: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 28
+/\ pc = "send"
+
+State 30: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 29
+/\ pc = "send"
+
+State 31: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 30
+/\ pc = "send"
+
+State 32: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 31
+/\ pc = "send"
+
+State 33: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 32
+/\ pc = "send"
+
+State 34: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 33
+/\ pc = "send"
+
+State 35: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 34
+/\ pc = "send"
+
+State 36: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 35
+/\ pc = "send"
+
+State 37: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 36
+/\ pc = "send"
+
+State 38: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 37
+/\ pc = "send"
+
+State 39: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 38
+/\ pc = "send"
+
+State 40: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 39
+/\ pc = "send"
+
+State 41: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 40
+/\ pc = "send"
+
+State 42: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 41
+/\ pc = "send"
+
+State 43: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 42
+/\ pc = "send"
+
+State 44: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 43
+/\ pc = "send"
+
+State 45: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 44
+/\ pc = "send"
+
+State 46: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 45
+/\ pc = "send"
+
+State 47: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 46
+/\ pc = "send"
+
+State 48: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 47
+/\ pc = "send"
+
+State 49: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 48
+/\ pc = "send"
+
+State 50: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 49
+/\ pc = "send"
+
+State 51: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 50
+/\ pc = "send"
+
+State 52: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 51
+/\ pc = "send"
+
+State 53: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 52
+/\ pc = "send"
+
+State 54: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 53
+/\ pc = "send"
+
+State 55: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 54
+/\ pc = "send"
+
+State 56: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 55
+/\ pc = "send"
+
+State 57: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 56
+/\ pc = "send"
+
+State 58: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 57
+/\ pc = "send"
+
+State 59: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 58
+/\ pc = "send"
+
+State 60: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 59
+/\ pc = "send"
+
+State 61: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 60
+/\ pc = "send"
+
+State 62: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 61
+/\ pc = "send"
+
+State 63: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 62
+/\ pc = "send"
+
+State 64: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 63
+/\ pc = "send"
+
+State 65: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 64
+/\ pc = "send"
+
+State 66: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 65
+/\ pc = "send"
+
+State 67: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 66
+/\ pc = "send"
+
+State 68: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 67
+/\ pc = "send"
+
+State 69: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 68
+/\ pc = "send"
+
+State 70: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 69
+/\ pc = "send"
+
+State 71: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 70
+/\ pc = "send"
+
+State 72: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 71
+/\ pc = "send"
+
+State 73: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 72
+/\ pc = "send"
+
+State 74: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 73
+/\ pc = "send"
+
+State 75: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 74
+/\ pc = "send"
+
+State 76: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 75
+/\ pc = "send"
+
+State 77: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 76
+/\ pc = "send"
+
+State 78: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 77
+/\ pc = "send"
+
+State 79: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 78
+/\ pc = "send"
+
+State 80: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 79
+/\ pc = "send"
+
+State 81: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 80
+/\ pc = "send"
+
+State 82: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 81
+/\ pc = "send"
+
+State 83: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 82
+/\ pc = "send"
+
+State 84: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 83
+/\ pc = "send"
+
+State 85: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 84
+/\ pc = "send"
+
+State 86: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 85
+/\ pc = "send"
+
+State 87: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 86
+/\ pc = "send"
+
+State 88: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 87
+/\ pc = "send"
+
+State 89: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 88
+/\ pc = "send"
+
+State 90: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 89
+/\ pc = "send"
+
+State 91: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 90
+/\ pc = "send"
+
+State 92: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 91
+/\ pc = "send"
+
+State 93: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 92
+/\ pc = "send"
+
+State 94: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 93
+/\ pc = "send"
+
+State 95: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 94
+/\ pc = "send"
+
+State 96: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 95
+/\ pc = "send"
+
+State 97: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 96
+/\ pc = "send"
+
+State 98: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 97
+/\ pc = "send"
+
+State 99: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 98
+/\ pc = "send"
+
+State 100: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 99
+/\ pc = "send"
+
+State 101: <Send line 11, col 9 to line 11, col 59 of module Blocking>
+/\ i = 100
+/\ pc = "send"
+
+State 102: Stuttering
+Finished checking temporal properties in 00s at 2026-12-23 02:01:21
+101 states generated, 101 distinct states found, 0 states left on queue.
+Finished in 00s at (2026-12-23 02:01:21)

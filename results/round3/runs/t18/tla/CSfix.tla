@@ -1,0 +1,3 @@
+---- MODULE CSfix ----
+EXTENDS ContainerStop
+====

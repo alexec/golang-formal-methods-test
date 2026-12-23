@@ -1,0 +1,200 @@
+[
+ {
+  "id": "C1",
+  "status": "confirmed",
+  "location": "internal/dag.go:68-74",
+  "claim": "Rootless dependency cycles are accepted: the search starts only at nodes with no parents (`len(d.Parents[name]) == 0`). Input: a depends on b, b depends on a; or a depends on a; run a. Expected: `dependency cycle detected: ...` (run.go:62-64). Effect: findCycle returns nil, run.go:92-96 then queues nothing, and the main loop waits until the user interrupts it. A cycle is found only if it is downstream of a root; an unrelated root elsewhere in the graph does not help."
+ },
+ {
+  "id": "C2",
+  "status": "confirmed",
+  "location": "internal/run.go:535-542,499-503",
+  "claim": "Semaphore permits leak: line 541 is the only Release and it is not deferred. Input: `semaphores: {s: 1}` and a watched task t with `semaphore: s`; edit a watched file while t runs. Expected: the cancelled run returns its permit and the new run starts. Effect: the old run returns at line 537, before Release at 541; the new run blocks at line 446 for ever, as does any other user of s. The return at 502 leaks in the same way when the log file cannot be created. With N permits, N cancels exhaust it."
+ },
+ {
+  "id": "C3",
+  "status": "confirmed",
+  "location": "internal/run.go:457-473,535-538",
+  "claim": "A failed probe never restarts the task. The callback sets \"failed\" and calls cancel(); p.Run returns, ctx.Err() is Canceled, so line 536 overwrites the phase with \"cancelled\" and returns before the restart at 546-548; nothing queues the task again. Input: a service with a livenessProbe, default policy (Always), whose endpoint starts to fail; also a service whose default readiness probe fails 20 times (about 100 s). Expected: restart (task.go:47: \"it will be restarted if not\"). With policy Never, exit depends on the main loop reading \"failed\" before it becomes \"cancelled\"; if it loses that race the workflow stays up with the task dead."
+ },
+ {
+  "id": "C4",
+  "status": "confirmed",
+  "location": "internal/task_node.go:71",
+  "claim": "unstall restores the wrong phase. Line 59 builds \"starting with no output for 30s or more\"; the word is a prefix, but line 71 checks HasSuffix(..., \"starting\"), which is never true for that message. Input: service S with a port prints nothing for 30 s while starting, then prints one line before the port opens. Expected: the phase returns to \"starting\" (comment at line 64). Effect: the phase becomes \"running\"; S no longer blocks dependents and counts as complete."
+ },
+ {
+  "id": "C5",
+  "status": "confirmed",
+  "location": "internal/task_node.go:56-60; internal/verified/phase/phase.go:10-11; internal/run.go:294-297",
+  "claim": "A service stalled while starting is treated as ready: \"stalled\" is entered from both \"starting\" and \"running\", and neither consumer tells them apart. Schedule: C depends on S (service, port never opens, silent) and job J; at 30 s S goes \"starting\" -> \"stalled\"; J succeeds at 40 s and queues C. Expected: C waits. Effect: Blocked(\"stalled\", false) is false, so C starts. The completion check likewise reports \"all requested tasks are running\", or exits as completed if the policy of S is not Always. Separate from the unstall defect: it needs no output, and fixing that one does not fix it."
+ },
+ {
+  "id": "C6",
+  "status": "confirmed",
+  "location": "internal/types/task.go:111",
+  "claim": "The default readiness probe uses the container port. Input: `image: nginx`, `ports: \"80:8080\"` (container:host, port.go:42-67). Expected: probe localhost:8080, the published port. Effect: probeLoop dials localhost:80 (probe.go:27); the healthy service fails its probe and is cancelled, or is judged ready because something else listens on 80. container.go:232-235 publishes GetHostPort(), and the Kubernetes forwarder also listens on the host port (kubernetes.go:375)."
+ },
+ {
+  "id": "C7",
+  "status": "confirmed",
+  "location": "internal/run.go:552-556",
+  "claim": "`Always` jobs delay and may lose child dispatch: restart() waits 3 s and sends the job's own restart event first; queueChildren() comes after it. Input: job P with `restartPolicy: Always`, and C depending on P. Expected: C is queued when P succeeds. Effect: C is always at least 3 s late. Losing schedule: main loop receives P and starts run 2, which waits for the lock; run 1 queues C and unlocks; run 2 sets \"waiting\"; main loop receives C, finds P blocking, and drops the event (351-353). This can recur every cycle."
+ },
+ {
+  "id": "C8",
+  "status": "confirmed",
+  "location": "internal/run.go:416,428-429,467-468,481-482,552-556",
+  "claim": "A child can run twice because the phase is published before the gen is bumped: setNodeStatus publishes the phase, then logs and sends on `events` (may block) before nextGen. Schedule: C depends on A and B; A succeeds and queues C; B sets \"succeeded\" (gen still 0); main loop takes A's event for C, no parent blocks, so it records {A:1, B:0} and starts C; B then bumps its gen to 1 and queues C; `fresh` returns true, and the running C is cancelled and started again. Expected: one run (dispatch.go:12-15). With B an Always job, the window widens to 3 s, so it is easy to hit."
+ },
+ {
+  "id": "C9",
+  "status": "confirmed",
+  "location": "internal/run.go:481-482,467-468,552-556",
+  "claim": "A service that exits 0 releases its children again: line 556 is not limited to jobs, or to runs that have not yet released their children. Input: `S: {type: Service, restartPolicy: Never, sh: \"sleep 2\"}`, and C depending on S. Expected: one release of C per run of S. Effect: C is queued at \"running\" (gen 1) and again when S exits (gen 2); `fresh` accepts the second event, so a running C is cancelled and restarted, or a finished C runs again."
+ },
+ {
+  "id": "C10",
+  "status": "confirmed",
+  "location": "internal/probe.go:45-54; internal/run.go:466-468",
+  "claim": "A readiness blip restarts dependents. Schedule: S is ready (success count 1, children queued); one later check fails, which resets successes to 0 but is far below the failure threshold of 20; the next check succeeds. Expected: no change, because the probe never reached \"failed\" (types/probe.go:21-24). Effect: `successes == 1` again, so the callback fires, the gen is bumped, and every child is cancelled and rerun."
+ },
+ {
+  "id": "C11",
+  "status": "confirmed",
+  "location": "internal/run.go:368,377-381",
+  "claim": "Superseded waiting runs are not cancelled: setCancel is called only after node.mu.Lock() succeeds. Schedule: job J (watched) is running and takes 1 s to stop; two file changes arrive 300 ms apart; event 1 cancels run 1, and run 2 waits at 377; event 2 calls doCancel, which still holds run 1's function; run 3 also waits. Expected: only the newest run executes. Effect: runs 2 and 3 each execute in full. For a service, the first to get the lock runs indefinitely and the other goroutine stays parked behind it."
+ },
+ {
+  "id": "C12",
+  "status": "confirmed",
+  "location": "internal/run.go:446-448",
+  "claim": "A cancelled semaphore wait becomes \"failed\". Input: two jobs share a one-permit semaphore; interrupt the workflow while one is waiting. Expected: \"cancelled\", as at line 536, and a clean return. Effect: Acquire returns context.Canceled, the phase is set to \"failed\", and lines 249-264 return `failed tasks: [...]`. Related: if a watch event supersedes a waiting Never job, the main loop can read that \"failed\" and shut down the whole workflow (283-285)."
+ },
+ {
+  "id": "C13",
+  "status": "confirmed",
+  "location": "internal/run.go:437-438,477-482",
+  "claim": "A cancelled run proceeds after the mutex wait: line 389 checks the context before the mutex wait; nothing checks it afterwards. Schedule: service S (no ports, `mutex: m`, watched) waits for m, held by job X; a watched file changes, so the waiting run is cancelled; X finishes. Expected: the cancelled run stops when it gets the mutex. Effect: it sets \"running\" and queues children before p.Run notices the cancelled context. C can start with no S process, and is then restarted when the replacement run of S releases it."
+ },
+ {
+  "id": "C14",
+  "status": "confirmed",
+  "location": "internal/run.go:499-503",
+  "claim": "Log-file failure bypasses the restart policy. Input: a service named `build/api`; its log path is `logs/build/api.log`, but only `logs` is created (line 106). Expected: the policy is applied as at 544-548, or the workflow exits with an error. Effect: the phase is \"failed\" and the run returns; with Always or OnFailure there is no restart, and the exit check requires Never, so the workflow idles. A service without ports has already released its children at 482."
+ },
+ {
+  "id": "C15",
+  "status": "confirmed",
+  "location": "internal/probe.go:22-57; internal/run.go:456-474",
+  "claim": "A stale probe callback overwrites status: the probe goroutine is not joined, and neither probeLoop nor the callback checks the context after the network call. Schedule: a readiness check for run 1 succeeds; before its callback runs, run 1 is cancelled and sets \"cancelled\", and run 2 sets \"starting\"; the callback then sets \"running\" and queues children. Expected: a cancelled run cannot change the node. Effect: run 2 is shown as ready before it is, and dependents start. Variant: after a crash the context stays live for the 3 s restart wait, so probes continue against a dead process."
+ },
+ {
+  "id": "C16",
+  "status": "confirmed",
+  "location": "internal/probe.go:30",
+  "claim": "The HTTP probe has no timeout: http.Get uses the default client, whose zero Timeout means none, and no context is passed. Input: a liveness endpoint that accepts connections but never answers. Expected: failures accumulate to the threshold. Effect: the first check blocks for as long as the connection lasts; the failure count never rises, so a hung server is never detected."
+ },
+ {
+  "id": "C17",
+  "status": "confirmed",
+  "location": "internal/types/task.go:177-185",
+  "claim": "Skip misses edits inside watched directories. Input: `watch: src`, `targets: bin/app`, with bin/app built; edit src/main.go in place. Expected: a rebuild; run.go:124-139 watches directories recursively for this purpose. Effect: an in-place write does not change the mtime of src, the only time Skip reads; the watcher queues the task, then line 427 marks it \"skipped\" and releases children against a stale target."
+ },
+ {
+  "id": "C18",
+  "status": "confirmed",
+  "location": "internal/run.go:156-175",
+  "claim": "Atomic saves of a watched file are lost. Input: `watch: config.yaml`; an editor writes a temporary file and renames it over config.yaml. Expected: a re-run, now and on later edits. Effect: the watch is on the old inode; only attribute and delete events arrive, and the loop ignores every Op except Write and Create; the library drops the watch on delete-self, and nothing adds it again, so later edits are missed too. Watched directories are not affected, because the rename appears there as a Create."
+ },
+ {
+  "id": "C19",
+  "status": "confirmed",
+  "location": "internal/types/ports.go:31-33",
+  "claim": "Integer ports are truncated by uint16(i). Input: 65616, 70000, -1 give 80, 4464 and 65535, with no error. Expected: a range error, as the string form \"70000\" gets from ParseUint(..., 10, 16) (port.go:44)."
+ },
+ {
+  "id": "C20",
+  "status": "confirmed",
+  "location": "internal/types/ports.go:31-33",
+  "claim": "`ports: null` becomes port 0. Input: JSON `{\"ports\": null}`. Expected: no ports. Effect: the decoder calls UnmarshalJSON with null; unmarshalling null into an int succeeds and leaves 0, so Port{0} is appended; GetType then returns Service, the policy becomes Always, and readiness dials port 0, which fails. An empty `ports:` key in YAML should reach this path through YAML-to-JSON conversion (inferred; the loader is not in the snapshot)."
+ },
+ {
+  "id": "C21",
+  "status": "confirmed",
+  "location": "internal/types/probe.go:91-94; internal/types/http_get_action.go:30",
+  "claim": "Invalid probe ports are swallowed. Input: `readinessProbe: http://localhost:70000/health`. Expected: a parse error. Effect: the error is discarded and the port is set to 0; GetPort then selects 80, so a different server is probed. `tcp://localhost:70000` dials port 0 and always fails."
+ },
+ {
+  "id": "C22",
+  "status": "confirmed",
+  "location": "internal/run.go:321; internal/types/ports.go:13",
+  "claim": "Wrong URL in the \"running\" message. Input: `ports: 8080` (integer), or `{\"containerPort\": 8080}`. Expected `http://localhost:8080`; actual `http://localhost:0`. Both forms leave HostPort at 0, and this line reads the field, not GetHostPort(). Ports.Less (ports.go:13) has the same mistake and sorts such ports as 0."
+ },
+ {
+  "id": "C23",
+  "status": "confirmed",
+  "location": "internal/types/ports.go:59-65; internal/proc/container.go:233",
+  "claim": "Duplicate container ports collapse: each site assigns by container port and overwrites the first entry; Docker's binding type is a list and could hold both. Input: `ports: \"80:8080 80:8081\"`. Expected: both host ports are published, or the input is rejected. Effect: only 8081."
+ },
+ {
+  "id": "C24",
+  "status": "confirmed",
+  "location": "internal/probe.go:27",
+  "claim": "TCP probe connections are not closed. Input: any service with a port; the default probe keeps running every 5 s after readiness. Expected: each connection is closed after the check. Effect: the connection is discarded unclosed and lasts until garbage collection finalises it, so descriptors accumulate between collections and the service sees idle clients."
+ },
+ {
+  "id": "C25",
+  "status": "confirmed",
+  "location": "internal/proc/host.go:35",
+  "claim": "The grace period does not protect the process: exec.CommandContext calls Process.Kill as soon as the context ends (cmd.Cancel is not overridden), while `stop` sends SIGTERM from another goroutine. Input: a host task that traps SIGTERM to clean up; cancel it by a file change or shutdown. Expected: SIGTERM, then SIGKILL after terminationGracePeriodSeconds. Effect: the main process has essentially no time to clean up."
+ },
+ {
+  "id": "C26",
+  "status": "hypothesis",
+  "location": "internal/types/task.go:37",
+  "claim": "Lower-case types: task.go:37 documents \"service\" or \"job\", but the constants are `Service` and `Job` and nothing validates the value. `type: service` runs through the job branch and never counts as complete. Whether a schema rejects it earlier is not visible here."
+ },
+ {
+  "id": "C27",
+  "status": "hypothesis",
+  "location": "unspecified (restartPolicy validation)",
+  "claim": "`restartPolicy` is unvalidated: `never` acts like `OnFailure`."
+ },
+ {
+  "id": "C28",
+  "status": "hypothesis",
+  "location": "internal/types/port.go:31-34",
+  "claim": "`ports: [8080]` is rejected, though `8080`, `\"8080\"` and `[\"8080\"]` are accepted. The behaviour is certain; whether it is intended is not."
+ },
+ {
+  "id": "C29",
+  "status": "hypothesis",
+  "location": "unspecified (port parsing)",
+  "claim": "Port 0 is accepted from `\"0\"` and `{}`. It may deserve a validation error."
+ },
+ {
+  "id": "C30",
+  "status": "hypothesis",
+  "location": "unspecified (file watcher)",
+  "claim": "`watcher.Errors` is never read, and the library's sendError blocks until it is. One event overflow would stop that task's watching for good. How likely an overflow is was not assessed."
+ },
+ {
+  "id": "C31",
+  "status": "hypothesis",
+  "location": "internal/run.go:405-406",
+  "claim": "False stall: setNodeStatus sets the phase before it resets the stall timer. An old timer that expires between the two marks a new run stalled."
+ },
+ {
+  "id": "C32",
+  "status": "hypothesis",
+  "location": "internal/server.go:160",
+  "claim": "StartServer calls wg.Add(1) in its own goroutine, which can race with wg.Wait() on an early shutdown."
+ },
+ {
+  "id": "C33",
+  "status": "hypothesis",
+  "location": "internal/types/probe.go:84-87",
+  "claim": "Sub-second probe settings: `period=500ms` becomes 0 and then the 5 s default. This may be an accepted limit."
+ }
+]

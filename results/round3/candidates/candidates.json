@@ -1,0 +1,380 @@
+[
+ {
+  "id": "C01",
+  "title": "Completed tasks are not tracked again when they are re-run",
+  "file": "internal/run.go",
+  "description": "The sets remainingTasks and pendingTasks are created once before the loop instead of being rebuilt from the requested tasks at every poison pill. The poison handler only deletes from them, and the dispatch code that starts a run does not put the task back. A requested task that succeeded once therefore counts as complete for ever, even while it runs again. Effect: kit exits with success when the last other requested task completes, and kills the re-run, so the output is stale.",
+  "events": [
+   "requested task a succeeds",
+   "a watched file changes and a runs again",
+   "requested task b succeeds while a is still running",
+   "kit exits, cancels a and leaves the old output"
+  ]
+ },
+ {
+  "id": "C02",
+  "title": "The run lock is released before the lifecycle hook of the run",
+  "file": "internal/run.go",
+  "description": "The task goroutine releases node.mu after the process ends and before runLifecycleHook, instead of when the goroutine returns. A new run of the same task can then complete and start its own hook while the hook of the old run is still active; the hook is not cancelled by a new run. Effect: hooks of two runs overlap and the older one can finish last, so (for example) an old version is deployed over the new one.",
+  "events": [
+   "run 1 succeeds and its slow onSuccess hook starts",
+   "a watched file changes and run 2 succeeds",
+   "the hook of run 2 completes",
+   "the hook of run 1 completes last and overwrites the result"
+  ]
+ },
+ {
+  "id": "C03",
+  "title": "Stall timer is not armed again when a task changes phase",
+  "file": "internal/run.go",
+  "description": "setNodeStatus no longer resets the stall timer; only output of the process does. The one-shot timers are all created when kit starts. If a timer fires while its task is still pending (or waiting, or finished) markStalled does nothing, and nothing arms the timer again until the task prints something. Effect: a task that starts later than its stalled timeout and is silent is never reported as stalled. (If it starts earlier, the time is counted from the start of kit and the report comes too early.)",
+  "events": [
+   "kit starts and arms the timer of the child",
+   "the timer fires while the child waits for a slow dependency",
+   "the child starts and hangs without output",
+   "no stalled status is ever shown"
+  ]
+ },
+ {
+  "id": "C04",
+  "title": "Generation of a service parent never increases",
+  "file": "internal/run.go, internal/task_node.go",
+  "description": "The gen counter is increased in TaskNode.setStatus for the phases succeeded and skipped, instead of in queueChildren. A service lets its children start in the phase running, so its gen stays 0. The first child event is accepted because the child has no record, but dispatches.fresh rejects every later one. Effect: when a service restarts and becomes ready again, the tasks that depend on it (for example a seed job) do not run again.",
+  "events": [
+   "service becomes ready and the child runs",
+   "the service restarts (watched file or crash)",
+   "the service becomes ready again and queues the child",
+   "the event is dropped as not fresh and the child does not run"
+  ]
+ },
+ {
+  "id": "C05",
+  "title": "Dependencies implied by other dependencies are dropped from the graph",
+  "file": "internal/run.go, internal/dag.go",
+  "description": "RunSubgraph leaves out an edge a->c if c also depends on a through another parent b (transitive reduction, new function DAG.implied). This is right for the first run, but the blocked check looks only at the direct parents. When a runs again, b is still succeeded until a has finished, so nothing blocks c. Effect: a file change or restart of c starts it while its declared dependency a is running, so it reads half-made output.",
+  "events": [
+   "a, b and c complete (c depends on a and b, b on a)",
+   "a watched file of a changes and a runs again",
+   "a watched file of c changes while a is running",
+   "c starts although its dependency a is not complete"
+  ]
+ },
+ {
+  "id": "C06",
+  "title": "The main loop sends to its own event channel",
+  "file": "internal/run.go",
+  "description": "When the main loop dispatches a task it sets the phase waiting and sends a poison pill to events directly. The main loop is the only receiver of that channel, which has a capacity of two events per task. If task goroutines have filled the channel, the send blocks for ever; the goroutines block too, and an interrupt is not handled either. Effect: kit hangs in graphs with many events, such as a wide fan-in. Small graphs do not show it.",
+  "events": [
+   "several parents complete and their child events fill the channel",
+   "task goroutines block on the full channel and take each slot that becomes free",
+   "the main loop receives an event that starts a task",
+   "its own send blocks and kit hangs"
+  ]
+ },
+ {
+  "id": "C07",
+  "title": "Lifecycle hook takes the mutex that its own task still holds",
+  "file": "internal/run.go",
+  "description": "runLifecycleHook now takes the mutex of the hook task. The task goroutine calls it while it still holds the mutex of the task (deferred unlock). If the task and its hook have the same mutex key the goroutine locks a mutex that it holds itself; with two different keys used in opposite order by another task a lock-order deadlock is possible. Effect: the task succeeds, the hook never runs and kit hangs, also after an interrupt.",
+  "events": [
+   "the task takes mutex m and its process succeeds",
+   "the task goroutine starts the hook before it releases m",
+   "the hook waits for m for ever and wg.Wait never returns"
+  ]
+ },
+ {
+  "id": "C08",
+  "title": "Queued-change flag stays set after a blocked change",
+  "file": "internal/run.go, internal/task_node.go",
+  "description": "A new flag TaskNode.changed lets a watcher queue only one event at a time. The main loop clears it only when a plain (non-child) event starts a run. If the event for a change is dropped because a parent is running again, the flag stays set; the later run comes from a child event, which does not clear it. Effect: all later changes of the watched files of that task print 're-running' but are ignored until something else (such as a restart) sends a plain event.",
+  "events": [
+   "a parent runs again",
+   "a watched file of the child changes and the event is dropped as blocked, with the flag still set",
+   "the parent completes and a child event starts the child",
+   "a watched file of the child changes again and nothing happens"
+  ]
+ },
+ {
+  "id": "C09",
+  "title": "Only the newest parent generation is recorded",
+  "file": "internal/dispatch.go",
+  "description": "dispatches stores one number per task, the maximum of the parent gens at the last run, and fresh compares the current maximum with it. The gens are counters of each parent and not a common clock, so the counter of one parent can increase without a change of the maximum. Effect: after one parent has run more often than another, a new run of the other parent does not start the child, whose output stays stale.",
+  "events": [
+   "parents a and b complete and the child runs (gens 1, 1)",
+   "a runs again and the child runs (gens 2, 1)",
+   "b runs again (gens 2, 2)",
+   "the maximum is still 2, so the child event is dropped"
+  ]
+ },
+ {
+  "id": "C10",
+  "title": "Debounce timers are shared between tasks that watch the same path",
+  "file": "internal/run.go",
+  "description": "The debounce of file events moved to one helper whose timers are keyed by the path of the changed file, shared by the watcher goroutines of all tasks. If two tasks watch the same file or directory, the event of the second watcher stops the timer of the first, whose callback queues a different task. Effect: after a change only one of the tasks runs again; the others keep stale results without a message.",
+  "events": [
+   "a shared file changes and the watcher of task a starts the timer",
+   "the watcher of task b gets the same change within 100 ms and stops that timer",
+   "only the timer of b fires and a does not run again"
+  ]
+ },
+ {
+  "id": "C11",
+  "title": "Stall timer is armed only at run start and on output, not on a phase change",
+  "file": "internal/run.go",
+  "description": "The timer reset was moved from setNodeStatus to the start of the run. stallTimers is a one-shot timer, and markStalled does nothing unless the phase is starting or running. If the timeout expires while the run waits for a mutex or semaphore, the timer is spent and nothing arms it when the process starts. Also applies after a stall in starting followed by readiness. Effect: a task that then hangs without output is never reported as stalled.",
+  "events": "task starts and waits for a mutex longer than stalledTimeout -> stall timer fires in phase waiting and is ignored -> mutex acquired, process starts -> process hangs with no output"
+ },
+ {
+  "id": "C12",
+  "title": "New directory is added to the watcher only in the debounced callback",
+  "file": "internal/run.go",
+  "description": "The Create branch now stats and adds the new directory inside the debounce timer function. The timer is shared by all events of the task, so any later Write or Create within 100 ms stops it and the replacement callback only knows its own event. The directory is then never watched. Effect: later changes in that directory do not re-run the task.",
+  "events": "mkdir in a watched directory -> another file created or written within 100 ms -> later write inside the new directory -> no re-run"
+ },
+ {
+  "id": "C13",
+  "title": "Restart back-off timer survives a newer run",
+  "file": "internal/run.go",
+  "description": "restart() no longer blocks on the run context and the 3 s delay; it returns at once and leaves a time.AfterFunc that nobody stops. Its guard checks the phase of the node (failed or succeeded) and not which run it belongs to. A newer run that ended during the back-off satisfies the guard. Effect: a job with restartPolicy OnFailure is executed again after it succeeded, and its children are queued again.",
+  "events": "run 1 fails -> file change starts run 2 within 3 s -> run 2 succeeds -> timer of run 1 fires and starts run 3"
+ },
+ {
+  "id": "C14",
+  "title": "Probe loop checks for cancellation before the delay, not after it",
+  "file": "internal/probe.go",
+  "description": "The sleep moved from the end of the loop to directly before the probe, with the initial delay as the first value. ctx is checked before the sleep only, so a loop whose run is cancelled during the sleep still does one more probe and calls the callback, which writes the status of the node shared with the newer run. Effect: a healthy new run is marked failed; with restartPolicy Never kit stops the whole workflow (or a service stays failed in the UI and blocks its dependents).",
+  "events": "run 1 starts its probe loop -> file change cancels run 1 and starts run 2 -> old loop wakes and probes while run 2 still boots -> failure is written to the shared node"
+ },
+ {
+  "id": "C15",
+  "title": "Phase saved at a stall is not cleared by a normal phase change",
+  "file": "internal/task_node.go",
+  "description": "markStalled saves the old phase in the new field stalledFrom, and unstall restores it when the field is not empty, instead of testing Phase == stalled. setStatus does not clear stalledFrom, so the saved phase stays valid after the task left the stalled phase another way. Effect: the next output puts a ready service back to starting for ever (dependents blocked, workflow never complete); hook output after a stalled job ends can likewise set a finished job back to running.",
+  "events": "service stalls while starting -> readiness probe succeeds (running) -> service writes output -> phase becomes starting again"
+ },
+ {
+  "id": "C16",
+  "title": "Cancelled run that exits with code 0 counts as a success",
+  "file": "internal/run.go",
+  "description": "The check for a cancelled context after p.Run now also needs err != nil. container.Run waits for the container with a background context and returns nil when the stopped container exits with code 0. The run is then recorded as succeeded. Effect: the onSuccess hook and the children run for a cancelled build, and kit can exit as complete without building the changed source. Host processes do not show it, because exec.CommandContext returns an error after a cancel.",
+  "events": "container job runs -> file change (or Ctrl-C, or failed probe) cancels it -> container handles the stop and exits 0 -> hook and children start"
+ },
+ {
+  "id": "C17",
+  "title": "Probe failure is reported only after an earlier success",
+  "file": "internal/probe.go",
+  "description": "probeLoop now reports only changes of a healthy flag, which starts as false. Failures reach the callback only if the flag is true, but run.go relies on the first failure report to fail and cancel a run that never comes up. Effect: a service that never opens its port stays in starting for ever, and a liveness probe that never succeeds never stops the process.",
+  "events": "service starts -> failureThreshold consecutive probe failures with no success before them -> no callback; the hung process is kept"
+ },
+ {
+  "id": "C18",
+  "title": "Change during the start of a service is dropped",
+  "file": "internal/run.go",
+  "description": "The main loop ignores an event for a task whose phase is waiting or starting, as the task is already being started. A service in starting has already launched its process and read its files. The watcher sent its one event, so the change is lost; for a child event the parent gens are already recorded, so that run is lost too. Effect: the service continues with the old files. A service that cannot become ready cannot be fixed by an edit.",
+  "events": "service process starts and reads its file -> file changes before readiness -> event dropped -> service continues with the old content"
+ },
+ {
+  "id": "C19",
+  "title": "Context of a run is not cancelled when the run ends by itself",
+  "file": "internal/run.go",
+  "description": "The deferred cancel() of the task goroutine was removed. The remaining cancel calls (doCancel, restart, failed probes) cover only runs that something stops or restarts. After a natural exit with no restart the probe loops continue on the live context. Effect: the liveness probe fails against the ended service and overwrites succeeded with failed; with policy Never kit cancels the other tasks and returns an error. The container cleanup goroutines that wait for the context also leak.",
+  "events": "service with a liveness probe starts -> exits with code 0, not restarted -> probe reaches its failure threshold while another task runs -> succeeded becomes failed, workflow aborted"
+ },
+ {
+  "id": "C20",
+  "title": "Debounce timers are shared between tasks that watch the same file",
+  "file": "internal/run.go, internal/util/debounce.go",
+  "description": "The debounce timer per watcher was replaced by util.Debounce, which keeps process-wide timers by key, and run.go uses event.Name (the path) as the key. Each task has its own watcher, so one change gives one event per task with the same key, and the last call replaces the callbacks of the others. Effect: only one of the tasks that watch the file re-runs, the others continue with old content.",
+  "events": "tasks A and B watch one file -> file changes -> watcher A schedules its re-run -> watcher B replaces it within 100 ms -> only B re-runs"
+ },
+ {
+  "id": "C21",
+  "title": "Changed env value does not recreate the container",
+  "file": "internal/types/env_vars.go",
+  "description": "EnvVars gets a MarshalJSON that masks every value as \"***\" so that the UI (/dag, /events) does not show credentials. container.Run computes the kit.hash label from json.Marshal(c.Task), so the hash no longer depends on env values. After a value is edited, the existing container has a matching hash, is not removed, and runs again with the old value.",
+  "events": "1. A run creates the container. 2. The user changes the value of an env var. 3. A later run compares hashes and reuses the old container. Parts: EnvVars.MarshalJSON (types) and the hash in container.Run (proc)."
+ },
+ {
+  "id": "C22",
+  "title": "Mutex and semaphore with the same name share one lock",
+  "file": "internal/util/key_lock.go",
+  "description": "The process-wide sync.Mutex map is replaced by Semaphores.GetMutex, a one-seat weighted semaphore, so that a wait can be cancelled. It stores in the same map and under the same bare key as Semaphores.Get, and LoadOrStore keeps whichever was made first. If semaphore \"db\" (2 seats) is used first, mutex \"db\" admits two tasks at once. In the other order the semaphore has only one seat, and a task that has both waits for itself for ever.",
+  "events": "1. A task with semaphore X runs first. 2. A task with mutex X starts. 3. A second task with mutex X starts while the other runs; both run together. Parts: Semaphores.Get and Semaphores.GetMutex, in two files."
+ },
+ {
+  "id": "C23",
+  "title": "Service with an empty ports list never lets its children start",
+  "file": "internal/types/ports.go",
+  "description": "Ports.UnmarshalJSON assigns the decoded slice (*p = x) instead of appending each port. For `ports: []` the result is now an empty non-nil slice, not nil. RunSubgraph tests t.Ports != nil and sets the service to \"starting\" to wait for a readiness probe, but GetReadinessProbe tests len(t.Ports) > 0 and returns no probe. The service never becomes running and its dependents never start: kit hangs.",
+  "events": "1. The config has `ports: []` on a service. 2. The service starts and stays in \"starting\". 3. The dependent task is never queued. Parts: Ports.UnmarshalJSON, GetReadinessProbe (len) and RunSubgraph (nil)."
+ },
+ {
+  "id": "C24",
+  "title": "Tasks in the legacy list format lose their names",
+  "file": "internal/types/task_type.go",
+  "description": "Task gets an UnmarshalJSON method that accepts the type in any case. NamedTask embeds Task, so the method is promoted and json decodes a list entry only into the embedded Task; NamedTask.Name stays empty. Tasks.UnmarshalJSON then stores every entry under the key \"\", so only the last task survives and a request for a task by name fails with \"not found in workflow\". The map format works.",
+  "events": "Parts: Task.UnmarshalJSON (new), the embedding in NamedTask, and Tasks.UnmarshalJSON, which reads task.Name. Needs a config in the list format."
+ },
+ {
+  "id": "C25",
+  "title": "Encoding the ports as JSON reorders the ports of the live task",
+  "file": "internal/types/ports.go",
+  "description": "Ports.MarshalJSON sorts the ports so that their order does not change the output or the hash. The receiver is a slice header, so the sort reorders the array shared by all copies of the task. GetReadinessProbe uses Ports[0]. After the UI reads the graph or container.Run hashes the task, the default probe of the next run uses the lowest host port instead of the first port in the config, so readiness can fail or be reported for the wrong port.",
+  "events": "1. A service with ports \"8080 5005\" starts and is probed on 8080. 2. Something marshals the task (/dag, /events or the container hash). 3. The service restarts and is probed on 5005. Parts: Ports.MarshalJSON and GetReadinessProbe."
+ },
+ {
+  "id": "C26",
+  "title": "Interrupted build of a target directory is skipped as up to date",
+  "file": "internal/types/task.go",
+  "description": "A new helper modTime returns the newest time of anything in a directory. That is right for watched sources, but Skip also uses it for targets. A target directory then counts as being as new as its newest file, so one new file hides old ones. Base uses the time of the directory itself, which a rewrite in place does not change.",
+  "events": "1. The user edits a source. 2. A build rewrites some files in the target directory and is interrupted. 3. The next run skips the task and keeps the old outputs. Parts: modTime (newest wins) and the oldest-target loop in Skip."
+ },
+ {
+  "id": "C27",
+  "title": "Changed quotes in command or args do not recreate the container",
+  "file": "internal/types/strings.go",
+  "description": "Strings gets a MarshalJSON that writes the short form with String(), which joins the items with spaces and does not quote them. [\"sh\",\"-c\",\"echo hello\"] and [\"sh\",\"-c\",\"echo\",\"hello\"] have the same JSON. container.Run hashes this JSON, so a change of quotes only gives the same hash and the old container runs again with the old command.",
+  "events": "1. A run creates a container from an unquoted command. 2. The user corrects the quotes. 3. The next run finds an equal hash and reuses the old container. Parts: Strings.MarshalJSON/String and the hash in container.Run."
+ },
+ {
+  "id": "C28",
+  "title": "Envfile written by a dependency is rejected before the dependency runs",
+  "file": "internal/run.go",
+  "description": "RunSubgraph calls types.Environ for each task of the subgraph before it starts any, to report bad configuration early. An envfile that another task of the graph creates does not exist yet, so kit stops with \"task is invalid\" and runs nothing. Base reads the envfile when the task itself starts.",
+  "events": "Base order: 1. the dependency writes the envfile, 2. it succeeds, 3. the dependent task starts and reads it. The early check reads it before step 1. Parts: the check in RunSubgraph and the read in Envfile.Environ."
+ },
+ {
+  "id": "C29",
+  "title": "Tasks that share a workflow envfile overwrite each other's environment",
+  "file": "internal/types/envfile.go",
+  "description": "Parsed envfiles are cached, and Envfile.Environ returns the cached slice directly when there is one file. The slice usually has spare capacity. Spec.Environ and types.Environ append the task's variables to it, so all tasks write to the same array after the cached entries. A task that has built its environment but not used it yet (a container during its image pull) gets the variables of a task that starts later.",
+  "events": "1. A task fills the cache. 2. Task one builds its environment and pulls its image. 3. Task two builds its environment. 4. Container one is created with the variables of task two. Parts: the cache in envfile.go and the appends in spec.go, task.go and environ.go."
+ },
+ {
+  "id": "C30",
+  "title": "Source change is lost if a target is written within 100 ms",
+  "file": "internal/run.go",
+  "description": "The file watcher ignores changes to the task's own targets (new Task.IsTarget). The check is inside the debounce callback, which sees only the last event, and each event replaces the timer of the one before. A target write just after a source change replaces the pending re-run and is then ignored, so the source change starts no build and the output stays old.",
+  "events": "1. A source file changes and starts the debounce timer. 2. Within 100 ms a target is written and replaces the timer. 3. The timer fires for the target and the callback returns. Parts: the debounce timer (last event wins) and the target filter."
+ },
+ {
+  "id": "C31",
+  "title": "Grace period ends when the leader exits, so children that ignore SIGTERM are never killed",
+  "file": "internal/proc/host.go",
+  "description": "Run closes a new channel 'exited' after cmd.Wait returns, and stop() returns as soon as that channel is closed instead of always sending SIGKILL to the process group after the grace period. The leader's exit (at cancel, exec.CommandContext kills it at once) says nothing about the rest of the group. Effect: a child with redirected output that ignores or is slow to act on SIGTERM survives a stop, re-run or restart and keeps its port, files and memory.",
+  "events": [
+   "the task's script starts a child whose output is redirected and that ignores SIGTERM",
+   "the run is cancelled (file change, probe failure, shutdown): SIGTERM goes to the group and the leader exits",
+   "cmd.Wait returns and closes 'exited' before the grace period ends",
+   "stop() returns without SIGKILL; the child stays"
+  ]
+ },
+ {
+  "id": "C32",
+  "title": "Status events are encoded when broadcast, so a dropped event leaves a slow UI client with a stale phase",
+  "file": "internal/server.go",
+  "description": "The broadcaster marshals each event once and queues bytes for the clients; before, it queued the *TaskNode and the /events handler marshalled it at write time. The broadcast drops events for a client whose 100-entry queue is full. That was harmless while queue entries were pointers (any entry still queued showed the newest state), but now queued entries are old snapshots and the dropped one may be the last. Effect: the UI shows for example 'running' for ever for a task that failed.",
+  "events": [
+   "a UI client reads slowly, so its 100-entry queue fills with snapshots",
+   "the task changes to its final phase",
+   "the broadcaster drops that event because the queue is full",
+   "the client catches up and sees only the old snapshots"
+  ]
+ },
+ {
+  "id": "C33",
+  "title": "Lifecycle hook takes the mutex of the hook task while the triggering task still holds it",
+  "file": "internal/run.go",
+  "description": "runLifecycleHook now locks util.GetMutex(t.Mutex) for the hook task. The task goroutine calls it synchronously while its own deferred mutex unlock is pending. If the hook task names the same mutex as the triggering task, the goroutine waits for itself. Effect: the hook never runs, the task never ends, and kit hangs in wg.Wait at shutdown (the lock ignores signals and contexts). Different mutexes hide it.",
+  "events": [
+   "a task takes mutex M and runs",
+   "it ends and its goroutine, still holding M, starts its onSuccess/onFailure hook",
+   "the hook task also names mutex M and waits for it for ever",
+   "shutdown waits for the goroutine for ever"
+  ]
+ },
+ {
+  "id": "C34",
+  "title": "Task hook runs in the background and writes to a log file that is already closed",
+  "file": "internal/run.go",
+  "description": "The task's lifecycle hook is started in its own goroutine (tracked by the wait group) instead of synchronously. Its output writer still wraps the log file of the run, which the task goroutine closes with defer when it returns. The first hook output after that makes the writer return 'file already closed', os/exec stops copying and closes the pipe, and the hook process dies from SIGPIPE at its next output. Effect: hooks that print something are cut off part way; hooks without output work.",
+  "events": [
+   "a task ends and starts its hook in the background",
+   "the task goroutine returns and closes the log file",
+   "the hook prints a line: the write fails and the output pipe closes",
+   "the hook prints again and is killed before it has finished"
+  ]
+ },
+ {
+  "id": "C35",
+  "title": "Server shutdown waits without limit for a UI client that has stopped reading",
+  "file": "internal/server.go",
+  "description": "The shutdown goroutine calls server.Shutdown(context.Background()) instead of Shutdown(ctx) with the already cancelled ctx. Shutdown then waits until all handlers return. The /events and /logs handlers check the context only between writes; a handler blocked in a write or flush to a client that does not read never gets there. The goroutine is in the wait group of RunSubgraph. Effect: kit never exits after Ctrl-C or completion, e.g. with `curl .../logs/x | less` or a suspended browser. Clients that read hide it.",
+  "events": [
+   "a client opens /events or /logs/{task} and stops reading",
+   "the socket buffers fill and the handler blocks in a write",
+   "kit is stopped or completes: ctx is cancelled",
+   "Shutdown waits for the handler for ever, so wg.Wait never returns"
+  ]
+ },
+ {
+  "id": "C36",
+  "title": "WaitDelay cuts off background work of a script that has exited normally",
+  "file": "internal/proc/host.go",
+  "description": "cmd.WaitDelay is set to the termination grace period. In os/exec the delay starts not only when the context is done but also when Wait sees the process exit. A script that exits 0 while a background child still writes to the inherited stdout gets its pipes closed after the grace period, Wait returns exec.ErrWaitDelay, and Run's deferred cancel then stops the group. Effect: a successful task is reported as failed, the rest of the output is lost and the background work is killed. Background work shorter than the grace period hides it.",
+  "events": [
+   "a script starts background work that inherits stdout",
+   "the script itself exits 0",
+   "the grace period passes while the background work still runs",
+   "Wait closes the pipes and returns an error; the task becomes failed"
+  ]
+ },
+ {
+  "id": "C37",
+  "title": "Log file is renamed before a re-run, so an open log view stays on the old file",
+  "file": "internal/run.go",
+  "description": "Before each run, logs/<name>.log is renamed to <name>.log.1 and a new file is created; before, the same file was truncated. The /logs/{task} handler in server.go opens the path once and tails that file handle for the life of the connection. After a re-run it still reads the renamed file, which nobody writes to. Effect: the log panel that is open in the UI freezes at the output of the previous run, with no error, until it is opened again.",
+  "events": [
+   "a task runs and a client opens /logs/{task}",
+   "the task is re-run (file change or restart): the log is renamed and a new one is created",
+   "the new run writes output",
+   "the open stream never shows it"
+  ]
+ },
+ {
+  "id": "C38",
+  "title": "Process group is stopped only on cancellation, not when the job ends by itself",
+  "file": "internal/proc/host.go",
+  "description": "The goroutine that stopped the process group whenever Run's own context ended (also on a normal return, through defer cancel()) is replaced by cmd.Cancel. os/exec calls Cancel only if the context is done before the process exits. After a normal exit nothing signals the group. Effect: a background process with redirected output that a job leaves behind survives the job, and kit, for ever; a later run can find its port in use.",
+  "events": [
+   "a job starts a background process with redirected output",
+   "the job's script exits by itself",
+   "Wait returns without calling Cancel",
+   "the background process continues to run"
+  ]
+ },
+ {
+  "id": "C39",
+  "title": "One signal context for all lifecycle hooks is already cancelled when the graph hook runs",
+  "file": "internal/run.go",
+  "description": "The signal context of the hooks is created once at the start of RunSubgraph and shared, instead of once per hook. The signal that stops kit cancels it permanently. The graph-level onFailure hook runs after that shutdown, so exec refuses to start it ('context canceled') and only a log line remains. The same applies to a task hook that starts after the signal. Effect: the onFailure hook of the workflow is lost whenever kit is stopped with Ctrl-C or SIGTERM after a task failed. An exit by kit itself (restartPolicy Never) hides it.",
+  "events": [
+   "a task whose restart policy is not Never fails, so kit continues to run",
+   "the user presses Ctrl-C: both the kit context and the shared hook context are cancelled",
+   "all tasks end and kit starts the graph's onFailure hook",
+   "the hook does not start because its context is done"
+  ]
+ },
+ {
+  "id": "C40",
+  "title": "Probes start before the task has a semaphore seat",
+  "file": "internal/run.go",
+  "description": "The semaphore block was moved from before the probes to after them. The probe loops start their initial delay and count failures while the task still waits for a seat and its process does not exist. When the failure threshold is reached, the callback sets 'failed' and cancels the run, so Acquire returns an error and the goroutine returns without a restart. (A readiness probe can also succeed against a different process on that port and mark the task as running.) Effect: a service that queues longer than initialDelay + period x threshold (default about 100 s) fails and never starts, although a seat becomes free later. Short waits hide it.",
+  "events": [
+   "another task holds the last seat of the semaphore",
+   "a service with a probe is queued; its probe loop starts, then it waits for the seat",
+   "the probe reaches its failure threshold and cancels the run",
+   "the seat becomes free, but the service is failed and is never started"
+  ]
+ }
+]

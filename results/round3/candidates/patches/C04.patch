@@ -1,0 +1,56 @@
+--- a/internal/dispatch.go	2026-12-23 00:09:18.597271174 +0000
++++ b/internal/dispatch.go	2026-12-23 00:38:37.648554154 +0000
+@@ -10,7 +10,7 @@
+ type dispatches map[string]map[string]int
+ 
+ // fresh tells if a child event for task must start a run: the task did not
+-// run yet, or a parent let it start again after the last run. Each parent
++// run yet, or a parent has a higher gen than at the last run. Each parent
+ // that succeeds queues the child, so without this check a task with two
+ // parents can run twice (see tla/README.md).
+ func (d dispatches) fresh(task string, parentGens map[string]int) bool {
+--- a/internal/run.go	2026-12-23 00:09:18.599154332 +0000
++++ b/internal/run.go	2026-12-23 00:38:37.647403980 +0000
+@@ -423,7 +423,6 @@
+ 					setNodeStatus(node, "waiting", "")
+ 
+ 					queueChildren := func() {
+-						node.nextGen()
+ 						for _, child := range subgraph.Children[node.Name] {
+ 							// only queue tasks in the subgraph
+ 							if _, ok := subgraph.Nodes[child]; ok {
+--- a/internal/task_node.go	2026-12-23 00:09:18.599382768 +0000
++++ b/internal/task_node.go	2026-12-23 00:38:37.648476420 +0000
+@@ -33,7 +33,7 @@
+ 	cancel func()
+ 	// mu serializes execution so two instances of a task don't run at once
+ 	mu *sync.Mutex
+-	// gen counts the times this node let its children start
++	// gen counts the completed runs of this node
+ 	gen int
+ 	// status guards the Phase, Message, gen and cancel fields, which are
+ 	// written by task/timer goroutines and read by the main loop and the server
+@@ -44,6 +44,9 @@
+ 	n.status.Lock()
+ 	n.Phase = phase
+ 	n.Message = message
++	if phase == "succeeded" || phase == "skipped" {
++		n.gen++
++	}
+ 	n.status.Unlock()
+ }
+ 
+@@ -78,13 +81,6 @@
+ 	return n.Phase, true
+ }
+ 
+-// nextGen records that the node lets its children start.
+-func (n *TaskNode) nextGen() {
+-	n.status.Lock()
+-	n.gen++
+-	n.status.Unlock()
+-}
+-
+ func (n *TaskNode) getGen() int {
+ 	n.status.RLock()
+ 	defer n.status.RUnlock()

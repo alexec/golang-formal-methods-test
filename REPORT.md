@@ -1,6 +1,6 @@
 # Do formal methods pay for AI-assisted Go audits?
 
-**Final pilot report · 18 December 2026** · [Study tracker](https://github.com/alexec/golang-formal-methods-test/issues/1) · [Final review](https://github.com/alexec/golang-formal-methods-test/issues/8)
+**Final pilot report · 18 December 2026**
 
 ## Decision
 
@@ -41,7 +41,7 @@ Each arm and mode had 6 target occurrences: 4 on core and 2 on hooks.
 | TLA+ | blind | 1 / 6 | B4 | 6 | 1 | 770 | 208,003 | 0.149 |
 | TLA+ | guided | 4 / 6 | B1 B2 B4 | 3 | 2 | 681 | 179,570 | 0.113 |
 
-The API-equivalent cost uses the GPT-5.6 Luna standard rates in [issue 2](https://github.com/alexec/golang-formal-methods-test/issues/2). The real incremental spend was $0 on the existing subscription. [ANALYSIS.md](results/adjudication/ANALYSIS.md) has the per-run hits and the list of new defects. [reviews.csv](reviews.csv) has the scored rows.
+The API-equivalent cost uses the GPT-5.6 Luna standard rates in [analysis.py](analysis.py). The real incremental spend was $0 on the existing subscription. [ANALYSIS.md](results/adjudication/ANALYSIS.md) has the per-run hits and the list of new defects. [reviews.csv](reviews.csv) has the scored rows.
 
 ### Comparisons within a prompt mode
 

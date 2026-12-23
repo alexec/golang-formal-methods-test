@@ -1,0 +1,13 @@
+--- a/internal/types/ports.go
++++ b/internal/types/ports.go
+@@ -23,9 +23,7 @@
+ 		if err := json.Unmarshal(data, &x); err != nil {
+ 			return err
+ 		}
+-		for _, port := range x {
+-			*p = append(*p, port)
+-		}
++		*p = x
+ 		return nil
+ 	}
+ 	var i int

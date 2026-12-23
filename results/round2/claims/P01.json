@@ -1,0 +1,122 @@
+[
+ {
+  "id": "C1",
+  "status": "confirmed",
+  "location": "internal/probe.go:45-50",
+  "claim": "Probe failures are counted in total since the loop started, not consecutively. The failure branch sets `successes = 0`, but the success branch only does `successes++` and `failures` is never reset (compared with the threshold at line 54). `types/probe.go:23` documents \"Minimum consecutive failures\". Input: liveness probe with `failureThreshold: 3, successThreshold: 1` and results F S F S F: at the fifth check `successes=0, failures=3`, so `callback(false, err)` runs although there were never two failures in a row."
+ },
+ {
+  "id": "C2",
+  "status": "confirmed",
+  "location": "internal/run.go:349-355",
+  "claim": "Only the last parent checked decides whether a task is blocked. `blocked = parent.blocked()` (line 351) overwrites the previous value on each iteration, with no `break` and no `||`. Schedule: `C.dependencies: [A, B]`, all jobs, A runs 60 s and B 1 s. B succeeds and queues C; the loop sets `blocked=true` for A, then `blocked=false` for B, and C starts while A is running (the code logs \"blocked by A\" and starts C anyway). C also starts if A has failed under a policy that does not end the workflow. `DAG.AddEdge` keeps dependency order, so this is deterministic."
+ },
+ {
+  "id": "C3",
+  "status": "confirmed",
+  "location": "internal/run.go:488-494",
+  "claim": "A readiness probe is ignored for gating dependents when the service has no `ports`. The branch checks `t.Ports`, not `t.GetReadinessProbe()`; if `t.Ports == nil` the service becomes `running` and `queueChildren()` is called at once, before its process starts. `Task.GetType` (`task.go:208`) makes the task a Service because of the probe alone, and `phase.Blocked(\"running\", false)` is false. Input: `A: {sh: \"sleep 20; ./server\", readinessProbe: \"http://localhost:8080/ok\"}`, `B: {dependencies: [A]}`: B starts immediately. When the probe later succeeds, `queueChildren()` runs again and B is cancelled and started a second time."
+ },
+ {
+  "id": "C4",
+  "status": "confirmed",
+  "location": "internal/verified/phase/phase.go:10-11; internal/task_node.go:53-63",
+  "claim": "A service that stalls while still starting counts as ready. `markStalled` turns `starting` into `stalled`, and `Blocked(\"stalled\", isJob=false)` returns false; the original phase is kept only in the message suffix, which `unstall` reads but `blocked()` does not. Schedule: service A has `ports: [8080]`, prints nothing and needs 60 s to listen; job B takes 40 s; `C.dependencies: [A, B]`. At about 30 s (default timeout) A becomes `stalled`; at 40 s B succeeds and queues C, and C starts about 20 s before A is ready. A file change on a watched C has the same effect. The main loop (`run.go:299-302`) also counts such a service as complete, so it can report \"all requested tasks are running\" too early."
+ },
+ {
+  "id": "C5",
+  "status": "confirmed",
+  "location": "internal/run.go:560-565",
+  "claim": "`restartPolicy: OnFailure` never restarts a failed task. Only `\"Always\"` calls `restart()`; an `OnFailure` task sets `failed` and returns, although `task.go:85` documents `Always, Never, OnFailure`. Input: `A: {sh: \"exit 1\", restartPolicy: OnFailure}`: A runs once. The main loop exits only for a failed task whose policy is `Never` (`run.go:288`) and A stays in `pendingTasks`, so kit neither retries nor exits and waits until interrupted."
+ },
+ {
+  "id": "C6",
+  "status": "confirmed",
+  "location": "internal/run.go:467-472, 480-483, 546-549",
+  "claim": "A task failed by a liveness or readiness probe is not restarted, even with policy `Always` (the service default; `task.go:47` says \"it will be restarted if not\"). The callback sets `failed` and calls the run's own `cancel()`. When `p.Run` returns, `ctx.Err()` is `context.Canceled`, so the code sets `cancelled` and returns before the hook and restart code; line 546 cannot tell a probe failure from a deliberate stop. Input: service with `livenessProbe: \"http://localhost:8080/healthz?failureThreshold=3&period=1s\"` that starts answering 500 permanently: after three failures it is stopped and never started again. Related effects: `failed` is overwritten by `cancelled`, so the shutdown code does not report the failure and `onFailure` does not run; and after an ordinary crash the probe loop keeps running during the 3 s restart delay, so if it reaches its threshold then, its `cancel()` makes `restart()` take the `ctx.Done()` branch (line 502) and the restart is lost."
+ },
+ {
+  "id": "C7",
+  "status": "confirmed",
+  "location": "internal/run.go:510-514",
+  "claim": "Failure to create the log file bypasses the restart logic. The error branch sets `failed` and returns without calling `restart()` (whose only call is at line 561). Input: `A: {sh: \"./server\", log: \"out/a.log\", restartPolicy: Always}` where `out/` does not exist yet (only `logs/` is created, line 109). A fails once and stays failed, even if `out/` is created a second later."
+ },
+ {
+  "id": "C8",
+  "status": "confirmed",
+  "location": "internal/types/port.go:42-60, 62-67",
+  "claim": "A port mapping swaps its two ports on a round trip. `String` writes `host:container`, but `Unstring` reads `parts[0]` as the container port and `parts[1]` as the host port. Input: `Port{ContainerPort: 80, HostPort: 8080}` is written as `\"8080:80\"` and read back as `Port{ContainerPort: 8080, HostPort: 80}`. The JSON marshalling/unmarshalling of `Port` and `Ports` uses these methods and is affected too; equal ports are not. Which side is wrong is not determined by the code; `host:container` is the Docker convention, which suggests `Unstring`, in which case a user's `\"8080:80\"` is also misread on input."
+ },
+ {
+  "id": "C9",
+  "status": "confirmed",
+  "location": "internal/types/task.go:189-201",
+  "claim": "A task is skipped when only one output is up to date. The loop keeps the newest target time (line 196, `stat.ModTime().After(latestTarget)`) and compares only that with the sources; the oldest target must be compared (the comment at line 171 says \"if they're all newer\"). Input: `watch: [src]`, `targets: [a, b]`, mtimes a=10:00, src=11:00, b=12:00: `latestTarget` is 12:00, so `Skip()` returns true although `a` is stale."
+ },
+ {
+  "id": "C10",
+  "status": "confirmed",
+  "location": "internal/types/task.go:179-187",
+  "claim": "Changes to files inside a source directory are missed by the up-to-date check. `os.Stat` is called on the directory only, and editing an existing file in place does not change its directory's mtime. Input: `watch: [src/]`, `targets: [bin/app]`, `src/` mtime 10:00, `bin/app` 11:00, `src/main.go` edited in place at 12:00: `Skip()` compares 11:00 with 10:00 and returns true. Directories are supported sources (`run.go:127-139` walks them recursively), so the watcher reports the edit and queues the task, and `Skip()` then skips it."
+ },
+ {
+  "id": "C11",
+  "status": "confirmed",
+  "location": "internal/probe.go:45-53; internal/run.go:476-479",
+  "claim": "One failed readiness check below `failureThreshold` restarts all dependents. `successes` returns to 0 on a failure and reaches the threshold again; no state records that the service is already ready. With the default `successThreshold` of 1, results S F S call `callback(true)` twice. The second call runs `queueChildren()`, which increases `gen`; `dispatches.fresh` then returns true, and the main loop cancels and re-runs each dependent whose parents are unblocked. Input: a ready service that fails one check and passes the next."
+ },
+ {
+  "id": "C12",
+  "status": "confirmed",
+  "location": "internal/run.go:554-566",
+  "claim": "A task with two parents can run twice when a parent has an `onSuccess` hook. A parent becomes `succeeded` (554) before its hook runs (558), but `gen` increases only afterwards in `queueChildren()` (566), defeating the comparison at `dispatch.go:22`. Schedule: `C.dependencies: [A, B]`. B succeeds at t=0 and its hook takes 10 s; A succeeds at t=5, so C starts with B's gen recorded as 0; at t=10 B's gen becomes 1, C's event is \"fresh\", and C is cancelled or run again (assuming the workflow is still running at t=10, for example because C is still running)."
+ },
+ {
+  "id": "C13",
+  "status": "confirmed",
+  "location": "internal/types/ports.go:31-35",
+  "claim": "Numeric `ports` values are truncated without an error. The value is decoded as `int` and converted with `uint16(i)`, whereas the string form rejects ports above 65535 (`ParseUint(..., 10, 16)`). Input: `\"ports\": 70000` gives container port 4464 and `\"ports\": -1` gives 65535. Related: `\"ports\": null` also decodes into the `int` without error, so it appends `Port{0}` and turns a job into a service."
+ },
+ {
+  "id": "C14",
+  "status": "confirmed",
+  "location": "internal/run.go:327; internal/types/ports.go:33",
+  "claim": "For the numeric ports form the printed URL has port 0. The numeric form leaves `HostPort` at 0 and the log line reads the field instead of calling `GetHostPort()`. Input: `ports: 8080` prints `http://localhost:0` instead of `http://localhost:8080`."
+ },
+ {
+  "id": "C15",
+  "status": "confirmed",
+  "location": "internal/proc/container.go:233; internal/types/ports.go:62",
+  "claim": "With two host ports for one container port, the first is dropped. The map entry is overwritten, so only the last remains. Input: `ports: [{containerPort: 80, hostPort: 8080}, {containerPort: 80, hostPort: 8081}]` publishes only 8081 instead of both."
+ },
+ {
+  "id": "C16",
+  "status": "hypothesis",
+  "location": "internal/types/task.go:37",
+  "claim": "Lower-case `type`: `task.go:37` documents `\"service\"` or `\"job\"`, but the constants are `\"Service\"` and `\"Job\"`, and `Validate` does not check the value. With `type: job`, `blocked()` gets `isJob=false`, so a running job would not block its dependents. A defect only if lower case is meant to be accepted."
+ },
+ {
+  "id": "C17",
+  "status": "hypothesis",
+  "location": "internal/run.go (main loop dispatch; no lines given)",
+  "claim": "Stale parent phase during a re-run: after the main loop dispatches a parent's re-run, the parent stays `succeeded` until its goroutine sets `waiting`. A child event handled in that window would start the child. The window is short, and the child is queued again when the parent finishes."
+ },
+ {
+  "id": "C18",
+  "status": "hypothesis",
+  "location": "internal/run.go:560-566",
+  "claim": "Successful jobs with `restartPolicy: Always`: `restart()` runs before `queueChildren()`, so dependents wait an extra 3 s. The new run could also set `waiting` before the main loop handles the child event, which would then be dropped until the next cycle."
+ },
+ {
+  "id": "C19",
+  "status": "hypothesis",
+  "location": "internal/probe.go:30",
+  "claim": "Hanging HTTP probe: `http.Get` has no timeout. A server that accepts a connection and never answers would probably never count as a failed check."
+ },
+ {
+  "id": "C20",
+  "status": "hypothesis",
+  "location": "internal/probe.go:27",
+  "claim": "Unclosed TCP probe connections: the connection is discarded without closing it. Go may close it at garbage collection, so the practical effect is uncertain."
+ }
+]

@@ -1,0 +1,34 @@
+--- a/internal/dag.go	2026-12-23 00:09:18.597186160 +0000
++++ b/internal/dag.go	2026-12-23 00:38:38.134458198 +0000
+@@ -75,6 +75,17 @@
+ 	return nil
+ }
+ 
++// implied tells if the edge between two nodes is redundant, because another
++// parent of the node "to" is itself a descendant of the node "from".
++func (d *DAG[Node]) implied(from, to string) bool {
++	for _, parent := range d.Parents[to] {
++		if parent != from && d.Subgraph([]string{parent})[from] {
++			return true
++		}
++	}
++	return false
++}
++
+ func (d *DAG[Node]) Subgraph(nodeNames []string) map[string]bool {
+ 	visited := make(map[string]bool)
+ 	var visit func(string)
+--- a/internal/run.go	2026-12-23 00:09:18.599154332 +0000
++++ b/internal/run.go	2026-12-23 00:38:38.134159083 +0000
+@@ -85,7 +85,10 @@
+ 			cancel:  func() {},
+ 			mu:      &sync.Mutex{}})
+ 		for _, parent := range dag.Parents[name] {
+-			subgraph.AddEdge(parent, name)
++			// a -> b -> c implies a -> c, so leave out the direct edge
++			if !dag.implied(parent, name) {
++				subgraph.AddEdge(parent, name)
++			}
+ 		}
+ 	}
+ 

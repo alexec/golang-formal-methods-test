@@ -1,0 +1,17 @@
+--- a/internal/run.go
++++ b/internal/run.go
+@@ -167,11 +167,11 @@
+ 					}
+ 					// Handle new directories being created - add them to the watcher
+ 					if event.Op&fsnotify.Create == fsnotify.Create {
+-						if info, err := os.Stat(event.Name); err == nil && info.IsDir() {
+-							_ = watcher.Add(event.Name)
+-						}
+ 						debounceTimer.Stop()
+ 						debounceTimer = time.AfterFunc(100*time.Millisecond, func() {
++							if info, err := os.Stat(event.Name); err == nil && info.IsDir() {
++								_ = watcher.Add(event.Name)
++							}
+ 							logger.Printf("[%s] %s created, re-running\n", node.Name, event.Name)
+ 							events <- node.Name
+ 						})

@@ -6,20 +6,26 @@ VerifyBench prepares isolated audit assignments from four pinned revisions of [K
 
 ## Start or resume from GitHub
 
-[Study tracker](https://github.com/alexec/golang-formal-methods-test/issues/1) · [Report](REPORT.md) · [Pilot manifest](key.json) · [Review ledger](reviews.csv)
+[Pilot report](REPORT.md) · [Round 2 report](REPORT2.md) · [Round 3 report](REPORT3.md) · [Pilot analysis](results/adjudication/ANALYSIS.md) · [Pilot manifest](key.json) · [Review ledger](reviews.csv)
 
-Read the last checkpoint in the relevant issue. Claim the next pending job by run ID before starting. Commit evidence and a checkpoint before handing off. GitHub holds the authoritative record. Local directories under runs/ are disposable.
+## Status and records
 
-| Stage | GitHub issues |
+Round 2, with unpublished defects, is complete: see [REPORT2.md](REPORT2.md). Round 3 stopped after its difficulty screen, with too few hard defects to score: see [REPORT3.md](REPORT3.md). The 24-job pilot is complete. The decision on the full study is **revise**: see the [expansion decision](REPORT.md#expansion-decision) before starting more runs.
+
+This repository holds the authoritative record. GitHub Issues is disabled for it, so older records that cite "issue N" refer to the former study tracker, which is not available.
+
+| Record | Location |
 |---|---|
-| Freeze and validate | [Environment and ground truth](https://github.com/alexec/golang-formal-methods-test/issues/2) |
-| Collect 24 audits | [Review](https://github.com/alexec/golang-formal-methods-test/issues/3), [Go tests](https://github.com/alexec/golang-formal-methods-test/issues/4), [TLA+](https://github.com/alexec/golang-formal-methods-test/issues/5) |
-| Evaluate | [Adjudication and cost](https://github.com/alexec/golang-formal-methods-test/issues/6), [Expansion and maintenance](https://github.com/alexec/golang-formal-methods-test/issues/7) |
-| Deliver | [Final report](https://github.com/alexec/golang-formal-methods-test/issues/8) |
+| Audit reports, traces and usage | [results/pilot](results/pilot) |
+| Adjudication packets, mapping and verdicts | [results/adjudication](results/adjudication) |
+| Scored ledger and setup costs | [reviews.csv](reviews.csv), [setup.csv](setup.csv) |
+| Original runtime and spending plan | [PILOT.md](PILOT.md) |
+
+For new runs, claim the next pending job by run ID before starting, and commit the evidence before handing off. Local directories under runs/ are disposable.
 
 After preparing the pilot, compare the generated key with the committed one using `diff -u key.json runs/pilot/key.json`. Stop on a mismatch. Use the root reviews.csv for adjudicated results. Place sanitized reports, traces, usage records and dated rate sources in results/pilot/RUN_ID/attempt-N/. Never upload credentials, private session transcripts or unreleased holdouts. Preserve interrupted attempts and add their costs to the same job. Score the predeclared first attempt. Report retries separately.
 
-Use cost_usd for measured variable model and compute expense, human_minutes for operation and review. Record one-time nonlabor setup dollars, setup minutes and source in setup.csv. Keep incomplete measurements pending and explain missing data in the issue. Run `python3 bench.py score .` for progress and `python3 economics.py --hourly 100 --reuse 5` for an illustrative loaded-cost comparison. Each mode is a separate scenario. The latter command withholds comparisons until both arms have all four reviews and documented setup.
+Use cost_usd for measured variable model and compute expense, human_minutes for operation and review. Record one-time nonlabor setup dollars, setup minutes and source in setup.csv. Keep incomplete measurements pending and explain missing data in a README.md under results/pilot/RUN_ID/. Run `python3 bench.py score .` for progress and `python3 economics.py --hourly 100 --reuse 5` for an illustrative loaded-cost comparison. Each mode is a separate scenario. The latter command withholds comparisons until both arms have all four reviews and documented setup.
 
 ## Run a pilot
 
@@ -28,11 +34,12 @@ Use Python 3.9+, Git, a full local Kit checkout containing the commits below, an
 ```sh
 python3 -m unittest -v
 python3 calibrate.py ~/kit
+python3 scheduler_checks.py ~/kit
 python3 bench.py prepare ~/kit runs/pilot --arms ABE --seed 42
 python3 bench.py score runs/pilot
 ```
 
-The calibration builds all four snapshots and checks two malformed inputs against the actual Go port parser. The three-arm pilot prepares 24 jobs for review, Go testing and TLA+. Scoring initially shows pending jobs. To generate the full 220-job plan use `python3 bench.py prepare ~/kit runs/full --repeats 5`.
+The calibration builds all four snapshots and checks two malformed inputs against the actual Go port parser. The scheduler checks replay B1, B2, B3 and B5 on the affected and control snapshots. The three-arm pilot prepares 24 jobs for review, Go testing and TLA+. Scoring initially shows pending jobs. To generate the full 220-job plan use `python3 bench.py prepare ~/kit runs/full --repeats 5`.
 
 **Keep the coordinator outside the agent sandbox.** Copy exactly one directory under `runs/pilot/jobs/` into a fresh offline environment and give the agent its TASK.md. Never mount the parent, the Kit checkout, prior reports, or this repository. The coordinator generates prompts and scores reviews. The operator supplies the agent runtime, isolation, installed tools and budget enforcement. No model API calls are made by these scripts.
 
@@ -73,5 +80,5 @@ Controls may still contain unrelated defects. The hooks pair requires the origin
 ## Next experiments
 
 - Add independently authored, unpublished mutations and negative controls before making general claims.
-- Have an independent reviewer reproduce B1, B2, B3 and B5 with held-out checks. Only B4 is automated in this pilot.
+- Have an independent reviewer check the held-out reproductions in calibrate.py and scheduler_checks.py.
 - For maintenance, freeze artifacts from corrected snapshots, then test unseen benign changes and regressions. Measure automatic detection, false alarms, repair time and CI cost separately from discovery.

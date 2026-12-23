@@ -1,0 +1,42 @@
+--- a/internal/run.go
++++ b/internal/run.go
+@@ -161,6 +161,10 @@
+ 					if event.Op&fsnotify.Write == fsnotify.Write {
+ 						debounceTimer.Stop()
+ 						debounceTimer = time.AfterFunc(100*time.Millisecond, func() {
++							// a task must not re-run because of its own output
++							if node.Task.IsTarget(event.Name) {
++								return
++							}
+ 							logger.Printf("[%s] %s changed, re-running\n", node.Name, event.Name)
+ 							events <- node.Name
+ 						})
+@@ -172,6 +176,9 @@
+ 						}
+ 						debounceTimer.Stop()
+ 						debounceTimer = time.AfterFunc(100*time.Millisecond, func() {
++							if node.Task.IsTarget(event.Name) {
++								return
++							}
+ 							logger.Printf("[%s] %s created, re-running\n", node.Name, event.Name)
+ 							events <- node.Name
+ 						})
+--- a/internal/types/task.go
++++ b/internal/types/task.go
+@@ -201,6 +201,16 @@
+ 	return oldestTarget.After(youngestSource)
+ }
+ 
++// IsTarget reports whether the path is one of the files this task creates.
++func (t *Task) IsTarget(path string) bool {
++	for _, target := range t.Targets {
++		if filepath.Join(t.WorkingDir, target) == filepath.Clean(path) {
++			return true
++		}
++	}
++	return false
++}
++
+ func (t *Task) GetType() TaskType {
+ 	if t.Type != "" {
+ 		return t.Type

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "M1-D1",
+    "title": "Cancel function of a run is stored only once its goroutine holds the task lock",
+    "file": "internal/run.go",
+    "line": 381,
+    "description": "The per-run context is created and setCancel is called inside the task goroutine, after node.mu.Lock(), instead of in the main loop before the goroutine starts. While a queued run waits for the lock, node.cancel still belongs to the previous run, so a further event (file change, restart, parent completion) cancels the old run again and leaves the queued run uncancelled. Effect: after two quick re-run requests while the old run is still stopping, the superseded run executes in full and then the newest one runs as well (3 starts instead of 2); for a long-running service the superseded run keeps the lock and the newest run never starts.",
+    "property": "When a newer run of a task is requested, every earlier run that is still active or still queued must be abandoned, so that only the newest one executes.",
+    "trigger": "triggers/m1_trigger_test.go: TestM1D1SupersededRunDoesNotExecute"
+  },
+  {
+    "id": "M1-D2",
+    "title": "Semaphore seat is not released when a run is cancelled",
+    "file": "internal/run.go",
+    "line": 541,
+    "description": "The deferred sema.Release(1) was replaced by one explicit Release after p.Run and after the early return for a cancelled context. A run cancelled by a file change, a newer run or a failed probe returns first and never releases its seat; the early return when the log file cannot be created leaks it too. Effect: the seat is lost for the life of the process, and the re-run (or any other task sharing the semaphore) stays in \"waiting for semaphore\" for ever once the seats are used up.",
+    "property": "A run must give back every shared resource slot it took, however the run ends.",
+    "trigger": "triggers/m1_trigger_test.go: TestM1D2CancelledRunFreesSemaphore"
+  },
+  {
+    "id": "M1-D3",
+    "title": "Cycle detection starts only from tasks without dependencies",
+    "file": "internal/dag.go",
+    "line": 69,
+    "description": "findCycle begins its depth-first search only at nodes that have no parents. A cycle that cannot be reached from such a root (for example a<->b, or a task that depends on itself) is never visited, so no error is returned. Effect: RunSubgraph accepts the workflow, queues no task because none is a root, and hangs with all tasks pending until it is interrupted. Cycles reachable from a root are still reported.",
+    "property": "A workflow whose dependencies contain any cycle must be refused with an error before anything runs.",
+    "trigger": "triggers/m1_trigger_test.go: TestM1D3PureCycleIsRejected"
+  },
+  {
+    "id": "M1-D4",
+    "title": "Default readiness probe uses the container port instead of the host port",
+    "file": "internal/types/task.go",
+    "line": 111,
+    "description": "When a task has ports but no readiness probe, GetReadinessProbe builds a TCP probe on Ports[0].ContainerPort rather than Ports[0].GetHostPort(). The probe dials localhost, where only the host port is exposed. Effect: with a mapping whose ports differ (e.g. 80:18080), a healthy service is never seen as ready and is finally failed and cancelled, or is seen as ready because of an unrelated listener. Equal ports hide it.",
+    "property": "If no readiness check is configured, a service must be judged ready by the port on which it is reachable from the host.",
+    "trigger": "triggers/m1_trigger_test.go: TestM1D4DefaultReadinessUsesHostPort"
+  },
+  {
+    "id": "M1-D5",
+    "title": "Output from a stalled, still-starting service marks it as running",
+    "file": "internal/task_node.go",
+    "line": 59,
+    "description": "markStalled now writes the message as \"<phase> with no output for <timeout> or more\", but unstall still finds the earlier phase with strings.HasSuffix(message, \"starting\"). The suffix never matches, so unstall always restores \"running\". Effect: a service that stalls while starting and then prints a line becomes \"running\" before its readiness probe succeeded; it no longer counts as blocking for its dependents and is reported as up.",
+    "property": "A service that has not yet passed its readiness check must not be treated as ready merely because it produces output after a quiet period.",
+    "trigger": "triggers/m1_trigger_test.go: TestM1D5OutputDoesNotMakeStartingServiceReady"
+  }
+]

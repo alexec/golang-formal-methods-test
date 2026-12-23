@@ -1,0 +1,18 @@
+--- a/internal/run.go
++++ b/internal/run.go
+@@ -401,6 +401,7 @@
+ 					}
+ 
+ 					t := node.Task
++					stallTimers[node.Name].Reset(t.GetStalledTimeout())
+ 
+ 					var out io.Writer = &logWriter{
+ 						logger: logger,
+@@ -413,7 +414,6 @@
+ 
+ 					setNodeStatus := func(node *TaskNode, phase string, message string) {
+ 						node.setStatus(phase, message)
+-						stallTimers[node.Name].Reset(node.Task.GetStalledTimeout())
+ 						setTerminalTitle(workflowTitle(name, subgraph.Nodes))
+ 						logger.Println(message)
+ 						sendStatus(node)

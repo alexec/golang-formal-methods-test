@@ -1,0 +1,18 @@
+--- a/internal/types/env_vars.go
++++ b/internal/types/env_vars.go
+@@ -31,6 +31,15 @@
+ 	return nil
+ }
+ 
++// MarshalJSON masks the values, which are often credentials.
++func (v EnvVars) MarshalJSON() ([]byte, error) {
++	masked := make(map[string]string, len(v))
++	for name := range v {
++		masked[name] = "***"
++	}
++	return json.Marshal(masked)
++}
++
+ // Environ returns a list of environment variables. If an environment variable is defined in both the task and the host, the host value is used.
+ func (v EnvVars) Environ() ([]string, error) {
+ 	var environ []string

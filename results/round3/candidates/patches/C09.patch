@@ -1,0 +1,56 @@
+--- a/internal/dispatch.go	2026-12-23 00:09:18.597271174 +0000
++++ b/internal/dispatch.go	2026-12-23 00:38:40.969801873 +0000
+@@ -5,12 +5,12 @@
+ // watched file, a restart) always starts a run.
+ type childEvent string
+ 
+-// dispatches records, for each task, the gen of each parent when the main
++// dispatches records, for each task, the newest parent gen when the main
+ // loop last started the task.
+-type dispatches map[string]map[string]int
++type dispatches map[string]int
+ 
+ // fresh tells if a child event for task must start a run: the task did not
+-// run yet, or a parent let it start again after the last run. Each parent
++// run yet, or there is a newer parent gen than at the last run. Each parent
+ // that succeeds queues the child, so without this check a task with two
+ // parents can run twice (see tla/README.md).
+ func (d dispatches) fresh(task string, parentGens map[string]int) bool {
+@@ -18,15 +18,18 @@
+ 	if !ok {
+ 		return true
+ 	}
+-	for parent, gen := range parentGens {
+-		if gen > seen[parent] {
+-			return true
+-		}
+-	}
+-	return false
++	return newest(parentGens) > seen
+ }
+ 
+-// record stores the parent gens of a run that the main loop starts.
++// record stores the newest parent gen of a run that the main loop starts.
+ func (d dispatches) record(task string, parentGens map[string]int) {
+-	d[task] = parentGens
++	d[task] = newest(parentGens)
++}
++
++func newest(gens map[string]int) int {
++	n := 0
++	for _, gen := range gens {
++		n = max(n, gen)
++	}
++	return n
+ }
+--- a/internal/run.go	2026-12-23 00:09:18.599154332 +0000
++++ b/internal/run.go	2026-12-23 00:38:40.969981581 +0000
+@@ -217,7 +217,7 @@
+ 	allRunning := false
+ 	graphCompleted := false
+ 
+-	// the parent gens of the last run of each task, see dispatches.fresh
++	// what the last run of each task was started for, see dispatches.fresh
+ 	lastRuns := dispatches{}
+ 
+ 	for {

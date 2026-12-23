@@ -1,0 +1,30 @@
+--- a/internal/dispatch.go
++++ b/internal/dispatch.go
+@@ -1,8 +1,8 @@
+ package internal
+ 
+ // childEvent is the event that queueChildren sends for a child when a
+-// parent succeeds or becomes ready. A plain string event (a root task, a
+-// watched file, a restart) always starts a run.
++// parent succeeds or becomes ready. A root task, a watched file or a restart
++// sends a plain string event.
+ type childEvent string
+ 
+ // dispatches records, for each task, the gen of each parent when the main
+--- a/internal/run.go
++++ b/internal/run.go
+@@ -368,9 +368,13 @@
+ 				}
+ 				lastRuns.record(taskName, parentGens)
+ 
+-				// we might already be pending, waiting, starting or running this task, so we don't want to start it again
+ 				node := subgraph.Nodes[taskName]
+ 
++				// we might already be waiting or starting this task, so we don't want to start it again
++				if p := node.getPhase(); p == "waiting" || p == "starting" {
++					continue
++				}
++
+ 				node.doCancel()
+ 				allRunning = false
+ 

@@ -1,0 +1,14 @@
+--- a/internal/run.go	2026-12-23 00:09:18.599154332 +0000
++++ b/internal/run.go	2026-12-23 00:38:38.635460950 +0000
+@@ -380,6 +380,11 @@
+ 				runCtx, runCancel := context.WithCancel(ctx)
+ 				node.setCancel(runCancel)
+ 
++				// show the task as waiting at once, the previous run can take a while to stop
++				node.setStatus("waiting", "")
++				sendStatus(node)
++				events <- poisonPill
++
+ 				// each task is executed in a separate goroutine
+ 				wg.Add(1)
+ 

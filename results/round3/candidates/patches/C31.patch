@@ -1,0 +1,38 @@
+--- a/internal/proc/host.go
++++ b/internal/proc/host.go
+@@ -53,16 +53,19 @@
+ 	pid := cmd.Process.Pid
+ 	h.pid = pid
+ 	pgid := pid
++	exited := make(chan struct{})
+ 	go func() {
+ 		<-ctx.Done()
+-		if err := h.stop(pgid); err != nil {
++		if err := h.stop(pgid, exited); err != nil {
+ 			log.Printf("failed to stop process: %v", err)
+ 		}
+ 	}()
+-	return cmd.Wait()
++	err = cmd.Wait()
++	close(exited)
++	return err
+ }
+ 
+-func (h *host) stop(pid int) error {
++func (h *host) stop(pid int, exited <-chan struct{}) error {
+ 	target, err := os.FindProcess(-pid)
+ 	if err != nil {
+ 		return fmt.Errorf("failed to find process: %w", err)
+@@ -72,7 +75,11 @@
+ 		log.Printf("failed to terminate: %v", err)
+ 	}
+ 	gracePeriod := h.spec.GetTerminationGracePeriod()
+-	time.Sleep(gracePeriod)
++	select {
++	case <-exited:
++		return nil
++	case <-time.After(gracePeriod):
++	}
+ 	err = target.Signal(os.Kill)
+ 	if ignoreProcessFinishedErr(err) != nil {
+ 		return fmt.Errorf("failed to kill: %w", err)

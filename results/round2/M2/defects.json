@@ -1,0 +1,47 @@
+[
+  {
+    "id": "M2-D1",
+    "title": "Probe failure counter is not reset by a success",
+    "file": "internal/probe.go",
+    "line": 46,
+    "description": "In probeLoop the success branch increments successes but no longer sets failures = 0, so failures accumulate over the life of the run instead of being consecutive. Effect: a healthy service with occasional isolated probe failures is eventually reported as failed and cancelled once the total reaches failureThreshold (liveness and readiness probes).",
+    "property": "A service must be declared failed only after the configured number of failed health checks in a row.",
+    "trigger": "triggers/m2_trigger_test.go: TestM2D1NonConsecutiveProbeFailures"
+  },
+  {
+    "id": "M2-D2",
+    "title": "Only the last dependency decides whether a task is blocked",
+    "file": "internal/run.go",
+    "line": 351,
+    "description": "The loop over the parents assigns blocked = parent.blocked() on each iteration instead of only ever setting it to true, so the result for the last listed parent overwrites earlier ones. Effect: a task with dependencies [slow, fast] starts as soon as fast is done, although slow is still running (the \"is blocked by\" line is even logged), and runs again when slow completes. The opposite order hides it.",
+    "property": "A task must not start until all of its dependencies are complete or ready.",
+    "trigger": "triggers/m2_trigger_test.go: TestM2D2WaitsForEveryDependency"
+  },
+  {
+    "id": "M2-D3",
+    "title": "Failed task with restart policy OnFailure is never restarted",
+    "file": "internal/run.go",
+    "line": 560,
+    "description": "The restart decisions for failure and success were merged into one check, GetRestartPolicy() == \"Always\", placed before the error return. The failure path formerly restarted for any policy except \"Never\". Effect: a task with restartPolicy OnFailure that fails is not restarted, and as the main loop only exits on failure for policy \"Never\", kit stays idle for ever with the task in the failed phase.",
+    "property": "A task that is configured to restart on failure must be started again after it fails.",
+    "trigger": "triggers/m2_trigger_test.go: TestM2D3OnFailureRestarts"
+  },
+  {
+    "id": "M2-D4",
+    "title": "Port mapping is written with host and container ports swapped",
+    "file": "internal/types/port.go",
+    "line": 66,
+    "description": "Port.String formats the pair as hostPort:containerPort, whereas Unstring reads containerPort:hostPort. MarshalJSON of Port and Ports uses String. Effect: a mapping with different ports is reversed when it is written and read again, and the task JSON sent to the UI (/dag, /events) shows it reversed. Equal ports hide it.",
+    "property": "A port mapping that is written out and read back must have the same container port and host port as before.",
+    "trigger": "triggers/m2_trigger_test.go: TestM2D4PortMappingRoundTrip"
+  },
+  {
+    "id": "M2-D5",
+    "title": "Up-to-date check compares the newest target instead of the oldest",
+    "file": "internal/types/task.go",
+    "line": 196,
+    "description": "Task.Skip tracks the latest modification time among the targets and compares that to the newest watched source, rather than the oldest target. Effect: with several targets, the task is skipped if any one target is newer than the sources, even when another target is stale. A single target or all targets of the same age behave correctly.",
+    "property": "A task may be skipped as up to date only if every one of its outputs is newer than all of its sources.",
+    "trigger": "triggers/m2_trigger_test.go: TestM2D5StaleTargetIsRebuilt"
+  }
+]

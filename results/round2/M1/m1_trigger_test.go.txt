@@ -1,0 +1,156 @@
+package internal
+
+import (
+	"context"
+	"io"
+	"log"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/kitproj/kit/internal/types"
+)
+
+// waitLines waits until the file holds at least n lines, or the time is over.
+func waitLines(path string, n int, timeout time.Duration) int {
+	deadline := time.Now().Add(timeout)
+	for {
+		data, _ := os.ReadFile(path)
+		got := strings.Count(string(data), "\n")
+		if got >= n || time.Now().After(deadline) {
+			return got
+		}
+		time.Sleep(20 * time.Millisecond)
+	}
+}
+
+func startGraph(ctx context.Context, cancel context.CancelFunc, wf *types.Workflow, names ...string) chan error {
+	done := make(chan error, 1)
+	go func() {
+		done <- RunSubgraph(ctx, cancel, 0, false, log.New(io.Discard, "", 0), wf, names, nil)
+	}()
+	return done
+}
+
+func touch(t *testing.T, path string) {
+	t.Helper()
+	if err := os.WriteFile(path, []byte("x"), 0644); err != nil {
+		t.Fatal(err)
+	}
+}
+
+// Two re-run requests come while the first run is still stopping. Only the
+// newest one may run, so the task starts two times in total, not three.
+func TestM1D1SupersededRunDoesNotExecute(t *testing.T) {
+	dir := t.TempDir()
+	t.Chdir(dir)
+	touch(t, filepath.Join(dir, "src"))
+	starts := filepath.Join(dir, "starts")
+	// the first run leaves a child that ignores SIGTERM, so it takes the whole
+	// grace period to stop
+	grace := int32(2)
+	wf := &types.Workflow{TerminationGracePeriodSeconds: &grace, Tasks: types.Tasks{
+		"keep": {Type: types.TaskTypeService, Sh: "sleep 60"},
+		"build": {WorkingDir: dir, Watch: types.Strings{"src"}, Sh: `echo start >> starts
+if [ "$(wc -l < starts)" -eq 1 ]; then
+  (trap '' TERM; echo ready >> ready; exec sleep 60) &
+  wait
+fi`},
+	}}
+	ctx, cancel := context.WithCancel(t.Context())
+	defer cancel()
+	done := startGraph(ctx, cancel, wf, "keep", "build")
+	if n := waitLines(filepath.Join(dir, "ready"), 1, 10*time.Second); n != 1 {
+		t.Fatal("setup: the first run did not start")
+	}
+	touch(t, filepath.Join(dir, "src"))
+	time.Sleep(600 * time.Millisecond)
+	touch(t, filepath.Join(dir, "src"))
+	if n := waitLines(starts, 2, 15*time.Second); n < 2 {
+		t.Fatalf("the re-run did not start: %d starts", n)
+	}
+	n := waitLines(starts, 3, 2*time.Second)
+	cancel()
+	<-done
+	if n != 2 {
+		t.Fatalf("got %d starts, want 2: a superseded run executed", n)
+	}
+}
+
+// A run that is cancelled by a file change must give its semaphore seat back.
+func TestM1D2CancelledRunFreesSemaphore(t *testing.T) {
+	dir := t.TempDir()
+	t.Chdir(dir)
+	touch(t, filepath.Join(dir, "src"))
+	starts := filepath.Join(dir, "starts")
+	wf := &types.Workflow{
+		Semaphores: map[string]int{"seat": 1},
+		Tasks: types.Tasks{
+			"svc": {Type: types.TaskTypeService, WorkingDir: dir, Watch: types.Strings{"src"}, Semaphore: "seat",
+				Sh: "echo start >> starts; sleep 60"},
+		},
+	}
+	ctx, cancel := context.WithCancel(t.Context())
+	defer cancel()
+	done := startGraph(ctx, cancel, wf, "svc")
+	if n := waitLines(starts, 1, 10*time.Second); n != 1 {
+		t.Fatalf("setup: %d starts", n)
+	}
+	touch(t, filepath.Join(dir, "src"))
+	n := waitLines(starts, 2, 10*time.Second)
+	cancel()
+	<-done
+	if n != 2 {
+		t.Fatalf("got %d starts, want 2: the re-run never got the semaphore", n)
+	}
+}
+
+// A graph where every task is on a cycle must be refused, not hang.
+func TestM1D3PureCycleIsRejected(t *testing.T) {
+	t.Chdir(t.TempDir())
+	wf := &types.Workflow{Tasks: types.Tasks{
+		"a": {Dependencies: types.Strings{"b"}},
+		"b": {Dependencies: types.Strings{"a"}},
+	}}
+	ctx, cancel := context.WithTimeout(t.Context(), 3*time.Second)
+	defer cancel()
+	err := <-startGraph(ctx, cancel, wf, "a")
+	if err == nil || !strings.Contains(err.Error(), "cycle") {
+		t.Fatalf("got error %v, want a dependency cycle error", err)
+	}
+}
+
+// Without an explicit probe, readiness is judged on the port that the host exposes.
+func TestM1D4DefaultReadinessUsesHostPort(t *testing.T) {
+	var ports types.Ports
+	if err := ports.UnmarshalJSON([]byte(`"80:18080"`)); err != nil {
+		t.Fatal(err)
+	}
+	task := types.Task{Ports: ports}
+	probe := task.GetReadinessProbe()
+	if probe == nil || probe.TCPSocket == nil {
+		t.Fatal("no default TCP probe")
+	}
+	if probe.TCPSocket.Port != 18080 {
+		t.Fatalf("default probe uses port %d, want 18080", probe.TCPSocket.Port)
+	}
+}
+
+// Output from a service that stalled before it was ready must not make it ready.
+func TestM1D5OutputDoesNotMakeStartingServiceReady(t *testing.T) {
+	node := &TaskNode{Name: "svc", Task: types.Task{Type: types.TaskTypeService}}
+	for _, phase := range []string{"running", "starting"} {
+		node.setStatus(phase, "")
+		if _, ok := node.markStalled(time.Second); !ok {
+			t.Fatalf("%s: not marked as stalled", phase)
+		}
+		if _, ok := node.unstall(); !ok {
+			t.Fatalf("%s: not unstalled", phase)
+		}
+		if got := node.getPhase(); got != phase {
+			t.Fatalf("phase after new output is %q, want %q", got, phase)
+		}
+	}
+}

@@ -1,0 +1,15 @@
+--- a/internal/types/strings.go
++++ b/internal/types/strings.go
+@@ -36,6 +36,12 @@
+ 	}
+ 	return nil
+ }
++
++// MarshalJSON writes the short form, a single string.
++func (p Strings) MarshalJSON() ([]byte, error) {
++	return json.Marshal(p.String())
++}
++
+ func (p Strings) String() string {
+ 	return strings.Join(p, " ")
+ }

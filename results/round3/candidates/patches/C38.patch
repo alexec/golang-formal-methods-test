@@ -1,0 +1,43 @@
+--- a/internal/proc/host.go
++++ b/internal/proc/host.go
+@@ -22,9 +22,6 @@
+ }
+ 
+ func (h *host) Run(ctx context.Context, stdout, stderr io.Writer) error {
+-	ctx, cancel := context.WithCancel(ctx)
+-	defer cancel()
+-
+ 	environ, err := types.Environ(h.spec, h.Task)
+ 	if err != nil {
+ 		return fmt.Errorf("error getting spec environ: %w", err)
+@@ -41,24 +38,18 @@
+ 	}
+ 	// spec env takes precedence over the inherited environment (exec is last-wins)
+ 	cmd.Env = append(os.Environ(), environ...)
++	// Setpgid makes the process the leader of a new process group, so the
++	// group id is the pid.
++	cmd.Cancel = func() error {
++		return h.stop(cmd.Process.Pid)
++	}
+ 	log := h.log
+ 	log.Println("starting process")
+ 	err = cmd.Start()
+ 	if err != nil {
+ 		return fmt.Errorf("failed to start process: %w", err)
+ 	}
+-	// Setpgid makes the process the leader of a new process group, so the
+-	// group id is the pid. Do not ask the kernel: Getpgid fails with ESRCH if
+-	// the process has already exited, and the process may leave children behind.
+-	pid := cmd.Process.Pid
+-	h.pid = pid
+-	pgid := pid
+-	go func() {
+-		<-ctx.Done()
+-		if err := h.stop(pgid); err != nil {
+-			log.Printf("failed to stop process: %v", err)
+-		}
+-	}()
++	h.pid = cmd.Process.Pid
+ 	return cmd.Wait()
+ }
+ 

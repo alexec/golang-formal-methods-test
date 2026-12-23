@@ -1,0 +1,164 @@
+[
+ {
+  "id": "C1",
+  "status": "confirmed",
+  "location": "internal/probe.go:45-50",
+  "claim": "Failed health checks are counted in total, not in a row: a success does not reset `failures`, while a failure does reset `successes`. Input: threshold 3, check results `F F S F`. It should not be failed (longest run of failures is 2), but it is declared failed at check 4. `SFSFSFS`, which never has two failures in a row, is declared failed at check 6."
+ },
+ {
+  "id": "C2",
+  "status": "confirmed",
+  "location": "internal/run.go:349-355",
+  "claim": "Only the last listed dependency decides whether a task is blocked: `blocked = parent.blocked()` overwrites the result for earlier parents. Input: `child` has `dependencies: [slow, fast]`; `slow` takes 1 s and `fast` ends at once. Expected order `fast slow child`; actual `fast child`. The graph then exits as successful and `slow` is cancelled."
+ },
+ {
+  "id": "C3",
+  "status": "confirmed",
+  "location": "internal/run.go:488-494",
+  "claim": "A readiness probe is ignored when the service has no `ports`. The check is `t.Ports != nil`, not \"has a readiness probe\"; the service is set to `running` and its children are queued at once. Input: `svc` has a `readinessProbe` on a closed port and no `ports`; `c` depends on `svc`. `c` should never start, but it starts immediately, before the first probe."
+ },
+ {
+  "id": "C4",
+  "status": "confirmed",
+  "location": "internal/verified/phase/phase.go:10-11; internal/task_node.go:53-63",
+  "claim": "A service that stalls while starting counts as ready. `starting` becomes `stalled`, and `Blocked(\"stalled\", service)` is false. The same assumption is at `internal/run.go:299-302`. Schedule: `c` depends on `[job, svc]`; `svc` is never ready and prints nothing for `stalledTimeout` (30 s by default); `job` succeeds after that and queues `c`. `c` should stay blocked, but it runs."
+ },
+ {
+  "id": "C5",
+  "status": "confirmed",
+  "location": "internal/probe.go:30, 52-56; internal/run.go:476-484",
+  "claim": "A late probe result marks a dead service as ready. The request does not use `ctx`, and `ctx` is not checked between the end of the probe and the callback. Schedule: the probe starts at 1 s, the service exits with status 1 at 2 s, the probe answers 200 at 3 s. `svc` should stay `failed` and its child should not start; instead `svc` goes `failed` -> `running` (\"readiness probe succeeded\"), the child runs, and the graph exits as successful."
+ },
+ {
+  "id": "C6",
+  "status": "confirmed",
+  "location": "internal/run.go:374-389",
+  "claim": "A dependency that is being stopped for a re-run still counts as ready. `doCancel()` leaves the phase at `running` until the old process has gone and the new run gets `node.mu`. Schedule: the watched file of `svc` changes, and its old process group needs 1 s to stop; 0.5 s later the watched file of `c` changes. `c` should wait for the new `svc`; instead `c` starts about 0.5 s before the new `svc` run starts, and `c` is then killed and started again."
+ },
+ {
+  "id": "C7",
+  "status": "confirmed",
+  "location": "internal/run.go:560",
+  "claim": "`restartPolicy: OnFailure` never restarts. Only `\"Always\"` is handled, although `internal/types/task.go:85` documents `OnFailure`. Input: `sh: exit 1`, `restartPolicy: OnFailure`. It should be started again after about 3 s; instead it runs once, and kit then stays idle until it is stopped."
+ },
+ {
+  "id": "C8",
+  "status": "confirmed",
+  "location": "internal/run.go:467-472, 480-483, 546-549",
+  "claim": "A failed health check stops the service for good, and the failure is lost. The callbacks call `cancel()`, and then any cancelled context is treated as a normal exit: phase `cancelled`, return before the restart code. Input A: `restartPolicy: Always`, liveness probe on a closed port, threshold 1: expected a restart, as `task.go:47` says; it runs only once. Input B: the same with `Never`: `RunSubgraph` should return an error; it logs \"exiting because task failed\", but `cancelled` overwrites `failed`, so it returns `nil` and no failure hook is selected. The readiness callback has the same code."
+ },
+ {
+  "id": "C9",
+  "status": "confirmed",
+  "location": "internal/run.go:510-514",
+  "claim": "No restart if the log file cannot be created: the code returns before the restart code. Input: `restartPolicy: Always`, `log: sub/a.log`; `sub/` is created 1 s later. A later attempt should succeed, but the task stays `failed` and never runs."
+ },
+ {
+  "id": "C10",
+  "status": "confirmed",
+  "location": "internal/types/port.go:66, 44-55",
+  "claim": "Container port and host port are swapped by a round trip. Line 66 writes `host:container`; lines 44-55 read `container:host`. Input: `{containerPort: 80, hostPort: 8080}` is written as `\"8080:80\"` and read as container 8080, host 80. Equal ports survive. The code does not say which order is intended; Docker uses `host:container`, which would make the parser the wrong side."
+ },
+ {
+  "id": "C11",
+  "status": "confirmed",
+  "location": "internal/types/task.go:189-201",
+  "claim": "One new output is enough to skip a task. The code compares the newest target with the newest source; it must use the oldest target. Input: target `old` (3 h old), source `src` (2 h), target `new` (1 h). Expected `Skip() == false`; actual `true`, in either target order."
+ },
+ {
+  "id": "C12",
+  "status": "confirmed",
+  "location": "internal/types/task.go:179-187",
+  "claim": "Files inside a watched directory are ignored by the up-to-date check. Only the mtime of the directory itself is read, but `run.go:127-139` watches directories recursively, and editing a file does not change the mtime of its directory. Input: `watch: [src]`, `src/main.go` 1 h old, `src/` 3 h old, target `out` 2 h old. The task should run, but it is skipped."
+ },
+ {
+  "id": "C13",
+  "status": "confirmed",
+  "location": "internal/probe.go:48, 52-53; internal/run.go:477-479",
+  "claim": "One failed readiness check restarts the children. After any single failure the next success calls the callback again, which raises the parent's gen and queues the children. Input: results `200, 200, 500, 200` with the default failure threshold of 20. The child should run once, but the running child is killed and started again."
+ },
+ {
+  "id": "C14",
+  "status": "confirmed",
+  "location": "internal/run.go:554-566",
+  "claim": "A child runs twice if a parent has an `onSuccess` hook. The phase becomes `succeeded` before the hook, but `nextGen()` runs after it, so `dispatches.fresh` sees a newer gen for the same parent run. Schedule: `a` ends at once and has a 2 s hook; `b` ends at 1 s and queues `c`; at 2 s `a` queues `c` again. `c` should run once, but it is killed and run again."
+ },
+ {
+  "id": "C15",
+  "status": "confirmed",
+  "location": "internal/run.go:456-458",
+  "claim": "A normal stop is reported as a failure if a task waits for a semaphore: cancellation is reported as `failed`. Input: `a` and `b` share a semaphore with one seat; the context is cancelled after 1 s. Expected `nil`; actual `failed tasks: [a]` (whichever task was waiting)."
+ },
+ {
+  "id": "C16",
+  "status": "confirmed",
+  "location": "internal/probe.go:27",
+  "claim": "TCP probes leak a connection on each successful check: the connection is discarded and never closed. It should be closed after the check, but stays open afterwards. The garbage collector may close it eventually."
+ },
+ {
+  "id": "C17",
+  "status": "confirmed",
+  "location": "internal/types/ports.go:31-34",
+  "claim": "Integer ports are truncated without an error (`uint16(i)`). Input: `ports: 70000` gives 4464, `-1` gives 65535, `65536` gives 0. Expected an error, as for the string form."
+ },
+ {
+  "id": "C18",
+  "status": "confirmed",
+  "location": "internal/types/ports.go:31-34",
+  "claim": "`ports: null` becomes port 0: decoding `null` into an int succeeds with 0. Expected no ports; actual one port `{0, 0}`, which also turns a job into a service."
+ },
+ {
+  "id": "C19",
+  "status": "confirmed",
+  "location": "internal/run.go:327",
+  "claim": "The printed service URL has port 0, because the code uses `port.HostPort` and not `GetHostPort()`. Input: `ports: 45245` (integer form). Expected `http://localhost:45245`; actual `http://localhost:0`."
+ },
+ {
+  "id": "C20",
+  "status": "hypothesis",
+  "location": "internal/run.go:560-566",
+  "claim": "`restartPolicy: Always` on a job delays its children by the 3 s restart wait, and the job is queued to run again before they are (child starts about 3 s after the parent succeeded). The intended behaviour is unclear."
+ },
+ {
+  "id": "C21",
+  "status": "hypothesis",
+  "location": "port parsing (no lines given)",
+  "claim": "`ports: [8080]` (list of integers) is rejected although `ports: 8080` is accepted. The intended behaviour is unclear."
+ },
+ {
+  "id": "C22",
+  "status": "hypothesis",
+  "location": "internal/run.go:560-566",
+  "claim": "For a job with `restartPolicy: Always`, the child event races with the job's new run. If the new run sets `waiting` first, the child is blocked and must wait for a later run; this could repeat."
+ },
+ {
+  "id": "C23",
+  "status": "hypothesis",
+  "location": "internal/probe.go:30",
+  "claim": "`http.Get` has no timeout, so a server that accepts and never answers would never count as a failed check."
+ },
+ {
+  "id": "C24",
+  "status": "hypothesis",
+  "location": "internal/run.go:447",
+  "claim": "`mu.Lock()` for a task mutex cannot be cancelled, and `ctx` is not checked after it. A cancelled service without ports would still queue its children."
+ },
+ {
+  "id": "C25",
+  "status": "hypothesis",
+  "location": "internal/types/task.go:181-183",
+  "claim": "`Skip()` ignores a source that cannot be read, so a source deleted after startup does not force a run."
+ },
+ {
+  "id": "C26",
+  "status": "hypothesis",
+  "location": "file watcher (no lines given)",
+  "claim": "The watcher handles only Write and Create on the watched path. An editor that saves by rename may end the watch on a single file. `watcher.Errors` is never read."
+ },
+ {
+  "id": "C27",
+  "status": "hypothesis",
+  "location": "Ports.Map and createPorts (no lines given)",
+  "claim": "Two host ports for one container port: `Ports.Map` and `createPorts` keep only the last."
+ }
+]

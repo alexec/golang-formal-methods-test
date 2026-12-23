@@ -1,0 +1,25 @@
+--- a/internal/run.go	2026-12-23 00:09:18.599154332 +0000
++++ b/internal/run.go	2026-12-23 00:38:36.599568047 +0000
+@@ -393,7 +393,8 @@
+ 					// send a poison pill to indicate that we've finish and the main loop must check to see if we need to exit
+ 					defer func() { events <- poisonPill }()
+ 					defer wg.Done()
+-					defer node.mu.Unlock()
++					unlock := sync.OnceFunc(node.mu.Unlock)
++					defer unlock()
+ 
+ 					// a newer run or the shutdown cancelled this run while it waited for the lock
+ 					if ctx.Err() != nil {
+@@ -554,7 +555,11 @@
+ 						setNodeStatus(node, "succeeded", "")
+ 					}
+ 					// setNodeStatus sent a poison pill, so the main loop can cancel ctx
+-					// now (the last requested task is done, or a task failed). The hook
++					// now (the last requested task is done, or a task failed).
++					//
++					// The process has ended and a hook can take long, so do not hold up
++					// the next run of the task.
++					unlock()
+ 					runLifecycleHook(hook.ForTask(err != nil, t.GetOnSuccess(), t.GetOnFailure()), wf, out, logger)
+ 
+ 					if err != nil {

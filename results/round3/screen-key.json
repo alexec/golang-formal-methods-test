@@ -1,0 +1,170 @@
+{
+  "t01": {
+    "arm": "B",
+    "snapshot": "G1",
+    "repeat": 1,
+    "dir": "/home/user/w-8bd670a4",
+    "digest": "12c535bee45d5dc32859e8e2f65452171771d5fb4058133a11bc7ccc56cb0af1"
+  },
+  "t02": {
+    "arm": "A",
+    "snapshot": "G3",
+    "repeat": 1,
+    "dir": "/home/user/w-b8fe3299",
+    "digest": "faa971b59614de5f5601b2f969f707c9d6a3a2f3aad7c6d877f905d8a6a37dff"
+  },
+  "t03": {
+    "arm": "E",
+    "snapshot": "G6",
+    "repeat": 1,
+    "dir": "/home/user/w-2b972d0c",
+    "digest": "43d128b322968695fa7f41e4812778c5d320485df741a0076a30d0667407d771"
+  },
+  "t04": {
+    "arm": "B",
+    "snapshot": "G5",
+    "repeat": 1,
+    "dir": "/home/user/w-ca39cd8d",
+    "digest": "196cc2cd5ef864b8f2b0ed42b621d628fa6cbe7dbafa19fa9d1ed107fb3deca8"
+  },
+  "t05": {
+    "arm": "A",
+    "snapshot": "G1",
+    "repeat": 1,
+    "dir": "/home/user/w-5eea74ca",
+    "digest": "df41b77e12c0a8386cbdc0ad045218643b556934e50ed91bb0ec2f7e42eaebfa"
+  },
+  "t06": {
+    "arm": "E",
+    "snapshot": "G1",
+    "repeat": 1,
+    "dir": "/home/user/w-b7c07804",
+    "digest": "0f72857824b840cb3e2ee7e415fefbbf69e32dff13126dd42b93dbba7776881d"
+  },
+  "t07": {
+    "arm": "B",
+    "snapshot": "G6",
+    "repeat": 1,
+    "dir": "/home/user/w-0255bc21",
+    "digest": "cecf06d88773a0740452199d7be1005c335d80cfea0dc8d88378e0ac8c9de063"
+  },
+  "t08": {
+    "arm": "A",
+    "snapshot": "G2",
+    "repeat": 1,
+    "dir": "/home/user/w-04f81c4c",
+    "digest": "082a2c770960371767d76a8defc965553643bfca0c3ab46365c8af3030a08205"
+  },
+  "t09": {
+    "arm": "A",
+    "snapshot": "G4",
+    "repeat": 1,
+    "dir": "/home/user/w-b1ce56a7",
+    "digest": "270ca53febf6a1f06928f4fcdafc1e0830f6acfbb6fa30d413afd3bbc6f14606"
+  },
+  "t10": {
+    "arm": "A",
+    "snapshot": "G6",
+    "repeat": 1,
+    "dir": "/home/user/w-3f8b2954",
+    "digest": "ef9680857f4f4273bf5e395a6045960f1281315793bfc6f014410359841e76e9"
+  },
+  "t11": {
+    "arm": "B",
+    "snapshot": "G8",
+    "repeat": 1,
+    "dir": "/home/user/w-fd19f849",
+    "digest": "5c23bc9d5afe4bd07f6a26ab4958f44ff0f5fc9aac7d07529edff5f70fc9bfbb"
+  },
+  "t12": {
+    "arm": "E",
+    "snapshot": "G2",
+    "repeat": 1,
+    "dir": "/home/user/w-3e8c0506",
+    "digest": "7c233c7931fb0b2413b2cfa0a4413108d7d4e216a0aad3ce6d167886799f9219"
+  },
+  "t13": {
+    "arm": "A",
+    "snapshot": "G7",
+    "repeat": 1,
+    "dir": "/home/user/w-1a1e9974",
+    "digest": "5465349830044687a7f18a0050d306e6fe478885b5fe0cec5bd562050f8246d1"
+  },
+  "t14": {
+    "arm": "E",
+    "snapshot": "G5",
+    "repeat": 1,
+    "dir": "/home/user/w-40586cbb",
+    "digest": "84c7cc65f549c2a5d333a01b95f7ed627696dd8b6b8217ecb13d1e5634bad8ab"
+  },
+  "t15": {
+    "arm": "E",
+    "snapshot": "G3",
+    "repeat": 1,
+    "dir": "/home/user/w-2e87896a",
+    "digest": "29d741f832fa919ae8b881ce1ffe0f4637b5810123fa6586eaddc58949c56296"
+  },
+  "t16": {
+    "arm": "B",
+    "snapshot": "G3",
+    "repeat": 1,
+    "dir": "/home/user/w-d7c4fc3e",
+    "digest": "0aef2e123a93c650c690e6e5b33cda4add70a227c2c77d5646a8b926c30ca4d9"
+  },
+  "t17": {
+    "arm": "E",
+    "snapshot": "G4",
+    "repeat": 1,
+    "dir": "/home/user/w-900607c8",
+    "digest": "aa8ccf1acd37cf02965c0a3beb37f136ba195ab92298b325678049a27e8cfedf"
+  },
+  "t18": {
+    "arm": "E",
+    "snapshot": "G8",
+    "repeat": 1,
+    "dir": "/home/user/w-bc55b6b7",
+    "digest": "ddbfc10399649b523ee7d32e8f312d821a9678682080a607c76b527a92497b5b"
+  },
+  "t19": {
+    "arm": "A",
+    "snapshot": "G8",
+    "repeat": 1,
+    "dir": "/home/user/w-a7784222",
+    "digest": "976f637c7e2198f90466b810fa6145f2973a97ac8be0b32e8257959531e9fb2e"
+  },
+  "t20": {
+    "arm": "B",
+    "snapshot": "G4",
+    "repeat": 1,
+    "dir": "/home/user/w-a370b42f",
+    "digest": "3752e849cefbf9372502ecee141258f07ad39e0ce4440af49a19cccc174eb148"
+  },
+  "t21": {
+    "arm": "A",
+    "snapshot": "G5",
+    "repeat": 1,
+    "dir": "/home/user/w-2e4bb155",
+    "digest": "19480093d74fa071a3a1f8e257e0e0c29f6fb023940e4fb2f59d7d933007ec9e"
+  },
+  "t22": {
+    "arm": "B",
+    "snapshot": "G7",
+    "repeat": 1,
+    "dir": "/home/user/w-8cff8cdc",
+    "digest": "a8d2902bd386ae1edba6cc45e5a80f34ffeb963c2989e12ac422e86f02961db9"
+  },
+  "t23": {
+    "arm": "E",
+    "snapshot": "G7",
+    "repeat": 1,
+    "dir": "/home/user/w-1273e365",
+    "digest": "ada3e26b7986f7c1282a5c2c31f80e44cdb045341065549beac6a7d5a941ee1e"
+  },
+  "t24": {
+    "arm": "B",
+    "snapshot": "G2",
+    "repeat": 1,
+    "dir": "/home/user/w-e94bb778",
+    "digest": "cb4554d05c012a7b72fe9d78b1c18c6a0ed03765828bb04b1e6e1ca8a108b78e"
+  }
+}

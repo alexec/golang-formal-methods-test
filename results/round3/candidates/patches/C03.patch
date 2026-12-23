@@ -1,0 +1,10 @@
+--- a/internal/run.go	2026-12-23 00:09:18.599154332 +0000
++++ b/internal/run.go	2026-12-23 00:38:37.115693347 +0000
+@@ -413,7 +413,6 @@
+ 
+ 					setNodeStatus := func(node *TaskNode, phase string, message string) {
+ 						node.setStatus(phase, message)
+-						stallTimers[node.Name].Reset(node.Task.GetStalledTimeout())
+ 						setTerminalTitle(workflowTitle(name, subgraph.Nodes))
+ 						logger.Println(message)
+ 						sendStatus(node)

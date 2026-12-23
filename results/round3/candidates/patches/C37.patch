@@ -1,0 +1,13 @@
+--- a/internal/run.go
++++ b/internal/run.go
+@@ -507,6 +507,10 @@
+ 						}
+ 					}
+ 
++					// keep the output of the previous run in <name>.log.1
++					if t.Log == "" {
++						_ = os.Rename(node.logFile, node.logFile+".1")
++					}
+ 					file, err := os.Create(node.logFile)
+ 					if err != nil {
+ 						setNodeStatus(node, "failed", fmt.Sprintf("failed to create log file: %v", err))

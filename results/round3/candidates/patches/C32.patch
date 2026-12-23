@@ -1,0 +1,55 @@
+--- a/internal/server.go
++++ b/internal/server.go
+@@ -26,10 +26,16 @@
+ 
+ 	go func() {
+ 		for event := range events {
++			// encode the event once for all the clients
++			data, err := json.Marshal(event)
++			if err != nil {
++				log.Println(err)
++				continue
++			}
+ 			streams.Range(func(key, value any) bool {
+ 				// non-blocking: a slow client must not stall the broadcast
+ 				select {
+-				case value.(chan *TaskNode) <- event:
++				case value.(chan []byte) <- data:
+ 				default:
+ 				}
+ 				return true
+@@ -69,11 +75,16 @@
+ 		id := rand.Int()
+ 
+ 		// create a stream for this connection
+-		stream := make(chan *TaskNode, 100)
++		stream := make(chan []byte, 100)
+ 
+ 		// load the stream with the current state
+ 		for _, node := range dag.Nodes {
+-			stream <- node
++			data, err := json.Marshal(node)
++			if err != nil {
++				http.Error(w, err.Error(), http.StatusInternalServerError)
++				return
++			}
++			stream <- data
+ 		}
+ 		streams.Store(id, stream)
+ 		defer func() {
+@@ -86,13 +97,8 @@
+ 			select {
+ 			case <-r.Context().Done():
+ 				return
+-			case event := <-stream:
+-				marshal, err := json.Marshal(event)
+-				if err != nil {
+-					http.Error(w, err.Error(), http.StatusInternalServerError)
+-					return
+-				}
+-				_, err = fmt.Fprintf(w, "data: %s\n\n", marshal)
++			case data := <-stream:
++				_, err := fmt.Fprintf(w, "data: %s\n\n", data)
+ 				if err != nil {
+ 					return
+ 				}

@@ -1,0 +1,60 @@
+--- a/internal/types/task.go
++++ b/internal/types/task.go
+@@ -168,7 +168,25 @@
+ 	return nil
+ }
+ 
+-// Skip Determines if all the targets exist. And if they're all newer that the newest source file.
++// modTime returns the time of the last change to a file, or to anything in a directory.
++func modTime(path string) (time.Time, error) {
++	stat, err := os.Stat(path)
++	if err != nil {
++		return time.Time{}, err
++	}
++	latest := stat.ModTime()
++	if stat.IsDir() {
++		_ = filepath.Walk(path, func(_ string, info os.FileInfo, err error) error {
++			if err == nil && info.ModTime().After(latest) {
++				latest = info.ModTime()
++			}
++			return nil
++		})
++	}
++	return latest, nil
++}
++
++// Skip determines if the targets are up to date with the watched files.
+ func (t *Task) Skip() bool {
+ 	// if there are no targets, we must run the task
+ 	if len(t.Targets) == 0 {
+@@ -177,24 +195,24 @@
+ 
+ 	youngestSource := time.Time{}
+ 	for _, source := range t.Watch {
+-		stat, err := os.Stat(filepath.Join(t.WorkingDir, source))
++		modified, err := modTime(filepath.Join(t.WorkingDir, source))
+ 		if err != nil {
+ 			continue
+ 		}
+-		if stat.ModTime().After(youngestSource) {
+-			youngestSource = stat.ModTime()
++		if modified.After(youngestSource) {
++			youngestSource = modified
+ 		}
+ 	}
+ 
+ 	oldestTarget := time.Now()
+ 	for _, target := range t.Targets {
+-		stat, err := os.Stat(filepath.Join(t.WorkingDir, target))
++		modified, err := modTime(filepath.Join(t.WorkingDir, target))
+ 		// if the target does not exist, we must run the task
+ 		if err != nil {
+ 			return false
+ 		}
+-		if stat.ModTime().Before(oldestTarget) {
+-			oldestTarget = stat.ModTime()
++		if modified.Before(oldestTarget) {
++			oldestTarget = modified
+ 		}
+ 	}
+ 

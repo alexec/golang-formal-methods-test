@@ -1,0 +1,101 @@
+diff -ruN base/internal/dag.go mutant/internal/dag.go
+--- base/internal/dag.go	2026-12-22 18:53:09.576648170 +0000
++++ mutant/internal/dag.go	2026-12-22 18:53:09.576557666 +0000
+@@ -66,7 +66,7 @@
+ 		return nil
+ 	}
+ 	for name := range d.Nodes {
+-		if state[name] == unvisited {
++		if len(d.Parents[name]) == 0 && state[name] == unvisited {
+ 			if cycle := visit(name); cycle != nil {
+ 				return cycle
+ 			}
+diff -ruN base/internal/run.go mutant/internal/run.go
+--- base/internal/run.go	2026-12-22 18:53:09.576892006 +0000
++++ mutant/internal/run.go	2026-12-22 18:53:09.576557666 +0000
+@@ -368,28 +368,24 @@
+ 				node.doCancel()
+ 				allRunning = false
+ 
+-				// Make and store the cancel of the new run before the goroutine
+-				// starts. If the goroutine stored it, a second event could come
+-				// first and doCancel would not stop this run.
+-				runCtx, runCancel := context.WithCancel(ctx)
+-				node.setCancel(runCancel)
+-
+ 				// each task is executed in a separate goroutine
+ 				wg.Add(1)
+ 
+-				go func(node *TaskNode, ctx context.Context, cancel context.CancelFunc) {
++				go func(node *TaskNode) {
+ 
+ 					// lock the task, so we do not run two instances of it at the same time
+ 					node.mu.Lock()
+ 
++					ctx, cancel := context.WithCancel(ctx)
+ 					defer cancel()
++					node.setCancel(cancel)
+ 
+ 					// send a poison pill to indicate that we've finish and the main loop must check to see if we need to exit
+ 					defer func() { events <- poisonPill }()
+ 					defer wg.Done()
+ 					defer node.mu.Unlock()
+ 
+-					// a newer run or the shutdown cancelled this run while it waited for the lock
++					// the shutdown may have started while this run waited for the lock
+ 					if ctx.Err() != nil {
+ 						return
+ 					}
+@@ -452,7 +448,6 @@
+ 							return
+ 						}
+ 						setNodeStatus(node, "waiting", "acquired semaphore")
+-						defer sema.Release(1)
+ 					}
+ 
+ 					p := proc.New(taskName, t, logger, types.Spec(*wf))
+@@ -542,6 +537,10 @@
+ 						return
+ 					}
+ 
++					if t.Semaphore != "" {
++						semaphores.Get(t.Semaphore).Release(1)
++					}
++
+ 					if err != nil {
+ 						setNodeStatus(node, "failed", fmt.Sprint(err))
+ 						if t.GetRestartPolicy() != "Never" {
+@@ -556,7 +555,7 @@
+ 					}
+ 					queueChildren()
+ 
+-				}(node, runCtx, runCancel)
++				}(node)
+ 			default:
+ 				panic(fmt.Sprintf("unexpected event: %v", event))
+ 			}
+diff -ruN base/internal/task_node.go mutant/internal/task_node.go
+--- base/internal/task_node.go	2026-12-22 18:53:09.576979176 +0000
++++ mutant/internal/task_node.go	2026-12-22 18:53:09.576557666 +0000
+@@ -56,8 +56,7 @@
+ 	if n.Phase != "starting" && n.Phase != "running" {
+ 		return "", false
+ 	}
+-	// the message ends with the old phase, so unstall can restore it
+-	n.Message = fmt.Sprintf("no output for %s or more while %s", timeout, n.Phase)
++	n.Message = fmt.Sprintf("%s with no output for %s or more", n.Phase, timeout)
+ 	n.Phase = "stalled"
+ 	return n.Message, true
+ }
+diff -ruN base/internal/types/task.go mutant/internal/types/task.go
+--- base/internal/types/task.go	2026-12-22 18:53:09.577344015 +0000
++++ mutant/internal/types/task.go	2026-12-22 18:53:09.576557666 +0000
+@@ -108,7 +108,7 @@
+ 		return t.ReadinessProbe
+ 	}
+ 	if len(t.Ports) > 0 {
+-		return &Probe{TCPSocket: &TCPSocketAction{Port: t.Ports[0].GetHostPort()}}
++		return &Probe{TCPSocket: &TCPSocketAction{Port: t.Ports[0].ContainerPort}}
+ 	}
+ 	return nil
+ }

@@ -1,0 +1,23 @@
+--- a/internal/run.go
++++ b/internal/run.go
+@@ -498,13 +498,13 @@
+ 					}
+ 
+ 					restart := func() {
+-						select {
+-						case <-ctx.Done():
+-						case <-time.After(3 * time.Second):
+-							logger.Println("restarting")
+-							cancel()
+-							events <- node.Name
+-						}
++						// do not hold the task lock, the mutex or the semaphore during the back-off
++						time.AfterFunc(3*time.Second, func() {
++							if p := node.getPhase(); p == "failed" || p == "succeeded" {
++								logger.Println("restarting")
++								events <- node.Name
++							}
++						})
+ 					}
+ 
+ 					file, err := os.Create(node.logFile)

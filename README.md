@@ -6,7 +6,7 @@ VerifyBench prepares isolated audit assignments from four pinned revisions of [K
 
 ## Start or resume from GitHub
 
-[Pilot report](REPORT.md) · [Round 2 report](REPORT2.md) · [Round 3 report](REPORT3.md) · [Pilot analysis](results/adjudication/ANALYSIS.md) · [Pilot manifest](key.json) · [Review ledger](reviews.csv)
+[Pilot report](REPORT.md) · [Round 2 report](REPORT2.md) · [Round 3 report](REPORT3.md) · [Round 4 design](ROUND4.md) · [Pilot analysis](results/adjudication/ANALYSIS.md) · [Pilot manifest](key.json) · [Review ledger](reviews.csv)
 
 ## Status and records
 

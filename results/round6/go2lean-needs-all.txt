@@ -1,0 +1,938 @@
+Library code with no model: 33, at 79 places
+
+   17  encoding/json.Unmarshal
+       no issue: search https://github.com/kitproj/go2lean/issues?q=encoding%2Fjson.Unmarshal or open https://github.com/kitproj/go2lean/issues/new?title=Model+for+encoding%2Fjson.Unmarshal
+       at: internal/types/env_var.go:39:13, internal/types/env_var.go:47:12, internal/types/env_vars.go:17:13, internal/types/env_vars.go:26:12, internal/types/port.go:25:13 and 12 more
+
+   13  context.Context
+       no issue: search https://github.com/kitproj/go2lean/issues?q=context.Context or open https://github.com/kitproj/go2lean/issues/new?title=Model+for+context.Context
+       at: internal/probe.go:15:1, internal/run.go:29:1, internal/run.go:592:2, internal/server.go:24:1, internal/server.go:156:16 and 8 more
+
+    4  encoding/json.Marshal
+       no issue: search https://github.com/kitproj/go2lean/issues?q=encoding%2Fjson.Marshal or open https://github.com/kitproj/go2lean/issues/new?title=Model+for+encoding%2Fjson.Marshal
+       at: internal/proc/container.go:47:13, internal/proc/container.go:130:15, internal/proc/kubernetes.go:217:15, internal/types/ports.go:61:9
+
+    4  io/fs.FileInfo.ModTime
+       no issue: search https://github.com/kitproj/go2lean/issues?q=io%2Ffs.FileInfo.ModTime or open https://github.com/kitproj/go2lean/issues/new?title=Model+for+io%2Ffs.FileInfo.ModTime
+       at: internal/types/task.go:194:6, internal/types/task.go:195:21, internal/types/task.go:206:6, internal/types/task.go:207:19
+
+    4  net/http.ServeMux.HandleFunc
+       issue: https://github.com/kitproj/go2lean/issues/45
+       at: internal/server.go:42:2, internal/server.go:55:2, internal/server.go:68:2, internal/server.go:104:2
+
+    3  context.CancelFunc
+       no issue: search https://github.com/kitproj/go2lean/issues?q=context.CancelFunc or open https://github.com/kitproj/go2lean/issues/new?title=Model+for+context.CancelFunc
+       at: internal/run.go:29:1, internal/run.go:592:7, internal/proc/host.go:26:7
+
+    3  io.ReadCloser
+       no issue: search https://github.com/kitproj/go2lean/issues?q=io.ReadCloser or open https://github.com/kitproj/go2lean/issues/new?title=Model+for+io.ReadCloser
+       at: internal/proc/container.go:83:3, internal/proc/container.go:136:3, internal/proc/container.go:197:2
+
+    3  sync.WaitGroup
+       no issue: search https://github.com/kitproj/go2lean/issues?q=sync.WaitGroup or open https://github.com/kitproj/go2lean/issues/new?title=Model+for+sync.WaitGroup
+       at: internal/run.go:187:2, internal/run.go:187:9, internal/server.go:24:1
+
+    2  hash/adler32.Checksum
+       no issue: search https://github.com/kitproj/go2lean/issues?q=hash%2Fadler32.Checksum or open https://github.com/kitproj/go2lean/issues/new?title=Model+for+hash%2Fadler32.Checksum
+       at: internal/proc/container.go:48:36, internal/proc/kubernetes.go:218:50
+
+    2  net/http.Server
+       no issue: search https://github.com/kitproj/go2lean/issues?q=net%2Fhttp.Server or open https://github.com/kitproj/go2lean/issues/new?title=Model+for+net%2Fhttp.Server
+       at: internal/server.go:153:2, internal/server.go:153:13
+
+    2  os.Process.Signal
+       no issue: search https://github.com/kitproj/go2lean/issues?q=os.Process.Signal or open https://github.com/kitproj/go2lean/issues/new?title=Model+for+os.Process.Signal
+       at: internal/proc/host.go:73:12, internal/proc/host.go:78:8
+
+    1  context.WithCancel
+       no issue: search https://github.com/kitproj/go2lean/issues?q=context.WithCancel or open https://github.com/kitproj/go2lean/issues/new?title=Model+for+context.WithCancel
+       at: internal/proc/host.go:26:17
+
+    1  encoding/base64.Encoding.EncodeToString
+       no issue: search https://github.com/kitproj/go2lean/issues?q=encoding%2Fbase64.Encoding.EncodeToString or open https://github.com/kitproj/go2lean/issues/new?title=Model+for+encoding%2Fbase64.Encoding.EncodeToString
+       at: internal/proc/container.go:134:18
+
+    1  encoding/csv.NewReader
+       no issue: search https://github.com/kitproj/go2lean/issues?q=encoding%2Fcsv.NewReader or open https://github.com/kitproj/go2lean/issues/new?title=Model+for+encoding%2Fcsv.NewReader
+       at: internal/types/strings.go:29:7
+
+    1  encoding/csv.Reader.Read
+       no issue: search https://github.com/kitproj/go2lean/issues?q=encoding%2Fcsv.Reader.Read or open https://github.com/kitproj/go2lean/issues/new?title=Model+for+encoding%2Fcsv.Reader.Read
+       at: internal/types/strings.go:31:12
+
+    1  io.Closer.Close
+       no issue: search https://github.com/kitproj/go2lean/issues?q=io.Closer.Close or open https://github.com/kitproj/go2lean/issues/new?title=Model+for+io.Closer.Close
+       at: internal/proc/container.go:145:12
+
+    1  net.Listener
+       no issue: search https://github.com/kitproj/go2lean/issues?q=net.Listener or open https://github.com/kitproj/go2lean/issues/new?title=Model+for+net.Listener
+       at: internal/server.go:156:16
+
+    1  net/http.NewServeMux
+       no issue: search https://github.com/kitproj/go2lean/issues?q=net%2Fhttp.NewServeMux or open https://github.com/kitproj/go2lean/issues/new?title=Model+for+net%2Fhttp.NewServeMux
+       at: internal/server.go:41:9
+
+    1  net/http.ServeMux
+       no issue: search https://github.com/kitproj/go2lean/issues?q=net%2Fhttp.ServeMux or open https://github.com/kitproj/go2lean/issues/new?title=Model+for+net%2Fhttp.ServeMux
+       at: internal/server.go:41:2
+
+    1  net/http.Server.ListenAndServe
+       no issue: search https://github.com/kitproj/go2lean/issues?q=net%2Fhttp.Server.ListenAndServe or open https://github.com/kitproj/go2lean/issues/new?title=Model+for+net%2Fhttp.Server.ListenAndServe
+       at: internal/server.go:172:12
+
+    1  os.FindProcess
+       no issue: search https://github.com/kitproj/go2lean/issues?q=os.FindProcess or open https://github.com/kitproj/go2lean/issues/new?title=Model+for+os.FindProcess
+       at: internal/proc/host.go:68:17
+
+    1  os.Process
+       no issue: search https://github.com/kitproj/go2lean/issues?q=os.Process or open https://github.com/kitproj/go2lean/issues/new?title=Model+for+os.Process
+       at: internal/proc/host.go:68:2
+
+    1  os/exec.Cmd
+       no issue: search https://github.com/kitproj/go2lean/issues?q=os%2Fexec.Cmd or open https://github.com/kitproj/go2lean/issues/new?title=Model+for+os%2Fexec.Cmd
+       at: internal/proc/host.go:36:2
+
+    1  os/exec.Cmd.Start
+       no issue: search https://github.com/kitproj/go2lean/issues?q=os%2Fexec.Cmd.Start or open https://github.com/kitproj/go2lean/issues/new?title=Model+for+os%2Fexec.Cmd.Start
+       at: internal/proc/host.go:47:8
+
+    1  os/exec.Cmd.Wait
+       no issue: search https://github.com/kitproj/go2lean/issues?q=os%2Fexec.Cmd.Wait or open https://github.com/kitproj/go2lean/issues/new?title=Model+for+os%2Fexec.Cmd.Wait
+       at: internal/proc/host.go:63:9
+
+    1  os/exec.CommandContext
+       no issue: search https://github.com/kitproj/go2lean/issues?q=os%2Fexec.CommandContext or open https://github.com/kitproj/go2lean/issues/new?title=Model+for+os%2Fexec.CommandContext
+       at: internal/proc/host.go:36:9
+
+    1  os/signal.NotifyContext
+       no issue: search https://github.com/kitproj/go2lean/issues?q=os%2Fsignal.NotifyContext or open https://github.com/kitproj/go2lean/issues/new?title=Model+for+os%2Fsignal.NotifyContext
+       at: internal/run.go:592:15
+
+    1  path/filepath.Walk
+       issue: https://github.com/kitproj/go2lean/issues/45
+       at: internal/run.go:130:12
+
+    1  path/filepath.WalkDir
+       issue: https://github.com/kitproj/go2lean/issues/45
+       at: internal/proc/kubernetes.go:66:10
+
+    1  runtime.NumCPU
+       no issue: search https://github.com/kitproj/go2lean/issues?q=runtime.NumCPU or open https://github.com/kitproj/go2lean/issues/new?title=Model+for+runtime.NumCPU
+       at: internal/util/key_sema.go:27:11
+
+    1  sync.WaitGroup.Add
+       no issue: search https://github.com/kitproj/go2lean/issues?q=sync.WaitGroup.Add or open https://github.com/kitproj/go2lean/issues/new?title=Model+for+sync.WaitGroup.Add
+       at: internal/server.go:161:2
+
+    1  syscall.SysProcAttr
+       no issue: search https://github.com/kitproj/go2lean/issues?q=syscall.SysProcAttr or open https://github.com/kitproj/go2lean/issues/new?title=Model+for+syscall.SysProcAttr
+       at: internal/proc/host.go:40:21
+
+    1  time.AfterFunc
+       issue: https://github.com/kitproj/go2lean/issues/45
+       at: internal/run.go:210:23
+
+Library models that the translated code uses and that are not exact: 48
+A proof about the code holds under them (internal/libstatus/status.tsv; the axiom check lists the ones a proof reaches).
+
+   18  havoc: fmt.Sprintf (Strings.lean:fmtSprintf)
+       Opaque for unsupported formats or values. Exact (not havoc) for plain %v of an error (FmtError.lean:fmtSprintfError), for literal text around %q of a string and %v of an error such as key %q: %v (FmtError.lean:fmtSprintfQuotedError), and for literal text around one plain %d of a *big.Int (BigInt.lean:bigIntFormatD); the Format, GoString, String and Error guards run first
+
+    5  havoc: os.Stat (Os.lean:osStat)
+       External input or effect
+
+    4  havoc: fmt.Sprint (Strings.lean:fmtSprint)
+       Opaque for unsupported formats or values
+
+    3  havoc: io/fs.FileInfo (Os.lean:FileInfo)
+       Stat snapshot of presence, name, size and directory status
+
+    2  havoc: os.Getenv (Sys.lean:osGetenv)
+       External input or effect
+
+    2  havoc: time.ParseDuration (Time.lean:timeParseDuration)
+       Opaque parse components
+
+    1  havoc: io/fs.FileInfo.IsDir (Os.lean:fileInfoIsDir)
+       External input
+
+    1  havoc: os.File.Close (Os.lean:fileClose)
+       External input
+
+    1  havoc: os.MkdirAll (Os.lean:osMkdirAll)
+       External input or effect
+
+    1  havoc: os.Open (Os.lean:osOpen)
+       External input or effect
+
+    1  havoc: os.ReadFile (Os.lean:osReadFile)
+       External input or effect
+
+    1  havoc: sort.Slice (Funcs.lean:sortSlice)
+       Sorted permutation under a total strict weak ordering, unknown tie order
+
+    1  havoc: sort.Sort (Funcs.lean:sortSlice)
+       Sorted permutation under a total strict weak ordering, unknown tie order
+
+    1  havoc: time.Now (Sys.lean:timeNow)
+       External clock
+
+   19  assumption: io.Writer (Sys.lean:Writer)
+       Sink identity and observable output omitted
+
+   15  assumption: log.Logger (Os.lean:Logger)
+       Non-nil logger handle without identity or mutable output settings
+
+   15  assumption: log.Logger.Printf (LogInputs.lean:loggerPrintfResult)
+       Output is a fresh outcome per call in GoIO: the writer can panic in Write (even before Fatal exits or Panic panics); a function needs //lean:may_panic
+
+    9  assumption: sync.Map (Sync.lean:SyncMap)
+       Restricted key and value forms, shared accesses can refresh state
+
+    7  assumption: bytes.Buffer (State.lean:Buffer)
+       Owned unread bytes and read history, no observable capacity or aliasing
+
+    7  assumption: sync.Mutex (Sys.lean:Mutex)
+       Sequential model omits lock scheduling and cross-call misuse checks
+
+    7  assumption: sync.RWMutex.Unlock (Sys.lean:rwUnlock)
+       Sequential lock discipline, shared state can change
+
+    6  assumption: sync.Mutex.Unlock (Sys.lean:mutexUnlock)
+       Sequential lock discipline, shared state can change
+
+    4  assumption: strconv.ParseUint (Strings.lean:strconvParseUint)
+       Unsigned parsing with 64-bit native int, NumError text uses Unicode 17 quoting within size bounds
+
+    4  assumption: sync.RWMutex.RUnlock (Sys.lean:rwRUnlock)
+       Sequential lock discipline, shared state can change
+
+    3  assumption: log.Logger.Println (LogInputs.lean:loggerPrintlnResult)
+       Output is a fresh outcome per call in GoIO: the writer can panic in Write (even before Fatal exits or Panic panics); a function needs //lean:may_panic
+
+    3  assumption: os.File (Sys.lean:File)
+       Non-nil file handle carrying a name, including after failed Open
+
+    3  assumption: os.Stderr (Sys.lean:File)
+       Fixed non-nil File.stderr handle
+
+    3  assumption: os.Stdin (Sys.lean:File)
+       Fixed non-nil File.stdin handle
+
+    3  assumption: os.Stdout (Sys.lean:File)
+       Fixed non-nil File.stdout handle
+
+    3  assumption: time.Sleep (Time.lean:timeSleep)
+       Returns without modelling elapsed time or scheduling
+
+    3  assumption: time.Time (Sys.lean:Time)
+       Unix nanoseconds without a location or monotonic reading
+
+    2  assumption: bytes.Buffer.Bytes (State.lean:bufferBytes)
+       Copies the unread view, requires unobservable aliasing
+
+    2  assumption: io.Copy (WriterResults.lean:ioCopyResult)
+       Fresh outcome per call, full Int64 range; can panic (//lean:may_panic); a buffer or reader source has its own model
+
+    2  assumption: net/url.Parse (Url.lean:urlParse)
+       Go 1.24 parser port, error text uses Unicode 17, no concrete *url.Error
+
+    2  assumption: strconv.ParseInt (Strings.lean:strconvParseInt)
+       Signed parsing with 64-bit native int, NumError text uses Unicode 17 quoting within size bounds
+
+    2  assumption: sync.Mutex.Lock (Sys.lean:mutexLock)
+       Sequential lock discipline, shared state can change
+
+    2  assumption: time.Time.After (Time.lean:timeAfter)
+       Compares wall-clock instants without monotonic readings
+
+    1  assumption: bufio.Scanner (Scanner.lean:Scanner)
+       Default ScanLines over known bytes; one local variable that is the only name of the pointer; no zero value, Buffer or Split
+
+    1  assumption: bytes.Buffer.WriteByte (State.lean:bufferWriteByte)
+       Appends one byte under the model size limit, excluding allocation failure
+
+    1  assumption: fmt.Fprintf (WriterResults.lean:fmtFprintfResult)
+       Count and error are a fresh outcome per call; the writer or a formatter can panic, so a function needs //lean:may_panic
+
+    1  assumption: io.StringWriter.WriteString (WriterResults.lean:writerWriteStringResult)
+       Fresh outcome per call; can panic (//lean:may_panic)
+
+    1  assumption: io.WriteString (WriterResults.lean:writerWriteStringResult)
+       Fresh outcome per call; can panic (//lean:may_panic)
+
+    1  assumption: log.Printf (LogInputs.lean:logPrintfResult)
+       Output is a fresh outcome per call in GoIO: the writer can panic in Write (even before Fatal exits or Panic panics); a function needs //lean:may_panic
+
+    1  assumption: os.File.WriteString (WriterResults.lean:writerWriteStringResult)
+       Fresh outcome per call; can panic (//lean:may_panic)
+
+    1  assumption: path/filepath.Abs (FilepathAbs.lean:filepathAbs)
+       Unix only, absolute paths are cleaned, relative paths read an opaque working directory per call (GoIO)
+
+    1  assumption: strings.ToLower (Strings.lean:stringsToLower)
+       Unicode 17 case mappings within output size bounds differ from Go 1.24.11
+
+    1  assumption: sync.RWMutex (Sys.lean:RWMutex)
+       Sequential model omits lock scheduling and cross-call misuse checks
+
+    1  assumption: time.Time.Before (Time.lean:timeBefore)
+       Compares wall-clock instants without monotonic readings
+
+Code from other modules, which go2lean does not translate: 95, at 134 places
+
+    6  k8s.io/apimachinery/pkg/apis/meta/v1/unstructured.Unstructured
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:137:7, internal/proc/kubernetes.go:146:23, internal/proc/kubernetes.go:152:10, internal/proc/kubernetes.go:222:4, internal/proc/kubernetes.go:409:1 and 1 more
+
+    5  github.com/docker/go-connections/nat.PortSet
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/container.go:150:2, internal/proc/container.go:225:1, internal/proc/container.go:226:2, internal/proc/container.go:226:13, internal/proc/container.go:231:11
+
+    4  k8s.io/apimachinery/pkg/apis/meta/v1/unstructured.Unstructured.GetAnnotations
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:179:7, internal/proc/kubernetes.go:216:19, internal/proc/kubernetes.go:228:21, internal/proc/kubernetes.go:230:21
+
+    4  k8s.io/apimachinery/pkg/apis/meta/v1/unstructured.Unstructured.GetNamespace
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:211:21, internal/proc/kubernetes.go:232:51, internal/proc/kubernetes.go:236:49, internal/proc/kubernetes.go:252:48
+
+    3  github.com/docker/docker/client.Client
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/container.go:50:2, internal/proc/container.go:265:2, internal/proc/container.go:292:1
+
+    3  k8s.io/apimachinery/pkg/apis/meta/v1/unstructured.Unstructured.GetKind
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:161:12, internal/proc/kubernetes.go:187:7, internal/proc/kubernetes.go:187:38
+
+    3  k8s.io/apimachinery/pkg/apis/meta/v1/unstructured.Unstructured.GetName
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:232:69, internal/proc/kubernetes.go:236:67, internal/proc/kubernetes.go:252:66
+
+    2  github.com/docker/docker/api/types.Container
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/container.go:293:2, internal/proc/container.go:297:9
+
+    2  github.com/docker/docker/api/types/container.ExecOptions
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/container.go:326:2, internal/proc/container.go:326:16
+
+    2  github.com/docker/docker/client.NewClientWithOpts
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/container.go:50:14, internal/proc/container.go:265:14
+
+    2  github.com/docker/docker/pkg/stdcopy.StdCopy
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/container.go:207:14, internal/proc/container.go:347:11
+
+    2  github.com/docker/go-connections/nat.PortBinding
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/container.go:235:24, internal/proc/container.go:235:42
+
+    2  golang.org/x/sync/semaphore.Weighted
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/util/key_sema.go:24:1, internal/util/key_sema.go:30:2
+
+    2  k8s.io/apimachinery/pkg/api/errors.IsNotFound
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:224:9, internal/proc/kubernetes.go:245:9
+
+    2  k8s.io/apimachinery/pkg/apis/meta/v1/unstructured.NestedMap
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:189:23, internal/proc/kubernetes.go:200:22
+
+    2  k8s.io/apimachinery/pkg/apis/meta/v1/unstructured.SetNestedMap
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:194:11, internal/proc/kubernetes.go:205:11
+
+    2  k8s.io/apimachinery/pkg/apis/meta/v1/unstructured.Unstructured.GetLabels
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:176:7, internal/proc/kubernetes.go:182:14
+
+    2  k8s.io/apimachinery/pkg/apis/meta/v1/unstructured.Unstructured.GroupVersionKind
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:171:15, internal/proc/kubernetes.go:172:15
+
+    2  k8s.io/apimachinery/pkg/apis/meta/v1/unstructured.Unstructured.SetAnnotations
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:180:5, internal/proc/kubernetes.go:219:4
+
+    2  k8s.io/apimachinery/pkg/apis/meta/v1/unstructured.Unstructured.SetLabels
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:177:5, internal/proc/kubernetes.go:184:4
+
+    2  k8s.io/apimachinery/pkg/runtime/schema.GroupVersionResource
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:170:4, internal/proc/kubernetes.go:170:11
+
+    2  k8s.io/client-go/dynamic.ResourceInterface.Get
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:222:21, internal/proc/kubernetes.go:244:15
+
+    2  k8s.io/client-go/rest.Config
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:41:6, internal/proc/kubernetes.go:92:2
+
+    2  k8s.io/utils/strings/slices.Contains
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/container.go:298:6, internal/proc/kubernetes.go:286:7
+
+    2  k8s.io/utils/strings/slices.Index
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:443:10, internal/proc/kubernetes.go:443:50
+
+    1  github.com/distribution/reference.Named
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/container.go:101:3
+
+    1  github.com/distribution/reference.ParseNormalizedNamed
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/container.go:101:15
+
+    1  github.com/docker/cli/cli/config.LoadDefaultConfigFile
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/container.go:122:9
+
+    1  github.com/docker/cli/cli/config/configfile.ConfigFile
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/container.go:122:3
+
+    1  github.com/docker/cli/cli/config/configfile.ConfigFile.GetAuthConfig
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/container.go:126:22
+
+    1  github.com/docker/cli/cli/config/types.AuthConfig
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/container.go:126:3
+
+    1  github.com/docker/docker/api/types.HijackedResponse
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/container.go:339:2
+
+    1  github.com/docker/docker/api/types.IDResponse
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/container.go:333:2
+
+    1  github.com/docker/docker/api/types.ImageBuildResponse
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/container.go:89:3
+
+    1  github.com/docker/docker/api/types/container.ExecInspect
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/container.go:353:2
+
+    1  github.com/docker/docker/api/types/system.Info
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/container.go:112:4
+
+    1  github.com/docker/docker/client.APIClient
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/container.go:34:6
+
+    1  github.com/docker/docker/client.Client.ContainerCreate
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/container.go:164:11
+
+    1  github.com/docker/docker/client.Client.ContainerList
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/container.go:293:15
+
+    1  github.com/docker/docker/client.Client.ContainerLogs
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/container.go:197:15
+
+    1  github.com/docker/docker/client.Client.ContainerRemove
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/container.go:68:13
+
+    1  github.com/docker/docker/client.Client.ContainerStart
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/container.go:188:11
+
+    1  github.com/docker/docker/client.Client.ContainerStop
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/container.go:280:8
+
+    1  github.com/docker/docker/client.Client.ContainerWait
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/container.go:212:17
+
+    1  github.com/docker/docker/client.Client.ImageBuild
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/container.go:89:16
+
+    1  github.com/docker/docker/client.Client.ImagePull
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/container.go:136:13
+
+    1  github.com/docker/docker/client.Client.Info
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/container.go:112:17
+
+    1  github.com/docker/docker/client.ContainerAPIClient.ContainerExecAttach
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/container.go:339:15
+
+    1  github.com/docker/docker/client.ContainerAPIClient.ContainerExecCreate
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/container.go:333:19
+
+    1  github.com/docker/docker/client.ContainerAPIClient.ContainerExecInspect
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/container.go:353:22
+
+    1  github.com/docker/docker/errdefs.IsConflict
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/container.go:308:5
+
+    1  github.com/docker/docker/errdefs.IsNotFound
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/container.go:316:5
+
+    1  github.com/docker/docker/pkg/archive.TarWithOptions
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/container.go:83:13
+
+    1  github.com/docker/docker/registry.ParseRepositoryInfo
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/container.go:105:20
+
+    1  github.com/docker/docker/registry.RepositoryInfo
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/container.go:105:3
+
+    1  github.com/docker/go-connections/nat.NewPort
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/container.go:229:16
+
+    1  github.com/docker/go-connections/nat.Port
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/container.go:229:3
+
+    1  github.com/fsnotify/fsnotify.NewWatcher
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/run.go:118:19
+
+    1  github.com/fsnotify/fsnotify.Watcher
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/run.go:118:3
+
+    1  github.com/fsnotify/fsnotify.Watcher.Add
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/run.go:146:15
+
+    1  github.com/pkg/browser.OpenURL
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/run.go:201:14
+
+    1  k8s.io/api/core/v1.Container
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:297:10
+
+    1  k8s.io/api/core/v1.ContainerPort
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:335:11
+
+    1  k8s.io/api/core/v1.ContainerStatus
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:293:10
+
+    1  k8s.io/api/core/v1.Pod
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:281:3
+
+    1  k8s.io/apimachinery/pkg/apis/meta/v1.APIResource
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:162:11
+
+    1  k8s.io/apimachinery/pkg/apis/meta/v1.APIResourceList
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:153:4
+
+    1  k8s.io/apimachinery/pkg/apis/meta/v1.Duration
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/types/task.go:38:6
+
+    1  k8s.io/apimachinery/pkg/apis/meta/v1/unstructured.Unstructured.SetNamespace
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:212:5
+
+    1  k8s.io/client-go/discovery.DiscoveryClient
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:121:2
+
+    1  k8s.io/client-go/discovery.DiscoveryClient.ServerResourcesForGroupVersion
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:153:25
+
+    1  k8s.io/client-go/discovery.NewDiscoveryClientForConfig
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:121:26
+
+    1  k8s.io/client-go/dynamic.DynamicClient
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:126:2
+
+    1  k8s.io/client-go/dynamic.NewForConfig
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:126:24
+
+    1  k8s.io/client-go/dynamic.ResourceInterface.Create
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:254:13
+
+    1  k8s.io/client-go/dynamic.ResourceInterface.Delete
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:238:11
+
+    1  k8s.io/client-go/informers.NewSharedInformerFactoryWithOptions
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:269:13
+
+    1  k8s.io/client-go/informers.SharedInformerFactory
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:269:2
+
+    1  k8s.io/client-go/informers.SharedInformerFactory.Start
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:400:2
+
+    1  k8s.io/client-go/informers/core/v1.PodInformer.Informer
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:274:17
+
+    1  k8s.io/client-go/kubernetes.Clientset
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:111:2
+
+    1  k8s.io/client-go/kubernetes.Interface
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:41:6
+
+    1  k8s.io/client-go/kubernetes.NewForConfig
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:111:20
+
+    1  k8s.io/client-go/rest.Request
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:449:2
+
+    1  k8s.io/client-go/rest.Request.SubResource
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:449:9
+
+    1  k8s.io/client-go/rest.Request.VersionedParams
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:455:2
+
+    1  k8s.io/client-go/tools/cache.SharedIndexInformer
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:274:2
+
+    1  k8s.io/client-go/tools/cache.SharedInformer.AddEventHandler
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:390:11
+
+    1  k8s.io/client-go/tools/clientcmd.BuildConfigFromFlags
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:92:17
+
+    1  k8s.io/client-go/tools/clientcmd.ClientConfig.Namespace
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:98:30
+
+    1  k8s.io/client-go/tools/clientcmd.RecommendedHomeFile
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:89:16
+
+    1  k8s.io/client-go/tools/remotecommand.Executor
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:462:2
+
+    1  k8s.io/client-go/tools/remotecommand.Executor.StreamWithContext
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:468:8
+
+    1  k8s.io/client-go/tools/remotecommand.NewSPDYExecutor
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:462:19
+
+    1  sigs.k8s.io/yaml.Unmarshal
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/proc/kubernetes.go:142:10
+
+Unsupported constructs: 72, at 461 places
+
+  171  a value with a user-defined String method given to code of another package
+       at: internal/probe.go:57:21, internal/run.go:135:17, internal/run.go:146:15, internal/run.go:151:9, internal/run.go:172:12 and 166 more
+
+   65  fmt.Errorf with an argument that has a user-defined Error method
+       at: internal/probe.go:33:67, internal/run.go:41:54, internal/run.go:111:60, internal/run.go:120:54, internal/run.go:126:56 and 60 more
+
+   36  a type or a function that the model of another package leaves out
+       at: internal/probe.go:15:49, internal/probe.go:17:24, internal/probe.go:18:18, internal/run.go:29:124, internal/run.go:39:12 and 31 more
+
+   15  a copy of a pointer in a function that writes through a pointer
+       shared memory, by rule: alias 2, level-2 12, unclassified 1
+       at: internal/run.go:185:16, internal/run.go:351:16, internal/run.go:373:13, internal/run.go:407:15, internal/run.go:467:18 and 10 more
+
+   12  a map of slices, maps or pointers (shared memory)
+       shared memory, by rule: unclassified 12
+       at: internal/dag.go:5:6, internal/dag.go:21:13, internal/dag.go:22:13, internal/dispatch.go:10:6, internal/run.go:207:2 and 7 more
+
+   11  encoding/json json.Unmarshal requires &s for a local string, map[string]string or []string (other types can have a different decoding or invoke codec methods)
+       at: internal/types/env_var.go:39:13, internal/types/env_vars.go:17:13, internal/types/port.go:25:13, internal/types/ports.go:27:13, internal/types/ports.go:36:12 and 6 more
+
+   10  channels
+       at: internal/probe.go:22:3, internal/run.go:93:2, internal/run.go:98:4, internal/run.go:189:2, internal/run.go:194:4 and 5 more
+
+    9  a write through the pointer that is the value of a range loop, or a copy of it in a function that writes through a pointer: in Go the value points to the memory of the element, and the model has a copy (write through the element, x[i].f = …)
+       shared memory, by rule: alias 9
+       at: internal/run.go:122:26, internal/run.go:211:22, internal/run.go:252:14, internal/run.go:263:87, internal/run.go:287:15 and 4 more
+
+    9  go statements
+       at: internal/run.go:153:3, internal/run.go:199:3, internal/server.go:28:2, internal/server.go:162:2, internal/proc/container.go:57:2 and 4 more
+
+    7  encoding/json json.Marshal requires a plain string or map[string]string (other types can have a different encoding or invoke codec methods)
+       at: internal/server.go:57:19, internal/server.go:91:21, internal/task_node.go:135:9, internal/proc/container.go:47:13, internal/proc/container.go:130:15 and 2 more
+
+    6  append other than a = append(a, …)
+       shared memory, by rule: move 4, unclassified 2
+       at: internal/dag.go:59:14, internal/proc/kubernetes.go:293:21, internal/proc/kubernetes.go:297:21, internal/types/environ.go:18:9, internal/types/spec.go:41:9 and 1 more
+
+    6  encoding/json the error of json.Unmarshal used other than in a comparison with nil (the model has only whether it is nil)
+       at: internal/types/env_var.go:47:12, internal/types/env_vars.go:26:12, internal/types/port.go:33:12, internal/types/probe.go:50:12, internal/types/strings.go:17:13 and 1 more
+
+    5  defer of this call
+       at: internal/run.go:593:2, internal/proc/container.go:206:2, internal/proc/container.go:269:2, internal/proc/container.go:343:2, internal/proc/host.go:27:2
+
+    5  fmt.Printf with an argument that has a user-defined Error method
+       at: internal/run.go:601:46, internal/proc/container.go:194:37, internal/proc/container.go:209:45, internal/proc/host.go:60:45, internal/proc/host.go:74:41
+
+    4  comparison of a slice with nil (the model has no nil slice that is different from an empty slice)
+       issue: https://github.com/kitproj/go2lean/issues/61
+       at: internal/dag.go:63:31, internal/dag.go:74:29, internal/run.go:66:31, internal/types/task.go:153:5
+
+    4  embedded fields
+       at: internal/proc/container.go:34:6, internal/proc/host.go:17:6, internal/proc/kubernetes.go:41:6, internal/types/named_task.go:4:6
+
+    4  fmt.Sprintf with an argument that has a user-defined Error method
+       at: internal/run.go:458:85, internal/run.go:470:80, internal/run.go:482:81, internal/run.go:513:82
+
+    4  the zero value of *log.Logger (nil)
+       at: internal/log_writer.go:9:6, internal/proc/container.go:34:6, internal/proc/host.go:17:6, internal/proc/kubernetes.go:41:6
+
+    3  a method with a pointer receiver on a value (it takes the address of the value)
+       shared memory, by rule: level-2 3
+       at: internal/run.go:66:14, internal/run.go:69:13, internal/proc/proc.go:26:9
+
+    3  a slice in a struct or a slice shares its memory
+       shared memory, by rule: summary 3
+       at: internal/proc/container.go:327:17, internal/proc/kubernetes.go:457:14, internal/util/key_sema.go:19:11
+
+    3  a slice, a map or a pointer that shares memory with another place, stored in a field, an element, a map, an append, a variable of the package or a channel: in Go a write through one place is seen through the other, and the model has two copies (use one name, or store a new value)
+       shared memory, by rule: level-2 3
+       at: internal/run.go:194:20, internal/types/tasks.go:17:22, internal/types/tasks.go:26:16
+
+    3  defer in a nested block or a loop
+       at: internal/run.go:151:3, internal/proc/container.go:87:3, internal/proc/container.go:93:3
+
+    3  type struct{}
+       at: internal/run.go:26:5, internal/run.go:26:18, internal/proc/container.go:233:19
+
+    2  a bufio.Scanner method on a Scanner that is given a pointer that is not new (another name of the pointer)
+       at: internal/types/envfile.go:35:6, internal/types/envfile.go:42:18
+
+    2  a call of a function that writes a slice argument, in an expression
+       at: internal/task_node.go:140:23, internal/terminal.go:55:10
+
+    2  a function literal result that shares memory with a captured variable (return a copy of the storage)
+       shared memory, by rule: summary 2
+       at: internal/dag.go:50:10, internal/server.go:156:16
+
+    2  a function literal that changes the variable k of the code around it: Go shares the variable, and the model gives the literal a copy (return the new value, or write the loop in the function)
+       at: internal/proc/kubernetes.go:285:3, internal/proc/kubernetes.go:287:4
+
+    2  a function literal that changes the variable logging of the code around it: Go shares the variable, and the model gives the literal a copy (return the new value, or write the loop in the function)
+       at: internal/proc/kubernetes.go:311:5, internal/proc/kubernetes.go:312:5
+
+    2  a function literal that changes the variable portForwarding of the code around it: Go shares the variable, and the model gives the literal a copy (return the new value, or write the loop in the function)
+       at: internal/proc/kubernetes.go:351:6, internal/proc/kubernetes.go:352:6
+
+    2  a function literal that changes the variable stack of the code around it: Go shares the variable, and the model gives the literal a copy (return the new value, or write the loop in the function)
+       at: internal/dag.go:52:3, internal/dag.go:68:3
+
+    2  a function literal that changes the variable state of the code around it: Go shares the variable, and the model gives the literal a copy (return the new value, or write the loop in the function)
+       at: internal/dag.go:51:3, internal/dag.go:69:3
+
+    2  a value of the type io.ReadCloser as an io.Reader (only os.Stdout, os.Stderr, os.Stdin and an io.Reader parameter)
+       at: internal/proc/container.go:95:31, internal/proc/container.go:142:31
+
+    2  comparison of io.Writer
+       at: internal/terminal.go:28:5, internal/terminal.go:39:5
+
+    2  fmt.Printf with an argument that has a user-defined String method
+       at: internal/proc/kubernetes.go:316:61, internal/proc/kubernetes.go:356:70
+
+    2  make of this type
+       at: internal/run.go:93:12, internal/run.go:189:18
+
+    2  this call of sync.Map (the models have Load, Store, LoadOrStore, LoadAndDelete and Delete of a sync.Map variable or field: not through a pointer, and not Range, Swap, CompareAndSwap or Clear)
+       at: internal/util/key_lock.go:11:15, internal/util/key_sema.go:29:15
+
+    2  type struct{TCPSocket *TCPSocketAction "json:\"tcpSocket,omitempty\""; HTTPGet *HTTPGetAction "json:\"httpGet,omitempty\""; InitialDelaySeconds int32 "json:\"initialDelaySeconds,omitempty\""; PeriodSeconds int32 "json:\"periodSeconds,omitempty\""; SuccessThreshold int32 "json:\"successThreshold,omitempty\""; FailureThreshold int32 "json:\"failureThreshold,omitempty\""}
+       at: internal/types/probe.go:30:3, internal/types/probe.go:30:8
+
+    1  a Lock of a mutex that another goroutine can reach (it makes the struct that holds the mutex unknown, an input) in a function literal: the model reads an input only in a function or a method that it calls directly (issue #138)
+       at: internal/proc/kubernetes.go:285:3
+
+    1  a call of bytes.Split in a function that writes a slice (its result shares memory with its argument)
+       shared memory, by rule: alias 1
+       at: internal/proc/kubernetes.go:140:23
+
+    1  a copy of a slice or map shares its memory
+       shared memory, by rule: summary 1
+       at: internal/dispatch.go:33:12
+
+    1  a function literal that changes the variable visited of the code around it: Go shares the variable, and the model gives the literal a copy (return the new value, or write the loop in the function)
+       at: internal/dag.go:90:3
+
+    1  a sync.Map in a struct or in a named type (its values are an any, and the sum type of any has a case for each struct: use a sync.Map variable)
+       at: internal/util/key_sema.go:10:6
+
+    1  a target of errors.Is that is not nil or a package-level variable with an errors.New value (each errors.New makes a new error, which the model cannot compare)
+       issue: https://github.com/kitproj/go2lean/issues/40
+       at: internal/server.go:172:67
+
+    1  a value of the type *container as the interface Interface (the interface models only nil and non-generic struct values from this package that implement it)
+       at: internal/proc/proc.go:19:10
+
+    1  a value of the type *host as the interface Interface (the interface models only nil and non-generic struct values from this package that implement it)
+       at: internal/proc/proc.go:27:10
+
+    1  a value of the type *k8s as the interface Interface (the interface models only nil and non-generic struct values from this package that implement it)
+       at: internal/proc/proc.go:34:10
+
+    1  a value of the type *noop as the interface Interface (the interface models only nil and non-generic struct values from this package that implement it)
+       at: internal/proc/proc.go:41:9
+
+    1  a write in the body of a range loop to the memory of its elements: in Go the loop reads the elements from that memory at each pass, and the model reads them from a copy before the loop (write after the loop, or range over the indexes)
+       shared memory, by rule: alias 1
+       at: internal/dag.go:59:14
+
+    1  a write or a copy of the value of a range loop over a call whose result can share memory: in Go the value is an element of that memory, and the model has a copy (read through the value only)
+       shared memory, by rule: summary 1
+       at: internal/proc/kubernetes.go:335:25
+
+    1  a write through a slice, a map or a pointer in a struct or an array value after a copy of it: in Go the copy sees the write, and the model does not (use a pointer)
+       shared memory, by rule: summary 1
+       at: internal/run.go:364:31
+
+    1  an argument of fmt.Sprintf of type time.Duration
+       at: internal/task_node.go:62:63
+
+    1  an assertion or a case of type *semaphore.Weighted on an any (go2lean has basic types, errors, structs of the package, named types of the package that are not functions and have no Error method, and interfaces)
+       at: internal/util/key_sema.go:30:11
+
+    1  an assertion or a case of type *sync.Mutex on an any (go2lean has basic types, errors, structs of the package, named types of the package that are not functions and have no Error method, and interfaces)
+       at: internal/util/key_lock.go:12:11
+
+    1  an assertion or a case of type *v1.Pod on an any (go2lean has basic types, errors, structs of the package, named types of the package that are not functions and have no Error method, and interfaces)
+       at: internal/proc/kubernetes.go:281:10
+
+    1  append(a, b...) to a different slice: the two slices can share memory
+       shared memory, by rule: unclassified 1
+       at: internal/proc/host.go:44:2
+
+    1  bufio.NewScanner of a reader other than a new strings.NewReader(s) or bytes.NewReader(b) (the model knows the bytes of those only: no file, no os.Stdin, no reader that has a name or that a program supplies)
+       at: internal/types/envfile.go:34:13
+
+    1  encoding/csv csv.NewReader of a reader other than strings.NewReader(s) or a variable that holds one
+       at: internal/types/strings.go:29:7
+
+    1  expression statement
+       at: internal/proc/kubernetes.go:402:2
+
+    1  fmt.Println with an argument that has a user-defined Error method
+       at: internal/server.go:166:16
+
+    1  fmt.Sprint with an argument that has a user-defined Error method
+       at: internal/run.go:553:48
+
+    1  fmt.Sprintf with an argument that has a user-defined String method
+       at: internal/run.go:575:47
+
+    1  local type declarations
+       at: internal/task_node.go:132:2
+
+    1  package-level variables that a function changes, or with no value or a call in the value
+       issue: https://github.com/kitproj/go2lean/issues/61
+       at: internal/terminal.go:15:5
+
+    1  return f() in a function with defer
+       at: internal/task_node.go:135:2
+
+    1  the variable visit is used by a function literal, and the code changes it after the literal is made (line 50): Go gives the new value to the literal, and the model gives the old value
+       at: internal/dag.go:63:17
+
+    1  the variable visit is used by a function literal, and the code changes it after the literal is made (line 86): Go gives the new value to the literal, and the model gives the old value
+       at: internal/dag.go:92:4
+
+    1  type declarations other than structs and the named types of basic types, slices, arrays, maps and functions
+       at: internal/types/workflow.go:7:6
+
+    1  type proc.Interface
+       at: internal/run.go:599:2
+
+    1  type struct{ContainerPort uint16 "json:\"containerPort\""; HostPort uint16 "json:\"hostPort\""}
+       at: internal/types/port.go:21:7
+
+    1  type struct{Name string "json:\"name\""; Value string "json:\"value\""}
+       at: internal/types/env_var.go:35:7
+
+    1  zero value of client.APIClient
+       at: internal/proc/container.go:34:6
+
+    1  zero value of kubernetes.Interface
+       at: internal/proc/kubernetes.go:41:6
+
+Shared memory, by the rule of docs/design/shared-memory.md that would accept the use: 59 places
+
+   13  alias: a new name for a known place (design 3.2)
+          9  a write through the pointer that is the value of a range loop, or a copy of it in a function that writes through a pointer: in Go the value points to the memory of the element, and the model has a copy (write through the element, x[i].f = …)
+          2  a copy of a pointer in a function that writes through a pointer
+          1  a call of bytes.Split in a function that writes a slice (its result shares memory with its argument)
+          1  a write in the body of a range loop to the memory of its elements: in Go the loop reads the elements from that memory at each pass, and the model reads them from a copy before the loop (write after the loop, or range over the indexes)
+       at: internal/dag.go:59:14, internal/run.go:122:26, internal/run.go:211:22, internal/run.go:252:14, internal/run.go:263:87 and 8 more
+
+    4  move: the first name is not used after the copy (design 3.4)
+          4  append other than a = append(a, …)
+       at: internal/dag.go:59:14, internal/types/environ.go:18:9, internal/types/spec.go:41:9, internal/types/task.go:166:9
+
+    8  summary: a fact about the function: a kept parameter or a result that is a place of a parameter (design 3.5)
+          3  a slice in a struct or a slice shares its memory
+          2  a function literal result that shares memory with a captured variable (return a copy of the storage)
+          1  a copy of a slice or map shares its memory
+          1  a write or a copy of the value of a range loop over a call whose result can share memory: in Go the value is an element of that memory, and the model has a copy (read through the value only)
+          1  a write through a slice, a map or a pointer in a struct or an array value after a copy of it: in Go the copy sees the write, and the model does not (use a pointer)
+       at: internal/dag.go:50:10, internal/dispatch.go:33:12, internal/run.go:364:31, internal/server.go:156:16, internal/proc/container.go:327:17 and 3 more
+
+   18  level-2: two names that live on or that the program chooses at run time: a heap (design 4)
+         12  a copy of a pointer in a function that writes through a pointer
+          3  a method with a pointer receiver on a value (it takes the address of the value)
+          3  a slice, a map or a pointer that shares memory with another place, stored in a field, an element, a map, an append, a variable of the package or a channel: in Go a write through one place is seen through the other, and the model has two copies (use one name, or store a new value)
+       at: internal/run.go:66:14, internal/run.go:69:13, internal/run.go:185:16, internal/run.go:194:20, internal/run.go:407:15 and 13 more
+
+   16  unclassified: the check cannot tell, or no rule of the design accepts it
+         12  a map of slices, maps or pointers (shared memory)
+          2  append other than a = append(a, …)
+          1  a copy of a pointer in a function that writes through a pointer
+          1  append(a, b...) to a different slice: the two slices can share memory
+       at: internal/dag.go:5:6, internal/dag.go:21:13, internal/dag.go:22:13, internal/dispatch.go:10:6, internal/run.go:207:2 and 11 more
+
+Other errors: 4
+
+internal/probe.go:21:2: a for loop needs a //lean:decreases comment, so that the proof shows that it terminates
+internal/run.go:224:2: a for loop needs a //lean:decreases comment, so that the proof shows that it terminates
+internal/proc/kubernetes.go:243:5: a for loop needs a //lean:decreases comment, so that the proof shows that it terminates
+internal/verified/envvar/envvar.go:10:2: a for loop needs a //lean:decreases comment, so that the proof shows that it terminates

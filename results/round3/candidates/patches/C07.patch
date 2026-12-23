@@ -1,0 +1,15 @@
+--- a/internal/run.go	2026-12-23 00:09:18.599154332 +0000
++++ b/internal/run.go	2026-12-23 00:38:39.132800211 +0000
+@@ -594,6 +594,12 @@
+ 		logger.Printf("lifecycle hook: task %q not found", taskName)
+ 		return
+ 	}
++	// a hook can use the same resources as a task, so it respects the mutex too
++	if t.Mutex != "" {
++		mu := util.GetMutex(t.Mutex)
++		mu.Lock()
++		defer mu.Unlock()
++	}
+ 	p := proc.New(taskName, t, logger, types.Spec(*wf))
+ 	if err := p.Run(ctx, out, out); err != nil {
+ 		logger.Printf("lifecycle hook failed: %v", err)

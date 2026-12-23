@@ -1,0 +1,242 @@
+{
+ "t01": {
+  "arm": "B",
+  "snapshot": "G1",
+  "seconds": 763,
+  "new_tokens": 223585,
+  "cache_read": 1286035,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "t02": {
+  "arm": "A",
+  "snapshot": "G3",
+  "seconds": 261,
+  "new_tokens": 182112,
+  "cache_read": 483455,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "t03": {
+  "arm": "E",
+  "snapshot": "G6",
+  "seconds": 496,
+  "new_tokens": 226963,
+  "cache_read": 1292672,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "t04": {
+  "arm": "B",
+  "snapshot": "G5",
+  "seconds": 941,
+  "new_tokens": 290495,
+  "cache_read": 1223827,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "t05": {
+  "arm": "A",
+  "snapshot": "G1",
+  "seconds": 267,
+  "new_tokens": 142571,
+  "cache_read": 541361,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "t06": {
+  "arm": "E",
+  "snapshot": "G1",
+  "seconds": 576,
+  "new_tokens": 182977,
+  "cache_read": 1785351,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "t07": {
+  "arm": "B",
+  "snapshot": "G6",
+  "seconds": 863,
+  "new_tokens": 257315,
+  "cache_read": 1135552,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "t08": {
+  "arm": "A",
+  "snapshot": "G2",
+  "seconds": 261,
+  "new_tokens": 133905,
+  "cache_read": 523849,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "t09": {
+  "arm": "A",
+  "snapshot": "G4",
+  "seconds": 288,
+  "new_tokens": 144285,
+  "cache_read": 665203,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "t10": {
+  "arm": "A",
+  "snapshot": "G6",
+  "seconds": 287,
+  "new_tokens": 147041,
+  "cache_read": 542273,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "t11": {
+  "arm": "B",
+  "snapshot": "G8",
+  "seconds": 971,
+  "new_tokens": 243106,
+  "cache_read": 948213,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "t12": {
+  "arm": "E",
+  "snapshot": "G2",
+  "seconds": 447,
+  "new_tokens": 167371,
+  "cache_read": 1151046,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "t13": {
+  "arm": "A",
+  "snapshot": "G7",
+  "seconds": 259,
+  "new_tokens": 137028,
+  "cache_read": 525975,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "t14": {
+  "arm": "E",
+  "snapshot": "G5",
+  "seconds": 505,
+  "new_tokens": 170916,
+  "cache_read": 1311773,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "t15": {
+  "arm": "E",
+  "snapshot": "G3",
+  "seconds": 602,
+  "new_tokens": 173947,
+  "cache_read": 1007538,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "t16": {
+  "arm": "B",
+  "snapshot": "G3",
+  "seconds": 669,
+  "new_tokens": 168404,
+  "cache_read": 1320533,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "t17": {
+  "arm": "E",
+  "snapshot": "G4",
+  "seconds": 484,
+  "new_tokens": 179214,
+  "cache_read": 1186154,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "t18": {
+  "arm": "E",
+  "snapshot": "G8",
+  "seconds": 745,
+  "new_tokens": 201047,
+  "cache_read": 1876081,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "t19": {
+  "arm": "A",
+  "snapshot": "G8",
+  "seconds": 265,
+  "new_tokens": 134603,
+  "cache_read": 615514,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "t20": {
+  "arm": "B",
+  "snapshot": "G4",
+  "seconds": 638,
+  "new_tokens": 175019,
+  "cache_read": 1180353,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "t21": {
+  "arm": "A",
+  "snapshot": "G5",
+  "seconds": 262,
+  "new_tokens": 133822,
+  "cache_read": 656515,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "t22": {
+  "arm": "B",
+  "snapshot": "G7",
+  "seconds": 570,
+  "new_tokens": 161519,
+  "cache_read": 987711,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "t23": {
+  "arm": "E",
+  "snapshot": "G7",
+  "seconds": 400,
+  "new_tokens": 167992,
+  "cache_read": 951555,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ },
+ "t24": {
+  "arm": "B",
+  "snapshot": "G2",
+  "seconds": 787,
+  "new_tokens": 176427,
+  "cache_read": 1760604,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ }
+}

@@ -1,0 +1,11 @@
+--- a/internal/server.go
++++ b/internal/server.go
+@@ -161,7 +161,7 @@
+ 	go func() {
+ 		defer wg.Done()
+ 		<-ctx.Done()
+-		if err := server.Shutdown(ctx); err != nil {
++		if err := server.Shutdown(context.Background()); err != nil {
+ 			log.Println(err)
+ 		}
+ 	}()

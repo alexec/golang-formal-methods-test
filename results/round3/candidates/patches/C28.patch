@@ -1,0 +1,14 @@
+--- a/internal/run.go
++++ b/internal/run.go
+@@ -72,6 +72,11 @@
+ 	for name := range visited {
+ 		task := taskByName[name]
+ 
++		// report bad environment configuration before any task starts
++		if _, err := types.Environ(types.Spec(*wf), task); err != nil {
++			return fmt.Errorf("task %q is invalid: %w", name, err)
++		}
++
+ 		logFile := filepath.Join("logs", fmt.Sprintf("%s.log", name))
+ 		if task.Log != "" {
+ 			logFile = task.Log

@@ -1,0 +1,50 @@
+--- a/internal/run.go	2026-12-23 00:09:18.599154332 +0000
++++ b/internal/run.go	2026-12-23 00:38:41.984172755 +0000
+@@ -110,6 +110,18 @@
+ 		return fmt.Errorf("failed to create logs directory: %w", err)
+ 	}
+ 
++	// editors write a file in several steps, so wait until a path is quiet
++	var debounceMu sync.Mutex
++	debounceTimers := map[string]*time.Timer{}
++	debounce := func(path string, f func()) {
++		debounceMu.Lock()
++		defer debounceMu.Unlock()
++		if timer, ok := debounceTimers[path]; ok {
++			timer.Stop()
++		}
++		debounceTimers[path] = time.AfterFunc(100*time.Millisecond, f)
++	}
++
+ 	// start a file watcher for each task
+ 	for _, node := range subgraph.Nodes {
+ 
+@@ -150,8 +162,6 @@
+ 		defer watcher.Close()
+ 
+ 		go func() {
+-			debounceTimer := time.AfterFunc(0, func() {})
+-			defer debounceTimer.Stop()
+ 			for {
+ 				select {
+ 				case <-ctx.Done():
+@@ -159,8 +169,7 @@
+ 				case event := <-watcher.Events:
+ 					// Handle file writes
+ 					if event.Op&fsnotify.Write == fsnotify.Write {
+-						debounceTimer.Stop()
+-						debounceTimer = time.AfterFunc(100*time.Millisecond, func() {
++						debounce(event.Name, func() {
+ 							logger.Printf("[%s] %s changed, re-running\n", node.Name, event.Name)
+ 							events <- node.Name
+ 						})
+@@ -170,8 +179,7 @@
+ 						if info, err := os.Stat(event.Name); err == nil && info.IsDir() {
+ 							_ = watcher.Add(event.Name)
+ 						}
+-						debounceTimer.Stop()
+-						debounceTimer = time.AfterFunc(100*time.Millisecond, func() {
++						debounce(event.Name, func() {
+ 							logger.Printf("[%s] %s created, re-running\n", node.Name, event.Name)
+ 							events <- node.Name
+ 						})

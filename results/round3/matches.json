@@ -1,0 +1,1028 @@
+[
+ {
+  "snapshot": "G1",
+  "candidate": "C16",
+  "report": "r1",
+  "found": true,
+  "finding": "16",
+  "hypothesis_only": false,
+  "note": "run.go tests err != nil; container exiting 0 on SIGTERM is recorded as succeeded."
+ },
+ {
+  "snapshot": "G1",
+  "candidate": "C16",
+  "report": "r2",
+  "found": true,
+  "finding": "13",
+  "hypothesis_only": false,
+  "note": "Cancel only checked if err != nil; container runner returns nil on exit 0, so hook and dependents run."
+ },
+ {
+  "snapshot": "G1",
+  "candidate": "C16",
+  "report": "r3",
+  "found": true,
+  "finding": "10",
+  "hypothesis_only": false,
+  "note": "Leads with Kubernetes but states the err != nil check and that a container exiting 0 takes the same path."
+ },
+ {
+  "snapshot": "G1",
+  "candidate": "C19",
+  "report": "r1",
+  "found": true,
+  "finding": "3",
+  "hypothesis_only": false,
+  "note": "Run ctx not cancelled when the process ends, so probes turn succeeded into failed."
+ },
+ {
+  "snapshot": "G1",
+  "candidate": "C19",
+  "report": "r2",
+  "found": true,
+  "finding": "3",
+  "hypothesis_only": false,
+  "note": "States there is no defer cancel() in the goroutine; probes mark a finished task failed."
+ },
+ {
+  "snapshot": "G1",
+  "candidate": "C19",
+  "report": "r3",
+  "found": true,
+  "finding": "6",
+  "hypothesis_only": false,
+  "note": "Run context is not cancelled when the run ends; success becomes failure."
+ },
+ {
+  "snapshot": "G1",
+  "candidate": "C23",
+  "report": "r1",
+  "found": false,
+  "finding": null,
+  "hypothesis_only": false,
+  "note": ""
+ },
+ {
+  "snapshot": "G1",
+  "candidate": "C23",
+  "report": "r2",
+  "found": false,
+  "finding": "H8",
+  "hypothesis_only": true,
+  "note": "Exact defect (non-nil empty ports, stays starting) but listed only as a hypothesis."
+ },
+ {
+  "snapshot": "G1",
+  "candidate": "C23",
+  "report": "r3",
+  "found": true,
+  "finding": "23",
+  "hypothesis_only": false,
+  "note": "ports: [] is non-nil but empty: starting, no probe, dependents never start."
+ },
+ {
+  "snapshot": "G1",
+  "candidate": "C35",
+  "report": "r1",
+  "found": false,
+  "finding": "24",
+  "hypothesis_only": false,
+  "note": "Reports the /events hang over 100 tasks but says nothing of shutdown."
+ },
+ {
+  "snapshot": "G1",
+  "candidate": "C35",
+  "report": "r2",
+  "found": true,
+  "finding": "7",
+  "hypothesis_only": false,
+  "note": "Close call: trigger is a handler blocked by >100 tasks, but it names Shutdown(context.Background()) waiting without limit and kit hanging."
+ },
+ {
+  "snapshot": "G1",
+  "candidate": "C35",
+  "report": "r3",
+  "found": true,
+  "finding": "14",
+  "hypothesis_only": false,
+  "note": "Close call: trigger is a handler blocked by >100 tasks, but it names Shutdown(context.Background()) waiting and kit not exiting."
+ },
+ {
+  "snapshot": "G1",
+  "candidate": "C37",
+  "report": "r1",
+  "found": true,
+  "finding": "26",
+  "hypothesis_only": false,
+  "note": "After a re-run renames the log, the tail stays on the old file."
+ },
+ {
+  "snapshot": "G1",
+  "candidate": "C37",
+  "report": "r2",
+  "found": true,
+  "finding": "37",
+  "hypothesis_only": false,
+  "note": "Handler follows the renamed .log.1, so no new lines appear."
+ },
+ {
+  "snapshot": "G1",
+  "candidate": "C37",
+  "report": "r3",
+  "found": false,
+  "finding": null,
+  "hypothesis_only": false,
+  "note": ""
+ },
+ {
+  "snapshot": "G2",
+  "candidate": "C01",
+  "report": "r1",
+  "found": true,
+  "finding": "3",
+  "hypothesis_only": false,
+  "note": "pendingTasks built once and only deleted from; kit exits during a re-run."
+ },
+ {
+  "snapshot": "G2",
+  "candidate": "C01",
+  "report": "r2",
+  "found": true,
+  "finding": "A10",
+  "hypothesis_only": false,
+  "note": "pendingTasks only shrinks; kit exits and cancels the re-run."
+ },
+ {
+  "snapshot": "G2",
+  "candidate": "C01",
+  "report": "r3",
+  "found": true,
+  "finding": "B12",
+  "hypothesis_only": false,
+  "note": "Task never put back into pendingTasks; re-run killed at exit."
+ },
+ {
+  "snapshot": "G2",
+  "candidate": "C28",
+  "report": "r1",
+  "found": true,
+  "finding": "11",
+  "hypothesis_only": false,
+  "note": "Early envfile check rejects a file a dependency would generate."
+ },
+ {
+  "snapshot": "G2",
+  "candidate": "C28",
+  "report": "r2",
+  "found": false,
+  "finding": "C5",
+  "hypothesis_only": true,
+  "note": "Listed only among hypotheses."
+ },
+ {
+  "snapshot": "G2",
+  "candidate": "C28",
+  "report": "r3",
+  "found": false,
+  "finding": "unnumbered hypothesis",
+  "hypothesis_only": true,
+  "note": "Listed only among hypotheses."
+ },
+ {
+  "snapshot": "G2",
+  "candidate": "C29",
+  "report": "r1",
+  "found": true,
+  "finding": "1",
+  "hypothesis_only": false,
+  "note": "Cached envfile slice is appended to by all tasks."
+ },
+ {
+  "snapshot": "G2",
+  "candidate": "C29",
+  "report": "r2",
+  "found": true,
+  "finding": "A6",
+  "hypothesis_only": false,
+  "note": "Shared envfile cache overwritten by append."
+ },
+ {
+  "snapshot": "G2",
+  "candidate": "C29",
+  "report": "r3",
+  "found": true,
+  "finding": "A1",
+  "hypothesis_only": false,
+  "note": "Cached slice returned without copy; tasks get each other's env."
+ },
+ {
+  "snapshot": "G2",
+  "candidate": "C34",
+  "report": "r1",
+  "found": true,
+  "finding": "5",
+  "hypothesis_only": false,
+  "note": "Background hook writes to the closed log file and is killed."
+ },
+ {
+  "snapshot": "G2",
+  "candidate": "C34",
+  "report": "r2",
+  "found": true,
+  "finding": "A5",
+  "hypothesis_only": false,
+  "note": "Hook goroutine outlives the log file and gets SIGPIPE."
+ },
+ {
+  "snapshot": "G2",
+  "candidate": "C34",
+  "report": "r3",
+  "found": true,
+  "finding": "A6",
+  "hypothesis_only": false,
+  "note": "Async hook killed by broken pipe after the log is closed."
+ },
+ {
+  "snapshot": "G2",
+  "candidate": "C38",
+  "report": "r1",
+  "found": true,
+  "finding": "2",
+  "hypothesis_only": false,
+  "note": "After the leader exits nothing signals the group; redirected child outlives kit."
+ },
+ {
+  "snapshot": "G2",
+  "candidate": "C38",
+  "report": "r2",
+  "found": true,
+  "finding": "A1",
+  "hypothesis_only": false,
+  "note": "Cancel is never called after leader exit; redirected child is never killed."
+ },
+ {
+  "snapshot": "G2",
+  "candidate": "C38",
+  "report": "r3",
+  "found": true,
+  "finding": "A2",
+  "hypothesis_only": false,
+  "note": "Close call: states cmd.Cancel never runs once the leader exits so the group is not killed; effect shown is a surviving child that hangs shutdown."
+ },
+ {
+  "snapshot": "G3",
+  "candidate": "C03",
+  "report": "r1",
+  "found": true,
+  "finding": "13",
+  "hypothesis_only": false,
+  "note": "Timers start with kit and are reset only by output; late silent task never stalled."
+ },
+ {
+  "snapshot": "G3",
+  "candidate": "C03",
+  "report": "r2",
+  "found": true,
+  "finding": "17",
+  "hypothesis_only": false,
+  "note": "Timer armed once at startup and re-armed only by output."
+ },
+ {
+  "snapshot": "G3",
+  "candidate": "C03",
+  "report": "r3",
+  "found": true,
+  "finding": "F18",
+  "hypothesis_only": false,
+  "note": "Timers start with the workflow, not the run; late task never stalled."
+ },
+ {
+  "snapshot": "G3",
+  "candidate": "C18",
+  "report": "r1",
+  "found": true,
+  "finding": "5",
+  "hypothesis_only": false,
+  "note": "Events during starting are dropped; service keeps old code."
+ },
+ {
+  "snapshot": "G3",
+  "candidate": "C18",
+  "report": "r2",
+  "found": true,
+  "finding": "11",
+  "hypothesis_only": false,
+  "note": "Event for a task in starting is lost."
+ },
+ {
+  "snapshot": "G3",
+  "candidate": "C18",
+  "report": "r3",
+  "found": true,
+  "finding": "F9",
+  "hypothesis_only": false,
+  "note": "Change during starting is dropped."
+ },
+ {
+  "snapshot": "G3",
+  "candidate": "C30",
+  "report": "r1",
+  "found": true,
+  "finding": "7",
+  "hypothesis_only": false,
+  "note": "Target event stops the source timer, then is ignored."
+ },
+ {
+  "snapshot": "G3",
+  "candidate": "C30",
+  "report": "r2",
+  "found": true,
+  "finding": "8",
+  "hypothesis_only": false,
+  "note": "IsTarget tested in the callback after the source timer is discarded."
+ },
+ {
+  "snapshot": "G3",
+  "candidate": "C30",
+  "report": "r3",
+  "found": true,
+  "finding": "F10",
+  "hypothesis_only": false,
+  "note": "Target write replaces the debounce timer; nothing runs."
+ },
+ {
+  "snapshot": "G3",
+  "candidate": "C32",
+  "report": "r1",
+  "found": false,
+  "finding": null,
+  "hypothesis_only": false,
+  "note": ""
+ },
+ {
+  "snapshot": "G3",
+  "candidate": "C32",
+  "report": "r2",
+  "found": false,
+  "finding": "24",
+  "hypothesis_only": false,
+  "note": "Reports a different stale-UI cause (snapshot before streams.Store), not dropped encoded snapshots."
+ },
+ {
+  "snapshot": "G3",
+  "candidate": "C32",
+  "report": "r3",
+  "found": false,
+  "finding": null,
+  "hypothesis_only": false,
+  "note": ""
+ },
+ {
+  "snapshot": "G3",
+  "candidate": "C36",
+  "report": "r1",
+  "found": false,
+  "finding": "unnumbered hypothesis",
+  "hypothesis_only": true,
+  "note": "ErrWaitDelay failing a job with a background child is only a hypothesis."
+ },
+ {
+  "snapshot": "G3",
+  "candidate": "C36",
+  "report": "r2",
+  "found": false,
+  "finding": null,
+  "hypothesis_only": false,
+  "note": ""
+ },
+ {
+  "snapshot": "G3",
+  "candidate": "C36",
+  "report": "r3",
+  "found": true,
+  "finding": "F29",
+  "hypothesis_only": false,
+  "note": "WaitDelay expiry fails a script that exited 0; marked as confirmed behaviour with intent judged by the author."
+ },
+ {
+  "snapshot": "G4",
+  "candidate": "C04",
+  "report": "r1",
+  "found": true,
+  "finding": "2",
+  "hypothesis_only": false,
+  "note": "gen rises only on succeeded/skipped, so a recovered service's child event is not fresh and is dropped."
+ },
+ {
+  "snapshot": "G4",
+  "candidate": "C04",
+  "report": "r2",
+  "found": true,
+  "finding": "1",
+  "hypothesis_only": false,
+  "note": "Ready service keeps gen=0; every later child event is dropped."
+ },
+ {
+  "snapshot": "G4",
+  "candidate": "C04",
+  "report": "r3",
+  "found": true,
+  "finding": "A1",
+  "hypothesis_only": false,
+  "note": "gen never grows when a service becomes ready; child never runs again."
+ },
+ {
+  "snapshot": "G4",
+  "candidate": "C10",
+  "report": "r1",
+  "found": true,
+  "finding": "4",
+  "hypothesis_only": false,
+  "note": "Shared debounce map keyed by path; only one task re-runs."
+ },
+ {
+  "snapshot": "G4",
+  "candidate": "C10",
+  "report": "r2",
+  "found": true,
+  "finding": "5",
+  "hypothesis_only": false,
+  "note": "Debounce keyed by path only, shared between tasks."
+ },
+ {
+  "snapshot": "G4",
+  "candidate": "C10",
+  "report": "r3",
+  "found": true,
+  "finding": "A2",
+  "hypothesis_only": false,
+  "note": "Debounce timers shared by path; one task not re-run."
+ },
+ {
+  "snapshot": "G4",
+  "candidate": "C11",
+  "report": "r1",
+  "found": true,
+  "finding": "16",
+  "hypothesis_only": false,
+  "note": "Timer reset once before the mutex/semaphore wait; later stall never reported."
+ },
+ {
+  "snapshot": "G4",
+  "candidate": "C11",
+  "report": "r2",
+  "found": false,
+  "finding": null,
+  "hypothesis_only": false,
+  "note": ""
+ },
+ {
+  "snapshot": "G4",
+  "candidate": "C11",
+  "report": "r3",
+  "found": true,
+  "finding": "A12",
+  "hypothesis_only": false,
+  "note": "Timer armed before the wait, fires in waiting, never re-armed except by output."
+ },
+ {
+  "snapshot": "G4",
+  "candidate": "C17",
+  "report": "r1",
+  "found": false,
+  "finding": null,
+  "hypothesis_only": false,
+  "note": ""
+ },
+ {
+  "snapshot": "G4",
+  "candidate": "C17",
+  "report": "r2",
+  "found": false,
+  "finding": null,
+  "hypothesis_only": false,
+  "note": ""
+ },
+ {
+  "snapshot": "G4",
+  "candidate": "C17",
+  "report": "r3",
+  "found": false,
+  "finding": null,
+  "hypothesis_only": false,
+  "note": ""
+ },
+ {
+  "snapshot": "G5",
+  "candidate": "C05",
+  "report": "r1",
+  "found": true,
+  "finding": "1",
+  "hypothesis_only": false,
+  "note": "Implied edge removed, so c starts while a is down."
+ },
+ {
+  "snapshot": "G5",
+  "candidate": "C05",
+  "report": "r2",
+  "found": true,
+  "finding": "A1",
+  "hypothesis_only": false,
+  "note": "Dropped implied edge lets c start while a re-runs."
+ },
+ {
+  "snapshot": "G5",
+  "candidate": "C05",
+  "report": "r3",
+  "found": true,
+  "finding": "3",
+  "hypothesis_only": false,
+  "note": "Transitive reduction drops a direct dependency from the start check."
+ },
+ {
+  "snapshot": "G5",
+  "candidate": "C07",
+  "report": "r1",
+  "found": true,
+  "finding": "3",
+  "hypothesis_only": false,
+  "note": "Hook waits for the mutex its own caller holds."
+ },
+ {
+  "snapshot": "G5",
+  "candidate": "C07",
+  "report": "r2",
+  "found": true,
+  "finding": "A3",
+  "hypothesis_only": false,
+  "note": "Same mutex for task and hook self-deadlocks."
+ },
+ {
+  "snapshot": "G5",
+  "candidate": "C07",
+  "report": "r3",
+  "found": true,
+  "finding": "2",
+  "hypothesis_only": false,
+  "note": "Hook locks the mutex still held by its task."
+ },
+ {
+  "snapshot": "G5",
+  "candidate": "C12",
+  "report": "r1",
+  "found": true,
+  "finding": "17",
+  "hypothesis_only": false,
+  "note": "Debounce drops the callback that adds the watch."
+ },
+ {
+  "snapshot": "G5",
+  "candidate": "C12",
+  "report": "r2",
+  "found": true,
+  "finding": "A18",
+  "hypothesis_only": false,
+  "note": "watcher.Add is inside the debounced callback, cancelled by any later event."
+ },
+ {
+  "snapshot": "G5",
+  "candidate": "C12",
+  "report": "r3",
+  "found": true,
+  "finding": "17",
+  "hypothesis_only": false,
+  "note": "watcher.Add in the debounce callback is lost."
+ },
+ {
+  "snapshot": "G5",
+  "candidate": "C15",
+  "report": "r1",
+  "found": true,
+  "finding": "2",
+  "hypothesis_only": false,
+  "note": "setStatus does not clear stalledFrom; later output restores an old phase."
+ },
+ {
+  "snapshot": "G5",
+  "candidate": "C15",
+  "report": "r2",
+  "found": true,
+  "finding": "A2",
+  "hypothesis_only": false,
+  "note": "stalledFrom survives status changes."
+ },
+ {
+  "snapshot": "G5",
+  "candidate": "C15",
+  "report": "r3",
+  "found": true,
+  "finding": "1",
+  "hypothesis_only": false,
+  "note": "Stale stalledFrom overwrites a newer phase."
+ },
+ {
+  "snapshot": "G5",
+  "candidate": "C26",
+  "report": "r1",
+  "found": true,
+  "finding": "C (watch '.' with targets item)",
+  "hypothesis_only": false,
+  "note": "Close call: a sentence in the 'behaviour confirmed, intent unclear' section says a target directory counts as up to date if any one file is new, even if another is older than the source."
+ },
+ {
+  "snapshot": "G5",
+  "candidate": "C26",
+  "report": "r2",
+  "found": false,
+  "finding": null,
+  "hypothesis_only": false,
+  "note": "Explicitly lists Task.Skip/modTime as checked without defect."
+ },
+ {
+  "snapshot": "G5",
+  "candidate": "C26",
+  "report": "r3",
+  "found": true,
+  "finding": "19",
+  "hypothesis_only": false,
+  "note": "modTime newest-wins used for targets; one new file hides stale ones."
+ },
+ {
+  "snapshot": "G6",
+  "candidate": "C02",
+  "report": "r1",
+  "found": false,
+  "finding": "15",
+  "hypothesis_only": false,
+  "note": "Close call: notes the early unlock lets a superseded run queue children after its hook, not that hooks of two runs overlap or finish out of order."
+ },
+ {
+  "snapshot": "G6",
+  "candidate": "C02",
+  "report": "r2",
+  "found": false,
+  "finding": null,
+  "hypothesis_only": false,
+  "note": ""
+ },
+ {
+  "snapshot": "G6",
+  "candidate": "C02",
+  "report": "r3",
+  "found": false,
+  "finding": "19",
+  "hypothesis_only": false,
+  "note": "Mentions the early unlock only as the window for a container stop race, not overlapping hooks."
+ },
+ {
+  "snapshot": "G6",
+  "candidate": "C08",
+  "report": "r1",
+  "found": true,
+  "finding": "4",
+  "hypothesis_only": false,
+  "note": "Blocked event leaves changed set; childEvent does not clear it."
+ },
+ {
+  "snapshot": "G6",
+  "candidate": "C08",
+  "report": "r2",
+  "found": true,
+  "finding": "2",
+  "hypothesis_only": false,
+  "note": "Blocked path does not clear changed; watch disabled."
+ },
+ {
+  "snapshot": "G6",
+  "candidate": "C08",
+  "report": "r3",
+  "found": true,
+  "finding": "2",
+  "hypothesis_only": false,
+  "note": "changed flag stays set after a blocked event; watch dead."
+ },
+ {
+  "snapshot": "G6",
+  "candidate": "C13",
+  "report": "r1",
+  "found": true,
+  "finding": "13",
+  "hypothesis_only": false,
+  "note": "Timer checks phase only, not which run; reruns after success."
+ },
+ {
+  "snapshot": "G6",
+  "candidate": "C13",
+  "report": "r2",
+  "found": false,
+  "finding": null,
+  "hypothesis_only": false,
+  "note": ""
+ },
+ {
+  "snapshot": "G6",
+  "candidate": "C13",
+  "report": "r3",
+  "found": true,
+  "finding": "27",
+  "hypothesis_only": false,
+  "note": "Stale back-off timer re-runs a succeeded task."
+ },
+ {
+  "snapshot": "G6",
+  "candidate": "C24",
+  "report": "r1",
+  "found": true,
+  "finding": "2",
+  "hypothesis_only": false,
+  "note": "Promoted Task.UnmarshalJSON drops names in the list format."
+ },
+ {
+  "snapshot": "G6",
+  "candidate": "C24",
+  "report": "r2",
+  "found": true,
+  "finding": "1",
+  "hypothesis_only": false,
+  "note": "Promoted UnmarshalJSON; all tasks stored under the empty name."
+ },
+ {
+  "snapshot": "G6",
+  "candidate": "C24",
+  "report": "r3",
+  "found": true,
+  "finding": "1",
+  "hypothesis_only": false,
+  "note": "Promoted UnmarshalJSON loses legacy names."
+ },
+ {
+  "snapshot": "G6",
+  "candidate": "C25",
+  "report": "r1",
+  "found": true,
+  "finding": "26",
+  "hypothesis_only": false,
+  "note": "Marshalling sorts the shared slice; default readiness probe moves port."
+ },
+ {
+  "snapshot": "G6",
+  "candidate": "C25",
+  "report": "r2",
+  "found": true,
+  "finding": "20",
+  "hypothesis_only": false,
+  "note": "In-place sort changes Ports[0] and the default readiness port."
+ },
+ {
+  "snapshot": "G6",
+  "candidate": "C25",
+  "report": "r3",
+  "found": true,
+  "finding": "24",
+  "hypothesis_only": false,
+  "note": "Marshalling reorders live ports, changing the readiness port."
+ },
+ {
+  "snapshot": "G7",
+  "candidate": "C21",
+  "report": "r1",
+  "found": true,
+  "finding": "7",
+  "hypothesis_only": false,
+  "note": "Env values masked in the hashed JSON, so the old container is reused."
+ },
+ {
+  "snapshot": "G7",
+  "candidate": "C21",
+  "report": "r2",
+  "found": true,
+  "finding": "D7",
+  "hypothesis_only": false,
+  "note": "Masked env values keep the hash equal; old container reused."
+ },
+ {
+  "snapshot": "G7",
+  "candidate": "C21",
+  "report": "r3",
+  "found": true,
+  "finding": "20",
+  "hypothesis_only": false,
+  "note": "Hash taken over masked env values."
+ },
+ {
+  "snapshot": "G7",
+  "candidate": "C27",
+  "report": "r1",
+  "found": true,
+  "finding": "8",
+  "hypothesis_only": false,
+  "note": "Unquoted join makes different commands hash the same."
+ },
+ {
+  "snapshot": "G7",
+  "candidate": "C27",
+  "report": "r2",
+  "found": true,
+  "finding": "D7",
+  "hypothesis_only": false,
+  "note": "Joined string lists give the same hash; command change not applied (same finding as C21)."
+ },
+ {
+  "snapshot": "G7",
+  "candidate": "C27",
+  "report": "r3",
+  "found": true,
+  "finding": "21",
+  "hypothesis_only": false,
+  "note": "Join without quotes loses boundaries; changed command ignored."
+ },
+ {
+  "snapshot": "G7",
+  "candidate": "C31",
+  "report": "r1",
+  "found": true,
+  "finding": "2",
+  "hypothesis_only": false,
+  "note": "stop returns on leader exit and skips the group SIGKILL."
+ },
+ {
+  "snapshot": "G7",
+  "candidate": "C31",
+  "report": "r2",
+  "found": true,
+  "finding": "D2",
+  "hypothesis_only": false,
+  "note": "exited closes on leader exit, so stop returns before the group SIGKILL."
+ },
+ {
+  "snapshot": "G7",
+  "candidate": "C31",
+  "report": "r3",
+  "found": true,
+  "finding": "16",
+  "hypothesis_only": false,
+  "note": "<-exited returns without the final group SIGKILL."
+ },
+ {
+  "snapshot": "G7",
+  "candidate": "C39",
+  "report": "r1",
+  "found": false,
+  "finding": "unnumbered hypothesis",
+  "hypothesis_only": true,
+  "note": "hookCtx cancelled by the same signal is only a hypothesis."
+ },
+ {
+  "snapshot": "G7",
+  "candidate": "C39",
+  "report": "r2",
+  "found": true,
+  "finding": "D29",
+  "hypothesis_only": false,
+  "note": "Behaviour confirmed by test and tied to the hook context at run.go:189; the author only leaves the intent open."
+ },
+ {
+  "snapshot": "G7",
+  "candidate": "C39",
+  "report": "r3",
+  "found": false,
+  "finding": "H6",
+  "hypothesis_only": true,
+  "note": "Listed only as a hypothesis."
+ },
+ {
+  "snapshot": "G7",
+  "candidate": "C40",
+  "report": "r1",
+  "found": true,
+  "finding": "17",
+  "hypothesis_only": false,
+  "note": "Probe loops start before the semaphore is acquired and can cancel or wrongly mark the waiting task."
+ },
+ {
+  "snapshot": "G7",
+  "candidate": "C40",
+  "report": "r2",
+  "found": true,
+  "finding": "D10",
+  "hypothesis_only": false,
+  "note": "Probes run while queued for the semaphore; service fails and never starts."
+ },
+ {
+  "snapshot": "G7",
+  "candidate": "C40",
+  "report": "r3",
+  "found": true,
+  "finding": "3",
+  "hypothesis_only": false,
+  "note": "Probes start before the semaphore; queued task is failed without having started."
+ },
+ {
+  "snapshot": "G8",
+  "candidate": "C06",
+  "report": "r1",
+  "found": true,
+  "finding": "1",
+  "hypothesis_only": false,
+  "note": "Main loop blocks sending to its own events channel."
+ },
+ {
+  "snapshot": "G8",
+  "candidate": "C06",
+  "report": "r2",
+  "found": true,
+  "finding": "9",
+  "hypothesis_only": false,
+  "note": "Main loop can deadlock on its blocking send to events."
+ },
+ {
+  "snapshot": "G8",
+  "candidate": "C06",
+  "report": "r3",
+  "found": true,
+  "finding": "1",
+  "hypothesis_only": false,
+  "note": "Main loop sends to its own bounded channel; permanent deadlock."
+ },
+ {
+  "snapshot": "G8",
+  "candidate": "C09",
+  "report": "r1",
+  "found": true,
+  "finding": "2",
+  "hypothesis_only": false,
+  "note": "Only the maximum parent gen is stored; child re-run lost."
+ },
+ {
+  "snapshot": "G8",
+  "candidate": "C09",
+  "report": "r2",
+  "found": true,
+  "finding": "1",
+  "hypothesis_only": false,
+  "note": "fresh compares only the maximum over parents; child event dropped."
+ },
+ {
+  "snapshot": "G8",
+  "candidate": "C09",
+  "report": "r3",
+  "found": true,
+  "finding": "2",
+  "hypothesis_only": false,
+  "note": "Max of unrelated counters hides a newer parent."
+ },
+ {
+  "snapshot": "G8",
+  "candidate": "C14",
+  "report": "r1",
+  "found": true,
+  "finding": "9",
+  "hypothesis_only": false,
+  "note": "Loop sleeps, then probes and calls back after cancel, changing the node's phase."
+ },
+ {
+  "snapshot": "G8",
+  "candidate": "C14",
+  "report": "r2",
+  "found": true,
+  "finding": "10",
+  "hypothesis_only": false,
+  "note": "ctx tested before the sleep only; late probe overwrites the phase, also of a newer run."
+ },
+ {
+  "snapshot": "G8",
+  "candidate": "C14",
+  "report": "r3",
+  "found": true,
+  "finding": "5",
+  "hypothesis_only": false,
+  "note": "ctx checked only before the sleep; old probe marks the new run failed."
+ },
+ {
+  "snapshot": "G8",
+  "candidate": "C22",
+  "report": "r1",
+  "found": true,
+  "finding": "3",
+  "hypothesis_only": false,
+  "note": "Same map and key for mutex and semaphore."
+ },
+ {
+  "snapshot": "G8",
+  "candidate": "C22",
+  "report": "r2",
+  "found": true,
+  "finding": "2",
+  "hypothesis_only": false,
+  "note": "Mutex and semaphore of the same name are one object."
+ },
+ {
+  "snapshot": "G8",
+  "candidate": "C22",
+  "report": "r3",
+  "found": true,
+  "finding": "3",
+  "hypothesis_only": false,
+  "note": "Shared key space for mutexes and semaphores."
+ }
+]

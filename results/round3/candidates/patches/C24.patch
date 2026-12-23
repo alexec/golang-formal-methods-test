@@ -1,0 +1,30 @@
+--- a/internal/types/task_type.go
++++ b/internal/types/task_type.go
+@@ -1,8 +1,27 @@
+ package types
+ 
++import (
++	"encoding/json"
++	"strings"
++)
++
+ type TaskType string
+ 
+ const (
+ 	TaskTypeJob     TaskType = "Job"
+ 	TaskTypeService TaskType = "Service"
+ )
++
++// UnmarshalJSON accepts the type in any case, e.g. "service" or "Service".
++func (t *Task) UnmarshalJSON(data []byte) error {
++	type plain Task
++	if err := json.Unmarshal(data, (*plain)(t)); err != nil {
++		return err
++	}
++	for _, x := range []TaskType{TaskTypeJob, TaskTypeService} {
++		if strings.EqualFold(string(t.Type), string(x)) {
++			t.Type = x
++		}
++	}
++	return nil
++}

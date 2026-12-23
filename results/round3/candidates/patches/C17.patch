@@ -1,0 +1,25 @@
+--- a/internal/probe.go
++++ b/internal/probe.go
+@@ -17,6 +17,7 @@
+ 	period := probe.GetPeriod()
+ 	time.Sleep(initialDelay)
+ 	successes, failures := 0, 0
++	healthy := false
+ 	for {
+ 		select {
+ 		case <-ctx.Done():
+@@ -50,9 +51,12 @@
+ 				failures++
+ 			}
+ 
+-			if successes == probe.GetSuccessThreshold() {
++			// report only the changes
++			if !healthy && successes >= probe.GetSuccessThreshold() {
++				healthy = true
+ 				callback(true, nil)
+-			} else if failures == probe.GetFailureThreshold() {
++			} else if healthy && failures >= probe.GetFailureThreshold() {
++				healthy = false
+ 				callback(false, err)
+ 			}
+ 			time.Sleep(period)

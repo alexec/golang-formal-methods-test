@@ -1,0 +1,56 @@
+--- a/internal/run.go
++++ b/internal/run.go
+@@ -150,8 +150,6 @@
+ 		defer watcher.Close()
+ 
+ 		go func() {
+-			debounceTimer := time.AfterFunc(0, func() {})
+-			defer debounceTimer.Stop()
+ 			for {
+ 				select {
+ 				case <-ctx.Done():
+@@ -159,8 +157,7 @@
+ 				case event := <-watcher.Events:
+ 					// Handle file writes
+ 					if event.Op&fsnotify.Write == fsnotify.Write {
+-						debounceTimer.Stop()
+-						debounceTimer = time.AfterFunc(100*time.Millisecond, func() {
++						util.Debounce(event.Name, 100*time.Millisecond, func() {
+ 							logger.Printf("[%s] %s changed, re-running\n", node.Name, event.Name)
+ 							events <- node.Name
+ 						})
+@@ -170,8 +167,7 @@
+ 						if info, err := os.Stat(event.Name); err == nil && info.IsDir() {
+ 							_ = watcher.Add(event.Name)
+ 						}
+-						debounceTimer.Stop()
+-						debounceTimer = time.AfterFunc(100*time.Millisecond, func() {
++						util.Debounce(event.Name, 100*time.Millisecond, func() {
+ 							logger.Printf("[%s] %s created, re-running\n", node.Name, event.Name)
+ 							events <- node.Name
+ 						})
+--- a/internal/util/debounce.go
++++ b/internal/util/debounce.go
+@@ -0,0 +1,22 @@
++package util
++
++import (
++	"sync"
++	"time"
++)
++
++var (
++	debounceMu     sync.Mutex
++	debounceTimers = map[string]*time.Timer{}
++)
++
++// Debounce calls f after d. Another call with the same key in that time
++// replaces f and starts the delay again.
++func Debounce(key string, d time.Duration, f func()) {
++	debounceMu.Lock()
++	defer debounceMu.Unlock()
++	if t, ok := debounceTimers[key]; ok {
++		t.Stop()
++	}
++	debounceTimers[key] = time.AfterFunc(d, f)
++}

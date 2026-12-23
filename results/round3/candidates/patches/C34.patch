@@ -1,0 +1,18 @@
+--- a/internal/run.go
++++ b/internal/run.go
+@@ -553,9 +553,12 @@
+ 					} else {
+ 						setNodeStatus(node, "succeeded", "")
+ 					}
+-					// setNodeStatus sent a poison pill, so the main loop can cancel ctx
+-					// now (the last requested task is done, or a task failed). The hook
+-					runLifecycleHook(hook.ForTask(err != nil, t.GetOnSuccess(), t.GetOnFailure()), wf, out, logger)
++					// the children and a restart do not wait for the hook, but kit does
++					wg.Add(1)
++					go func() {
++						defer wg.Done()
++						runLifecycleHook(hook.ForTask(err != nil, t.GetOnSuccess(), t.GetOnFailure()), wf, out, logger)
++					}()
+ 
+ 					if err != nil {
+ 						if t.GetRestartPolicy() != "Never" {

@@ -6,11 +6,11 @@ VerifyBench prepares isolated audit assignments from four pinned revisions of [K
 
 ## Start or resume from GitHub
 
-[Pilot report](REPORT.md) · [Round 2 report](REPORT2.md) · [Pilot analysis](results/adjudication/ANALYSIS.md) · [Pilot manifest](key.json) · [Review ledger](reviews.csv)
+[Pilot report](REPORT.md) · [Round 2 report](REPORT2.md) · [Round 3 report](REPORT3.md) · [Pilot analysis](results/adjudication/ANALYSIS.md) · [Pilot manifest](key.json) · [Review ledger](reviews.csv)
 
 ## Status and records
 
-Round 2, with unpublished defects, is complete: see [REPORT2.md](REPORT2.md). The 24-job pilot is complete. The decision on the full study is **revise**: see the [expansion decision](REPORT.md#expansion-decision) before starting more runs.
+Round 2, with unpublished defects, is complete: see [REPORT2.md](REPORT2.md). Round 3 stopped after its difficulty screen, with too few hard defects to score: see [REPORT3.md](REPORT3.md). The 24-job pilot is complete. The decision on the full study is **revise**: see the [expansion decision](REPORT.md#expansion-decision) before starting more runs.
 
 This repository holds the authoritative record. GitHub Issues is disabled for it, so older records that cite "issue N" refer to the former study tracker, which is not available.
 

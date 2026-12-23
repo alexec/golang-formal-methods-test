@@ -1,0 +1,47 @@
+--- a/internal/task_node.go
++++ b/internal/task_node.go
+@@ -3,7 +3,6 @@
+ import (
+ 	"encoding/json"
+ 	"fmt"
+-	"strings"
+ 	"sync"
+ 	"time"
+ 
+@@ -29,6 +28,8 @@
+ 	Phase string `json:"phase"`
+ 	// the message for the task phase, e.g. "exit code 1'
+ 	Message string `json:"message,omitempty"`
++	// stalledFrom is the phase that markStalled replaced
++	stalledFrom string
+ 	// cancel function
+ 	cancel func()
+ 	// mu serializes execution so two instances of a task don't run at once
+@@ -56,9 +57,8 @@
+ 	if n.Phase != "starting" && n.Phase != "running" {
+ 		return "", false
+ 	}
+-	// the message ends with the old phase, so unstall can restore it
+ 	n.Message = fmt.Sprintf("no output for %s or more while %s", timeout, n.Phase)
+-	n.Phase = "stalled"
++	n.stalledFrom, n.Phase = n.Phase, "stalled"
+ 	return n.Message, true
+ }
+ 
+@@ -66,14 +66,10 @@
+ func (n *TaskNode) unstall() (string, bool) {
+ 	n.status.Lock()
+ 	defer n.status.Unlock()
+-	if n.Phase != "stalled" {
++	if n.stalledFrom == "" {
+ 		return "", false
+ 	}
+-	if strings.HasSuffix(n.Message, "starting") {
+-		n.Phase = "starting"
+-	} else {
+-		n.Phase = "running"
+-	}
++	n.Phase, n.stalledFrom = n.stalledFrom, ""
+ 	n.Message = "output received"
+ 	return n.Phase, true
+ }

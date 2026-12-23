@@ -1,0 +1,10 @@
+--- a/internal/proc/host.go
++++ b/internal/proc/host.go
+@@ -36,6 +36,7 @@
+ 	cmd.Dir = h.WorkingDir
+ 	cmd.Stdout = stdout
+ 	cmd.Stderr = stderr
++	cmd.WaitDelay = h.spec.GetTerminationGracePeriod()
+ 	cmd.SysProcAttr = &syscall.SysProcAttr{
+ 		Setpgid: true,
+ 	}

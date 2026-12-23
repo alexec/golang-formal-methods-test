@@ -1,0 +1,41 @@
+--- a/internal/run.go
++++ b/internal/run.go
+@@ -442,11 +442,14 @@
+ 
+ 					// if the task needs a mutex, lets wait for it
+ 					if t.Mutex != "" {
+-						mu := util.GetMutex(t.Mutex)
++						mu := semaphores.GetMutex(t.Mutex)
+ 						setNodeStatus(node, "waiting", "waiting for mutex")
+-						mu.Lock()
++						if err := mu.Acquire(ctx, 1); err != nil {
++							setNodeStatus(node, "cancelled", "")
++							return
++						}
+ 						setNodeStatus(node, "waiting", "acquired mutex")
+-						defer mu.Unlock()
++						defer mu.Release(1)
+ 					}
+ 
+ 					// if the task needs a semaphore, lets wait for it
+--- a/internal/util/key_lock.go
++++ b/internal/util/key_lock.go
+@@ -1,13 +1,10 @@
+ package util
+ 
+-import "sync"
++import "golang.org/x/sync/semaphore"
+ 
+-var locks = &sync.Map{}
+-
+-// GetMutex return a mutex for the key.
++// GetMutex returns a mutex for the key. It has one seat, and a wait for it stops when the context is done.
+ // This func never frees un-locked mutexes. It is only suitable for use-cases with a small number of keys.
+-func GetMutex(key string) *sync.Mutex {
+-	actual, _ := locks.LoadOrStore(key, &sync.Mutex{})
+-	mutex := actual.(*sync.Mutex)
+-	return mutex
++func (s Semaphores) GetMutex(key string) *semaphore.Weighted {
++	actual, _ := s.values.LoadOrStore(key, semaphore.NewWeighted(1))
++	return actual.(*semaphore.Weighted)
+ }

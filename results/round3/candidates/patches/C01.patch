@@ -1,0 +1,34 @@
+--- a/internal/run.go	2026-12-23 00:09:18.599154332 +0000
++++ b/internal/run.go	2026-12-23 00:38:36.059904543 +0000
+@@ -217,6 +217,14 @@
+ 	allRunning := false
+ 	graphCompleted := false
+ 
++	// the requested tasks that are not up yet, and those that kit must still wait for
++	remainingTasks := map[string]bool{}
++	pendingTasks := map[string]bool{}
++	for _, x := range taskNames {
++		remainingTasks[x] = true
++		pendingTasks[x] = true
++	}
++
+ 	// the parent gens of the last run of each task, see dispatches.fresh
+ 	lastRuns := dispatches{}
+ 
+@@ -273,15 +281,8 @@
+ 		case event := <-events:
+ 			switch x := event.(type) {
+ 			// if we get the poison pill, we should see if any job tasks are failed, if so we must exist
+-			// if all jobs are either succeeded or skipped, we can exit
++			// if no requested task is left to wait for, we can exit
+ 			case struct{}:
+-				remainingTasks := map[string]bool{}
+-				pendingTasks := map[string]bool{}
+-				for _, x := range taskNames {
+-					remainingTasks[x] = true
+-					pendingTasks[x] = true
+-				}
+-
+ 				for _, node := range subgraph.Nodes {
+ 					phase := node.getPhase()
+ 					// Check if task should cause immediate exit

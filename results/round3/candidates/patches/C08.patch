@@ -1,0 +1,62 @@
+--- a/internal/run.go	2026-12-23 00:09:18.599154332 +0000
++++ b/internal/run.go	2026-12-23 00:38:39.685632439 +0000
+@@ -162,7 +162,9 @@
+ 						debounceTimer.Stop()
+ 						debounceTimer = time.AfterFunc(100*time.Millisecond, func() {
+ 							logger.Printf("[%s] %s changed, re-running\n", node.Name, event.Name)
+-							events <- node.Name
++							if node.changed.CompareAndSwap(false, true) {
++								events <- node.Name
++							}
+ 						})
+ 					}
+ 					// Handle new directories being created - add them to the watcher
+@@ -173,7 +175,9 @@
+ 						debounceTimer.Stop()
+ 						debounceTimer = time.AfterFunc(100*time.Millisecond, func() {
+ 							logger.Printf("[%s] %s created, re-running\n", node.Name, event.Name)
+-							events <- node.Name
++							if node.changed.CompareAndSwap(false, true) {
++								events <- node.Name
++							}
+ 						})
+ 					}
+ 				}
+@@ -362,9 +366,14 @@
+ 				for _, parentName := range subgraph.Parents[taskName] {
+ 					parentGens[parentName] = subgraph.Nodes[parentName].getGen()
+ 				}
+-				if _, ok := x.(childEvent); ok && !lastRuns.fresh(taskName, parentGens) {
+-					// another parent queued this task for the same parent runs
+-					continue
++				if _, ok := x.(childEvent); ok {
++					if !lastRuns.fresh(taskName, parentGens) {
++						// another parent queued this task for the same parent runs
++						continue
++					}
++				} else {
++					// this run picks up the changed files
++					subgraph.Nodes[taskName].changed.Store(false)
+ 				}
+ 				lastRuns.record(taskName, parentGens)
+ 
+--- a/internal/task_node.go	2026-12-23 00:09:18.599382768 +0000
++++ b/internal/task_node.go	2026-12-23 00:38:39.686120363 +0000
+@@ -5,6 +5,7 @@
+ 	"fmt"
+ 	"strings"
+ 	"sync"
++	"sync/atomic"
+ 	"time"
+ 
+ 	"github.com/kitproj/kit/internal/types"
+@@ -31,6 +32,9 @@
+ 	Message string `json:"message,omitempty"`
+ 	// cancel function
+ 	cancel func()
++	// changed is set while an event for changed files is queued, so that many
++	// changes in a row queue only one event
++	changed atomic.Bool
+ 	// mu serializes execution so two instances of a task don't run at once
+ 	mu *sync.Mutex
+ 	// gen counts the times this node let its children start

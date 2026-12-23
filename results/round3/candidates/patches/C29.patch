@@ -1,0 +1,63 @@
+--- a/internal/types/envfile.go
++++ b/internal/types/envfile.go
+@@ -5,12 +5,17 @@
+ 	"os"
+ 	"path/filepath"
+ 	"strings"
++	"sync"
++	"time"
+ )
+ 
+ type Envfile Strings
+ 
+ // Environ reads the returns the environ
+ func (f Envfile) Environ(workingDir string) ([]string, error) {
++	if len(f) == 1 {
++		return readEnvfile(filepath.Join(workingDir, f[0]))
++	}
+ 	var environ []string
+ 	for _, e := range f {
+ 		lines, err := readEnvfile(filepath.Join(workingDir, e))
+@@ -22,12 +27,31 @@
+ 	return environ, nil
+ }
+ 
++type parsedEnvfile struct {
++	modTime time.Time
++	size    int64
++	environ []string
++}
++
++// envfiles holds the parsed files by path, because most tasks of a workflow use the same ones.
++var envfiles sync.Map
++
+ func readEnvfile(path string) ([]string, error) {
+ 	file, err := os.Open(path)
+ 	if err != nil {
+ 		return nil, err
+ 	}
+ 	defer file.Close()
++	stat, err := file.Stat()
++	if err != nil {
++		return nil, err
++	}
++	if x, ok := envfiles.Load(path); ok {
++		parsed := x.(parsedEnvfile)
++		if parsed.modTime.Equal(stat.ModTime()) && parsed.size == stat.Size() {
++			return parsed.environ, nil
++		}
++	}
+ 	var environ []string
+ 	scanner := bufio.NewScanner(file)
+ 	for scanner.Scan() {
+@@ -37,5 +61,9 @@
+ 		}
+ 		environ = append(environ, line)
+ 	}
+-	return environ, scanner.Err()
++	if err := scanner.Err(); err != nil {
++		return nil, err
++	}
++	envfiles.Store(path, parsedEnvfile{modTime: stat.ModTime(), size: stat.Size(), environ: environ})
++	return environ, nil
+ }

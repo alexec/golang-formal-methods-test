@@ -1,0 +1,13 @@
+--- a/internal/run.go
++++ b/internal/run.go
+@@ -542,8 +542,8 @@
+ 					}
+ 
+ 					err = p.Run(ctx, out, out)
+-					// if the task was cancelled, we don't want to restart it, this is normal exit
+-					if errors.Is(ctx.Err(), context.Canceled) {
++					// if the cancel stopped the task, we don't want to restart it, this is normal exit
++					if err != nil && errors.Is(ctx.Err(), context.Canceled) {
+ 						setNodeStatus(node, "cancelled", "")
+ 						return
+ 					}

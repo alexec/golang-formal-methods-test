@@ -1,6 +1,6 @@
 # Round 3 design: defects that are hard to find
 
-**Design · 22 December 2026** · Approved to run on 23 December · [Round 2 report](REPORT2.md)
+**Design · 22 December 2026** · Run on 23 December and stopped after screening · [Round 3 report](REPORT3.md) · [Round 2 report](REPORT2.md)
 
 ## Question
 
@@ -126,3 +126,5 @@ Deviations:
 - One TLA+ audit ran `go env`. It compiled and ran no Go.
 - Several audits had long command output saved by the tool outside their directories. They reported that they did not open it.
 - The container restarted during the last audit, which repeated the test run that was cut off.
+
+The screen kept 7 of 38 candidates, fewer than the 20 needed. No scored audit ran.

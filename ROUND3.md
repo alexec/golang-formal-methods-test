@@ -1,6 +1,6 @@
 # Round 3 design: defects that are hard to find
 
-**Design · 22 December 2026** · Not yet run · [Round 2 report](REPORT2.md)
+**Design · 22 December 2026** · Approved to run on 23 December · [Round 2 report](REPORT2.md)
 
 ## Question
 
@@ -92,3 +92,12 @@ These are estimates from round 2 averages of about 126,000 new tokens and 780,00
 | Author, rewrite, review, verify | about 8 | 2 million or more | not estimated |
 
 The total is about 10 million new tokens. It will probably take 2 to 4 hours.
+
+## Fixed before the run
+
+- The task texts and job generator are in [round3.py](round3.py).
+- All candidates use one base, Kit 97fa6a4, so that kept defects can be combined.
+- Four author sub-agents write 10 candidates each, one area per author: scheduling, task state and probes, configuration, and processes and shutdown.
+- The 8 screening snapshots hold 5 candidates each, grouped so that their patches apply together.
+- One sub-agent matches screening reports to candidates. Two reviewers are used for scored audits only.
+- The task asks about all of `internal/`, not only the scheduler and port parsing.

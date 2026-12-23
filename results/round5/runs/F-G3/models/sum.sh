@@ -1,0 +1,4 @@
+#!/bin/bash
+# condensed counterexample: event, phase, ghost and assert steps
+cd "$(dirname "$0")"; for i in "$@"; do echo "== $i"; grep -E "^pan:" out/$i/pan.txt | head -3
+[ -f out/$i/trail.txt ] && grep -E "^ *[0-9]+:.*proc" out/$i/trail.txt | grep -E "events[!?]|phase\[.*=|assert|gctx = |alive\[|isready\[.*=|everfail|dirty\[.*=|cx\[.*= *1|gen\[.*\+|timeout|result" | grep -vE "comp =|c<N" | sed -E 's/ *m.pml:([0-9]+)/ \1/; s/\(state [0-9]+\)//; s/^ *[0-9]+:\s*proc +//' | sed -E 's/phase\[([^]]*)\] = 1\b/phase[\1]=SKIPPED/;s/phase\[([^]]*)\] = 2\b/phase[\1]=CANCELLED/;s/phase\[([^]]*)\] = 3\b/phase[\1]=FAILED/;s/phase\[([^]]*)\] = 4\b/phase[\1]=SUCCEEDED/;s/phase\[([^]]*)\] = 5\b/phase[\1]=STALLED/;s/phase\[([^]]*)\] = 6\b/phase[\1]=RUNNING/;s/phase\[([^]]*)\] = 7\b/phase[\1]=STARTING/;s/phase\[([^]]*)\] = 8\b/phase[\1]=WAITING/' | grep -v 'events!3' | tail -${L:-30}; done

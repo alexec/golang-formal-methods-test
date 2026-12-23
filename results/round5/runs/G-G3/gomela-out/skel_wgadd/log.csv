@@ -1,0 +1,5 @@
+Project, Model, Fun, Type, Mandatory, Info, Line Num, Filename, Link
+,main++main6,main,new WaitGroup,false,Name :wg,7,https://github.com//blob///home/user/w-68e7afad/skel/wgadd/m.go#L6,
+,main++main6,main,new channel,false,Name :ctx_ch,8,https://github.com//blob///home/user/w-68e7afad/skel/wgadd/m.go#L6,
+,main++main6,Anonymousmain9,Comm Param,true,1,10,https://github.com//blob///home/user/w-68e7afad/skel/wgadd/m.go#L6,
+,main++main6,Anonymousmain9,Integer as a add bound,true,1,10,https://github.com//blob///home/user/w-68e7afad/skel/wgadd/m.go#L6,

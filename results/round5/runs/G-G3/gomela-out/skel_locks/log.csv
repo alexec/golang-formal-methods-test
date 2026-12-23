@@ -1,0 +1,12 @@
+Project, Model, Fun, Type, Mandatory, Info, Line Num, Filename, Link
+,main++main7,main,new Mutex,false,Name :shared,8,https://github.com//blob///home/user/w-68e7afad/skel/locks/m.go#L7,
+,main++main7,main,Comm Param,true,1,9,https://github.com//blob///home/user/w-68e7afad/skel/locks/m.go#L7,
+,main++main7,main,Integer as a chan bound,true,1,9,https://github.com//blob///home/user/w-68e7afad/skel/locks/m.go#L7,
+,main++main7,main,new channel,false,Name :sema_ch,9,https://github.com//blob///home/user/w-68e7afad/skel/locks/m.go#L7,
+,main++main7,main,Comm Param,true,1,10,https://github.com//blob///home/user/w-68e7afad/skel/locks/m.go#L7,
+,main++main7,main,Integer as a chan bound,true,1,10,https://github.com//blob///home/user/w-68e7afad/skel/locks/m.go#L7,
+,main++main7,main,new channel,false,Name :events_ch,10,https://github.com//blob///home/user/w-68e7afad/skel/locks/m.go#L7,
+,main++main7,Anonymousmain11,new Mutex,false,Name :node,12,https://github.com//blob///home/user/w-68e7afad/skel/locks/m.go#L7,
+,main++main7,Anonymousmain22,new Mutex,false,Name :node,23,https://github.com//blob///home/user/w-68e7afad/skel/locks/m.go#L7,
+,main++main7,main,Comm Param,false,4,33,https://github.com//blob///home/user/w-68e7afad/skel/locks/m.go#L7,
+,main++main7,main,Integer as a for upper bound,false,4,33,https://github.com//blob///home/user/w-68e7afad/skel/locks/m.go#L7,

@@ -1,0 +1,7 @@
+Project, Model, Fun, Type, Mandatory, Info, Line Num, Filename, Link
+,lim++RunLike5,RunLike,Comm Param,true,var_n*2,6,https://github.com//blob///home/user/w-68e7afad/skel/lim_nestedgo/m.go#L5,
+,lim++RunLike5,RunLike,Var as a chan bound,true,Name :n,6,https://github.com//blob///home/user/w-68e7afad/skel/lim_nestedgo/m.go#L5,
+,lim++RunLike5,RunLike,Integer as a chan bound,true,2,6,https://github.com//blob///home/user/w-68e7afad/skel/lim_nestedgo/m.go#L5,
+,lim++RunLike5,RunLike,new channel,false,Name :events_ch,6,https://github.com//blob///home/user/w-68e7afad/skel/lim_nestedgo/m.go#L5,
+,lim++RunLike5,RunLike,Candidate Param,false,ub_for8_2,0,https://github.com//blob///home/user/w-68e7afad/skel/lim_nestedgo/m.go#L5,
+,lim++RunLike5,RunLike,Actual Param,true,n,0,https://github.com//blob///home/user/w-68e7afad/skel/lim_nestedgo/m.go#L5,

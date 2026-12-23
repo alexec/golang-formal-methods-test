@@ -1,0 +1,5 @@
+Project, Model, Fun, Type, Mandatory, Info, Line Num, Filename, Link
+internal:AddNode,MODEL ERROR = The receiver of func AddNode was not an ident &{DAG 12061780 Node 12061785}
+internal:AddEdge,MODEL ERROR = The receiver of func AddEdge was not an ident &{DAG 12061887 Node 12061892}
+internal:findCycle,MODEL ERROR = The receiver of func findCycle was not an ident &{DAG 12062122 Node 12062127}
+internal:Subgraph,MODEL ERROR = The receiver of func Subgraph was not an ident &{DAG 12062977 Node 12062982}

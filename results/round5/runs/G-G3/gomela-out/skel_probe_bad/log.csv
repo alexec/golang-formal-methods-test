@@ -1,0 +1,6 @@
+Project, Model, Fun, Type, Mandatory, Info, Line Num, Filename, Link
+,main++main5,main,new channel,false,Name :restart_ch,6,https://github.com//blob///home/user/w-68e7afad/skel/probe_bad/m.go#L5,
+,main++main5,main,new channel,false,Name :ctx_ch,7,https://github.com//blob///home/user/w-68e7afad/skel/probe_bad/m.go#L5,
+,main++main5,main,Comm Param,true,1,8,https://github.com//blob///home/user/w-68e7afad/skel/probe_bad/m.go#L5,
+,main++main5,main,Integer as a chan bound,true,1,8,https://github.com//blob///home/user/w-68e7afad/skel/probe_bad/m.go#L5,
+,main++main5,main,new channel,false,Name :timer_ch,8,https://github.com//blob///home/user/w-68e7afad/skel/probe_bad/m.go#L5,

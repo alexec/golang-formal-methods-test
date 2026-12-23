@@ -1,0 +1,7 @@
+Project, Model, Fun, Type, Mandatory, Info, Line Num, Filename, Link
+,main++main6,main,new channel,false,Name :events_ch,7,https://github.com//blob///home/user/w-68e7afad/skel/drain_bad/m.go#L6,
+,main++main6,main,new channel,false,Name :drained_ch,8,https://github.com//blob///home/user/w-68e7afad/skel/drain_bad/m.go#L6,
+,main++main6,main,new WaitGroup,false,Name :wg,9,https://github.com//blob///home/user/w-68e7afad/skel/drain_bad/m.go#L6,
+,main++main6,main,Comm Param,true,1,10,https://github.com//blob///home/user/w-68e7afad/skel/drain_bad/m.go#L6,
+,main++main6,main,Integer as a add bound,true,1,10,https://github.com//blob///home/user/w-68e7afad/skel/drain_bad/m.go#L6,
+,main++main6,Anonymousmain15,Candidate Param,false,ub_for16_3,0,https://github.com//blob///home/user/w-68e7afad/skel/drain_bad/m.go#L6,

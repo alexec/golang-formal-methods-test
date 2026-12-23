@@ -109,3 +109,20 @@ SHA-256 of the digest list of all candidate patches, triggers, descriptions, gro
 `73029b85aa57416157fab66eeb46c7663e19eb0ed43b265b0df18f984a27b198`
 
 C20 and C33 repeat the defects in C10 and C07 and were dropped before screening, which leaves 38 candidates. The lead checked the trigger rules. The two rules that need judgement were left to the screen.
+
+## Run log
+
+### Screening, 23 December 2026
+
+All 24 screening audits finished. The lead's automated check of their tool calls flagged no access to answer material.
+
+Matching rule, fixed before matching: a report finds a candidate only if a finding it marks as confirmed states the planted cause and its effect. A hypothesis does not count.
+
+Deviations:
+
+- Five audits ran at once for a short period, against a limit of four.
+- One audit cleared the shared Go build cache, outside its directory.
+- One audit saw another audit's command line in a process list.
+- One TLA+ audit ran `go env`. It compiled and ran no Go.
+- Several audits had long command output saved by the tool outside their directories. They reported that they did not open it.
+- The container restarted during the last audit, which repeated the test run that was cut off.

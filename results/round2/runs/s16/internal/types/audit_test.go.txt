@@ -1,0 +1,48 @@
+package types
+
+import (
+	"encoding/json"
+	"reflect"
+	"testing"
+)
+
+func TestAuditPortsParsing(t *testing.T) {
+	for _, c := range []struct {
+		in   string
+		want []uint16 // host ports; nil means none
+		err  bool
+	}{
+		{`8080`, []uint16{8080}, false},
+		{`"8080"`, []uint16{8080}, false},
+		{`"8080:9090"`, []uint16{9090}, false},
+		{`"8080 9090:80"`, []uint16{8080, 80}, false},
+		{`["8080","1:2"]`, []uint16{8080, 2}, false},
+		{`[{"containerPort":8080}]`, []uint16{8080}, false},
+		{`[8080]`, []uint16{8080}, false},
+		{`"65536"`, nil, true},
+		{`"80:65536"`, nil, true},
+		{`"1:2:3"`, nil, true},
+		{`"x"`, nil, true},
+		{`"80:"`, nil, true},
+		{`65616`, nil, true},
+		{`-1`, nil, true},
+		{`null`, nil, false},
+	} {
+		t.Run(c.in, func(t *testing.T) {
+			var task Task
+			err := json.Unmarshal([]byte(`{"ports":`+c.in+`}`), &task)
+			if (err != nil) != c.err {
+				t.Errorf("want error=%v, got err=%v ports=%+v", c.err, err, task.Ports)
+			} else if err == nil && !reflect.DeepEqual(task.GetHostPorts(), c.want) {
+				t.Errorf("want host ports %v, got %+v", c.want, task.Ports)
+			}
+		})
+	}
+}
+
+func TestAuditDefaultReadinessPort(t *testing.T) {
+	task := Task{Ports: Ports{{ContainerPort: 80, HostPort: 8080}}}
+	if got := task.GetReadinessProbe().TCPSocket.Port; got != 8080 {
+		t.Errorf("want host port 8080, got %d", got)
+	}
+}

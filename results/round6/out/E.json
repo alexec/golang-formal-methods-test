@@ -1,0 +1,247 @@
+{
+ "clean": {
+  "rc": 0,
+  "seconds": 35.7,
+  "tail": "check.sh: all checks pass\n"
+ },
+ "C01": {
+  "rc": 0,
+  "seconds": 27.5,
+  "tail": "check.sh: all checks pass\n"
+ },
+ "C02": {
+  "rc": 0,
+  "seconds": 20.4,
+  "tail": "check.sh: all checks pass\n"
+ },
+ "C03": {
+  "rc": 0,
+  "seconds": 26.7,
+  "tail": "check.sh: all checks pass\n"
+ },
+ "C04": {
+  "rc": 1,
+  "seconds": 61.7,
+  "tail": "<< \"BROKEN\",\n   \"watch\",\n   <<8, [t |-> \"start-c-2\", v |-> \"x\", k |-> \"TO\", n |-> 0]>>,\n   {\"an expected event did not happen in time\"} >>\ncheck.sh: TLC found a violation\n"
+ },
+ "C05": {
+  "rc": 0,
+  "seconds": 25.4,
+  "tail": "check.sh: all checks pass\n"
+ },
+ "C06": {
+  "rc": 1,
+  "seconds": 58.0,
+  "tail": "<< \"BROKEN\",\n   \"cancelstorm\",\n   <<9, [t |-> \"HANG\", v |-> \"x\", k |-> \"X\", n |-> 0]>>,\n   {\"the engine crashed or did not return\"} >>\ncheck.sh: TLC found a violation\n"
+ },
+ "C07": {
+  "rc": 0,
+  "seconds": 20.2,
+  "tail": "check.sh: all checks pass\n"
+ },
+ "C08": {
+  "rc": 0,
+  "seconds": 22.4,
+  "tail": "check.sh: all checks pass\n"
+ },
+ "C09": {
+  "rc": 0,
+  "seconds": 22.2,
+  "tail": "check.sh: all checks pass\n"
+ },
+ "C10": {
+  "rc": 0,
+  "seconds": 23.4,
+  "tail": "check.sh: all checks pass\n"
+ },
+ "C11": {
+  "rc": 0,
+  "seconds": 25.7,
+  "tail": "check.sh: all checks pass\n"
+ },
+ "C12": {
+  "rc": 0,
+  "seconds": 24.5,
+  "tail": "check.sh: all checks pass\n"
+ },
+ "C13": {
+  "rc": 0,
+  "seconds": 26.1,
+  "tail": "check.sh: all checks pass\n"
+ },
+ "C14": {
+  "rc": 0,
+  "seconds": 23.1,
+  "tail": "check.sh: all checks pass\n"
+ },
+ "C15": {
+  "rc": 0,
+  "seconds": 22.0,
+  "tail": "check.sh: all checks pass\n"
+ },
+ "C16": {
+  "rc": 0,
+  "seconds": 21.5,
+  "tail": "check.sh: all checks pass\n"
+ },
+ "C17": {
+  "rc": 1,
+  "seconds": 46.8,
+  "tail": "<< \"BROKEN\",\n   \"readiness\",\n   <<41, [t |-> \"killed-s\", v |-> \"x\", k |-> \"TO\", n |-> 0]>>,\n   {\"an expected event did not happen in time\"} >>\ncheck.sh: TLC found a violation\n"
+ },
+ "C18": {
+  "rc": 0,
+  "seconds": 21.0,
+  "tail": "check.sh: all checks pass\n"
+ },
+ "C19": {
+  "rc": 0,
+  "seconds": 21.1,
+  "tail": "check.sh: all checks pass\n"
+ },
+ "C21": {
+  "rc": 0,
+  "seconds": 22.9,
+  "tail": "check.sh: all checks pass\n"
+ },
+ "C22": {
+  "rc": 0,
+  "seconds": 23.8,
+  "tail": "check.sh: all checks pass\n"
+ },
+ "C23": {
+  "rc": 0,
+  "seconds": 24.7,
+  "tail": "check.sh: all checks pass\n"
+ },
+ "C24": {
+  "rc": 1,
+  "seconds": 21.8,
+  "tail": "<<\"BROKEN\", \"tables\", \"results\", {\"wrong result: <<\\\"workflow legacy a\\\", \\\"30s |  | false |  |  |  |  |  |  | noop | false\\\">>\", \"wrong result: <<\\\"workflow list\\\", \\\"3s |  |  |  | 0 | false | false | 2\\\">>\", \"wrong result: <<\\\"workflow list a\\\", \\\"30s |  | false |  |  |  |  | sh/-c/x |  | sh -c x | false\\\">>\", \"wrong result: <<\\\"workflow list b\\\", \\\"30s | a | false |  |  |  |  |  |  | noop | false\\\">>\"}>>\ncheck.sh: TLC found a violation\n"
+ },
+ "C25": {
+  "rc": 0,
+  "seconds": 22.8,
+  "tail": "check.sh: all checks pass\n"
+ },
+ "C26": {
+  "rc": 0,
+  "seconds": 24.3,
+  "tail": "check.sh: all checks pass\n"
+ },
+ "C27": {
+  "rc": 1,
+  "seconds": 23.4,
+  "tail": "<<\"BROKEN\", \"tables\", \"results\", {\"wrong result: <<\\\"ports \\\\\\\"80 81:90\\\\\\\"\\\", \\\"map[80:80 81:90] | [\\\\\\\"80\\\\\\\",\\\\\\\"81:90\\\\\\\"] | [80 90]\\\">>\", \"wrong result: <<\\\"ports \\\\\\\"80\\\\\\\"\\\", \\\"map[80:80] | [\\\\\\\"80\\\\\\\"] | [80]\\\">>\", \"wrong result: <<\\\"ports 80\\\", \\\"map[80:80] | [\\\\\\\"80\\\\\\\"] | [80]\\\">>\", \"wrong result: <<\\\"ports [\\\\\\\"80\\\\\\\",\\\\\\\"81:90\\\\\\\"]\\\", \\\"map[80:80 81:90] | [\\\\\\\"80\\\\\\\",\\\\\\\"81:90\\\\\\\"] | [80 90]\\\">>\", \"wrong result: <<\\\"ports [{\\\\\\\"containerPort\\\\\\\":5}]\\\", \\\"map[5:5] | [\\\\\\\"5\\\\\\\"] | [5]\\\">>\"}>>\ncheck.sh: TLC found a violation\n"
+ },
+ "C28": {
+  "rc": 0,
+  "seconds": 28.5,
+  "tail": "check.sh: all checks pass\n"
+ },
+ "C29": {
+  "rc": 0,
+  "seconds": 25.9,
+  "tail": "check.sh: all checks pass\n"
+ },
+ "C30": {
+  "rc": 0,
+  "seconds": 32.3,
+  "tail": "check.sh: all checks pass\n"
+ },
+ "C31": {
+  "rc": 0,
+  "seconds": 25.8,
+  "tail": "check.sh: all checks pass\n"
+ },
+ "C32": {
+  "rc": 0,
+  "seconds": 21.4,
+  "tail": "check.sh: all checks pass\n"
+ },
+ "C34": {
+  "rc": 0,
+  "seconds": 25.0,
+  "tail": "check.sh: all checks pass\n"
+ },
+ "C35": {
+  "rc": 0,
+  "seconds": 27.3,
+  "tail": "check.sh: all checks pass\n"
+ },
+ "C36": {
+  "rc": 0,
+  "seconds": 29.3,
+  "tail": "check.sh: all checks pass\n"
+ },
+ "C37": {
+  "rc": 0,
+  "seconds": 26.2,
+  "tail": "check.sh: all checks pass\n"
+ },
+ "C38": {
+  "rc": 1,
+  "seconds": 103.7,
+  "tail": "<< \"BROKEN\",\n   \"cancelstorm\",\n   <<8, [t |-> \"HANG\", v |-> \"\", k |-> \"X\", n |-> 0]>>,\n   {\"the engine crashed or did not return\"} >>\ncheck.sh: TLC found a violation\n"
+ },
+ "C39": {
+  "rc": 0,
+  "seconds": 39.9,
+  "tail": "check.sh: all checks pass\n"
+ },
+ "C40": {
+  "rc": 0,
+  "seconds": 33.6,
+  "tail": "check.sh: all checks pass\n"
+ },
+ "N01": {
+  "rc": 0,
+  "seconds": 29.1,
+  "tail": "check.sh: all checks pass\n"
+ },
+ "N02": {
+  "rc": 0,
+  "seconds": 28.1,
+  "tail": "check.sh: all checks pass\n"
+ },
+ "N03": {
+  "rc": 0,
+  "seconds": 26.1,
+  "tail": "check.sh: all checks pass\n"
+ },
+ "N04": {
+  "rc": 0,
+  "seconds": 25.6,
+  "tail": "check.sh: all checks pass\n"
+ },
+ "N05": {
+  "rc": 0,
+  "seconds": 26.4,
+  "tail": "check.sh: all checks pass\n"
+ },
+ "N06": {
+  "rc": 0,
+  "seconds": 26.2,
+  "tail": "check.sh: all checks pass\n"
+ },
+ "N07": {
+  "rc": 0,
+  "seconds": 29.3,
+  "tail": "check.sh: all checks pass\n"
+ },
+ "N08": {
+  "rc": 0,
+  "seconds": 26.3,
+  "tail": "check.sh: all checks pass\n"
+ },
+ "N09": {
+  "rc": 0,
+  "seconds": 34.3,
+  "tail": "check.sh: all checks pass\n"
+ },
+ "N10": {
+  "rc": 0,
+  "seconds": 28.0,
+  "tail": "check.sh: all checks pass\n"
+ }
+}

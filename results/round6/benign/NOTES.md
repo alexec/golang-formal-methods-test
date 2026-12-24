@@ -1,0 +1,10 @@
+- N01 (internal/run.go, +35/-26): extract `watchSource` from the watcher set-up, with inverted conditionals; same stat/walk/add order and the same error texts, returned unwrapped.
+- N02 (internal/run.go, +10/-10): fold the two debounce blocks into the closure `rerunSoon`; same Stop-then-AfterFunc order, 100ms delay and log text, and the timer is still only touched by the watcher goroutine.
+- N03 (internal/run.go, +28/-18): extract `isComplete` and `logRunningPorts`; the phase is still read once per node per loop, and ranging over nil Ports logs nothing, as before.
+- N04 (internal/run.go, +32/-19): extract `blockedByParents` and `getParentGens`, and use a type switch for the event; every blocking parent is still logged, and gens are still read after the blocked check in the main loop.
+- N05 (internal/run.go, +19/-18): extract `writeAndSync` and merge the two restart branches; restart happens for the same (failed, policy) pairs, after the hook and before return/queueChildren.
+- N06 (internal/probe.go, +28/-20): extract `runProbe` and `httpProbe`; same TCP-before-HTTP precedence, errors, panic value, thresholds and sleeps (the TCP connection is still not closed).
+- N07 (internal/proc/container.go, +13/-11): extract `registryServer` with early returns; `cli.Info` is still called only for the official index, with the same fallback.
+- N08 (internal/proc/host.go, +19/-16): extract `newCmd` and rename pid to pgid in `Run` and `stop`; same command fields, start, signal and wait order.
+- N09 (internal/server.go, +24/-15): extract `internalError` and `writeEvent`; same bytes, flush after each event, and error handling per endpoint (`scanner.Bytes` is written before the next Scan).
+- N10 (internal/types/env_vars.go, ports.go, tasks.go, +8/-10): replace copy loops with `maps.Copy` and variadic append; the destination maps are always non-nil and an empty list still leaves Ports untouched.

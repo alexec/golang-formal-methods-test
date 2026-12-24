@@ -1,0 +1,3 @@
+---- MODULE CS ----
+EXTENDS ContainerStop
+====

@@ -1,0 +1,58 @@
+{
+ "C-G3": {
+  "arm": "C",
+  "snapshot": "G3",
+  "seconds": 573,
+  "new_tokens": 205503,
+  "cache_read": 906870
+ },
+ "D-G3": {
+  "arm": "D",
+  "snapshot": "G3",
+  "seconds": 1406,
+  "new_tokens": 373897,
+  "cache_read": 2022194
+ },
+ "F-G3": {
+  "arm": "F",
+  "snapshot": "G3",
+  "seconds": 849,
+  "new_tokens": 249475,
+  "cache_read": 2729198
+ },
+ "G-G3": {
+  "arm": "G",
+  "snapshot": "G3",
+  "seconds": 339,
+  "new_tokens": 149245,
+  "cache_read": 1442290
+ },
+ "I-G3": {
+  "arm": "I",
+  "snapshot": "G3",
+  "seconds": 745,
+  "new_tokens": 221780,
+  "cache_read": 3437685
+ },
+ "J-G3": {
+  "arm": "J",
+  "snapshot": "G3",
+  "seconds": 920,
+  "new_tokens": 379702,
+  "cache_read": 4175212
+ },
+ "H-G3": {
+  "arm": "H",
+  "snapshot": "G3",
+  "seconds": 736,
+  "new_tokens": 179547,
+  "cache_read": 1828036
+ },
+ "K-G3": {
+  "arm": "K",
+  "snapshot": "G3",
+  "seconds": 952,
+  "new_tokens": 200180,
+  "cache_read": 2220799
+ }
+}

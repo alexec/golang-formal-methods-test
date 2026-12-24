@@ -1,0 +1,91 @@
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=46875 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Warning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the "-XX:+UseParallelGC" property.
+(Use the -nowarning option to disable this warning.)
+Running breadth-first search Model-Checking with fp 85 and seed -2255047129237096816 with 1 worker on 4 cores with 3420MB heap and 64MB offheap memory [pid: 13882] (Linux 6.18.44-fc-v4990 amd64, Ubuntu 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /home/user/w-9b5597b3/models/Restart.tla
+Parsing file /home/user/w-9b5597b3/models/meta/Naturals.tla
+Parsing file /home/user/w-9b5597b3/models/meta/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module Restart
+Starting... (2026-12-22 19:40:00)
+Implied-temporal checking--satisfiability problem has 1 branches.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-22 19:40:00.
+Progress(15) at 2026-12-22 19:40:00: 31 states generated, 22 distinct states found, 0 states left on queue.
+Checking temporal properties for the complete state space with 22 total distinct states at (2026-12-22 19:40:00)
+Error: Temporal properties were violated.
+
+Error: The following behavior constitutes a counter-example:
+
+State 1: <Initial predicate>
+/\ pending = FALSE
+/\ q = <<>>
+/\ phase = "running"
+/\ pc = "run"
+/\ childRuns = 0
+/\ slept = FALSE
+
+State 2: <Succeed line 8, col 12 to line 8, col 146 of module Restart>
+/\ pending = FALSE
+/\ q = <<>>
+/\ phase = "succeeded"
+/\ pc = "sleep"
+/\ childRuns = 0
+/\ slept = FALSE
+
+State 3: <Sleep line 11, col 10 to line 11, col 160 of module Restart>
+/\ pending = FALSE
+/\ q = <<"P">>
+/\ phase = "succeeded"
+/\ pc = "queue"
+/\ childRuns = 0
+/\ slept = TRUE
+
+State 4: <Main line 16, col 3 to line 19, col 33 of module Restart>
+/\ pending = TRUE
+/\ q = <<>>
+/\ phase = "succeeded"
+/\ pc = "queue"
+/\ childRuns = 0
+/\ slept = TRUE
+
+State 5: <Queue line 9, col 10 to line 9, col 137 of module Restart>
+/\ pending = TRUE
+/\ q = <<"C">>
+/\ phase = "succeeded"
+/\ pc = "unlock"
+/\ childRuns = 0
+/\ slept = TRUE
+
+State 6: <NextRun line 13, col 12 to line 13, col 129 of module Restart>
+/\ pending = FALSE
+/\ q = <<"C">>
+/\ phase = "waiting"
+/\ pc = "start"
+/\ childRuns = 0
+/\ slept = TRUE
+
+State 7: <Start line 14, col 10 to line 14, col 101 of module Restart>
+/\ pending = FALSE
+/\ q = <<"C">>
+/\ phase = "running"
+/\ pc = "run"
+/\ childRuns = 0
+/\ slept = TRUE
+
+State 8: <Main line 16, col 3 to line 19, col 33 of module Restart>
+/\ pending = FALSE
+/\ q = <<>>
+/\ phase = "running"
+/\ pc = "run"
+/\ childRuns = 0
+/\ slept = TRUE
+
+Back to state 2: <Succeed line 8, col 12 to line 8, col 146 of module Restart>
+
+Finished checking temporal properties in 00s at 2026-12-22 19:40:00
+31 states generated, 22 distinct states found, 0 states left on queue.
+Finished in 00s at (2026-12-22 19:40:00)

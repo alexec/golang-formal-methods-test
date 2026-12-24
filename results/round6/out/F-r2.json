@@ -1,0 +1,42 @@
+{
+ "clean": {
+  "rc": 0,
+  "seconds": 27.1,
+  "tail": "check.sh: SPIN accepted 80 scenarios and 103 values\n"
+ },
+ "C04": {
+  "rc": 1,
+  "seconds": 49.8,
+  "tail": "VIOLATION scenario watch-service, event 5: a required step did not happen in time\n  got:  %s\n  want: %s\ncheck.sh: SPIN found 1 violation(s)\n"
+ },
+ "C17": {
+  "rc": 1,
+  "seconds": 55.4,
+  "tail": "VIOLATION scenario ready-fail, event 40: a required step did not happen in time\n  got:  %s\n  want: %s\ncheck.sh: SPIN found 1 violation(s)\n"
+ },
+ "C24": {
+  "rc": 1,
+  "seconds": 30.7,
+  "tail": "VIOLATION value types.workflow1\n  got:  :y:a 3s 0 0\n  want: a:x: b:y:a 3s 0 0\nVIOLATION value types.workflow2\n  got:  :z: 3s 0 2\n  want: a:z: 3s 0 2\ncheck.sh: SPIN found 2 violation(s)\n"
+ },
+ "C25": {
+  "rc": 1,
+  "seconds": 29.8,
+  "tail": "VIOLATION value types.ports3\n  got:  80>8080 90>90 map 80>8080 90>90 json [\\\"90\\\",\\\"80:8080\\\"] host [90 8080]\n  want: 80>8080 90>90 map 80>8080 90>90 json [\\\"80:8080\\\",\\\"90\\\"] host [8080 90]\nVIOLATION value types.ports4\n  got:  80>8080 90>90 map 80>8080 90>90 json [\\\"90\\\",\\\"80:8080\\\"] host [90 8080]\n  want: 80>8080 90>90 map 80>8080 90>90 json [\\\"80:8080\\\",\\\"90\\\"] host [8080 90]\nVIOLATION value types.ports5\n  got:  80>81 82>82 map 80>81 82>82 json [\\\"82\\\",\\\"80:81\\\"] host [82 81]\n  want: 80>81 82>82 map 80>81 82>82 json [\\\"80:81\\\",\\\"82\\\"] host [81 82]\ncheck.sh: SPIN found 3 violation(s)\n"
+ },
+ "C27": {
+  "rc": 1,
+  "seconds": 28.1,
+  "tail": "VIOLATION value types.ports0\n  got:  8080>8080 map 8080>8080 json \\\"8080\\\" host [8080]\n  want: 8080>8080 map 8080>8080 json [\\\"8080\\\"] host [8080]\nVIOLATION value types.ports1\n  got:  8080>8080 map 8080>8080 json \\\"8080\\\" host [8080]\n  want: 8080>8080 map 8080>8080 json [\\\"8080\\\"] host [8080]\nVIOLATION value types.ports2\n  got:  80>8080 map 80>8080 json \\\"80:8080\\\" host [8080]\n  want: 80>8080 map 80>8080 json [\\\"80:8080\\\"] host [8080]\nVIOLATION value types.ports3\n  got:  80>8080 90>90 map 80>8080 90>90 json \\\"80:8080 90\\\" host [8080 90]\n  want: 80>8080 90>90 map 80>8080 90>90 json [\\\"80:8080\\\",\\\"90\\\"] host [8080 90]\nVIOLATION value types.ports4\n  got:  80>8080 90>90 map 80>8080 90>90 json \\\"80:8080 90\\\" host [8080 90]\n  want: 80>8080 90>90 map 80>8080 90>90 json [\\\"80:8080\\\",\\\"90\\\"] host [8080 90]\nVIOLATION value types.ports5\n  got:  80>81 82>82 map 80>81 82>82 json \\\"80:81 82\\\" host [81 82]\n  want: 80>81 82>82 map 80>81 82>82 json [\\\"80:81\\\",\\\"82\\\"] host [81 82]\ncheck.sh: SPIN found 6 violation(s)\n"
+ },
+ "C34": {
+  "rc": 1,
+  "seconds": 27.8,
+  "tail": "VIOLATION scenario hooks-ok, event 5: two processes of one task at the same time\n  got:  %s\n  want: %s\ncheck.sh: SPIN found 1 violation(s)\n"
+ },
+ "C38": {
+  "rc": 1,
+  "seconds": 55.3,
+  "tail": "VIOLATION scenario orphans, event 3: a required step did not happen in time\n  got:  %s\n  want: %s\ncheck.sh: SPIN found 1 violation(s)\n"
+ }
+}

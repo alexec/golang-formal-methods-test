@@ -1,0 +1,233 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 119 and seed -7561989129638472297 with 1 worker on 4 cores with 3040MB heap and 64MB offheap memory [pid: 29705] (Linux 6.18.44-fc-v4990 amd64, Ubuntu 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /home/user/w-344a3e87/tla/Deps.tla
+Parsing file /home/user/w-344a3e87/tla/tmp/Integers.tla
+Parsing file /home/user/w-344a3e87/tla/tmp/Sequences.tla
+Parsing file /home/user/w-344a3e87/tla/tmp/TLC.tla
+Parsing file /home/user/w-344a3e87/tla/tmp/Naturals.tla
+Parsing file /home/user/w-344a3e87/tla/tmp/FiniteSets.tla
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Deps
+Starting... (2026-12-22 19:34:43)
+Computing initial states...
+Finished computing initial states: 2 distinct states generated at 2026-12-22 19:34:44.
+Error: Invariant DepsReady is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ wasStarting = [p1 |-> FALSE, p2 |-> FALSE]
+/\ phase = [p1 |-> "pending", p2 |-> "pending"]
+/\ bad = FALSE
+/\ ready = [p1 |-> FALSE, p2 |-> FALSE]
+/\ events = <<"p1", "p2">>
+/\ active = [p1 |-> 0, p2 |-> 0]
+/\ pc = [p1 |-> "idle", p2 |-> "idle"]
+/\ inflight = [p1 |-> 0, p2 |-> 0]
+/\ starts = 0
+/\ run = [p1 |-> 0, p2 |-> 0]
+/\ watch = 0
+/\ gen = [p1 |-> 0, p2 |-> 0]
+/\ seen = [p1 |-> -1, p2 |-> -1]
+
+State 2: <Dispatch line 32, col 3 to line 42, col 78 of module Deps>
+/\ wasStarting = [p1 |-> FALSE, p2 |-> FALSE]
+/\ phase = [p1 |-> "pending", p2 |-> "pending"]
+/\ bad = FALSE
+/\ ready = [p1 |-> FALSE, p2 |-> FALSE]
+/\ events = <<"p2">>
+/\ active = [p1 |-> 0, p2 |-> 0]
+/\ pc = [p1 |-> "idle", p2 |-> "idle"]
+/\ inflight = [p1 |-> 0, p2 |-> 0]
+/\ starts = 0
+/\ run = [p1 |-> 1, p2 |-> 0]
+/\ watch = 0
+/\ gen = [p1 |-> 0, p2 |-> 0]
+/\ seen = [p1 |-> -1, p2 |-> -1]
+
+State 3: <Dispatch line 32, col 3 to line 42, col 78 of module Deps>
+/\ wasStarting = [p1 |-> FALSE, p2 |-> FALSE]
+/\ phase = [p1 |-> "pending", p2 |-> "pending"]
+/\ bad = FALSE
+/\ ready = [p1 |-> FALSE, p2 |-> FALSE]
+/\ events = <<>>
+/\ active = [p1 |-> 0, p2 |-> 0]
+/\ pc = [p1 |-> "idle", p2 |-> "idle"]
+/\ inflight = [p1 |-> 0, p2 |-> 0]
+/\ starts = 0
+/\ run = [p1 |-> 1, p2 |-> 1]
+/\ watch = 0
+/\ gen = [p1 |-> 0, p2 |-> 0]
+/\ seen = [p1 |-> -1, p2 |-> -1]
+
+State 4: <Lock line 44, col 3 to line 48, col 84 of module Deps>
+/\ wasStarting = [p1 |-> FALSE, p2 |-> FALSE]
+/\ phase = [p1 |-> "waiting", p2 |-> "pending"]
+/\ bad = FALSE
+/\ ready = [p1 |-> FALSE, p2 |-> FALSE]
+/\ events = <<>>
+/\ active = [p1 |-> 1, p2 |-> 0]
+/\ pc = [p1 |-> "waiting", p2 |-> "idle"]
+/\ inflight = [p1 |-> 0, p2 |-> 0]
+/\ starts = 0
+/\ run = [p1 |-> 1, p2 |-> 1]
+/\ watch = 0
+/\ gen = [p1 |-> 0, p2 |-> 0]
+/\ seen = [p1 |-> -1, p2 |-> -1]
+
+State 5: <Body line 50, col 3 to line 55, col 92 of module Deps>
+/\ wasStarting = [p1 |-> FALSE, p2 |-> FALSE]
+/\ phase = [p1 |-> "starting", p2 |-> "pending"]
+/\ bad = FALSE
+/\ ready = [p1 |-> FALSE, p2 |-> FALSE]
+/\ events = <<>>
+/\ active = [p1 |-> 1, p2 |-> 0]
+/\ pc = [p1 |-> "proc", p2 |-> "idle"]
+/\ inflight = [p1 |-> 0, p2 |-> 0]
+/\ starts = 0
+/\ run = [p1 |-> 1, p2 |-> 1]
+/\ watch = 0
+/\ gen = [p1 |-> 0, p2 |-> 0]
+/\ seen = [p1 |-> -1, p2 |-> -1]
+
+State 6: <Dial line 73, col 3 to line 75, col 100 of module Deps>
+/\ wasStarting = [p1 |-> FALSE, p2 |-> FALSE]
+/\ phase = [p1 |-> "starting", p2 |-> "pending"]
+/\ bad = FALSE
+/\ ready = [p1 |-> FALSE, p2 |-> FALSE]
+/\ events = <<>>
+/\ active = [p1 |-> 1, p2 |-> 0]
+/\ pc = [p1 |-> "proc", p2 |-> "idle"]
+/\ inflight = [p1 |-> 1, p2 |-> 0]
+/\ starts = 0
+/\ run = [p1 |-> 1, p2 |-> 1]
+/\ watch = 0
+/\ gen = [p1 |-> 0, p2 |-> 0]
+/\ seen = [p1 |-> -1, p2 |-> -1]
+
+State 7: <Watch line 90, col 3 to line 91, col 95 of module Deps>
+/\ wasStarting = [p1 |-> FALSE, p2 |-> FALSE]
+/\ phase = [p1 |-> "starting", p2 |-> "pending"]
+/\ bad = FALSE
+/\ ready = [p1 |-> FALSE, p2 |-> FALSE]
+/\ events = <<"p1">>
+/\ active = [p1 |-> 1, p2 |-> 0]
+/\ pc = [p1 |-> "proc", p2 |-> "idle"]
+/\ inflight = [p1 |-> 1, p2 |-> 0]
+/\ starts = 0
+/\ run = [p1 |-> 1, p2 |-> 1]
+/\ watch = 1
+/\ gen = [p1 |-> 0, p2 |-> 0]
+/\ seen = [p1 |-> -1, p2 |-> -1]
+
+State 8: <Dispatch line 32, col 3 to line 42, col 78 of module Deps>
+/\ wasStarting = [p1 |-> FALSE, p2 |-> FALSE]
+/\ phase = [p1 |-> "starting", p2 |-> "pending"]
+/\ bad = FALSE
+/\ ready = [p1 |-> FALSE, p2 |-> FALSE]
+/\ events = <<>>
+/\ active = [p1 |-> 1, p2 |-> 0]
+/\ pc = [p1 |-> "proc", p2 |-> "idle"]
+/\ inflight = [p1 |-> 1, p2 |-> 0]
+/\ starts = 0
+/\ run = [p1 |-> 2, p2 |-> 1]
+/\ watch = 1
+/\ gen = [p1 |-> 0, p2 |-> 0]
+/\ seen = [p1 |-> -1, p2 |-> -1]
+
+State 9: <Exit line 62, col 3 to line 71, col 92 of module Deps>
+/\ wasStarting = [p1 |-> FALSE, p2 |-> FALSE]
+/\ phase = [p1 |-> "cancelled", p2 |-> "pending"]
+/\ bad = FALSE
+/\ ready = [p1 |-> FALSE, p2 |-> FALSE]
+/\ events = <<>>
+/\ active = [p1 |-> 1, p2 |-> 0]
+/\ pc = [p1 |-> "idle", p2 |-> "idle"]
+/\ inflight = [p1 |-> 1, p2 |-> 0]
+/\ starts = 0
+/\ run = [p1 |-> 2, p2 |-> 1]
+/\ watch = 1
+/\ gen = [p1 |-> 0, p2 |-> 0]
+/\ seen = [p1 |-> -1, p2 |-> -1]
+
+State 10: <Callback line 77, col 3 to line 83, col 73 of module Deps>
+/\ wasStarting = [p1 |-> FALSE, p2 |-> FALSE]
+/\ phase = [p1 |-> "running", p2 |-> "pending"]
+/\ bad = FALSE
+/\ ready = [p1 |-> FALSE, p2 |-> FALSE]
+/\ events = <<"c">>
+/\ active = [p1 |-> 1, p2 |-> 0]
+/\ pc = [p1 |-> "idle", p2 |-> "idle"]
+/\ inflight = [p1 |-> 0, p2 |-> 0]
+/\ starts = 0
+/\ run = [p1 |-> 2, p2 |-> 1]
+/\ watch = 1
+/\ gen = [p1 |-> 1, p2 |-> 0]
+/\ seen = [p1 |-> -1, p2 |-> -1]
+
+State 11: <Lock line 44, col 3 to line 48, col 84 of module Deps>
+/\ wasStarting = [p1 |-> FALSE, p2 |-> FALSE]
+/\ phase = [p1 |-> "running", p2 |-> "waiting"]
+/\ bad = FALSE
+/\ ready = [p1 |-> FALSE, p2 |-> FALSE]
+/\ events = <<"c">>
+/\ active = [p1 |-> 1, p2 |-> 1]
+/\ pc = [p1 |-> "idle", p2 |-> "waiting"]
+/\ inflight = [p1 |-> 0, p2 |-> 0]
+/\ starts = 0
+/\ run = [p1 |-> 2, p2 |-> 1]
+/\ watch = 1
+/\ gen = [p1 |-> 1, p2 |-> 0]
+/\ seen = [p1 |-> -1, p2 |-> -1]
+
+State 12: <Body line 50, col 3 to line 55, col 92 of module Deps>
+/\ wasStarting = [p1 |-> FALSE, p2 |-> FALSE]
+/\ phase = [p1 |-> "running", p2 |-> "running"]
+/\ bad = FALSE
+/\ ready = [p1 |-> FALSE, p2 |-> FALSE]
+/\ events = <<"c">>
+/\ active = [p1 |-> 1, p2 |-> 1]
+/\ pc = [p1 |-> "idle", p2 |-> "proc"]
+/\ inflight = [p1 |-> 0, p2 |-> 0]
+/\ starts = 0
+/\ run = [p1 |-> 2, p2 |-> 1]
+/\ watch = 1
+/\ gen = [p1 |-> 1, p2 |-> 0]
+/\ seen = [p1 |-> -1, p2 |-> -1]
+
+State 13: <Exit line 62, col 3 to line 71, col 92 of module Deps>
+/\ wasStarting = [p1 |-> FALSE, p2 |-> FALSE]
+/\ phase = [p1 |-> "running", p2 |-> "succeeded"]
+/\ bad = FALSE
+/\ ready = [p1 |-> FALSE, p2 |-> TRUE]
+/\ events = <<"c">>
+/\ active = [p1 |-> 1, p2 |-> 1]
+/\ pc = [p1 |-> "idle", p2 |-> "queueEnd"]
+/\ inflight = [p1 |-> 0, p2 |-> 0]
+/\ starts = 0
+/\ run = [p1 |-> 2, p2 |-> 1]
+/\ watch = 1
+/\ gen = [p1 |-> 1, p2 |-> 0]
+/\ seen = [p1 |-> -1, p2 |-> -1]
+
+State 14: <Dispatch line 32, col 3 to line 42, col 78 of module Deps>
+/\ wasStarting = [p1 |-> FALSE, p2 |-> FALSE]
+/\ phase = [p1 |-> "running", p2 |-> "succeeded"]
+/\ bad = TRUE
+/\ ready = [p1 |-> FALSE, p2 |-> TRUE]
+/\ events = <<>>
+/\ active = [p1 |-> 1, p2 |-> 1]
+/\ pc = [p1 |-> "idle", p2 |-> "queueEnd"]
+/\ inflight = [p1 |-> 0, p2 |-> 0]
+/\ starts = 1
+/\ run = [p1 |-> 2, p2 |-> 1]
+/\ watch = 1
+/\ gen = [p1 |-> 1, p2 |-> 0]
+/\ seen = [p1 |-> 1, p2 |-> 0]
+
+908 states generated, 447 distinct states found, 60 states left on queue.
+The depth of the complete state graph search is 14.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 4 and the 95th percentile is 3).
+Finished in 01s at (2026-12-22 19:34:44)

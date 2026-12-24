@@ -1,0 +1,57 @@
+{
+ "clean": {
+  "rc": 0,
+  "seconds": 30.3,
+  "tail": "check.sh: all checks passed\n"
+ },
+ "C04": {
+  "rc": 1,
+  "seconds": 65.3,
+  "tail": "=== engine: exit 1\n2026/12/23 20:53:27 UI available on http://localhost:24047\n2026/12/23 20:53:27 context canceled\n2026/12/23 20:53:27 UI available on http://localhost:24048\n2026/12/23 20:53:27 UI available on http://localhost:24052\n2026/12/23 20:53:27 UI available on http://localhost:24050\n--- FAIL: TestWatch (0.07s)\n    --- FAIL: TestWatch/subdir (45.33s)\n        engine_test.go:761: never happened: re-run after the change\n    --- FAIL: TestWatch/newdir (45.37s)\n        engine_test.go:756: never happened: re-run for the new directory\n    --- FAIL: TestWatch/file (45.33s)\n        engine_test.go:761: never happened: re-run after the change\n    --- FAIL: TestWatch/dir (45.34s)\n        engine_test.go:761: never happened: re-run after the change\nFAIL\n"
+ },
+ "C06": {
+  "rc": 0,
+  "seconds": 30.3,
+  "tail": "check.sh: all checks passed\n"
+ },
+ "C09": {
+  "rc": 1,
+  "seconds": 30.2,
+  "tail": "=== title: exit 1\n--- FAIL: TestChecksDispatch (0.23s)\n    checks_dispatch_test.go:12: [rapid] failed after 3 tests: fresh(a, map[p:1 q:1 r:0])=false want true\n        To reproduce, specify -run=\"TestChecksDispatch\" -rapid.seed=20261229\n        Failed test output:\n    checks_dispatch_test.go:24: fresh(a, map[p:1 q:1 r:0])=false want true\nFAIL\n"
+ },
+ "C17": {
+  "rc": 1,
+  "seconds": 64.9,
+  "tail": "=== engine: exit 1\n2026/12/23 20:55:33 UI available on http://localhost:12677\n2026/12/23 20:55:33 context canceled\n2026/12/23 20:55:33 UI available on http://localhost:12678\n2026/12/23 20:55:33 UI available on http://localhost:12681\n2026/12/23 20:55:33 UI available on http://localhost:12680\n--- FAIL: TestProbeFailure (0.03s)\n    --- FAIL: TestProbeFailure/readiness (45.04s)\n        ui_test.go:317: never happened: service stops\n    --- FAIL: TestProbeFailure/liveness (45.08s)\n        ui_test.go:317: never happened: service stops\nFAIL\n"
+ },
+ "C22": {
+  "rc": 2,
+  "seconds": 9.6,
+  "tail": "# github.com/kitproj/kit/checks/typescheck [github.com/kitproj/kit/checks/typescheck.test]\nchecks/typescheck/types_test.go:624:12: undefined: util.GetMutex\ncheck.sh: build failed\n"
+ },
+ "C24": {
+  "rc": 1,
+  "seconds": 29.7,
+  "tail": "=== types: exit 1\n--- FAIL: TestWorkflow (0.97s)\n    types_test.go:490: [rapid] failed after 0 tests: task list form:\n         got {\"port\":1,\"terminationGracePeriodSeconds\":0,\"tasks\":{\"\":{}},\"volumes\":[{\"name\":\"v\",\"hostPath\":{\"path\":\"p\"}}],\"semaphores\":{\"s\":2},\"env\":{\"A\":\"b=c\"},\"envfile\":[\"x.env\"],\"lifecycle\":{\"onSuccess\":\"ok\",\"onFailure\":\"bad\"}}\n        want {\"port\":1,\"terminationGracePeriodSeconds\":0,\"tasks\":{\"A\":{}},\"volumes\":[{\"name\":\"v\",\"hostPath\":{\"path\":\"p\"}}],\"semaphores\":{\"s\":2},\"env\":{\"A\":\"b=c\"},\"envfile\":[\"x.env\"],\"lifecycle\":{\"onSuccess\":\"ok\",\"onFailure\":\"bad\"}}\n        To reproduce, specify -run=\"TestWorkflow\" -rapid.seed=20261223\n        Failed test output:\n    types_test.go:503: task list form:\n         got {\"port\":1,\"terminationGracePeriodSeconds\":0,\"tasks\":{\"\":{}},\"volumes\":[{\"name\":\"v\",\"hostPath\":{\"path\":\"p\"}}],\"semaphores\":{\"s\":2},\"env\":{\"A\":\"b=c\"},\"envfile\":[\"x.env\"],\"lifecycle\":{\"onSuccess\":\"ok\",\"onFailure\":\"bad\"}}\n        want {\"port\":1,\"terminationGracePeriodSeconds\":0,\"tasks\":{\"A\":{}},\"volumes\":[{\"name\":\"v\",\"hostPath\":{\"path\":\"p\"}}],\"semaphores\":{\"s\":2},\"env\":{\"A\":\"b=c\"},\"envfile\":[\"x.env\"],\"lifecycle\":{\"onSuccess\":\"ok\",\"onFailure\":\"bad\"}}\nFAIL\n"
+ },
+ "C25": {
+  "rc": 1,
+  "seconds": 29.9,
+  "tail": "=== types: exit 1\n--- FAIL: TestPorts (0.03s)\n    types_test.go:205: [rapid] failed after 0 tests: round trip: got [[1 1] [1 2]] want [[1 2] [1 1]]\n        To reproduce, specify -run=\"TestPorts\" -rapid.seed=20261223\n        Failed test output:\n    types_test.go:232: round trip: got [[1 1] [1 2]] want [[1 2] [1 1]]\nFAIL\n"
+ },
+ "C34": {
+  "rc": 1,
+  "seconds": 27.7,
+  "tail": "=== engine: exit 1\n2026/12/23 20:57:46 UI available on http://localhost:12118\n2026/12/23 20:57:46 context canceled\n2026/12/23 20:57:46 UI available on http://localhost:12119\n2026/12/23 20:57:46 UI available on http://localhost:12120\n2026/12/23 20:57:46 UI available on http://localhost:12121\n--- FAIL: TestRestart (3.12s)\n    engine_test.go:644: trace S job,H bad,S job,S child,H ok\nFAIL\n"
+ },
+ "C35": {
+  "rc": 1,
+  "seconds": 74.1,
+  "tail": "aiting)  acquired mutex\u001b[0m\n        \u001b[38;5;216m[n15] (waiting)  waiting for semaphore\u001b[0m\n        \u001b[38;5;216m[n15] (waiting)  acquired semaphore\u001b[0m\n        \u001b[38;5;216m[n15] (running)  job running\u001b[0m\n        \u001b[38;5;216m[n15] (succeeded)  \u001b[0m\n        \u001b[38;5;110m[n2] (waiting)  acquired mutex\u001b[0m\n        \u001b[38;5;110m[n2] (waiting)  waiting for semaphore\u001b[0m\n        \u001b[38;5;110m[n2] (waiting)  acquired semaphore\u001b[0m\n        \u001b[38;5;110m[n2] (running)  job running\u001b[0m\n        \u001b[38;5;110m[n2] (succeeded)  \u001b[0m\n        \u001b[38;5;219m[n27] (running)  job running\u001b[0m\n        \u001b[38;5;219m[n27] (succeeded)  \u001b[0m\n        \u001b[38;5;147m[n9] (waiting)  acquired mutex\u001b[0m\n        \u001b[38;5;147m[n9] (waiting)  waiting for semaphore\u001b[0m\n        \u001b[38;5;147m[n9] (waiting)  acquired semaphore\u001b[0m\n        \u001b[38;5;147m[n9] (running)  job running\u001b[0m\n        \u001b[38;5;142m[n4] (waiting)  acquired semaphore\u001b[0m\n        \u001b[38;5;183m[n12] (waiting)  acquired mutex\u001b[0m\n        \u001b[38;5;183m[n12] (waiting)  waiting for semaphore\u001b[0m\n        \u001b[38;5;183m[n12] (waiting)  acquired semaphore\u001b[0m\n        \u001b[38;5;183m[n12] (running)  job running\u001b[0m\n        \u001b[38;5;183m[n12] (succeeded)  \u001b[0m\n        \u001b[38;5;35m[n29] (waiting)  acquired mutex\u001b[0m\n        \u001b[38;5;35m[n29] (waiting)  waiting for semaphore\u001b[0m\n        \u001b[38;5;35m[n29] (waiting)  acquired semaphore\u001b[0m\n        \u001b[38;5;35m[n29] (running)  job running\u001b[0m\n        \u001b[38;5;34m[n19] (waiting)  acquired mutex\u001b[0m\n        \u001b[38;5;34m[n37] (waiting)  acquired mutex\u001b[0m\n        \u001b[38;5;181m[n10] (waiting)  acquired mutex\u001b[0m\n        \u001b[38;5;182m[n11] (waiting)  acquired mutex\u001b[0m\n        \u001b[38;5;218m[n17] (succeeded)  \u001b[0m\n        \u001b[38;5;142m[n4] (running)  job running\u001b[0m\n        \u001b[38;5;218m[n26] (waiting)  acquired mutex\u001b[0m\n        \u001b[38;5;183m[n30] (waiting)  acquired mutex\u001b[0m\n        \u001b[38;5;216m[n42] (waiting)  acquired mutex\u001b[0m\n        \u001b[38;5;218m[n44] (waiting)  acquired mutex\u001b[0m\n        \u001b[38;5;219m[n36] (waiting)  acquired mutex\u001b[0m\n        \u001b[38;5;147m[n9] (succeeded)  \u001b[0m\n        \u001b[38;5;35m[n47] (waiting)  acquired mutex\u001b[0m\n        \u001b[38;5;218m[n26] (waiting)  waiting for semaphore\u001b[0m\n        \u001b[38;5;218m[n26] (waiting)  acquired semaphore\u001b[0m\n        \u001b[38;5;218m[n26] (running)  job running\u001b[0m\n        \u001b[38;5;218m[n26] (succeeded)  \u001b[0m\n        \u001b[38;5;35m[n29] (succeeded)  \u001b[0m\n        \u001b[38;5;34m[n19] (waiting)  waiting for semaphore\u001b[0m\n        \u001b[38;5;34m[n19] (waiting)  acquired semaphore\u001b[0m\n        \u001b[38;5;34m[n19] (running)  job running\u001b[0m\n        \u001b[38;5;34m[n19] (succeeded)  \u001b[0m\n        \u001b[38;5;34m[n37] (waiting)  waiting for semaphore\u001b[0m\n        \u001b[38;5;34m[n37] (waiting)  acquired semaphore\u001b[0m\n        \u001b[38;5;34m[n37] (running)  job running\u001b[0m\n        \u001b[38;5;34m[n37] (succeeded)  \u001b[0m\n        \u001b[38;5;182m[n11] (waiting)  waiting for semaphore\u001b[0m\n        \u001b[38;5;182m[n11] (waiting)  acquired semaphore\u001b[0m\n        \u001b[38;5;182m[n11] (running)  job running\u001b[0m\n        \u001b[38;5;182m[n11] (succeeded)  \u001b[0m\n        \u001b[38;5;181m[n10] (waiting)  w"
+ },
+ "C38": {
+  "rc": 1,
+  "seconds": 63.9,
+  "tail": "=== engine: exit 1\n2026/12/23 20:59:28 UI available on http://localhost:15400\n2026/12/23 20:59:29 context canceled\n2026/12/23 20:59:29 UI available on http://localhost:15402\n2026/12/23 20:59:29 UI available on http://localhost:15401\n2026/12/23 20:59:29 UI available on http://localhost:15404\n2026/12/23 20:59:29 context canceled\n--- FAIL: TestLeftover (45.05s)\n    engine_test.go:627: never happened: leftover child is gone\nFAIL\n"
+ }
+}

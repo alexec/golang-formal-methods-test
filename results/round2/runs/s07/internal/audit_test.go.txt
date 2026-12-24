@@ -1,0 +1,334 @@
+package internal
+
+import (
+	"bytes"
+	"context"
+	"errors"
+	"fmt"
+	"io"
+	"log"
+	"net/http"
+	"os"
+	"strings"
+	"sync"
+	"sync/atomic"
+	"testing"
+	"testing/synctest"
+	"time"
+
+	"github.com/kitproj/kit/internal/types"
+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+)
+
+type rt func(*http.Request) (*http.Response, error)
+
+func (f rt) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }
+
+func okResp() *http.Response {
+	return &http.Response{StatusCode: 200, Status: "200 OK", Body: io.NopCloser(strings.NewReader(""))}
+}
+
+// One permanent transport with a swappable handler, so that the harness itself
+// does not race with probe goroutines that outlive RunSubgraph.
+var handler atomic.Pointer[rt]
+
+func TestMain(m *testing.M) {
+	http.DefaultTransport = rt(func(r *http.Request) (*http.Response, error) {
+		if f := handler.Load(); f != nil {
+			return (*f)(r)
+		}
+		return nil, errors.New("no handler")
+	})
+	os.Exit(m.Run())
+}
+
+func fakeHTTP(t *testing.T, f rt) {
+	handler.Store(&f)
+	t.Cleanup(func() { handler.Store(nil) })
+}
+
+func httpProbe(failures, successes int32) *types.Probe {
+	return &types.Probe{HTTPGet: &types.HTTPGetAction{Port: 1}, PeriodSeconds: 1, InitialDelaySeconds: 1,
+		FailureThreshold: failures, SuccessThreshold: successes}
+}
+
+// probeScript feeds results ('S'/'F') to probeLoop; returns "check#:ok" callbacks.
+func probeScript(t *testing.T, script string, failures, successes int32) []string {
+	var got []string
+	synctest.Test(t, func(t *testing.T) {
+		ctx, cancel := context.WithCancel(t.Context())
+		n := 0
+		fakeHTTP(t, func(*http.Request) (*http.Response, error) {
+			c := script[n]
+			n++
+			if n == len(script) {
+				cancel()
+			}
+			if c == 'S' {
+				return okResp(), nil
+			}
+			return nil, errors.New("down")
+		})
+		probeLoop(ctx, *httpProbe(failures, successes), func(ok bool, _ error) {
+			got = append(got, fmt.Sprintf("%d:%v", n, ok))
+		})
+	})
+	return got
+}
+
+func TestAuditProbeControlConsecutive(t *testing.T) {
+	if got := fmt.Sprint(probeScript(t, "SFFF", 3, 1)); got != "[1:true 4:false]" {
+		t.Fatal(got)
+	}
+}
+
+func TestAuditProbeNonConsecutiveFailures(t *testing.T) {
+	for _, cb := range probeScript(t, "FSFSFS", 3, 1) {
+		if strings.HasSuffix(cb, "false") {
+			t.Errorf("declared failed at check %s; longest failure streak is 1, threshold 3", cb)
+		}
+	}
+}
+
+func TestAuditProbeReadyAgainAfterBlip(t *testing.T) {
+	if got := probeScript(t, "SFS", 3, 1); len(got) != 1 {
+		t.Errorf("one sub-threshold failure: want one ready callback, got %v", got)
+	}
+}
+
+func TestAuditProbeHangingEndpoint(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		ctx, cancel := context.WithCancel(t.Context())
+		release := make(chan struct{})
+		fakeHTTP(t, func(r *http.Request) (*http.Response, error) {
+			select {
+			case <-release:
+			case <-r.Context().Done():
+			}
+			return nil, errors.New("released")
+		})
+		calls := 0
+		go probeLoop(ctx, *httpProbe(1, 1), func(bool, error) { calls++ })
+		time.Sleep(time.Hour)
+		synctest.Wait()
+		if calls == 0 {
+			t.Error("endpoint hung for 1h with period=1s failureThreshold=1: never reported failed")
+		}
+		cancel()
+		close(release)
+		time.Sleep(2 * time.Second) // let probeLoop see the cancellation
+	})
+}
+
+type syncBuf struct {
+	sync.Mutex
+	b bytes.Buffer
+}
+
+func (s *syncBuf) Write(p []byte) (int, error) { s.Lock(); defer s.Unlock(); return s.b.Write(p) }
+func (s *syncBuf) String() string              { s.Lock(); defer s.Unlock(); return s.b.String() }
+
+// start runs the graph in a temp dir; the result arrives on the channel.
+func start(t *testing.T, d time.Duration, tasks types.Tasks, sem map[string]int, names ...string) (chan error, *syncBuf, context.CancelFunc) {
+	t.Helper()
+	t.Chdir(t.TempDir())
+	os.WriteFile("watched", nil, 0o644)
+	ctx, cancel := context.WithTimeout(context.Background(), d)
+	t.Cleanup(cancel)
+	grace := int32(1)
+	wf := &types.Workflow{Tasks: tasks, Semaphores: sem, TerminationGracePeriodSeconds: &grace}
+	buf := &syncBuf{}
+	done := make(chan error, 1)
+	go func() {
+		done <- RunSubgraph(ctx, cancel, 0, false, log.New(buf, "", log.Lmicroseconds), wf, names, nil)
+	}()
+	return done, buf, cancel
+}
+
+func lines(f string) int {
+	b, _ := os.ReadFile(f)
+	return bytes.Count(b, []byte("\n"))
+}
+
+func TestAuditDependencies(t *testing.T) {
+	for _, deps := range []types.Strings{{"fast", "slow"}, {"slow", "fast"}} {
+		t.Run(strings.Join(deps, ","), func(t *testing.T) {
+			done, out, _ := start(t, 8*time.Second, types.Tasks{
+				"slow":  {Sh: "sleep 1; touch slow.done"},
+				"fast":  {Sh: "true"},
+				"child": {Sh: "test -f slow.done && echo ok >> good || echo early >> bad", Dependencies: deps},
+			}, nil, "child")
+			err := <-done
+			if lines("bad") > 0 {
+				t.Errorf("child started while slow was running (err=%v)\n%s", err, out)
+			}
+		})
+	}
+}
+
+func TestAuditStalledStartingServiceUnblocksChild(t *testing.T) {
+	fakeHTTP(t, func(*http.Request) (*http.Response, error) { return nil, errors.New("not ready") })
+	done, out, _ := start(t, 4*time.Second, types.Tasks{
+		"svc": {Type: types.TaskTypeService, Sh: "sleep 30", Ports: types.Ports{{ContainerPort: 1}},
+			ReadinessProbe: httpProbe(100, 1), StalledTimeout: &metav1.Duration{Duration: 300 * time.Millisecond}},
+		"job":   {Sh: "sleep 1"},
+		"child": {Sh: "echo x >> started", Dependencies: types.Strings{"job", "svc"}},
+	}, nil, "child")
+	<-done
+	if lines("started") > 0 {
+		t.Errorf("child started although svc never became ready\n%s", out)
+	}
+}
+
+func TestAuditStaleReadinessProbe(t *testing.T) {
+	release := make(chan struct{})
+	var mu sync.Mutex
+	n := 0
+	fakeHTTP(t, func(*http.Request) (*http.Response, error) {
+		mu.Lock()
+		n++
+		first := n == 1
+		mu.Unlock()
+		if first {
+			<-release
+			return okResp(), nil
+		}
+		return nil, errors.New("not ready")
+	})
+	done, out, _ := start(t, 6*time.Second, types.Tasks{
+		"svc": {Type: types.TaskTypeService, Sh: "echo x >> runs; sleep 30", Ports: types.Ports{{ContainerPort: 1}},
+			ReadinessProbe: httpProbe(100, 1), Watch: types.Strings{"watched"}},
+		"child": {Sh: "echo x >> started", Dependencies: types.Strings{"svc"}},
+	}, nil, "child")
+	time.Sleep(1300 * time.Millisecond) // probe 1 of run 1 is in flight
+	os.WriteFile("watched", []byte("x"), 0o644)
+	time.Sleep(1500 * time.Millisecond)
+	runs := lines("runs")
+	close(release)
+	<-done
+	if runs != 2 {
+		t.Fatalf("setup: want 2 svc runs, got %d\n%s", runs, out)
+	}
+	if lines("started") > 0 {
+		t.Errorf("reply to run 1's probe marked run 2 ready; child started\n%s", out)
+	}
+}
+
+func TestAuditRestart(t *testing.T) {
+	fakeHTTP(t, func(*http.Request) (*http.Response, error) { return nil, errors.New("down") })
+	sh := "echo x >> runs; "
+	for name, task := range map[string]types.Task{
+		"control-Always-exit1": {Sh: sh + "exit 1", RestartPolicy: "Always"},
+		"OnFailure-exit1":      {Sh: sh + "exit 1", RestartPolicy: "OnFailure"},
+		"Always-liveness":      {Type: types.TaskTypeService, Sh: sh + "sleep 30", RestartPolicy: "Always", LivenessProbe: httpProbe(1, 1)},
+		"Always-readiness":     {Type: types.TaskTypeService, Sh: sh + "sleep 30", RestartPolicy: "Always", ReadinessProbe: httpProbe(1, 1), Ports: types.Ports{{ContainerPort: 1}}},
+	} {
+		t.Run(name, func(t *testing.T) {
+			done, out, _ := start(t, 8*time.Second, types.Tasks{"t": task}, nil, "t")
+			err := <-done
+			if n := lines("runs"); n < 2 {
+				t.Errorf("runs=%d in 8s, want >=2 (restart delay 3s) err=%v\n%s", n, err, out)
+			}
+		})
+	}
+}
+
+func TestAuditRestartAfterLogFileFailure(t *testing.T) {
+	done, out, _ := start(t, 6*time.Second, types.Tasks{
+		"t": {Sh: "echo x >> runs", RestartPolicy: "Always", Log: "nodir/t.log"}}, nil, "t")
+	time.Sleep(time.Second)
+	os.Mkdir("nodir", 0o755)
+	<-done
+	if lines("runs") == 0 {
+		t.Errorf("never retried after log file creation failed\n%s", out)
+	}
+}
+
+func semTasks() types.Tasks {
+	return types.Tasks{
+		"a":    {Sh: "echo x >> a; sleep 30", Semaphore: "s"},
+		"b":    {Sh: "true", Semaphore: "s", Watch: types.Strings{"watched"}, Dependencies: types.Strings{"gate"}},
+		"gate": {Sh: "sleep 0.5"},
+	}
+}
+
+func TestAuditSemaphoreShutdown(t *testing.T) {
+	done, out, cancel := start(t, 8*time.Second, semTasks(), map[string]int{"s": 1}, "a", "b")
+	time.Sleep(1500 * time.Millisecond)
+	cancel()
+	if err := <-done; err != nil {
+		t.Errorf("interrupted while b waited for the semaphore: %v\n%s", err, out)
+	}
+}
+
+func TestAuditSemaphoreRetrigger(t *testing.T) {
+	exits := 0
+	var last string
+	for range 10 {
+		done, out, cancel := start(t, 10*time.Second, semTasks(), map[string]int{"s": 1}, "a", "b")
+		time.Sleep(time.Second)
+		os.WriteFile("watched", []byte("x"), 0o644)
+		time.Sleep(time.Second)
+		if strings.Contains(out.String(), "exiting because task \"b\" failed") {
+			exits++
+			last = out.String()
+		}
+		cancel()
+		<-done
+	}
+	if exits > 0 {
+		t.Errorf("file change while b waited for semaphore ended the workflow in %d/10 runs\n%s", exits, last)
+	}
+}
+
+func TestAuditReadinessBlipRestartsChild(t *testing.T) {
+	var mu sync.Mutex
+	n := 0
+	fakeHTTP(t, func(*http.Request) (*http.Response, error) {
+		mu.Lock()
+		defer mu.Unlock()
+		n++
+		if n == 2 {
+			return nil, errors.New("blip")
+		}
+		return okResp(), nil
+	})
+	done, out, _ := start(t, 6*time.Second, types.Tasks{
+		"svc":   {Type: types.TaskTypeService, Sh: "sleep 30", Ports: types.Ports{{ContainerPort: 1}}, ReadinessProbe: httpProbe(3, 1)},
+		"child": {Sh: "echo x >> runs; sleep 30", Dependencies: types.Strings{"svc"}},
+	}, nil, "child")
+	<-done
+	if r := lines("runs"); r != 1 {
+		t.Errorf("child ran %d times after a 1-check blip (failureThreshold 3)\n%s", r, out)
+	}
+}
+
+func TestAuditNonAlwaysServiceIsStoppedOnceReady(t *testing.T) {
+	fakeHTTP(t, func(*http.Request) (*http.Response, error) { return okResp(), nil })
+	for _, policy := range []string{"Always", "OnFailure", "Never"} {
+		t.Run(policy, func(t *testing.T) {
+			done, out, _ := start(t, 4*time.Second, types.Tasks{
+				"t": {Type: types.TaskTypeService, Sh: "sleep 30", RestartPolicy: policy, ReadinessProbe: httpProbe(1, 1),
+					Ports: types.Ports{{ContainerPort: 1}}}}, nil, "t")
+			begin := time.Now()
+			<-done
+			if d := time.Since(begin); d < 3*time.Second {
+				t.Errorf("healthy service stopped after %v\n%s", d, out)
+			}
+		})
+	}
+}
+
+func TestAuditIntegerPortLog(t *testing.T) {
+	fakeHTTP(t, func(*http.Request) (*http.Response, error) { return okResp(), nil })
+	var p types.Ports
+	if err := p.UnmarshalJSON([]byte("8080")); err != nil {
+		t.Fatal(err)
+	}
+	done, out, _ := start(t, 3*time.Second, types.Tasks{
+		"t": {Sh: "sleep 30", Ports: p, ReadinessProbe: httpProbe(1, 1)}}, nil, "t")
+	<-done
+	if strings.Contains(out.String(), "http://localhost:0") {
+		t.Errorf("ports: 8080 is announced as http://localhost:0")
+	}
+}

@@ -1,0 +1,100 @@
+--- a/internal/server.go
++++ b/internal/server.go
+@@ -48,20 +48,20 @@
+ 		w.Header().Set("Content-Type", "text/html")
+ 		_, err = w.Write([]byte(indexHTML))
+ 		if err != nil {
+-			http.Error(w, err.Error(), http.StatusInternalServerError)
++			internalError(w, err)
+ 		}
+ 	})
+ 	mux.HandleFunc("/dag", func(w http.ResponseWriter, r *http.Request) {
+ 		// return the dag
+ 		marshal, err := json.Marshal(dag)
+ 		if err != nil {
+-			http.Error(w, err.Error(), http.StatusInternalServerError)
++			internalError(w, err)
+ 			return
+ 		}
+ 		w.Header().Set("Content-Type", "application/json")
+ 		_, err = w.Write(marshal)
+ 		if err != nil {
+-			http.Error(w, err.Error(), http.StatusInternalServerError)
++			internalError(w, err)
+ 		}
+ 	})
+ 	mux.HandleFunc("/events", func(w http.ResponseWriter, r *http.Request) {
+@@ -89,14 +89,12 @@
+ 			case event := <-stream:
+ 				marshal, err := json.Marshal(event)
+ 				if err != nil {
+-					http.Error(w, err.Error(), http.StatusInternalServerError)
++					internalError(w, err)
+ 					return
+ 				}
+-				_, err = fmt.Fprintf(w, "data: %s\n\n", marshal)
+-				if err != nil {
++				if err := writeEvent(w, marshal); err != nil {
+ 					return
+ 				}
+-				w.(http.Flusher).Flush()
+ 			}
+ 		}
+ 	})
+@@ -109,7 +107,7 @@
+ 		}
+ 		file, err := os.Open(node.logFile)
+ 		if err != nil {
+-			http.Error(w, err.Error(), http.StatusInternalServerError)
++			internalError(w, err)
+ 			return
+ 		}
+ 		defer file.Close()
+@@ -119,17 +117,14 @@
+ 		for {
+ 			scanner := bufio.NewScanner(file)
+ 			for scanner.Scan() {
+-				line := scanner.Text()
+-				_, err := fmt.Fprintf(w, "data: %s\n\n", line)
+-				if err != nil {
+-					http.Error(w, err.Error(), http.StatusInternalServerError)
++				if err := writeEvent(w, scanner.Bytes()); err != nil {
++					internalError(w, err)
+ 					return
+ 				}
+-				w.(http.Flusher).Flush()
+ 			}
+ 
+ 			if err := scanner.Err(); err != nil {
+-				http.Error(w, err.Error(), http.StatusInternalServerError)
++				internalError(w, err)
+ 				return
+ 			}
+ 
+@@ -143,7 +138,7 @@
+ 			// Reset the scanner to continue reading new lines
+ 			_, err := file.Seek(0, io.SeekCurrent)
+ 			if err != nil {
+-				http.Error(w, err.Error(), http.StatusInternalServerError)
++				internalError(w, err)
+ 				return
+ 			}
+ 		}
+@@ -172,3 +167,17 @@
+ 		panic(err)
+ 	}
+ }
++
++// internalError replies with the error and a 500 status.
++func internalError(w http.ResponseWriter, err error) {
++	http.Error(w, err.Error(), http.StatusInternalServerError)
++}
++
++// writeEvent sends one server-sent event, and flushes it to the client.
++func writeEvent(w http.ResponseWriter, data []byte) error {
++	if _, err := fmt.Fprintf(w, "data: %s\n\n", data); err != nil {
++		return err
++	}
++	w.(http.Flusher).Flush()
++	return nil
++}

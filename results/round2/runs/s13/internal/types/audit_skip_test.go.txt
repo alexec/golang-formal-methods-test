@@ -1,0 +1,26 @@
+package types
+
+import (
+	"os"
+	"path/filepath"
+	"testing"
+	"time"
+)
+
+func TestAuditSkipStaleTarget(t *testing.T) {
+	d := t.TempDir()
+	now := time.Now()
+	for f, age := range map[string]time.Duration{"old": 2 * time.Hour, "src": time.Hour, "new": 0} {
+		p := filepath.Join(d, f)
+		if err := os.WriteFile(p, nil, 0644); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.Chtimes(p, now.Add(-age), now.Add(-age)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	task := Task{WorkingDir: d, Watch: Strings{"src"}, Targets: Strings{"old", "new"}}
+	if task.Skip() {
+		t.Error("skipped although target \"old\" is older than source \"src\"")
+	}
+}

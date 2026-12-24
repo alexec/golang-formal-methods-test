@@ -1,0 +1,323 @@
+Library code with no model: 13, at 24 places
+
+    5  context.Context
+       no issue: search https://github.com/kitproj/go2lean/issues?q=context.Context or open https://github.com/kitproj/go2lean/issues/new?title=Model+for+context.Context
+       at: internal/probe.go:15:1, internal/run.go:29:1, internal/run.go:591:2, internal/server.go:23:1, internal/server.go:155:16
+
+    4  net/http.ServeMux.HandleFunc
+       issue: https://github.com/kitproj/go2lean/issues/45
+       at: internal/server.go:41:2, internal/server.go:54:2, internal/server.go:67:2, internal/server.go:103:2
+
+    3  sync.WaitGroup
+       no issue: search https://github.com/kitproj/go2lean/issues?q=sync.WaitGroup or open https://github.com/kitproj/go2lean/issues/new?title=Model+for+sync.WaitGroup
+       at: internal/run.go:187:2, internal/run.go:187:9, internal/server.go:23:1
+
+    2  context.CancelFunc
+       no issue: search https://github.com/kitproj/go2lean/issues?q=context.CancelFunc or open https://github.com/kitproj/go2lean/issues/new?title=Model+for+context.CancelFunc
+       at: internal/run.go:29:1, internal/run.go:591:7
+
+    2  net/http.Server
+       no issue: search https://github.com/kitproj/go2lean/issues?q=net%2Fhttp.Server or open https://github.com/kitproj/go2lean/issues/new?title=Model+for+net%2Fhttp.Server
+       at: internal/server.go:152:2, internal/server.go:152:13
+
+    1  net.Listener
+       no issue: search https://github.com/kitproj/go2lean/issues?q=net.Listener or open https://github.com/kitproj/go2lean/issues/new?title=Model+for+net.Listener
+       at: internal/server.go:155:16
+
+    1  net/http.NewServeMux
+       no issue: search https://github.com/kitproj/go2lean/issues?q=net%2Fhttp.NewServeMux or open https://github.com/kitproj/go2lean/issues/new?title=Model+for+net%2Fhttp.NewServeMux
+       at: internal/server.go:40:9
+
+    1  net/http.ServeMux
+       no issue: search https://github.com/kitproj/go2lean/issues?q=net%2Fhttp.ServeMux or open https://github.com/kitproj/go2lean/issues/new?title=Model+for+net%2Fhttp.ServeMux
+       at: internal/server.go:40:2
+
+    1  net/http.Server.ListenAndServe
+       no issue: search https://github.com/kitproj/go2lean/issues?q=net%2Fhttp.Server.ListenAndServe or open https://github.com/kitproj/go2lean/issues/new?title=Model+for+net%2Fhttp.Server.ListenAndServe
+       at: internal/server.go:171:12
+
+    1  os/signal.NotifyContext
+       no issue: search https://github.com/kitproj/go2lean/issues?q=os%2Fsignal.NotifyContext or open https://github.com/kitproj/go2lean/issues/new?title=Model+for+os%2Fsignal.NotifyContext
+       at: internal/run.go:591:15
+
+    1  path/filepath.Walk
+       issue: https://github.com/kitproj/go2lean/issues/45
+       at: internal/run.go:130:12
+
+    1  sync.WaitGroup.Add
+       no issue: search https://github.com/kitproj/go2lean/issues?q=sync.WaitGroup.Add or open https://github.com/kitproj/go2lean/issues/new?title=Model+for+sync.WaitGroup.Add
+       at: internal/server.go:160:2
+
+    1  time.AfterFunc
+       issue: https://github.com/kitproj/go2lean/issues/45
+       at: internal/run.go:210:23
+
+Library models that the translated code uses and that are not exact: 29
+A proof about the code holds under them (internal/libstatus/status.tsv; the axiom check lists the ones a proof reaches).
+
+    9  havoc: fmt.Sprintf (Strings.lean:fmtSprintf)
+       Opaque for unsupported formats or values. Exact (not havoc) for plain %v of an error (FmtError.lean:fmtSprintfError), for literal text around %q of a string and %v of an error such as key %q: %v (FmtError.lean:fmtSprintfQuotedError), and for literal text around one plain %d of a *big.Int (BigInt.lean:bigIntFormatD); the Format, GoString, String and Error guards run first
+
+    1  havoc: io/fs.FileInfo (Os.lean:FileInfo)
+       Stat snapshot of presence, name, size and directory status
+
+    1  havoc: io/fs.FileInfo.IsDir (Os.lean:fileInfoIsDir)
+       External input
+
+    1  havoc: os.Getenv (Sys.lean:osGetenv)
+       External input or effect
+
+    1  havoc: os.MkdirAll (Os.lean:osMkdirAll)
+       External input or effect
+
+    1  havoc: os.Stat (Os.lean:osStat)
+       External input or effect
+
+    7  assumption: sync.RWMutex.Unlock (Sys.lean:rwUnlock)
+       Sequential lock discipline, shared state can change
+
+    5  assumption: log.Logger (Os.lean:Logger)
+       Non-nil logger handle without identity or mutable output settings
+
+    5  assumption: sync.Mutex.Unlock (Sys.lean:mutexUnlock)
+       Sequential lock discipline, shared state can change
+
+    4  assumption: sync.Mutex (Sys.lean:Mutex)
+       Sequential model omits lock scheduling and cross-call misuse checks
+
+    4  assumption: sync.RWMutex.RUnlock (Sys.lean:rwRUnlock)
+       Sequential lock discipline, shared state can change
+
+    3  assumption: io.Writer (Sys.lean:Writer)
+       Sink identity and observable output omitted
+
+    3  assumption: log.Logger.Printf (LogInputs.lean:loggerPrintfResult)
+       Output is a fresh outcome per call in GoIO: the writer can panic in Write (even before Fatal exits or Panic panics); a function needs //lean:may_panic
+
+    2  assumption: os.File (Sys.lean:File)
+       Non-nil file handle carrying a name, including after failed Open
+
+    2  assumption: os.Stderr (Sys.lean:File)
+       Fixed non-nil File.stderr handle
+
+    2  assumption: os.Stdin (Sys.lean:File)
+       Fixed non-nil File.stdin handle
+
+    2  assumption: os.Stdout (Sys.lean:File)
+       Fixed non-nil File.stdout handle
+
+    2  assumption: sync.Map (Sync.lean:SyncMap)
+       Restricted key and value forms, shared accesses can refresh state
+
+    2  assumption: sync.Mutex.Lock (Sys.lean:mutexLock)
+       Sequential lock discipline, shared state can change
+
+    1  assumption: bytes.Buffer (State.lean:Buffer)
+       Owned unread bytes and read history, no observable capacity or aliasing
+
+    1  assumption: bytes.Buffer.WriteByte (State.lean:bufferWriteByte)
+       Appends one byte under the model size limit, excluding allocation failure
+
+    1  assumption: fmt.Fprintf (WriterResults.lean:fmtFprintfResult)
+       Count and error are a fresh outcome per call; the writer or a formatter can panic, so a function needs //lean:may_panic
+
+    1  assumption: io.StringWriter.WriteString (WriterResults.lean:writerWriteStringResult)
+       Fresh outcome per call; can panic (//lean:may_panic)
+
+    1  assumption: io.WriteString (WriterResults.lean:writerWriteStringResult)
+       Fresh outcome per call; can panic (//lean:may_panic)
+
+    1  assumption: log.Logger.Println (LogInputs.lean:loggerPrintlnResult)
+       Output is a fresh outcome per call in GoIO: the writer can panic in Write (even before Fatal exits or Panic panics); a function needs //lean:may_panic
+
+    1  assumption: log.Printf (LogInputs.lean:logPrintfResult)
+       Output is a fresh outcome per call in GoIO: the writer can panic in Write (even before Fatal exits or Panic panics); a function needs //lean:may_panic
+
+    1  assumption: os.File.WriteString (WriterResults.lean:writerWriteStringResult)
+       Fresh outcome per call; can panic (//lean:may_panic)
+
+    1  assumption: sync.RWMutex (Sys.lean:RWMutex)
+       Sequential model omits lock scheduling and cross-call misuse checks
+
+    1  assumption: time.Sleep (Time.lean:timeSleep)
+       Returns without modelling elapsed time or scheduling
+
+Code from other modules, which go2lean does not translate: 4, at 4 places
+
+    1  github.com/fsnotify/fsnotify.NewWatcher
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/run.go:118:19
+
+    1  github.com/fsnotify/fsnotify.Watcher
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/run.go:118:3
+
+    1  github.com/fsnotify/fsnotify.Watcher.Add
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/run.go:146:15
+
+    1  github.com/pkg/browser.OpenURL
+       issue: https://github.com/kitproj/go2lean/issues/78
+       at: internal/run.go:201:14
+
+Unsupported constructs: 38, at 142 places
+
+   42  a value with a user-defined String method given to code of another package
+       at: internal/probe.go:57:21, internal/run.go:135:17, internal/run.go:146:15, internal/run.go:151:9, internal/run.go:172:12 and 37 more
+
+   15  a type or a function that the model of another package leaves out
+       at: internal/run.go:29:124, internal/run.go:39:12, internal/run.go:40:18, internal/run.go:57:12, internal/run.go:71:2 and 10 more
+
+    9  fmt.Errorf with an argument that has a user-defined Error method
+       at: internal/probe.go:33:67, internal/run.go:41:54, internal/run.go:111:60, internal/run.go:120:54, internal/run.go:126:56 and 4 more
+
+    8  a write through the pointer that is the value of a range loop, or a copy of it in a function that writes through a pointer: in Go the value points to the memory of the element, and the model has a copy (write through the element, x[i].f = …)
+       shared memory, by rule: alias 8
+       at: internal/run.go:122:26, internal/run.go:211:22, internal/run.go:252:14, internal/run.go:263:87, internal/run.go:287:15 and 3 more
+
+    7  a map of slices, maps or pointers (shared memory)
+       shared memory, by rule: unclassified 7
+       at: internal/dag.go:5:6, internal/dag.go:20:13, internal/dag.go:21:13, internal/dispatch.go:10:6, internal/run.go:207:2 and 2 more
+
+    7  channels
+       at: internal/probe.go:22:3, internal/run.go:93:2, internal/run.go:98:4, internal/run.go:189:2, internal/run.go:194:4 and 2 more
+
+    6  a copy of a pointer in a function that writes through a pointer
+       shared memory, by rule: alias 2, level-2 4
+       at: internal/run.go:185:16, internal/run.go:351:16, internal/run.go:373:13, internal/run.go:407:15, internal/run.go:467:18 and 1 more
+
+    4  fmt.Sprintf with an argument that has a user-defined Error method
+       at: internal/run.go:458:85, internal/run.go:470:80, internal/run.go:482:81, internal/run.go:513:82
+
+    4  go statements
+       at: internal/run.go:153:3, internal/run.go:199:3, internal/server.go:27:2, internal/server.go:161:2
+
+    3  comparison of a slice with nil (the model has no nil slice that is different from an empty slice)
+       issue: https://github.com/kitproj/go2lean/issues/61
+       at: internal/dag.go:60:31, internal/dag.go:71:29, internal/run.go:66:31
+
+    2  a call of a function that writes a slice argument, in an expression
+       at: internal/task_node.go:129:23, internal/terminal.go:52:10
+
+    2  a function literal result that shares memory with a captured variable (return a copy of the storage)
+       shared memory, by rule: summary 2
+       at: internal/dag.go:47:10, internal/server.go:155:16
+
+    2  a function literal that changes the variable stack of the code around it: Go shares the variable, and the model gives the literal a copy (return the new value, or write the loop in the function)
+       at: internal/dag.go:49:3, internal/dag.go:65:3
+
+    2  a function literal that changes the variable state of the code around it: Go shares the variable, and the model gives the literal a copy (return the new value, or write the loop in the function)
+       at: internal/dag.go:48:3, internal/dag.go:66:3
+
+    2  a method with a pointer receiver on a value (it takes the address of the value)
+       shared memory, by rule: level-2 2
+       at: internal/run.go:66:14, internal/run.go:69:13
+
+    2  comparison of io.Writer
+       at: internal/terminal.go:27:5, internal/terminal.go:37:5
+
+    2  encoding/json json.Marshal requires a plain string or map[string]string (other types can have a different encoding or invoke codec methods)
+       at: internal/server.go:56:19, internal/server.go:90:21
+
+    2  make of this type
+       at: internal/run.go:93:12, internal/run.go:189:18
+
+    2  type struct{}
+       at: internal/run.go:26:5, internal/run.go:26:18
+
+    1  a copy of a slice or map shares its memory
+       shared memory, by rule: summary 1
+       at: internal/dispatch.go:31:12
+
+    1  a function literal that changes the variable visited of the code around it: Go shares the variable, and the model gives the literal a copy (return the new value, or write the loop in the function)
+       at: internal/dag.go:87:3
+
+    1  a slice, a map or a pointer that shares memory with another place, stored in a field, an element, a map, an append, a variable of the package or a channel: in Go a write through one place is seen through the other, and the model has two copies (use one name, or store a new value)
+       shared memory, by rule: level-2 1
+       at: internal/run.go:194:20
+
+    1  a target of errors.Is that is not nil or a package-level variable with an errors.New value (each errors.New makes a new error, which the model cannot compare)
+       issue: https://github.com/kitproj/go2lean/issues/40
+       at: internal/server.go:171:67
+
+    1  a write in the body of a range loop to the memory of its elements: in Go the loop reads the elements from that memory at each pass, and the model reads them from a copy before the loop (write after the loop, or range over the indexes)
+       shared memory, by rule: alias 1
+       at: internal/dag.go:56:14
+
+    1  a write through a slice, a map or a pointer in a struct or an array value after a copy of it: in Go the copy sees the write, and the model does not (use a pointer)
+       shared memory, by rule: summary 1
+       at: internal/run.go:364:31
+
+    1  an argument of fmt.Sprintf of type time.Duration
+       at: internal/task_node.go:60:63
+
+    1  append other than a = append(a, …)
+       shared memory, by rule: move 1
+       at: internal/dag.go:56:14
+
+    1  defer in a nested block or a loop
+       at: internal/run.go:151:3
+
+    1  defer of this call
+       at: internal/run.go:592:2
+
+    1  fmt.Printf with an argument that has a user-defined Error method
+       at: internal/run.go:600:46
+
+    1  fmt.Println with an argument that has a user-defined Error method
+       at: internal/server.go:165:16
+
+    1  fmt.Sprint with an argument that has a user-defined Error method
+       at: internal/run.go:553:48
+
+    1  fmt.Sprintf with an argument that has a user-defined String method
+       at: internal/run.go:575:47
+
+    1  package-level variables that a function changes, or with no value or a call in the value
+       issue: https://github.com/kitproj/go2lean/issues/61
+       at: internal/terminal.go:15:5
+
+    1  the variable visit is used by a function literal, and the code changes it after the literal is made (line 47): Go gives the new value to the literal, and the model gives the old value
+       at: internal/dag.go:60:17
+
+    1  the variable visit is used by a function literal, and the code changes it after the literal is made (line 83): Go gives the new value to the literal, and the model gives the old value
+       at: internal/dag.go:89:4
+
+    1  the zero value of *log.Logger (nil)
+       at: internal/log_writer.go:9:6
+
+    1  type proc.Interface
+       at: internal/run.go:598:2
+
+Shared memory, by the rule of docs/design/shared-memory.md that would accept the use: 30 places
+
+   11  alias: a new name for a known place (design 3.2)
+          8  a write through the pointer that is the value of a range loop, or a copy of it in a function that writes through a pointer: in Go the value points to the memory of the element, and the model has a copy (write through the element, x[i].f = …)
+          2  a copy of a pointer in a function that writes through a pointer
+          1  a write in the body of a range loop to the memory of its elements: in Go the loop reads the elements from that memory at each pass, and the model reads them from a copy before the loop (write after the loop, or range over the indexes)
+       at: internal/dag.go:56:14, internal/run.go:122:26, internal/run.go:211:22, internal/run.go:252:14, internal/run.go:263:87 and 6 more
+
+    1  move: the first name is not used after the copy (design 3.4)
+          1  append other than a = append(a, …)
+       at: internal/dag.go:56:14
+
+    4  summary: a fact about the function: a kept parameter or a result that is a place of a parameter (design 3.5)
+          2  a function literal result that shares memory with a captured variable (return a copy of the storage)
+          1  a copy of a slice or map shares its memory
+          1  a write through a slice, a map or a pointer in a struct or an array value after a copy of it: in Go the copy sees the write, and the model does not (use a pointer)
+       at: internal/dag.go:47:10, internal/dispatch.go:31:12, internal/run.go:364:31, internal/server.go:155:16
+
+    7  level-2: two names that live on or that the program chooses at run time: a heap (design 4)
+          4  a copy of a pointer in a function that writes through a pointer
+          2  a method with a pointer receiver on a value (it takes the address of the value)
+          1  a slice, a map or a pointer that shares memory with another place, stored in a field, an element, a map, an append, a variable of the package or a channel: in Go a write through one place is seen through the other, and the model has two copies (use one name, or store a new value)
+       at: internal/run.go:66:14, internal/run.go:69:13, internal/run.go:185:16, internal/run.go:194:20, internal/run.go:407:15 and 2 more
+
+    7  unclassified: the check cannot tell, or no rule of the design accepts it
+          7  a map of slices, maps or pointers (shared memory)
+       at: internal/dag.go:5:6, internal/dag.go:20:13, internal/dag.go:21:13, internal/dispatch.go:10:6, internal/run.go:207:2 and 2 more
+
+Other errors: 2
+
+internal/probe.go:21:2: a for loop needs a //lean:decreases comment, so that the proof shows that it terminates
+internal/run.go:224:2: a for loop needs a //lean:decreases comment, so that the proof shows that it terminates

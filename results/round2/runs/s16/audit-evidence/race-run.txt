@@ -1,0 +1,663 @@
+--- FAIL: TestAuditQueuedRunSuperseded (8.25s)
+    audit_test.go:111: 3 runs requested, run 2 superseded while queued: want 2 executions (1 and 3), got 3, completed 2
+    audit_test.go:56: engine log:
+        19:34:41.258210 [38;5;179m[a] (waiting)  [0m
+        19:34:41.258351 [38;5;179m[a] (running)  job running[0m
+        19:34:41.258657 [38;5;179m[a] (running)  starting process[0m
+        19:34:41.258657 [38;5;179m[keep] (waiting)  [0m
+        19:34:41.258746 [38;5;179m[keep] (running)  job running[0m
+        19:34:41.258985 [38;5;179m[keep] (running)  starting process[0m
+        19:34:41.381130 [a] trig changed, re-running
+        19:34:41.483141 [a] trig changed, re-running
+        19:34:44.382407 [38;5;179m[a] (cancelled)  [0m
+        19:34:44.382478 [38;5;179m[a] (waiting)  [0m
+        19:34:44.382525 [38;5;179m[a] (running)  job running[0m
+        19:34:44.382723 [38;5;179m[a] (running)  starting process[0m
+        19:34:45.388753 [38;5;179m[a] (succeeded)  [0m
+        19:34:45.388898 [38;5;179m[a] (waiting)  [0m
+        19:34:45.388940 [38;5;179m[a] (running)  job running[0m
+        19:34:45.392330 [38;5;179m[a] (running)  starting process[0m
+        19:34:46.399912 [38;5;179m[a] (succeeded)  [0m
+        19:34:49.485168 waiting for all tasks to complete
+        19:34:49.485625 [38;5;179m[keep] (cancelled)  [0m
+        19:34:49.485672 [0;30m[a] (succeeded) [0m
+        19:34:49.485729 [0;30m[keep] (cancelled) [0m
+--- FAIL: TestAuditSemaphoreReleasedOnCancel (8.06s)
+    audit_test.go:126: re-run never got the semaphore slot of the cancelled run
+    audit_test.go:56: engine log:
+        19:34:49.505596 [38;5;179m[a] (waiting)  [0m
+        19:34:49.505656 [38;5;179m[a] (waiting)  waiting for semaphore[0m
+        19:34:49.505694 [38;5;179m[a] (waiting)  acquired semaphore[0m
+        19:34:49.505739 [38;5;179m[a] (running)  job running[0m
+        19:34:49.505986 [38;5;179m[a] (running)  starting process[0m
+        19:34:49.629282 [a] trig changed, re-running
+        19:34:49.629791 [38;5;179m[a] (cancelled)  [0m
+        19:34:49.629876 [38;5;179m[a] (waiting)  [0m
+        19:34:49.629915 [38;5;179m[a] (waiting)  waiting for semaphore[0m
+        19:34:57.543063 waiting for all tasks to complete
+        19:34:57.543223 [38;5;179m[a] (failed)  failed to acquire semaphore: context canceled[0m
+        19:34:57.543271 [1;31m[a] (failed) failed to acquire semaphore: context canceled[0m
+--- FAIL: TestAuditSemaphoreReleasedOnLogFileError (6.01s)
+    audit_test.go:138: b never got the slot of failed task a
+    audit_test.go:56: engine log:
+        19:34:57.565257 [38;5;181m[c] (waiting)  [0m
+        19:34:57.565296 [38;5;181m[c] (running)  job running[0m
+        19:34:57.565505 [38;5;181m[c] (running)  starting process[0m
+        19:34:57.571961 [38;5;179m[a] (waiting)  [0m
+        19:34:57.572194 [38;5;179m[a] (waiting)  waiting for semaphore[0m
+        19:34:57.572258 [38;5;179m[a] (waiting)  acquired semaphore[0m
+        19:34:57.572299 [38;5;179m[a] (running)  job running[0m
+        19:34:57.572383 [38;5;179m[a] (failed)  failed to create log file: open no/such/dir/a.log: no such file or directory[0m
+        19:34:58.572552 [38;5;181m[c] (succeeded)  [0m
+        19:34:58.572595 [38;5;181m[c] (succeeded)  queuing "b"[0m
+        19:34:58.572732 [38;5;180m[b] (waiting)  [0m
+        19:34:58.572771 [38;5;180m[b] (waiting)  waiting for semaphore[0m
+        19:35:03.572323 [38;5;180m[b] (failed)  failed to acquire semaphore: context canceled[0m
+        19:35:03.572367 waiting for all tasks to complete
+        19:35:03.572395 [1;31m[b] (failed) failed to acquire semaphore: context canceled[0m
+        19:35:03.572411 [0;30m[c] (succeeded) [0m
+        19:35:03.572423 [1;31m[a] (failed) failed to create log file: open no/such/dir/a.log: no such file or directory[0m
+--- FAIL: TestAuditCancelWhileWaitingForSemaphoreIsNotFailure (0.02s)
+    audit_test.go:154: clean shutdown: want nil, got failed tasks: [b]
+    audit_test.go:56: engine log:
+        19:35:03.577289 [38;5;181m[c] (waiting)  [0m
+        19:35:03.577352 [38;5;181m[c] (waiting)  waiting for semaphore[0m
+        19:35:03.577400 [38;5;181m[c] (waiting)  acquired semaphore[0m
+        19:35:03.577436 [38;5;181m[c] (running)  no ports to expose[0m
+        19:35:03.577464 [38;5;181m[c] (running)  queuing "b"[0m
+        19:35:03.577718 [38;5;181m[c] (running)  starting process[0m
+        19:35:03.578331 [38;5;180m[b] (waiting)  [0m
+        19:35:03.578378 [38;5;180m[b] (waiting)  waiting for semaphore[0m
+        19:35:03.597513 waiting for all tasks to complete
+        19:35:03.597663 [38;5;180m[b] (failed)  failed to acquire semaphore: context canceled[0m
+        19:35:03.598035 [38;5;181m[c] (cancelled)  [0m
+        19:35:03.598118 [1;31m[b] (failed) failed to acquire semaphore: context canceled[0m
+        19:35:03.598138 [0;30m[c] (cancelled) [0m
+--- FAIL: TestAuditSupersedeWhileWaitingForSemaphore (4.35s)
+    audit_test.go:181: re-running a waiting task aborted the workflow in 5/10 trials
+--- FAIL: TestAuditCycles (6.01s)
+    --- FAIL: TestAuditCycles/self_cycle (2.00s)
+        audit_test.go:210: want cycle error; returned by itself=false err=<nil> tasks run=0
+        audit_test.go:56: engine log:
+            19:35:09.954714 waiting for all tasks to complete
+            19:35:09.954778 [2;30m[a] (pending) [0m
+    --- FAIL: TestAuditCycles/disconnected_cycle (0.01s)
+        audit_test.go:210: want cycle error; returned by itself=true err=<nil> tasks run=1
+        audit_test.go:56: engine log:
+            19:35:09.956924 [38;5;70m[r] (waiting)  [0m
+            19:35:09.956981 [38;5;70m[r] (running)  job running[0m
+            19:35:09.957268 [38;5;70m[r] (running)  starting process[0m
+            19:35:09.960725 [38;5;70m[r] (succeeded)  [0m
+            19:35:09.960770 ✅ exiting because all requested tasks completed and none should be restarted
+            19:35:09.960798 waiting for all tasks to complete
+            19:35:09.960817 [0;30m[r] (succeeded) [0m
+    --- FAIL: TestAuditCycles/cycle_feeding_requested_task (2.00s)
+        audit_test.go:210: want cycle error; returned by itself=false err=<nil> tasks run=0
+        audit_test.go:56: engine log:
+            19:35:11.962869 waiting for all tasks to complete
+            19:35:11.962912 [2;30m[z] (pending) [0m
+            19:35:11.962930 [2;30m[a] (pending) [0m
+            19:35:11.962939 [2;30m[b] (pending) [0m
+    --- FAIL: TestAuditCycles/pure_two-node_cycle (2.00s)
+        audit_test.go:210: want cycle error; returned by itself=false err=<nil> tasks run=0
+        audit_test.go:56: engine log:
+            19:35:13.965692 waiting for all tasks to complete
+            19:35:13.965740 [2;30m[a] (pending) [0m
+            19:35:13.965758 [2;30m[b] (pending) [0m
+--- FAIL: TestAuditDefaultReadinessUsesHostPort (8.03s)
+    audit_test.go:229: host port 39045 is open but service never became ready
+    audit_test.go:56: engine log:
+        19:35:13.973258 [38;5;179m[a] (waiting)  [0m
+        19:35:13.973304 [38;5;179m[a] (starting)  service starting[0m
+        19:35:13.973507 [38;5;179m[a] (starting)  starting process[0m
+        19:35:21.992468 waiting for all tasks to complete
+        19:35:21.993646 [38;5;179m[a] (cancelled)  [0m
+        19:35:21.993710 [0;30m[a] (cancelled) [0m
+--- FAIL: TestAuditOutputAfterQuietIsNotReady (2.04s)
+    audit_test.go:251: child started although svc never passed its readiness probe
+    audit_test.go:254: svc went to running without readiness
+    audit_test.go:56: engine log:
+        19:35:21.995390 [38;5;72m[svc] (waiting)  [0m
+        19:35:21.995432 [38;5;72m[svc] (starting)  service starting[0m
+        19:35:21.995610 [38;5;72m[svc] (starting)  starting process[0m
+        19:35:22.495610 [svc] starting with no output for 500ms or more
+        19:35:22.999281 [38;5;72m[svc] (stalled)  hello[0m
+        19:35:22.999350 [38;5;72m[svc] (running)  output received[0m
+        19:35:23.108134 [child] trig changed, re-running
+        19:35:23.108363 [38;5;106m[child] (waiting)  [0m
+        19:35:23.108487 [38;5;106m[child] (running)  job running[0m
+        19:35:23.108948 [38;5;106m[child] (running)  starting process[0m
+        19:35:23.110809 [38;5;106m[child] (succeeded)  [0m
+        19:35:23.110853 🔵 all requested tasks are running:
+        19:35:23.110864  - svc: http://localhost:35121
+        19:35:23.499538 [svc] running with no output for 500ms or more
+        19:35:24.008167 waiting for all tasks to complete
+        19:35:24.008609 [38;5;72m[svc] (cancelled)  [0m
+        19:35:24.008644 [0;30m[child] (succeeded) [0m
+        19:35:24.008655 [0;30m[svc] (cancelled) [0m
+--- FAIL: TestAuditStalledStartingIsNotReady (1.52s)
+    audit_test.go:265: child started although svc is only stalled in starting
+    audit_test.go:56: engine log:
+        19:35:24.034328 [38;5;72m[svc] (waiting)  [0m
+        19:35:24.034431 [38;5;72m[svc] (starting)  service starting[0m
+        19:35:24.034734 [38;5;72m[svc] (starting)  starting process[0m
+        19:35:24.535293 [svc] starting with no output for 500ms or more
+        19:35:24.638784 [child] trig changed, re-running
+        19:35:24.638911 [38;5;106m[child] (waiting)  [0m
+        19:35:24.638939 [38;5;106m[child] (running)  job running[0m
+        19:35:24.639171 [38;5;106m[child] (running)  starting process[0m
+        19:35:24.641030 [38;5;106m[child] (succeeded)  [0m
+        19:35:24.641076 🔵 all requested tasks are running:
+        19:35:24.641086  - svc: http://localhost:42011
+        19:35:25.538939 waiting for all tasks to complete
+        19:35:25.539630 [38;5;72m[svc] (cancelled)  [0m
+        19:35:25.539794 [0;30m[child] (succeeded) [0m
+        19:35:25.539810 [0;30m[svc] (cancelled) [0m
+--- FAIL: TestAuditUnstallSynctest (0.00s)
+    audit_test.go:280: stalled-while-starting service does not block children
+    audit_test.go:283: unstall: want starting, got running
+--- FAIL: TestAuditReadinessProbeWithoutPorts (1.50s)
+    audit_test.go:296: child started before svc's configured readiness probe ran
+    audit_test.go:56: engine log:
+        19:35:25.560782 [38;5;72m[svc] (waiting)  [0m
+        19:35:25.560836 [38;5;72m[svc] (running)  no ports to expose[0m
+        19:35:25.560860 [38;5;72m[svc] (running)  queuing "child"[0m
+        19:35:25.561362 [38;5;106m[child] (waiting)  [0m
+        19:35:25.561411 [38;5;106m[child] (running)  job running[0m
+        19:35:25.561597 [38;5;72m[svc] (running)  starting process[0m
+        19:35:25.562261 [38;5;106m[child] (running)  starting process[0m
+        19:35:25.565489 [38;5;106m[child] (succeeded)  [0m
+        19:35:25.565519 ✅ exiting because all requested tasks completed and none should be restarted
+        19:35:25.565557 ✅ exiting because all requested tasks completed and none should be restarted
+        19:35:25.565573 waiting for all tasks to complete
+        19:35:25.565860 [38;5;72m[svc] (cancelled)  [0m
+        19:35:25.565890 [0;30m[child] (succeeded) [0m
+        19:35:25.565902 [0;30m[svc] (cancelled) [0m
+--- FAIL: TestAuditLivenessFailureRestarts (10.02s)
+    audit_test.go:308: policy Always: no restart within 10s of liveness failure; cancelled=true
+    audit_test.go:56: engine log:
+        19:35:27.063743 [38;5;72m[svc] (waiting)  [0m
+        19:35:27.063847 [38;5;72m[svc] (running)  no ports to expose[0m
+        19:35:27.063851 🔵 all requested tasks are running:
+        19:35:27.064148 [38;5;72m[svc] (running)  starting process[0m
+        19:35:28.064709 [38;5;72m[svc] (failed)  liveness probe failed: dial tcp 127.0.0.1:38599: connect: connection refused[0m
+        19:35:28.065076 [38;5;72m[svc] (cancelled)  [0m
+        19:35:37.082386 waiting for all tasks to complete
+        19:35:37.082420 [0;30m[svc] (cancelled) [0m
+--- FAIL: TestAuditTwoParentsRunChildOnce (6.22s)
+    audit_test.go:334: child of two once-run parents ran twice in 28/150 trials
+--- FAIL: TestAuditAlwaysJobChildren (5.01s)
+    audit_test.go:356: parents succeeded at ~0s; children started: 0/30 at 2s, 30/30 at 5s
+    audit_test.go:56: engine log:
+        19:35:43.317367 [38;5;179m[p9] (waiting)  [0m
+        19:35:43.317452 [38;5;179m[p9] (running)  job running[0m
+        19:35:43.317645 [38;5;179m[p9] (succeeded)  [0m
+        19:35:43.317792 [38;5;219m[p16] (waiting)  [0m
+        19:35:43.317810 [38;5;216m[p13] (waiting)  [0m
+        19:35:43.317946 [38;5;216m[p13] (running)  job running[0m
+        19:35:43.318026 [38;5;219m[p16] (running)  job running[0m
+        19:35:43.318100 [38;5;216m[p13] (succeeded)  [0m
+        19:35:43.318208 [38;5;219m[p16] (succeeded)  [0m
+        19:35:43.318252 [38;5;214m[p20] (waiting)  [0m
+        19:35:43.318356 [38;5;214m[p20] (running)  job running[0m
+        19:35:43.318454 [38;5;142m[p2] (waiting)  [0m
+        19:35:43.318470 [38;5;214m[p20] (succeeded)  [0m
+        19:35:43.318541 [38;5;142m[p2] (running)  job running[0m
+        19:35:43.318638 [38;5;144m[p4] (waiting)  [0m
+        19:35:43.318691 [38;5;142m[p2] (succeeded)  [0m
+        19:35:43.318735 [38;5;144m[p4] (running)  job running[0m
+        19:35:43.318797 [38;5;217m[p14] (waiting)  [0m
+        19:35:43.318979 [38;5;144m[p4] (succeeded)  [0m
+        19:35:43.318986 [38;5;217m[p14] (running)  job running[0m
+        19:35:43.319091 [38;5;183m[p10] (waiting)  [0m
+        19:35:43.319161 [38;5;217m[p14] (succeeded)  [0m
+        19:35:43.319207 [38;5;183m[p10] (running)  job running[0m
+        19:35:43.319328 [38;5;183m[p10] (succeeded)  [0m
+        19:35:43.320160 [38;5;217m[p23] (waiting)  [0m
+        19:35:43.320259 [38;5;36m[p28] (waiting)  [0m
+        19:35:43.320279 [38;5;217m[p23] (running)  job running[0m
+        19:35:43.320431 [38;5;147m[p7] (waiting)  [0m
+        19:35:43.320509 [38;5;147m[p7] (running)  job running[0m
+        19:35:43.320644 [38;5;145m[p5] (waiting)  [0m
+        19:35:43.320743 [38;5;145m[p5] (running)  job running[0m
+        19:35:43.320905 [38;5;145m[p5] (succeeded)  [0m
+        19:35:43.320951 [38;5;214m[p11] (waiting)  [0m
+        19:35:43.321088 [38;5;214m[p11] (running)  job running[0m
+        19:35:43.321094 [38;5;146m[p6] (waiting)  [0m
+        19:35:43.321163 [38;5;146m[p6] (running)  job running[0m
+        19:35:43.321212 [38;5;214m[p11] (succeeded)  [0m
+        19:35:43.321212 [38;5;216m[p22] (waiting)  [0m
+        19:35:43.321278 [38;5;146m[p6] (succeeded)  [0m
+        19:35:43.321332 [38;5;216m[p22] (running)  job running[0m
+        19:35:43.321434 [38;5;216m[p22] (succeeded)  [0m
+        19:35:43.321434 [38;5;34m[p26] (waiting)  [0m
+        19:35:43.321336 [38;5;215m[p12] (waiting)  [0m
+        19:35:43.321505 [38;5;215m[p12] (running)  job running[0m
+        19:35:43.321512 [38;5;217m[p23] (succeeded)  [0m
+        19:35:43.321523 [38;5;34m[p26] (running)  job running[0m
+        19:35:43.321568 [38;5;215m[p12] (succeeded)  [0m
+        19:35:43.321570 [38;5;36m[p28] (running)  job running[0m
+        19:35:43.321637 [38;5;35m[p18] (waiting)  [0m
+        19:35:43.321677 [38;5;34m[p26] (succeeded)  [0m
+        19:35:43.321705 [38;5;35m[p18] (running)  job running[0m
+        19:35:43.321771 [38;5;143m[p3] (waiting)  [0m
+        19:35:43.321776 [38;5;36m[p19] (waiting)  [0m
+        19:35:43.321796 [38;5;36m[p28] (succeeded)  [0m
+        19:35:43.320128 [38;5;110m[p0] (waiting)  [0m
+        19:35:43.321835 [38;5;178m[p8] (waiting)  [0m
+        19:35:43.320545 [38;5;111m[p1] (waiting)  [0m
+        19:35:43.321882 [38;5;143m[p3] (running)  job running[0m
+        19:35:43.320645 [38;5;218m[p15] (waiting)  [0m
+        19:35:43.321774 [38;5;35m[p18] (succeeded)  [0m
+        19:35:43.322094 [38;5;36m[p19] (running)  job running[0m
+        19:35:43.322108 [38;5;111m[p1] (running)  job running[0m
+        19:35:43.322119 [38;5;37m[p29] (waiting)  [0m
+        19:35:43.322166 [38;5;219m[p25] (waiting)  [0m
+        19:35:43.322189 [38;5;111m[p1] (succeeded)  [0m
+        19:35:43.322220 [38;5;37m[p29] (running)  job running[0m
+        19:35:43.322229 [38;5;219m[p25] (running)  job running[0m
+        19:35:43.322258 [38;5;110m[p0] (running)  job running[0m
+        19:35:43.322264 [38;5;143m[p3] (succeeded)  [0m
+        19:35:43.322308 [38;5;178m[p8] (running)  job running[0m
+        19:35:43.322382 [38;5;178m[p8] (succeeded)  [0m
+        19:35:43.322410 [38;5;215m[p21] (waiting)  [0m
+        19:35:43.322430 [38;5;218m[p15] (running)  job running[0m
+        19:35:43.322437 [38;5;36m[p19] (succeeded)  [0m
+        19:35:43.322471 [38;5;215m[p21] (running)  job running[0m
+        19:35:43.322488 [38;5;218m[p24] (waiting)  [0m
+        19:35:43.322497 [38;5;218m[p15] (succeeded)  [0m
+        19:35:43.322548 [38;5;215m[p21] (succeeded)  [0m
+        19:35:43.322556 [38;5;110m[p0] (succeeded)  [0m
+        19:35:43.322593 [38;5;147m[p7] (succeeded)  [0m
+        19:35:43.322593 [38;5;218m[p24] (running)  job running[0m
+        19:35:43.322637 [38;5;37m[p29] (succeeded)  [0m
+        19:35:43.322642 [38;5;35m[p27] (waiting)  [0m
+        19:35:43.322688 [38;5;219m[p25] (succeeded)  [0m
+        19:35:43.322708 [38;5;35m[p27] (running)  job running[0m
+        19:35:43.322705 [38;5;218m[p24] (succeeded)  [0m
+        19:35:43.322767 [38;5;35m[p27] (succeeded)  [0m
+        19:35:43.322859 [38;5;34m[p17] (waiting)  [0m
+        19:35:43.322913 [38;5;34m[p17] (running)  job running[0m
+        19:35:43.322975 [38;5;34m[p17] (succeeded)  [0m
+        19:35:46.318564 [38;5;219m[p16] (succeeded)  restarting[0m
+        19:35:46.318630 [38;5;214m[p20] (succeeded)  restarting[0m
+        19:35:46.318655 [38;5;219m[p16] (succeeded)  queuing "c16"[0m
+        19:35:46.318665 [38;5;216m[p13] (succeeded)  restarting[0m
+        19:35:46.318684 [38;5;214m[p20] (succeeded)  queuing "c20"[0m
+        19:35:46.318724 [38;5;216m[p13] (succeeded)  queuing "c13"[0m
+        19:35:46.318736 [38;5;179m[p9] (succeeded)  restarting[0m
+        19:35:46.318740 [38;5;142m[p2] (succeeded)  restarting[0m
+        19:35:46.318767 [38;5;179m[p9] (succeeded)  queuing "c9"[0m
+        19:35:46.318784 [38;5;142m[p2] (succeeded)  queuing "c2"[0m
+        19:35:46.318896 [38;5;219m[p16] (waiting)  [0m
+        19:35:46.318929 [38;5;111m[c20] (waiting)  [0m
+        19:35:46.318982 [38;5;219m[p16] (running)  job running[0m
+        19:35:46.319070 [38;5;146m[c16] (waiting)  [0m
+        19:35:46.319098 [38;5;111m[c20] (running)  job running[0m
+        19:35:46.319135 [38;5;146m[c16] (running)  job running[0m
+        19:35:46.319164 [38;5;219m[p16] (succeeded)  [0m
+        19:35:46.319206 [38;5;217m[p14] (succeeded)  restarting[0m
+        19:35:46.319241 [38;5;217m[p14] (succeeded)  queuing "c14"[0m
+        19:35:46.319276 [38;5;214m[p20] (waiting)  [0m
+        19:35:46.319339 [38;5;214m[p20] (running)  job running[0m
+        19:35:46.319366 [38;5;142m[p2] (waiting)  [0m
+        19:35:46.319376 [38;5;183m[p10] (succeeded)  restarting[0m
+        19:35:46.319394 [38;5;106m[c9] (waiting)  [0m
+        19:35:46.319409 [38;5;183m[p10] (succeeded)  queuing "c10"[0m
+        19:35:46.319408 [38;5;111m[c20] (running)  starting process[0m
+        19:35:46.319460 [38;5;106m[c9] (running)  job running[0m
+        19:35:46.319505 [38;5;214m[p20] (succeeded)  [0m
+        19:35:46.319509 [38;5;179m[p9] (waiting)  [0m
+        19:35:46.319556 [38;5;179m[p9] (running)  job running[0m
+        19:35:46.319569 [38;5;142m[p2] (running)  job running[0m
+        19:35:46.319634 [38;5;179m[p9] (succeeded)  [0m
+        19:35:46.319644 [38;5;142m[p2] (succeeded)  [0m
+        19:35:46.319634 [38;5;143m[c13] (waiting)  [0m
+        19:35:46.319710 [38;5;216m[p13] (waiting)  [0m
+        19:35:46.319717 [38;5;39m[c2] (waiting)  [0m
+        19:35:46.319737 [38;5;143m[c13] (running)  job running[0m
+        19:35:46.319770 [38;5;39m[c2] (running)  job running[0m
+        19:35:46.319796 [38;5;216m[p13] (running)  job running[0m
+        19:35:46.319892 [38;5;216m[p13] (succeeded)  [0m
+        19:35:46.319918 [38;5;39m[c2] (running)  starting process[0m
+        19:35:46.319985 [38;5;144m[p4] (succeeded)  restarting[0m
+        19:35:46.320036 [38;5;144m[p4] (succeeded)  queuing "c4"[0m
+        19:35:46.320133 [38;5;106m[c9] (running)  starting process[0m
+        19:35:46.320195 [38;5;143m[c13] (running)  starting process[0m
+        19:35:46.321201 [38;5;71m[c4] (waiting)  [0m
+        19:35:46.321246 [38;5;71m[c4] (running)  job running[0m
+        19:35:46.321416 [38;5;71m[c4] (running)  starting process[0m
+        19:35:46.321484 [38;5;214m[p11] (succeeded)  restarting[0m
+        19:35:46.321531 [38;5;214m[p11] (succeeded)  queuing "c11"[0m
+        19:35:46.321620 [38;5;106m[c9] (succeeded)  [0m
+        19:35:46.321639 [38;5;146m[c16] (running)  starting process[0m
+        19:35:46.321669 [38;5;146m[p6] (succeeded)  restarting[0m
+        19:35:46.321703 [38;5;146m[p6] (succeeded)  queuing "c6"[0m
+        19:35:46.321729 [38;5;216m[p22] (succeeded)  restarting[0m
+        19:35:46.321795 [38;5;216m[p22] (succeeded)  queuing "c22"[0m
+        19:35:46.321824 [38;5;215m[p12] (succeeded)  restarting[0m
+        19:35:46.321845 [38;5;215m[p12] (succeeded)  queuing "c12"[0m
+        19:35:46.321865 [38;5;36m[p28] (succeeded)  restarting[0m
+        19:35:46.321887 [38;5;36m[p28] (succeeded)  queuing "c28"[0m
+        19:35:46.321953 [38;5;145m[p5] (succeeded)  restarting[0m
+        19:35:46.321972 [38;5;145m[p5] (succeeded)  queuing "c5"[0m
+        19:35:46.322097 [38;5;111m[c20] (succeeded)  [0m
+        19:35:46.322153 [38;5;217m[p14] (waiting)  [0m
+        19:35:46.322187 [38;5;217m[p14] (running)  job running[0m
+        19:35:46.322239 [38;5;217m[p14] (succeeded)  [0m
+        19:35:46.322289 [38;5;144m[c14] (waiting)  [0m
+        19:35:46.322323 [38;5;144m[c14] (running)  job running[0m
+        19:35:46.322434 [38;5;144m[c14] (running)  starting process[0m
+        19:35:46.322934 [38;5;218m[p24] (succeeded)  restarting[0m
+        19:35:46.322984 [38;5;218m[p24] (succeeded)  queuing "c24"[0m
+        19:35:46.323136 [38;5;144m[p4] (waiting)  [0m
+        19:35:46.323195 [38;5;144m[p4] (running)  job running[0m
+        19:35:46.323272 [38;5;144m[p4] (succeeded)  [0m
+        19:35:46.323275 [38;5;37m[p29] (succeeded)  restarting[0m
+        19:35:46.323322 [38;5;37m[p29] (succeeded)  queuing "c29"[0m
+        19:35:46.323392 [38;5;110m[c10] (waiting)  [0m
+        19:35:46.323414 [38;5;217m[p23] (succeeded)  restarting[0m
+        19:35:46.323442 [38;5;39m[c2] (succeeded)  [0m
+        19:35:46.323451 [38;5;217m[p23] (succeeded)  queuing "c23"[0m
+        19:35:46.323479 [38;5;110m[c10] (running)  job running[0m
+        19:35:46.323520 [38;5;143m[c13] (succeeded)  [0m
+        19:35:46.323547 [38;5;110m[p0] (succeeded)  restarting[0m
+        19:35:46.323564 [38;5;143m[p3] (succeeded)  restarting[0m
+        19:35:46.323586 [38;5;110m[p0] (succeeded)  queuing "c0"[0m
+        19:35:46.323602 [38;5;143m[p3] (succeeded)  queuing "c3"[0m
+        19:35:46.323603 [38;5;183m[p10] (waiting)  [0m
+        19:35:46.323624 [38;5;111m[p1] (succeeded)  restarting[0m
+        19:35:46.323641 [38;5;35m[p27] (succeeded)  restarting[0m
+        19:35:46.323651 [38;5;111m[p1] (succeeded)  queuing "c1"[0m
+        19:35:46.323665 [38;5;35m[p27] (succeeded)  queuing "c27"[0m
+        19:35:46.323676 [38;5;110m[c10] (running)  starting process[0m
+        19:35:46.323695 [38;5;35m[p18] (succeeded)  restarting[0m
+        19:35:46.323720 [38;5;35m[p18] (succeeded)  queuing "c18"[0m
+        19:35:46.323725 [38;5;183m[p10] (running)  job running[0m
+        19:35:46.323746 [38;5;178m[p8] (succeeded)  restarting[0m
+        19:35:46.323755 [38;5;144m[c14] (succeeded)  [0m
+        19:35:46.323769 [38;5;178m[p8] (succeeded)  queuing "c8"[0m
+        19:35:46.323792 [38;5;34m[p17] (succeeded)  restarting[0m
+        19:35:46.323801 [38;5;218m[p15] (succeeded)  restarting[0m
+        19:35:46.323815 [38;5;34m[p17] (succeeded)  queuing "c17"[0m
+        19:35:46.323822 [38;5;218m[p15] (succeeded)  queuing "c15"[0m
+        19:35:46.323830 [38;5;183m[p10] (succeeded)  [0m
+        19:35:46.323842 [38;5;219m[p25] (succeeded)  restarting[0m
+        19:35:46.323847 [38;5;147m[p7] (succeeded)  restarting[0m
+        19:35:46.323864 [38;5;219m[p25] (succeeded)  queuing "c25"[0m
+        19:35:46.323868 [38;5;147m[p7] (succeeded)  queuing "c7"[0m
+        19:35:46.323620 [38;5;215m[p21] (succeeded)  restarting[0m
+        19:35:46.323897 [38;5;215m[p21] (succeeded)  queuing "c21"[0m
+        19:35:46.323921 [38;5;34m[p26] (succeeded)  restarting[0m
+        19:35:46.323944 [38;5;34m[p26] (succeeded)  queuing "c26"[0m
+        19:35:46.323942 [38;5;146m[c16] (succeeded)  [0m
+        19:35:46.323993 [38;5;36m[p19] (succeeded)  restarting[0m
+        19:35:46.324134 [38;5;36m[p19] (succeeded)  queuing "c19"[0m
+        19:35:46.324150 [38;5;71m[c4] (succeeded)  [0m
+        19:35:46.324263 [38;5;111m[c11] (waiting)  [0m
+        19:35:46.324332 [38;5;111m[c11] (running)  job running[0m
+        19:35:46.324437 [38;5;214m[p11] (waiting)  [0m
+        19:35:46.324503 [38;5;111m[c11] (running)  starting process[0m
+        19:35:46.324519 [38;5;214m[p11] (running)  job running[0m
+        19:35:46.324619 [38;5;214m[p11] (succeeded)  [0m
+        19:35:46.324731 [38;5;216m[p22] (waiting)  [0m
+        19:35:46.324811 [38;5;216m[p22] (running)  job running[0m
+        19:35:46.324903 [38;5;216m[p22] (succeeded)  [0m
+        19:35:46.325047 [38;5;146m[p6] (waiting)  [0m
+        19:35:46.325129 [38;5;146m[p6] (running)  job running[0m
+        19:35:46.325169 [38;5;110m[c10] (succeeded)  [0m
+        19:35:46.325234 [38;5;146m[p6] (succeeded)  [0m
+        19:35:46.325251 [38;5;143m[c22] (waiting)  [0m
+        19:35:46.325317 [38;5;143m[c22] (running)  job running[0m
+        19:35:46.325410 [38;5;215m[p12] (waiting)  [0m
+        19:35:46.325447 [38;5;143m[c22] (running)  starting process[0m
+        19:35:46.325491 [38;5;215m[p12] (running)  job running[0m
+        19:35:46.325585 [38;5;215m[p12] (succeeded)  [0m
+        19:35:46.325691 [38;5;218m[p24] (waiting)  [0m
+        19:35:46.325811 [38;5;218m[p24] (running)  job running[0m
+        19:35:46.325827 [38;5;111m[c11] (succeeded)  [0m
+        19:35:46.325907 [38;5;218m[p24] (succeeded)  [0m
+        19:35:46.325940 [38;5;36m[p28] (waiting)  [0m
+        19:35:46.326025 [38;5;36m[p28] (running)  job running[0m
+        19:35:46.326069 [38;5;179m[c28] (waiting)  [0m
+        19:35:46.326098 [38;5;36m[p28] (succeeded)  [0m
+        19:35:46.326163 [38;5;179m[c28] (running)  job running[0m
+        19:35:46.326167 [38;5;142m[c12] (waiting)  [0m
+        19:35:46.326207 [38;5;142m[c12] (running)  job running[0m
+        19:35:46.326496 [38;5;142m[c12] (running)  starting process[0m
+        19:35:46.326581 [38;5;110m[p0] (waiting)  [0m
+        19:35:46.326592 [38;5;73m[c6] (waiting)  [0m
+        19:35:46.326633 [38;5;110m[p0] (running)  job running[0m
+        19:35:46.326636 [38;5;179m[c28] (running)  starting process[0m
+        19:35:46.326651 [38;5;73m[c6] (running)  job running[0m
+        19:35:46.326692 [38;5;110m[p0] (succeeded)  [0m
+        19:35:46.326765 [38;5;72m[c5] (waiting)  [0m
+        19:35:46.326780 [38;5;73m[c6] (running)  starting process[0m
+        19:35:46.326817 [38;5;72m[c5] (running)  job running[0m
+        19:35:46.326983 [38;5;72m[c5] (running)  starting process[0m
+        19:35:46.328082 [38;5;143m[c22] (succeeded)  [0m
+        19:35:46.328244 [38;5;73m[c6] (succeeded)  [0m
+        19:35:46.328320 [38;5;147m[c17] (waiting)  [0m
+        19:35:46.328317 [38;5;145m[p5] (waiting)  [0m
+        19:35:46.328386 [38;5;147m[c17] (running)  job running[0m
+        19:35:46.328419 [38;5;145m[c24] (waiting)  [0m
+        19:35:46.328442 [38;5;145m[p5] (running)  job running[0m
+        19:35:46.328478 [38;5;145m[c24] (running)  job running[0m
+        19:35:46.328515 [38;5;70m[c3] (waiting)  [0m
+        19:35:46.328591 [38;5;70m[c3] (running)  job running[0m
+        19:35:46.328605 [38;5;145m[p5] (succeeded)  [0m
+        19:35:46.328705 [38;5;37m[p29] (waiting)  [0m
+        19:35:46.328750 [38;5;147m[c17] (running)  starting process[0m
+        19:35:46.328758 [38;5;111m[p1] (waiting)  [0m
+        19:35:46.328761 [38;5;37m[p29] (running)  job running[0m
+        19:35:46.328832 [38;5;111m[p1] (running)  job running[0m
+        19:35:46.328846 [38;5;37m[p29] (succeeded)  [0m
+        19:35:46.328906 [38;5;111m[p1] (succeeded)  [0m
+        19:35:46.328916 [38;5;180m[c29] (waiting)  [0m
+        19:35:46.328976 [38;5;180m[c29] (running)  job running[0m
+        19:35:46.329032 [38;5;35m[p27] (waiting)  [0m
+        19:35:46.329074 [38;5;35m[p27] (running)  job running[0m
+        19:35:46.329137 [38;5;35m[p27] (succeeded)  [0m
+        19:35:46.329143 [38;5;144m[c23] (waiting)  [0m
+        19:35:46.329210 [38;5;144m[c23] (running)  job running[0m
+        19:35:46.329217 [38;5;180m[c29] (running)  starting process[0m
+        19:35:46.329321 [38;5;144m[c23] (running)  starting process[0m
+        19:35:46.330601 [38;5;217m[p23] (waiting)  [0m
+        19:35:46.330652 [38;5;217m[p23] (running)  job running[0m
+        19:35:46.330710 [38;5;217m[p23] (succeeded)  [0m
+        19:35:46.330824 [38;5;143m[p3] (waiting)  [0m
+        19:35:46.330867 [38;5;143m[p3] (running)  job running[0m
+        19:35:46.330918 [38;5;143m[p3] (succeeded)  [0m
+        19:35:46.330991 [38;5;72m[c5] (succeeded)  [0m
+        19:35:46.331105 [38;5;144m[c23] (succeeded)  [0m
+        19:35:46.331180 [38;5;178m[p8] (waiting)  [0m
+        19:35:46.331229 [38;5;178m[c18] (waiting)  [0m
+        19:35:46.331233 [38;5;178m[p8] (running)  job running[0m
+        19:35:46.331284 [38;5;178m[c18] (running)  job running[0m
+        19:35:46.331292 [38;5;178m[p8] (succeeded)  [0m
+        19:35:46.331351 [38;5;38m[c1] (waiting)  [0m
+        19:35:46.331385 [38;5;38m[c1] (running)  job running[0m
+        19:35:46.331407 [38;5;178m[c18] (running)  starting process[0m
+        19:35:46.331550 [38;5;38m[c1] (running)  starting process[0m
+        19:35:46.331941 [38;5;145m[c24] (running)  starting process[0m
+        19:35:46.332704 [38;5;75m[c8] (waiting)  [0m
+        19:35:46.332759 [38;5;75m[c8] (running)  job running[0m
+        19:35:46.332884 [38;5;75m[c8] (running)  starting process[0m
+        19:35:46.332887 [38;5;178m[c27] (waiting)  [0m
+        19:35:46.332947 [38;5;178m[c27] (running)  job running[0m
+        19:35:46.333197 [38;5;178m[c27] (running)  starting process[0m
+        19:35:46.333298 [38;5;147m[c26] (waiting)  [0m
+        19:35:46.333364 [38;5;147m[c26] (running)  job running[0m
+        19:35:46.333526 [38;5;147m[c26] (running)  starting process[0m
+        19:35:46.333739 [38;5;70m[c3] (running)  starting process[0m
+        19:35:46.335062 [38;5;147m[c17] (succeeded)  [0m
+        19:35:46.335126 [38;5;37m[c0] (waiting)  [0m
+        19:35:46.335170 [38;5;142m[c12] (succeeded)  [0m
+        19:35:46.335187 [38;5;37m[c0] (running)  job running[0m
+        19:35:46.335244 [38;5;179m[c28] (succeeded)  [0m
+        19:35:46.335331 [38;5;37m[c0] (running)  starting process[0m
+        19:35:46.335357 [38;5;70m[c3] (succeeded)  [0m
+        19:35:46.335412 [38;5;145m[c24] (succeeded)  [0m
+        19:35:46.335515 [38;5;215m[p21] (waiting)  [0m
+        19:35:46.335556 [38;5;215m[p21] (running)  job running[0m
+        19:35:46.335603 [38;5;215m[p21] (succeeded)  [0m
+        19:35:46.335654 [38;5;34m[p17] (waiting)  [0m
+        19:35:46.335687 [38;5;34m[p17] (running)  job running[0m
+        19:35:46.335731 [38;5;34m[p17] (succeeded)  [0m
+        19:35:46.335777 [38;5;145m[c15] (waiting)  [0m
+        19:35:46.335812 [38;5;145m[c15] (running)  job running[0m
+        19:35:46.335932 [38;5;145m[c15] (running)  starting process[0m
+        19:35:46.336304 [38;5;34m[p26] (waiting)  [0m
+        19:35:46.336382 [38;5;34m[p26] (running)  job running[0m
+        19:35:46.336351 [38;5;218m[p15] (waiting)  [0m
+        19:35:46.336467 [38;5;218m[p15] (running)  job running[0m
+        19:35:46.336494 [38;5;34m[p26] (succeeded)  [0m
+        19:35:46.336572 [38;5;218m[p15] (succeeded)  [0m
+        19:35:46.336588 [38;5;142m[c21] (waiting)  [0m
+        19:35:46.336662 [38;5;142m[c21] (running)  job running[0m
+        19:35:46.336724 [38;5;180m[c29] (succeeded)  [0m
+        19:35:46.336805 [38;5;142m[c21] (running)  starting process[0m
+        19:35:46.336880 [38;5;75m[c8] (succeeded)  [0m
+        19:35:46.336945 [38;5;178m[c18] (succeeded)  [0m
+        19:35:46.337119 [38;5;35m[p18] (waiting)  [0m
+        19:35:46.337181 [38;5;35m[p18] (running)  job running[0m
+        19:35:46.337219 [38;5;219m[p25] (waiting)  [0m
+        19:35:46.337271 [38;5;35m[p18] (succeeded)  [0m
+        19:35:46.337273 [38;5;219m[p25] (running)  job running[0m
+        19:35:46.337336 [38;5;146m[c25] (waiting)  [0m
+        19:35:46.337385 [38;5;219m[p25] (succeeded)  [0m
+        19:35:46.337415 [38;5;146m[c25] (running)  job running[0m
+        19:35:46.337568 [38;5;146m[c25] (running)  starting process[0m
+        19:35:46.337647 [38;5;38m[c1] (succeeded)  [0m
+        19:35:46.337799 [38;5;178m[c27] (succeeded)  [0m
+        19:35:46.337914 [38;5;37m[c0] (succeeded)  [0m
+        19:35:46.338078 [38;5;179m[c19] (waiting)  [0m
+        19:35:46.338176 [38;5;179m[c19] (running)  job running[0m
+        19:35:46.338355 [38;5;179m[c19] (running)  starting process[0m
+        19:35:46.339315 [38;5;147m[c26] (succeeded)  [0m
+        19:35:46.339445 [38;5;142m[c21] (succeeded)  [0m
+        19:35:46.339645 [38;5;147m[p7] (waiting)  [0m
+        19:35:46.339709 [38;5;147m[p7] (running)  job running[0m
+        19:35:46.339972 [38;5;36m[p19] (waiting)  [0m
+        19:35:46.340072 [38;5;36m[p19] (running)  job running[0m
+        19:35:46.340228 [38;5;36m[p19] (succeeded)  [0m
+        19:35:46.340448 [38;5;179m[c19] (succeeded)  [0m
+        19:35:46.340538 [38;5;74m[c7] (waiting)  [0m
+        19:35:46.340587 [38;5;74m[c7] (running)  job running[0m
+        19:35:46.340694 [38;5;146m[c25] (succeeded)  [0m
+        19:35:46.340738 [38;5;145m[c15] (succeeded)  [0m
+        19:35:46.340830 [38;5;74m[c7] (running)  starting process[0m
+        19:35:46.341072 [38;5;147m[p7] (succeeded)  [0m
+        19:35:46.342828 🔵 all requested tasks are running:
+        19:35:46.342932 [38;5;74m[c7] (succeeded)  [0m
+        19:35:48.302910 waiting for all tasks to complete
+        19:35:48.303068 [38;5;216m[p13] (succeeded)  queuing "c13"[0m
+        19:35:48.303114 [38;5;35m[p27] (succeeded)  queuing "c27"[0m
+        19:35:48.303125 [38;5;216m[p22] (succeeded)  queuing "c22"[0m
+        19:35:48.303140 [38;5;37m[p29] (succeeded)  queuing "c29"[0m
+        19:35:48.303146 [38;5;35m[p18] (succeeded)  queuing "c18"[0m
+        19:35:48.303165 [38;5;34m[p26] (succeeded)  queuing "c26"[0m
+        19:35:48.303194 [38;5;111m[p1] (succeeded)  queuing "c1"[0m
+        19:35:48.303197 [38;5;178m[p8] (succeeded)  queuing "c8"[0m
+        19:35:48.303200 [38;5;36m[p28] (succeeded)  queuing "c28"[0m
+        19:35:48.303208 [38;5;36m[p19] (succeeded)  queuing "c19"[0m
+        19:35:48.303228 [38;5;215m[p21] (succeeded)  queuing "c21"[0m
+        19:35:48.303235 [38;5;34m[p17] (succeeded)  queuing "c17"[0m
+        19:35:48.303243 [38;5;217m[p23] (succeeded)  queuing "c23"[0m
+        19:35:48.303258 [38;5;214m[p20] (succeeded)  queuing "c20"[0m
+        19:35:48.303258 [38;5;142m[p2] (succeeded)  queuing "c2"[0m
+        19:35:48.303270 [38;5;218m[p24] (succeeded)  queuing "c24"[0m
+        19:35:48.303277 [38;5;217m[p14] (succeeded)  queuing "c14"[0m
+        19:35:48.303291 [38;5;147m[p7] (succeeded)  queuing "c7"[0m
+        19:35:48.303307 [38;5;183m[p10] (succeeded)  queuing "c10"[0m
+        19:35:48.303309 [38;5;110m[p0] (succeeded)  queuing "c0"[0m
+        19:35:48.303338 [38;5;179m[p9] (succeeded)  queuing "c9"[0m
+        19:35:48.303376 [38;5;218m[p15] (succeeded)  queuing "c15"[0m
+        19:35:48.303353 [38;5;219m[p25] (succeeded)  queuing "c25"[0m
+        19:35:48.303390 [38;5;143m[p3] (succeeded)  queuing "c3"[0m
+        19:35:48.303306 [38;5;146m[p6] (succeeded)  queuing "c6"[0m
+        19:35:48.303398 [38;5;144m[p4] (succeeded)  queuing "c4"[0m
+        19:35:48.303407 [38;5;145m[p5] (succeeded)  queuing "c5"[0m
+        19:35:48.303360 [38;5;215m[p12] (succeeded)  queuing "c12"[0m
+        19:35:48.303438 [38;5;219m[p16] (succeeded)  queuing "c16"[0m
+        19:35:48.303320 [38;5;214m[p11] (succeeded)  queuing "c11"[0m
+        19:35:48.303490 [0;30m[p9] (succeeded) [0m
+        19:35:48.303574 [0;30m[p8] (succeeded) [0m
+        19:35:48.303585 [0;30m[c27] (succeeded) [0m
+        19:35:48.303596 [0;30m[p18] (succeeded) [0m
+        19:35:48.303606 [0;30m[c11] (succeeded) [0m
+        19:35:48.303614 [0;30m[p6] (succeeded) [0m
+        19:35:48.303624 [0;30m[c13] (succeeded) [0m
+        19:35:48.303634 [0;30m[c18] (succeeded) [0m
+        19:35:48.303643 [0;30m[p23] (succeeded) [0m
+        19:35:48.303655 [0;30m[c0] (succeeded) [0m
+        19:35:48.303664 [0;30m[p25] (succeeded) [0m
+        19:35:48.303676 [0;30m[p3] (succeeded) [0m
+        19:35:48.303685 [0;30m[c21] (succeeded) [0m
+        19:35:48.303695 [0;30m[c9] (succeeded) [0m
+        19:35:48.303706 [0;30m[c22] (succeeded) [0m
+        19:35:48.303717 [0;30m[c26] (succeeded) [0m
+        19:35:48.303727 [0;30m[p29] (succeeded) [0m
+        19:35:48.303736 [0;30m[p7] (succeeded) [0m
+        19:35:48.303744 [0;30m[p5] (succeeded) [0m
+        19:35:48.303755 [0;30m[c12] (succeeded) [0m
+        19:35:48.303766 [0;30m[c15] (succeeded) [0m
+        19:35:48.303776 [0;30m[c25] (succeeded) [0m
+        19:35:48.303785 [0;30m[p19] (succeeded) [0m
+        19:35:48.303798 [0;30m[c8] (succeeded) [0m
+        19:35:48.303810 [0;30m[p0] (succeeded) [0m
+        19:35:48.303818 [0;30m[c23] (succeeded) [0m
+        19:35:48.303830 [0;30m[c14] (succeeded) [0m
+        19:35:48.303841 [0;30m[p28] (succeeded) [0m
+        19:35:48.303849 [0;30m[c28] (succeeded) [0m
+        19:35:48.303857 [0;30m[c29] (succeeded) [0m
+        19:35:48.303868 [0;30m[c10] (succeeded) [0m
+        19:35:48.303877 [0;30m[c24] (succeeded) [0m
+        19:35:48.303884 [0;30m[p27] (succeeded) [0m
+        19:35:48.303895 [0;30m[c4] (succeeded) [0m
+        19:35:48.303904 [0;30m[p11] (succeeded) [0m
+        19:35:48.303912 [0;30m[c3] (succeeded) [0m
+        19:35:48.303922 [0;30m[p1] (succeeded) [0m
+        19:35:48.303932 [0;30m[c5] (succeeded) [0m
+        19:35:48.303944 [0;30m[p15] (succeeded) [0m
+        19:35:48.303953 [0;30m[p22] (succeeded) [0m
+        19:35:48.303962 [0;30m[p12] (succeeded) [0m
+        19:35:48.303973 [0;30m[p24] (succeeded) [0m
+        19:35:48.303981 [0;30m[c1] (succeeded) [0m
+        19:35:48.303991 [0;30m[p26] (succeeded) [0m
+        19:35:48.304040 [0;30m[p21] (succeeded) [0m
+        19:35:48.304054 [0;30m[p17] (succeeded) [0m
+        19:35:48.304064 [0;30m[c2] (succeeded) [0m
+        19:35:48.304076 [0;30m[c17] (succeeded) [0m
+        19:35:48.304086 [0;30m[p10] (succeeded) [0m
+        19:35:48.304140 [0;30m[p2] (succeeded) [0m
+        19:35:48.304149 [0;30m[p16] (succeeded) [0m
+        19:35:48.304159 [0;30m[p13] (succeeded) [0m
+        19:35:48.304169 [0;30m[p4] (succeeded) [0m
+        19:35:48.304177 [0;30m[c7] (succeeded) [0m
+        19:35:48.304185 [0;30m[c19] (succeeded) [0m
+        19:35:48.304194 [0;30m[p20] (succeeded) [0m
+        19:35:48.304204 [0;30m[p14] (succeeded) [0m
+        19:35:48.304211 [0;30m[c20] (succeeded) [0m
+        19:35:48.304219 [0;30m[c6] (succeeded) [0m
+        19:35:48.304229 [0;30m[c16] (succeeded) [0m
+--- FAIL: TestAuditProbeCallbackAfterCancel (11.00s)
+    audit_test.go:372: hung HTTP endpoint: no failure reported after 10s with period 1s, failureThreshold 1
+    audit_test.go:378: callback(true) delivered after the run was cancelled
+--- FAIL: TestAuditTCPProbeClosesConn (3.00s)
+    audit_test.go:399: probe connection still open 2s after the probe: read tcp 127.0.0.1:35293->127.0.0.1:54338: i/o timeout
+--- FAIL: TestAuditRunningMessagePort (5.02s)
+    audit_test.go:417: numeric port is announced as http://localhost:0
+    audit_test.go:56: engine log:
+        19:36:02.314377 [38;5;179m[a] (waiting)  [0m
+        19:36:02.314428 [38;5;179m[a] (starting)  service starting[0m
+        19:36:02.314649 [38;5;179m[a] (starting)  starting process[0m
+        19:36:07.315380 [38;5;179m[a] (running)  readiness probe succeeded[0m
+        19:36:07.315440 🔵 all requested tasks are running:
+        19:36:07.315459  - a: http://localhost:0
+        19:36:07.330247 waiting for all tasks to complete
+        19:36:07.330657 [38;5;179m[a] (cancelled)  [0m
+        19:36:07.330697 [0;30m[a] (cancelled) [0m
+FAIL
+FAIL	github.com/kitproj/kit/internal	86.195s
+FAIL

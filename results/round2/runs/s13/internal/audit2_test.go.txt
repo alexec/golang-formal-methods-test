@@ -1,0 +1,96 @@
+package internal
+
+import (
+	"net"
+	"os"
+	"os/exec"
+	"runtime"
+	"strings"
+	"syscall"
+	"testing"
+	"time"
+
+	"github.com/kitproj/kit/internal/types"
+)
+
+// control for TestAuditGracefulTermination: the same script does finish on a plain group SIGTERM
+func TestAudit2TermControl(t *testing.T) {
+	t.Chdir(t.TempDir())
+	cmd := exec.Command("sh", "-c", `trap 'sleep 0.3; echo clean > out; exit 0' TERM; echo up > up; while :; do sleep 0.05; done`)
+	cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
+	if err := cmd.Start(); err != nil {
+		t.Fatal(err)
+	}
+	time.Sleep(time.Second)
+	_ = syscall.Kill(-cmd.Process.Pid, syscall.SIGTERM)
+	_ = cmd.Wait()
+	if len(lines("out")) != 1 {
+		t.Error("control failed")
+	}
+}
+
+func TestAudit2AtomicReplaceTriggersRerun(t *testing.T) {
+	t.Chdir(t.TempDir())
+	_ = os.WriteFile("src", []byte("1"), 0644)
+	time.AfterFunc(time.Second, func() { _ = os.WriteFile("tmp", []byte("2"), 0644); _ = os.Rename("tmp", "src") })
+	time.AfterFunc(2*time.Second, func() { _ = os.WriteFile("src", []byte("3"), 0644) })
+	_, _, out := runHere(t, 4*time.Second, types.Tasks{
+		"svc": {Type: types.TaskTypeService, Sh: "echo x >> runs; exec sleep 60", Watch: types.Strings{"src"}},
+	}, nil, []string{"svc"}, nil)
+	if n := len(lines("runs")); n < 2 {
+		t.Errorf("runs=%d after rename-over and a later write\n%s", n, out)
+	}
+}
+
+func TestAudit2LogFileErrorIsRestarted(t *testing.T) {
+	err, timedOut, out := runWF(t, 6*time.Second, types.Tasks{
+		"svc": {Type: types.TaskTypeService, Sh: "exec sleep 60", Log: "nodir/svc.log"},
+	}, nil, []string{"svc"}, nil)
+	if strings.Count(out, "no ports to expose") < 2 && timedOut {
+		t.Errorf("Always service neither restarted nor exited: err=%v\n%s", err, out)
+	}
+}
+
+func TestAudit2ReadinessBlipDoesNotRerunChildren(t *testing.T) {
+	l, err := net.Listen("tcp", "localhost:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	addr := l.Addr().String()
+	port := uint16(l.Addr().(*net.TCPAddr).Port)
+	time.AfterFunc(2500*time.Millisecond, func() { _ = l.Close() })
+	l2 := make(chan net.Listener, 1)
+	time.AfterFunc(3500*time.Millisecond, func() { x, _ := net.Listen("tcp", addr); l2 <- x })
+	_, _, out := runWF(t, 7*time.Second, types.Tasks{
+		"svc":   {Sh: "exec sleep 60", Ports: types.Ports{{ContainerPort: port}}, ReadinessProbe: &types.Probe{TCPSocket: &types.TCPSocketAction{Port: port}, PeriodSeconds: 1}},
+		"child": {Type: types.TaskTypeService, Sh: "echo x >> runs; exec sleep 60", Dependencies: types.Strings{"svc"}},
+	}, nil, []string{"child"}, nil)
+	if x := <-l2; x != nil {
+		_ = x.Close()
+	}
+	if n := len(lines("runs")); n != 1 {
+		t.Errorf("child runs=%d\n%s", n, out)
+	}
+}
+
+func TestAudit2AlwaysJobChildStartsPromptly(t *testing.T) {
+	_, _, out := runWF(t, 2*time.Second, types.Tasks{
+		"job":   {Sh: "true", RestartPolicy: "Always"},
+		"child": {Sh: "echo x >> runs", Dependencies: types.Strings{"job"}},
+	}, nil, []string{"child"}, nil)
+	if n := len(lines("runs")); n != 1 {
+		t.Errorf("child not started 2s after its only dependency succeeded\n%s", out)
+	}
+}
+
+func TestAudit2NoGoroutineLeak(t *testing.T) {
+	for i := 0; i < 60; i++ {
+		_, _, _ = runWF(t, 5*time.Second, types.Tasks{"a": {Sh: "true"}}, nil, []string{"a"}, nil)
+	}
+	time.Sleep(time.Second)
+	buf := make([]byte, 1<<20)
+	s := string(buf[:runtime.Stack(buf, true)])
+	if n := strings.Count(s, "RunSubgraph"); n > 0 {
+		t.Errorf("%d stack mentions of RunSubgraph remain after 60 runs\n%.1500s", n, s[strings.Index(s, "RunSubgraph")-200:])
+	}
+}

@@ -1,0 +1,70 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 83 and seed -4321658197478930920 with 1 worker on 4 cores with 3040MB heap and 64MB offheap memory [pid: 32006] (Linux 6.18.44-fc-v4990 amd64, Ubuntu 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /home/user/w-344a3e87/tla/Restart.tla
+Parsing file /home/user/w-344a3e87/tla/tmp/Integers.tla
+Parsing file /home/user/w-344a3e87/tla/tmp/Naturals.tla
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Restart
+Starting... (2026-12-22 19:34:58)
+Implied-temporal checking--satisfiability problem has 2 branches.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-22 19:34:59.
+Progress(16) at 2026-12-22 19:34:59: 33 states generated, 30 distinct states found, 0 states left on queue.
+Checking 2 branches of temporal properties for the complete state space with 60 total distinct states at (2026-12-22 19:34:59)
+Error: Temporal properties were violated.
+
+Error: The following behavior constitutes a counter-example:
+
+State 1: <Initial predicate>
+/\ cancelled = FALSE
+/\ runs = 1
+/\ probeUsed = FALSE
+/\ failedRun = 0
+/\ phase = "waiting"
+/\ pc = "start"
+
+State 2: <CreateLog line 13, col 3 to line 16, col 45 of module Restart>
+/\ cancelled = FALSE
+/\ runs = 1
+/\ probeUsed = FALSE
+/\ failedRun = 0
+/\ phase = "running"
+/\ pc = "proc"
+
+State 3: <ProcExit line 21, col 3 to line 25, col 45 of module Restart>
+/\ cancelled = FALSE
+/\ runs = 1
+/\ probeUsed = FALSE
+/\ failedRun = 1
+/\ phase = "failed"
+/\ pc = "policy"
+
+State 4: <CheckPolicy line 27, col 3 to line 29, col 63 of module Restart>
+/\ cancelled = FALSE
+/\ runs = 1
+/\ probeUsed = FALSE
+/\ failedRun = 1
+/\ phase = "failed"
+/\ pc = "delay"
+
+State 5: <ProbeFail line 18, col 3 to line 19, col 77 of module Restart>
+/\ cancelled = TRUE
+/\ runs = 1
+/\ probeUsed = TRUE
+/\ failedRun = 1
+/\ phase = "failed"
+/\ pc = "delay"
+
+State 6: <Delay line 31, col 3 to line 34, col 63 of module Restart>
+/\ cancelled = TRUE
+/\ runs = 1
+/\ probeUsed = TRUE
+/\ failedRun = 1
+/\ phase = "failed"
+/\ pc = "ended"
+
+State 7: Stuttering
+Finished checking temporal properties in 00s at 2026-12-22 19:34:59
+33 states generated, 30 distinct states found, 0 states left on queue.
+Finished in 00s at (2026-12-22 19:34:59)

@@ -1,0 +1,247 @@
+{
+ "clean": {
+  "rc": 0,
+  "seconds": 3.9,
+  "tail": ""
+ },
+ "C01": {
+  "rc": 1,
+  "seconds": 7.2,
+  "tail": "internal/run.go cognitive complexity 351 of func `RunSubgraph` is high (> 30) (gocognit)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\n"
+ },
+ "C02": {
+  "rc": 1,
+  "seconds": 6.6,
+  "tail": "internal/run.go missing whitespace above this line (invalid statement above assign) (wsl_v5)\ninternal/run.go only one cuddle assignment allowed before defer statement (wsl)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\n"
+ },
+ "C03": {
+  "rc": 1,
+  "seconds": 6.4,
+  "tail": "internal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\n"
+ },
+ "C04": {
+  "rc": 1,
+  "seconds": 6.3,
+  "tail": "internal/run.go string `skipped` has 3 occurrences, make it a constant (goconst)\ninternal/task_node.go missing whitespace above this line (too many statements above if) (wsl_v5)\ninternal/task_node.go string `skipped` has 3 occurrences, make it a constant (goconst)\ninternal/terminal.go string `skipped` has 3 occurrences, make it a constant (goconst)\n"
+ },
+ "C05": {
+  "rc": 1,
+  "seconds": 6.6,
+  "tail": "internal/dag.go return with no blank line before (nlreturn)\ninternal/run.go cognitive complexity 357 of func `RunSubgraph` is high (> 30) (gocognit)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\n"
+ },
+ "C06": {
+  "rc": 1,
+  "seconds": 6.7,
+  "tail": "internal/run.go missing whitespace above this line (invalid statement above send) (wsl_v5)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\n"
+ },
+ "C07": {
+  "rc": 1,
+  "seconds": 6.4,
+  "tail": "internal/run.go variable name 't' is too short for the scope of its usage (varnamelen)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\n"
+ },
+ "C08": {
+  "rc": 1,
+  "seconds": 6.1,
+  "tail": "internal/run.go cognitive complexity 373 of func `RunSubgraph` is high (> 30) (gocognit)\ninternal/run.go if statements should only be cuddled with assignments (wsl)\ninternal/run.go if statements should only be cuddled with assignments (wsl)\ninternal/run.go internal.TaskNode is missing fields Message, changed, gen, status (exhaustruct)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\n"
+ },
+ "C09": {
+  "rc": 1,
+  "seconds": 6.0,
+  "tail": "internal/dispatch.go return with no blank line before (nlreturn)\n"
+ },
+ "C10": {
+  "rc": 1,
+  "seconds": 6.4,
+  "tail": "internal/run.go assignments should only be cuddled with other assignments (wsl)\ninternal/run.go cognitive complexity 356 of func `RunSubgraph` is high (> 30) (gocognit)\ninternal/run.go if statements should only be cuddled with assignments (wsl)\ninternal/run.go parameter name 'f' is too short for the scope of its usage (varnamelen)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\n"
+ },
+ "C11": {
+  "rc": 1,
+  "seconds": 6.6,
+  "tail": "internal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\n"
+ },
+ "C12": {
+  "rc": 1,
+  "seconds": 6.8,
+  "tail": "internal/run.go cognitive complexity 355 of func `RunSubgraph` is high (> 30) (gocognit)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\n"
+ },
+ "C13": {
+  "rc": 1,
+  "seconds": 7.0,
+  "tail": "internal/run.go cognitive complexity 356 of func `RunSubgraph` is high (> 30) (gocognit)\ninternal/run.go string `failed` has 4 occurrences, make it a constant (goconst)\ninternal/run.go string `succeeded` has 3 occurrences, make it a constant (goconst)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\ninternal/terminal.go string `failed` has 4 occurrences, make it a constant (goconst)\ninternal/terminal.go string `succeeded` has 3 occurrences, make it a constant (goconst)\n"
+ },
+ "C14": {
+  "rc": 1,
+  "seconds": 6.9,
+  "tail": "internal/probe.go declarations should never be cuddled (wsl)\ninternal/probe.go only one cuddle assignment allowed before if statement (wsl)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\n"
+ },
+ "C15": {
+  "rc": 1,
+  "seconds": 6.8,
+  "tail": "internal/run.go internal.TaskNode is missing fields Message, stalledFrom, gen, status (exhaustruct)\ninternal/run.go string `running` has 4 occurrences, make it a constant (goconst)\ninternal/task_node.go assignments should only be cuddled with other assignments (wsl)\ninternal/task_node.go string `running` has 4 occurrences, make it a constant (goconst)\ninternal/task_node.go string `stalled` has 4 occurrences, make it a constant (goconst)\ninternal/terminal.go string `running` has 4 occurrences, make it a constant (goconst)\n"
+ },
+ "C16": {
+  "rc": 1,
+  "seconds": 6.9,
+  "tail": "internal/run.go cognitive complexity 355 of func `RunSubgraph` is high (> 30) (gocognit)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\n"
+ },
+ "C17": {
+  "rc": 1,
+  "seconds": 6.8,
+  "tail": "internal/probe.go calculated cyclomatic complexity for function probeLoop is 13, max is 10 (cyclop)\ninternal/probe.go missing whitespace above this line (no shared variables above expr) (wsl_v5)\ninternal/probe.go missing whitespace above this line (no shared variables above expr) (wsl_v5)\n"
+ },
+ "C18": {
+  "rc": 1,
+  "seconds": 6.5,
+  "tail": "internal/run.go cognitive complexity 359 of func `RunSubgraph` is high (> 30) (gocognit)\ninternal/run.go string `starting` has 3 occurrences, make it a constant (goconst)\n"
+ },
+ "C19": {
+  "rc": 1,
+  "seconds": 6.1,
+  "tail": "internal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\n"
+ },
+ "C21": {
+  "rc": 1,
+  "seconds": 6.8,
+  "tail": "internal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\ninternal/types/env_vars.go return with no blank line before (nlreturn)\n"
+ },
+ "C22": {
+  "rc": 1,
+  "seconds": 6.7,
+  "tail": "internal/run.go avoid inline error handling using `if err := ...; err != nil`; use plain assignment `err := ...` (noinlineerr)\ninternal/run.go cognitive complexity 360 of func `RunSubgraph` is high (> 30) (gocognit)\ninternal/run.go expressions should not be cuddled with blocks (wsl)\ninternal/run.go only one cuddle assignment allowed before defer statement (wsl)\ninternal/run.go return with no blank line before (nlreturn)\ninternal/run.go variable name 'mu' is too short for the scope of its usage (varnamelen)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\ninternal/util/key_lock.go import 'golang.org/x/sync/semaphore' is not allowed from list 'Main' (depguard)\n"
+ },
+ "C23": {
+  "rc": 1,
+  "seconds": 7.1,
+  "tail": "internal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\ninternal/types/ports.go assignments should only be cuddled with other assignments (wsl)\n"
+ },
+ "C24": {
+  "rc": 1,
+  "seconds": 7.9,
+  "tail": "internal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\ninternal/types/task_type.go avoid inline error handling using `if err := ...; err != nil`; use plain assignment `err := ...` (noinlineerr)\ninternal/types/task_type.go error returned from external package is unwrapped: sig: func encoding/json.Unmarshal(data []byte, v any) error (wrapcheck)\ninternal/types/task_type.go only one cuddle assignment allowed before range statement (wsl)\ninternal/types/task_type.go return with no blank line before (nlreturn)\n"
+ },
+ "C25": {
+  "rc": 1,
+  "seconds": 7.7,
+  "tail": "internal/types/ports.go only one cuddle assignment allowed before range statement (wsl)\n"
+ },
+ "C26": {
+  "rc": 1,
+  "seconds": 7.2,
+  "tail": "internal/types/task.go assignments should only be cuddled with other assignments (wsl)\ninternal/types/task.go error returned from external package is unwrapped: sig: func os.Stat(name string) (os.FileInfo, error) (wrapcheck)\ninternal/types/task.go only one cuddle assignment allowed before if statement (wsl)\ninternal/types/task.go return with no blank line before (nlreturn)\ninternal/types/task.go return with no blank line before (nlreturn)\n"
+ },
+ "C27": {
+  "rc": 1,
+  "seconds": 7.6,
+  "tail": "internal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\ninternal/types/strings.go error returned from external package is unwrapped: sig: func encoding/json.Marshal(v any) ([]byte, error) (wrapcheck)\n"
+ },
+ "C28": {
+  "rc": 1,
+  "seconds": 6.9,
+  "tail": "internal/run.go avoid inline error handling using `if err := ...; err != nil`; use plain assignment `err := ...` (noinlineerr)\ninternal/run.go cognitive complexity 356 of func `RunSubgraph` is high (> 30) (gocognit)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\n"
+ },
+ "C29": {
+  "rc": 1,
+  "seconds": 7.5,
+  "tail": "internal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\ninternal/types/envfile.go avoid inline error handling using `if err := ...; err != nil`; use plain assignment `err := ...` (noinlineerr)\ninternal/types/envfile.go declarations should never be cuddled (wsl)\ninternal/types/envfile.go envfiles is a global variable (gochecknoglobals)\ninternal/types/envfile.go error returned from external package is unwrapped: sig: func (*bufio.Scanner).Err() error (wrapcheck)\ninternal/types/envfile.go error returned from external package is unwrapped: sig: func (*os.File).Stat() (os.FileInfo, error) (wrapcheck)\ninternal/types/envfile.go expressions should not be cuddled with blocks (wsl)\ninternal/types/envfile.go if statements should only be cuddled with assignments (wsl)\ninternal/types/envfile.go missing whitespace above this line (invalid statement above assign) (wsl_v5)\ninternal/types/envfile.go only one cuddle assignment allowed before if statement (wsl)\ninternal/types/envfile.go only one cuddle assignment allowed before range statement (wsl)\ninternal/types/envfile.go type assertion must be checked (forcetypeassert)\n"
+ },
+ "C30": {
+  "rc": 1,
+  "seconds": 7.2,
+  "tail": "internal/run.go cognitive complexity 368 of func `RunSubgraph` is high (> 30) (gocognit)\ninternal/run.go expressions should not be cuddled with blocks (wsl)\ninternal/run.go expressions should not be cuddled with blocks (wsl)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\ninternal/types/task.go return with no blank line before (nlreturn)\n"
+ },
+ "C31": {
+  "rc": 1,
+  "seconds": 7.4,
+  "tail": "internal/proc/host.go assignments should only be cuddled with other assignments (wsl)\ninternal/proc/host.go only cuddled expressions if assigning variable or using from line above (wsl)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\n"
+ },
+ "C32": {
+  "rc": 1,
+  "seconds": 7.4,
+  "tail": "internal/server.go cognitive complexity 57 of func `StartServer` is high (> 30) (gocognit)\ninternal/server.go continue with no blank line before (nlreturn)\ninternal/server.go missing whitespace above this line (invalid statement above send) (wsl_v5)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\n"
+ },
+ "C34": {
+  "rc": 1,
+  "seconds": 7.3,
+  "tail": "internal/run.go Function `RunSubgraph$7$9->runLifecycleHook` should pass the context parameter (contextcheck)\ninternal/run.go missing whitespace above this line (invalid statement above expr) (wsl_v5)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\n"
+ },
+ "C35": {
+  "rc": 1,
+  "seconds": 7.2,
+  "tail": "internal/server.go G118: Goroutine uses context.Background/TODO while request-scoped context is available (gosec)\ninternal/server.go Non-inherited new context, use function like `context.WithXXX` instead (contextcheck)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\n"
+ },
+ "C36": {
+  "rc": 1,
+  "seconds": 7.3,
+  "tail": "internal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\n"
+ },
+ "C37": {
+  "rc": 1,
+  "seconds": 7.2,
+  "tail": "internal/run.go assignments should only be cuddled with other assignments (wsl)\ninternal/run.go cognitive complexity 359 of func `RunSubgraph` is high (> 30) (gocognit)\ninternal/run.go only one cuddle assignment allowed before if statement (wsl)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\n"
+ },
+ "C38": {
+  "rc": 1,
+  "seconds": 7.0,
+  "tail": "internal/proc/host.go assignments should only be cuddled with other assignments (wsl)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\n"
+ },
+ "C39": {
+  "rc": 1,
+  "seconds": 6.6,
+  "tail": "internal/run.go Non-inherited new context, use function like `context.WithXXX` instead (contextcheck)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\n"
+ },
+ "C40": {
+  "rc": 1,
+  "seconds": 5.0,
+  "tail": "internal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\n"
+ },
+ "N01": {
+  "rc": 1,
+  "seconds": 20.4,
+  "tail": "internal/run.go avoid inline error handling using `if err := ...; err != nil`; use plain assignment `err := ...` (noinlineerr)\ninternal/run.go cognitive complexity 327 of func `RunSubgraph` is high (> 30) (gocognit)\ninternal/run.go if statements should only be cuddled with assignments (wsl)\ninternal/run.go return with no blank line before (nlreturn)\ninternal/run.go return with no blank line before (nlreturn)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\n"
+ },
+ "N02": {
+  "rc": 1,
+  "seconds": 22.5,
+  "tail": "internal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\n"
+ },
+ "N03": {
+  "rc": 1,
+  "seconds": 21.8,
+  "tail": "internal/run.go cognitive complexity 326 of func `RunSubgraph` is high (> 30) (gocognit)\ninternal/run.go ranges should only be cuddled with assignments used in the iteration (wsl)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\n"
+ },
+ "N04": {
+  "rc": 1,
+  "seconds": 17.8,
+  "tail": "internal/run.go assignments should only be cuddled with other assignments (wsl)\ninternal/run.go cognitive complexity 340 of func `RunSubgraph` is high (> 30) (gocognit)\ninternal/run.go only one cuddle assignment allowed before type switch statement (wsl)\ninternal/run.go return with no blank line before (nlreturn)\ninternal/run.go return with no blank line before (nlreturn)\n"
+ },
+ "N05": {
+  "rc": 1,
+  "seconds": 21.2,
+  "tail": "internal/run.go cognitive complexity 338 of func `RunSubgraph` is high (> 30) (gocognit)\ninternal/run.go if statements should only be cuddled with assignments (wsl)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\n"
+ },
+ "N06": {
+  "rc": 1,
+  "seconds": 22.3,
+  "tail": "internal/probe.go G107: Potential HTTP request made with variable url (gosec)\ninternal/probe.go return with no blank line before (nlreturn)\ninternal/probe.go unnecessary leading newline (whitespace)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\n"
+ },
+ "N07": {
+  "rc": 1,
+  "seconds": 21.7,
+  "tail": "internal/proc/container.go `if id != \"\"` has complex nested blocks (complexity: 13) (nestif)\ninternal/proc/container.go cognitive complexity 44 of func `(*container).Run` is high (> 30) (gocognit)\ninternal/proc/container.go only one cuddle assignment allowed before if statement (wsl)\ninternal/proc/container.go return with no blank line before (nlreturn)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\n"
+ },
+ "N08": {
+  "rc": 1,
+  "seconds": 21.9,
+  "tail": "internal/proc/host.go G204: Subprocess launched with a potential tainted input or cmd arguments (gosec)\ninternal/proc/host.go return with no blank line before (nlreturn)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\n"
+ },
+ "N09": {
+  "rc": 1,
+  "seconds": 18.4,
+  "tail": "internal/server.go avoid inline error handling using `if err := ...; err != nil`; use plain assignment `err := ...` (noinlineerr)\ninternal/server.go avoid inline error handling using `if err := ...; err != nil`; use plain assignment `err := ...` (noinlineerr)\ninternal/server.go avoid inline error handling using `if err := ...; err != nil`; use plain assignment `err := ...` (noinlineerr)\ninternal/server.go error returned from external package is unwrapped: sig: func fmt.Fprintf(w io.Writer, format string, a ...any) (n int, err error) (wrapcheck)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\ninternal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\ninternal/server.go return with no blank line before (nlreturn)\n"
+ },
+ "N10": {
+  "rc": 1,
+  "seconds": 19.5,
+  "tail": "internal/server.go parameter name 'w' is too short for the scope of its usage (varnamelen)\ninternal/types/env_vars.go expressions should not be cuddled with blocks (wsl)\ninternal/types/ports.go append only allowed to cuddle with appended value (wsl)\ninternal/types/tasks.go expressions should not be cuddled with blocks (wsl)\n"
+ }
+}

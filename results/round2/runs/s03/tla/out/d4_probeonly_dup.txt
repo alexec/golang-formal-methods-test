@@ -1,0 +1,153 @@
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=46875 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Warning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the "-XX:+UseParallelGC" property.
+(Use the -nowarning option to disable this warning.)
+Running breadth-first search Model-Checking with fp 64 and seed -3081449205506565203 with 1 worker on 4 cores with 3420MB heap and 64MB offheap memory [pid: 26669] (Linux 6.18.44-fc-v4990 amd64, Ubuntu 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /home/user/w-9eeea88e/tla/Dispatch.tla
+Parsing file /tmp/Naturals.tla
+Parsing file /tmp/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module Dispatch
+Starting... (2026-12-22 19:14:51)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-22 19:14:52.
+Error: Invariant NoDuplicate is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ ev = <<"a", "b">>
+/\ stalledFrom = "none"
+/\ gen = [a |-> 0, b |-> 0]
+/\ early = FALSE
+/\ starts = 0
+/\ last = <<>>
+/\ phase = [a |-> "pending", b |-> "pending"]
+/\ pc = [a |-> "idle", b |-> "idle"]
+/\ ready = [a |-> FALSE, b |-> FALSE]
+
+State 2: <Main line 26, col 3 to line 35, col 57 of module Dispatch>
+/\ ev = <<"b">>
+/\ stalledFrom = "none"
+/\ gen = [a |-> 0, b |-> 0]
+/\ early = FALSE
+/\ starts = 0
+/\ last = <<>>
+/\ phase = [a |-> "pending", b |-> "pending"]
+/\ pc = [a |-> "run", b |-> "idle"]
+/\ ready = [a |-> FALSE, b |-> FALSE]
+
+State 3: <Main line 26, col 3 to line 35, col 57 of module Dispatch>
+/\ ev = <<>>
+/\ stalledFrom = "none"
+/\ gen = [a |-> 0, b |-> 0]
+/\ early = FALSE
+/\ starts = 0
+/\ last = <<>>
+/\ phase = [a |-> "pending", b |-> "pending"]
+/\ pc = [a |-> "run", b |-> "run"]
+/\ ready = [a |-> FALSE, b |-> FALSE]
+
+State 4: <SvcStart line 47, col 16 to line 51, col 70 of module Dispatch>
+/\ ev = <<>>
+/\ stalledFrom = "none"
+/\ gen = [a |-> 1, b |-> 0]
+/\ early = FALSE
+/\ starts = 0
+/\ last = <<>>
+/\ phase = [a |-> "running", b |-> "pending"]
+/\ pc = [a |-> "gen", b |-> "run"]
+/\ ready = [a |-> FALSE, b |-> FALSE]
+
+State 5: <NextGen line 58, col 15 to line 60, col 75 of module Dispatch>
+/\ ev = <<>>
+/\ stalledFrom = "none"
+/\ gen = [a |-> 1, b |-> 0]
+/\ early = FALSE
+/\ starts = 0
+/\ last = <<>>
+/\ phase = [a |-> "running", b |-> "pending"]
+/\ pc = [a |-> "send", b |-> "run"]
+/\ ready = [a |-> FALSE, b |-> FALSE]
+
+State 6: <Send line 61, col 12 to line 63, col 73 of module Dispatch>
+/\ ev = <<"c">>
+/\ stalledFrom = "none"
+/\ gen = [a |-> 1, b |-> 0]
+/\ early = FALSE
+/\ starts = 0
+/\ last = <<>>
+/\ phase = [a |-> "running", b |-> "pending"]
+/\ pc = [a |-> "probing", b |-> "run"]
+/\ ready = [a |-> FALSE, b |-> FALSE]
+
+State 7: <JobDone line 40, col 15 to line 43, col 63 of module Dispatch>
+/\ ev = <<"c">>
+/\ stalledFrom = "none"
+/\ gen = [a |-> 1, b |-> 1]
+/\ early = FALSE
+/\ starts = 0
+/\ last = <<>>
+/\ phase = [a |-> "running", b |-> "succeeded"]
+/\ pc = [a |-> "probing", b |-> "gen"]
+/\ ready = [a |-> FALSE, b |-> TRUE]
+
+State 8: <Main line 26, col 3 to line 35, col 57 of module Dispatch>
+/\ ev = <<>>
+/\ stalledFrom = "none"
+/\ gen = [a |-> 1, b |-> 1]
+/\ early = TRUE
+/\ starts = 1
+/\ last = <<[a |-> 1, b |-> 1]>>
+/\ phase = [a |-> "running", b |-> "succeeded"]
+/\ pc = [a |-> "probing", b |-> "gen"]
+/\ ready = [a |-> FALSE, b |-> TRUE]
+
+State 9: <Probe line 52, col 13 to line 54, col 61 of module Dispatch>
+/\ ev = <<>>
+/\ stalledFrom = "none"
+/\ gen = [a |-> 2, b |-> 1]
+/\ early = TRUE
+/\ starts = 1
+/\ last = <<[a |-> 1, b |-> 1]>>
+/\ phase = [a |-> "running", b |-> "succeeded"]
+/\ pc = [a |-> "gen", b |-> "gen"]
+/\ ready = [a |-> TRUE, b |-> TRUE]
+
+State 10: <NextGen line 58, col 15 to line 60, col 75 of module Dispatch>
+/\ ev = <<>>
+/\ stalledFrom = "none"
+/\ gen = [a |-> 2, b |-> 1]
+/\ early = TRUE
+/\ starts = 1
+/\ last = <<[a |-> 1, b |-> 1]>>
+/\ phase = [a |-> "running", b |-> "succeeded"]
+/\ pc = [a |-> "send", b |-> "gen"]
+/\ ready = [a |-> TRUE, b |-> TRUE]
+
+State 11: <Send line 61, col 12 to line 63, col 73 of module Dispatch>
+/\ ev = <<"c">>
+/\ stalledFrom = "none"
+/\ gen = [a |-> 2, b |-> 1]
+/\ early = TRUE
+/\ starts = 1
+/\ last = <<[a |-> 1, b |-> 1]>>
+/\ phase = [a |-> "running", b |-> "succeeded"]
+/\ pc = [a |-> "done", b |-> "gen"]
+/\ ready = [a |-> TRUE, b |-> TRUE]
+
+State 12: <Main line 26, col 3 to line 35, col 57 of module Dispatch>
+/\ ev = <<>>
+/\ stalledFrom = "none"
+/\ gen = [a |-> 2, b |-> 1]
+/\ early = TRUE
+/\ starts = 2
+/\ last = <<[a |-> 2, b |-> 1]>>
+/\ phase = [a |-> "running", b |-> "succeeded"]
+/\ pc = [a |-> "done", b |-> "gen"]
+/\ ready = [a |-> TRUE, b |-> TRUE]
+
+173 states generated, 92 distinct states found, 12 states left on queue.
+The depth of the complete state graph search is 12.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 4 and the 95th percentile is 3).
+Finished in 00s at (2026-12-22 19:14:52)

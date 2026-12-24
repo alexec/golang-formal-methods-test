@@ -1,0 +1,11 @@
+{
+ "check.sh": "756dbf6f4c73da34a321c6199d211cbc9f6bad77f68acfe7ec88d65b627c9839",
+ "spincheck/expected.txt": "3e1204a955d7e4857e237924ec960f91c67c3b13771dea95edd62b389f1e733e",
+ "spincheck/engine.pml": "701b40b3480825b6ffe47e4b6ba0187c0de36c53549a106f1700d6c8ca835ee6",
+ "spincheck/harness/main.go": "ca1468bd3858d27833a2e6d3b91430184abcec6c81fcd77400b5aeffc1098135",
+ "spincheck/harness/scenarios.go": "8bf2aa22e87f130c69ff701b99eb79799405abdee5194309f0ca7dbd1c8c35cd",
+ "spincheck/harness/values.go": "93bcf91ff959b5408abfb54cf33e8f5822a709212b395adf598951ec3d38eccc",
+ "spincheck/harness/encode.go": "be2eae3bb0c60e0a7ab0669749db02c13af7b6e5751baf96251ba25cd05c27e3",
+ "spincheck/harness/remote.go": "9584ac25c0460232ffdc7567d0028adb86547d5a5265c374d0c8745a87242c3a",
+ "spincheck/harness/child.go": "48f05ebe8e264aeab1afbaf2042dccee2afde7ff0c93b175ff99cf748af5cfe8"
+}

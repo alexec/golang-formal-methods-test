@@ -1,0 +1,42 @@
+--- a/internal/run.go
++++ b/internal/run.go
+@@ -152,6 +152,14 @@
+ 		go func() {
+ 			debounceTimer := time.AfterFunc(0, func() {})
+ 			defer debounceTimer.Stop()
++			// rerunSoon re-runs the task once no more changes arrive for a short while
++			rerunSoon := func(path, change string) {
++				debounceTimer.Stop()
++				debounceTimer = time.AfterFunc(100*time.Millisecond, func() {
++					logger.Printf("[%s] %s %s, re-running\n", node.Name, path, change)
++					events <- node.Name
++				})
++			}
+ 			for {
+ 				select {
+ 				case <-ctx.Done():
+@@ -159,22 +167,14 @@
+ 				case event := <-watcher.Events:
+ 					// Handle file writes
+ 					if event.Op&fsnotify.Write == fsnotify.Write {
+-						debounceTimer.Stop()
+-						debounceTimer = time.AfterFunc(100*time.Millisecond, func() {
+-							logger.Printf("[%s] %s changed, re-running\n", node.Name, event.Name)
+-							events <- node.Name
+-						})
++						rerunSoon(event.Name, "changed")
+ 					}
+ 					// Handle new directories being created - add them to the watcher
+ 					if event.Op&fsnotify.Create == fsnotify.Create {
+ 						if info, err := os.Stat(event.Name); err == nil && info.IsDir() {
+ 							_ = watcher.Add(event.Name)
+ 						}
+-						debounceTimer.Stop()
+-						debounceTimer = time.AfterFunc(100*time.Millisecond, func() {
+-							logger.Printf("[%s] %s created, re-running\n", node.Name, event.Name)
+-							events <- node.Name
+-						})
++						rerunSoon(event.Name, "created")
+ 					}
+ 				}
+ 			}

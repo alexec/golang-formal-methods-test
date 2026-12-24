@@ -1,0 +1,8 @@
+Project, Model, Fun, Type, Mandatory, Info, Line Num, Filename, Link
+,main++main5,main,Comm Param,true,2,6,https://github.com//blob///home/user/w-68e7afad/skel/events_bad/m.go#L5,
+,main++main5,main,Integer as a chan bound,true,2,6,https://github.com//blob///home/user/w-68e7afad/skel/events_bad/m.go#L5,
+,main++main5,main,new channel,false,Name :stream_ch,6,https://github.com//blob///home/user/w-68e7afad/skel/events_bad/m.go#L5,
+,main++main5,main,Comm Param,false,3,7,https://github.com//blob///home/user/w-68e7afad/skel/events_bad/m.go#L5,
+,main++main5,main,Integer as a for upper bound,false,3,7,https://github.com//blob///home/user/w-68e7afad/skel/events_bad/m.go#L5,
+,main++main5,main,Comm Param,false,3,10,https://github.com//blob///home/user/w-68e7afad/skel/events_bad/m.go#L5,
+,main++main5,main,Integer as a for upper bound,false,3,10,https://github.com//blob///home/user/w-68e7afad/skel/events_bad/m.go#L5,

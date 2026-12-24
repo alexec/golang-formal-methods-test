@@ -1,0 +1,11 @@
+{
+ "check.sh": "2efe305b3e8f4d26dfbd2f4ffe35aefde3cc6ed232ce6335ec63d28298f5d305",
+ "gobra_suite/go.mod": "92dfdd607ac02c2d80b9a44f6c7ba2bdd52b88142934b6c3a3e1b4995f86193f",
+ "gobra_suite/specs.go": "3d5bc390af5ad887e84f95aa928b5cb578a37345e3ca763a349ad894ad24b72c",
+ "gobra_suite/run.go": "7e04a7d9ebdd171f247f79ff1356a0b2fa8fef52e70b2e4f5b33b7b810f43512",
+ "gobra_suite/main.go": "4e1487186954bd45dc6008f8dec76fccc5f812e6f4b5ad1010db09197dbc72ad",
+ "gobra_suite/localise.go": "762068e446e753fc0f4796154506d350c8cf4b9a1f58fafdae371cabf210120e",
+ "gobra_suite/suite.bin": "341e81bc379466cff281b61a1606c184bda6c9fa2717a4909b9ce66cc08597eb",
+ "gobra_suite/translate.go": "6686573a57ad093db61c7d9b5e1c7635fba8806a7be49b7959183007d288e9a2",
+ "gobra_suite/mainloop.go": "b049f59f72cd0ffd27caf35f7210abedd1b0590740f4087fc2c843de40b8fe3b"
+}

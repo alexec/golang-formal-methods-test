@@ -1,0 +1,451 @@
+package internal
+
+// Audit tests. Each test asserts the EXPECTED behaviour, so a failure shows a defect.
+
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"fmt"
+	"io"
+	"log"
+	"net"
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"strings"
+	"sync"
+	"testing"
+	"testing/synctest"
+	"time"
+
+	"github.com/kitproj/kit/internal/types"
+)
+
+type syncBuf struct {
+	mu   sync.Mutex
+	b    bytes.Buffer
+	hook func(line string)
+}
+
+func (s *syncBuf) Write(p []byte) (int, error) {
+	if s.hook != nil {
+		s.hook(string(p))
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	fmt.Fprintf(&s.b, "%s ", time.Now().Format("05.000"))
+	return s.b.Write(p)
+}
+func (s *syncBuf) String() string { s.mu.Lock(); defer s.mu.Unlock(); return s.b.String() }
+
+type engine struct {
+	log    *syncBuf
+	cancel context.CancelFunc
+	done   chan struct{}
+	err    error
+}
+
+func start(t *testing.T, wfJSON string, hook func(string), names ...string) *engine {
+	t.Helper()
+	wf := &types.Workflow{}
+	if err := json.Unmarshal([]byte(wfJSON), wf); err != nil {
+		t.Fatal(err)
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	e := &engine{log: &syncBuf{hook: hook}, cancel: cancel, done: make(chan struct{})}
+	go func() {
+		defer close(e.done)
+		e.err = RunSubgraph(ctx, cancel, 0, false, log.New(e.log, "", 0), wf, names, nil)
+	}()
+	t.Cleanup(func() {
+		cancel()
+		select {
+		case <-e.done:
+		case <-time.After(15 * time.Second):
+			t.Error("engine did not shut down in 15s")
+		}
+		if t.Failed() {
+			t.Logf("engine err=%v log:\n%s", e.err, e.log)
+		}
+	})
+	return e
+}
+
+// exited tells if the engine returned within d.
+func (e *engine) exited(d time.Duration) bool {
+	select {
+	case <-e.done:
+		return true
+	case <-time.After(d):
+		return false
+	}
+}
+
+func lines(file string) int {
+	b, _ := os.ReadFile(file)
+	return strings.Count(string(b), "\n")
+}
+
+func closedPort(t *testing.T) int {
+	l, err := net.Listen("tcp", "localhost:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer l.Close()
+	return l.Addr().(*net.TCPAddr).Port
+}
+
+func TestCycle(t *testing.T) {
+	for name, wf := range map[string]string{
+		"pair":         `{"tasks":{"a":{"dependencies":["b"]},"b":{"dependencies":["a"]}}}`,
+		"self":         `{"tasks":{"a":{"dependencies":["a"]}}}`,
+		"tail":         `{"tasks":{"x":{"dependencies":["y"]},"y":{"dependencies":["x"]},"a":{"dependencies":["x"]}}}`,
+		"control_root": `{"tasks":{"r":{},"a":{"dependencies":["b","r"]},"b":{"dependencies":["a"]}}}`,
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Chdir(t.TempDir())
+			e := start(t, wf, nil, "a")
+			if !e.exited(2 * time.Second) {
+				t.Fatal("cycle not reported: engine idle after 2s")
+			}
+			if e.err == nil || !strings.Contains(e.err.Error(), "cycle") {
+				t.Fatalf("err=%v", e.err)
+			}
+		})
+	}
+}
+
+func TestSemaphoreReleasedOnCancel(t *testing.T) {
+	for _, sem := range []string{"", `"semaphore":"s",`} {
+		t.Run("sem="+fmt.Sprint(sem != ""), func(t *testing.T) {
+			t.Chdir(t.TempDir())
+			os.WriteFile("src", nil, 0o644)
+			start(t, `{"semaphores":{"s":1},"tasks":{"a":{`+sem+`"watch":["src"],"sh":"echo x >> runs; exec sleep 30"}}}`, nil, "a")
+			time.Sleep(time.Second)
+			os.WriteFile("src", []byte("1"), 0o644)
+			time.Sleep(5 * time.Second)
+			if n := lines("runs"); n != 2 {
+				t.Fatalf("runs=%d, want 2", n)
+			}
+		})
+	}
+}
+
+func TestSemaphoreReleasedOnLogFileError(t *testing.T) {
+	t.Chdir(t.TempDir())
+	e := start(t, `{"semaphores":{"s":1},"tasks":{
+	 "a":{"semaphore":"s","log":"nodir/x.log","restartPolicy":"OnFailure","sh":"true"},
+	 "p":{"sh":"sleep 0.5"},
+	 "b":{"semaphore":"s","dependencies":["p"],"sh":"echo x >> runs"}}}`, nil, "a", "b")
+	e.exited(4 * time.Second)
+	if lines("runs") != 1 {
+		t.Fatal("b never got the semaphore held by finished task a")
+	}
+}
+
+const semWait = `{"semaphores":{"s":1},"tasks":{
+	 "a":{"semaphore":"s","sh":"exec sleep 30"},
+	 "p":{"sh":"sleep 0.5"},
+	 "b":{"semaphore":"s","dependencies":["p"],"watch":["src"],"sh":"true"}}}`
+
+func TestRerunWhileWaitingForSemaphore(t *testing.T) {
+	t.Chdir(t.TempDir())
+	os.WriteFile("src", nil, 0o644)
+	e := start(t, semWait, nil, "a", "b")
+	time.Sleep(1500 * time.Millisecond)
+	os.WriteFile("src", []byte("1"), 0o644)
+	if e.exited(3 * time.Second) {
+		t.Fatalf("file change to a waiting task ended the workflow: %v", e.err)
+	}
+}
+
+func TestInterruptWhileWaitingForSemaphore(t *testing.T) {
+	t.Chdir(t.TempDir())
+	os.WriteFile("src", nil, 0o644)
+	e := start(t, semWait, nil, "a", "b")
+	time.Sleep(1500 * time.Millisecond)
+	e.cancel()
+	<-e.done
+	if e.err != nil {
+		t.Fatalf("interrupt reported as failure: %v", e.err)
+	}
+}
+
+func TestServiceRestartNeverStaysUp(t *testing.T) {
+	for _, pol := range []string{"Always", "Never", "OnFailure"} {
+		t.Run(pol, func(t *testing.T) {
+			t.Chdir(t.TempDir())
+			e := start(t, `{"tasks":{"a":{"type":"Service","restartPolicy":"`+pol+`","sh":"exec sleep 30"}}}`, nil, "a")
+			if e.exited(2 * time.Second) {
+				t.Fatalf("running service was stopped, err=%v", e.err)
+			}
+		})
+	}
+}
+
+func TestLivenessFailureRestarts(t *testing.T) {
+	t.Chdir(t.TempDir())
+	start(t, fmt.Sprintf(`{"tasks":{"a":{"type":"Service","sh":"echo x >> runs; exec sleep 30",
+	 "livenessProbe":{"tcpSocket":{"port":%d},"initialDelaySeconds":1,"periodSeconds":1,"failureThreshold":1}}}}`, closedPort(t)), nil, "a")
+	time.Sleep(8 * time.Second)
+	if n := lines("runs"); n < 2 {
+		t.Fatalf("runs=%d after liveness failure, want >=2", n)
+	}
+}
+
+func TestReadinessFailureNeverReportsFailure(t *testing.T) {
+	t.Chdir(t.TempDir())
+	bad := 0
+	for i := 0; i < 5; i++ {
+		p := closedPort(t)
+		e := start(t, fmt.Sprintf(`{"tasks":{"a":{"ports":["%d"],"restartPolicy":"Never","sh":"exec sleep 30",
+	 "readinessProbe":{"tcpSocket":{"port":%d},"initialDelaySeconds":1,"periodSeconds":1,"failureThreshold":1}}}}`, p, p), nil, "a")
+		ex := e.exited(4 * time.Second)
+		t.Logf("iter %d exited=%v err=%v", i, ex, e.errIf(ex))
+		if !ex || e.err == nil {
+			bad++
+		}
+		e.cancel()
+		<-e.done
+	}
+	if bad > 0 {
+		t.Fatalf("%d/5 runs hid the probe failure", bad)
+	}
+}
+
+func (e *engine) errIf(ok bool) error {
+	if ok {
+		return e.err
+	}
+	return nil
+}
+
+func TestReadinessProbeWithoutPortsGatesChildren(t *testing.T) {
+	t.Chdir(t.TempDir())
+	e := start(t, fmt.Sprintf(`{"tasks":{"s":{"sh":"exec sleep 30","readinessProbe":"tcp://localhost:%d"},
+	 "c":{"dependencies":["s"],"sh":"echo x >> runs"}}}`, closedPort(t)), nil, "c")
+	e.exited(2 * time.Second)
+	if lines("runs") != 0 {
+		t.Fatal("child ran before its service parent was ready")
+	}
+}
+
+func TestStalledStartingServiceBlocksChildren(t *testing.T) {
+	for _, st := range []string{"60s", "500ms"} {
+		t.Run(st, func(t *testing.T) {
+			t.Chdir(t.TempDir())
+			e := start(t, fmt.Sprintf(`{"tasks":{"s":{"ports":["%d"],"stalledTimeout":"%s","sh":"exec sleep 30"},
+	 "p":{"sh":"sleep 1.5"},
+	 "c":{"dependencies":["s","p"],"sh":"echo x >> runs"}}}`, closedPort(t), st), nil, "c")
+			e.exited(4 * time.Second)
+			if lines("runs") != 0 {
+				t.Fatal("child ran while service was not ready")
+			}
+		})
+	}
+}
+
+func TestUnstallRestoresStarting(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		for _, phase := range []string{"running", "starting"} {
+			n := &TaskNode{Phase: phase}
+			time.AfterFunc(30*time.Second, func() { n.markStalled(30 * time.Second) })
+			time.Sleep(31 * time.Second)
+			synctest.Wait()
+			if got, _ := n.unstall(); got != phase {
+				t.Errorf("%s -> stalled -> %s", phase, got)
+			}
+		}
+	})
+}
+
+func TestStaleReadinessCallback(t *testing.T) {
+	t.Chdir(t.TempDir())
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { time.Sleep(1500 * time.Millisecond) }))
+	defer srv.Close()
+	port := srv.Listener.Addr().(*net.TCPAddr).Port
+	e := start(t, fmt.Sprintf(`{"tasks":{"s":{"ports":["%d"],"sh":"sleep 1.5; exit 1",
+	 "readinessProbe":{"httpGet":{"port":%d},"initialDelaySeconds":1,"periodSeconds":1}},
+	 "c":{"dependencies":["s"],"sh":"echo x >> runs"}}}`, port, port), nil, "c")
+	e.exited(4 * time.Second)
+	if lines("runs") != 0 {
+		t.Fatal("child ran though its service parent had exited 1")
+	}
+}
+
+const twoParents = `{"tasks":{"p1":{"sh":"sleep 0.2"},"p2":{"sh":"sleep 0.3"},
+	 "c":{"dependencies":["p1","p2"],"sh":"echo x >> runs; sleep 1"}}}`
+
+// Slow log output only; it forces: p2 sets succeeded, main loop handles p1's child event, p2 bumps gen.
+func TestTwoParentsRunChildOnce(t *testing.T) {
+	for _, slow := range []bool{false, true} {
+		t.Run(fmt.Sprintf("slowlog=%v", slow), func(t *testing.T) {
+			t.Chdir(t.TempDir())
+			e := start(t, twoParents, func(l string) {
+				if slow && ((strings.Contains(l, "[p1]") && strings.Contains(l, "queuing")) || strings.Contains(l, "[p2] (succeeded)")) {
+					time.Sleep(400 * time.Millisecond)
+				}
+			}, "c")
+			if !e.exited(15 * time.Second) {
+				t.Fatal("no exit")
+			}
+			if n := lines("runs"); n != 1 {
+				t.Fatalf("child started %d times, want 1", n)
+			}
+		})
+	}
+}
+
+// Same schedule with no hook.
+func TestTwoParentsStress(t *testing.T) {
+	t.Chdir(t.TempDir())
+	twice := 0
+	const iters = 300
+	for i := 0; i < iters; i++ {
+		e := start(t, `{"tasks":{"p1":{},"p2":{},"p3":{},"p4":{},"c":{"dependencies":["p1","p2","p3","p4"],"sh":"sleep 0.02"}}}`, nil, "c")
+		if !e.exited(10 * time.Second) {
+			t.Fatal("no exit")
+		}
+		if strings.Count(e.log.String(), "[c] (running)  job running") > 1 {
+			twice++
+		}
+	}
+	if twice > 0 {
+		t.Fatalf("child ran more than once in %d/%d workflows", twice, iters)
+	}
+}
+
+func TestSupersededQueuedRunIsDropped(t *testing.T) {
+	t.Chdir(t.TempDir())
+	os.WriteFile("src", nil, 0o644)
+	// first run leaves a TERM-ignoring child, so it takes the 3s grace period to stop
+	start(t, `{"tasks":{"a":{"watch":["src"],"sh":"echo x >> runs; if [ -f second ]; then sleep 1; exit 0; fi; touch second; trap '' TERM; sleep 30"},
+	 "keep":{"type":"Service","sh":"exec sleep 60"}}}`, nil, "a", "keep")
+	time.Sleep(time.Second)
+	os.WriteFile("src", []byte("1"), 0o644)
+	time.Sleep(time.Second)
+	os.WriteFile("src", []byte("2"), 0o644)
+	time.Sleep(7 * time.Second)
+	if n := lines("runs"); n != 2 {
+		t.Fatalf("runs=%d, want 2 (initial + one for both edits)", n)
+	}
+}
+
+func TestRestartAlwaysJobQueuesChildrenPromptly(t *testing.T) {
+	t.Chdir(t.TempDir())
+	e := start(t, `{"tasks":{"p":{"restartPolicy":"Always","sh":"true"},"c":{"dependencies":["p"],"sh":"echo x >> runs"}}}`, nil, "c")
+	e.exited(2 * time.Second)
+	if lines("runs") == 0 {
+		t.Error("child not started 2s after parent succeeded")
+	}
+	e.exited(4 * time.Second)
+	t.Logf("runs after 6s: %d", lines("runs"))
+}
+
+func TestRunningLogShowsPort(t *testing.T) {
+	t.Chdir(t.TempDir())
+	l, err := net.Listen("tcp", "localhost:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer l.Close()
+	port := l.Addr().(*net.TCPAddr).Port
+	e := start(t, fmt.Sprintf(`{"tasks":{"s":{"ports":%d,"sh":"exec sleep 30","readinessProbe":{"tcpSocket":{"port":%d},"initialDelaySeconds":1}}}}`, port, port), nil, "s")
+	e.exited(3 * time.Second)
+	if !strings.Contains(e.log.String(), fmt.Sprintf("http://localhost:%d", port)) {
+		t.Fatal("wrong URL printed")
+	}
+}
+
+func TestTCPProbeClosesConnection(t *testing.T) {
+	l, err := net.Listen("tcp", "localhost:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer l.Close()
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	go probeLoop(ctx, types.Probe{TCPSocket: &types.TCPSocketAction{Port: uint16(l.Addr().(*net.TCPAddr).Port)}, InitialDelaySeconds: 1, PeriodSeconds: 1}, func(bool, error) {})
+	c, err := l.Accept()
+	if err != nil {
+		t.Fatal(err)
+	}
+	c.SetReadDeadline(time.Now().Add(3 * time.Second))
+	if _, err := c.Read(make([]byte, 1)); err != io.EOF {
+		t.Fatalf("probe connection still open after 3s: %v", err)
+	}
+}
+
+func TestHTTPProbeHangCountsAsFailure(t *testing.T) {
+	stop := make(chan struct{})
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { <-stop }))
+	defer srv.Close()
+	defer close(stop)
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	got := make(chan bool, 10)
+	go probeLoop(ctx, types.Probe{HTTPGet: &types.HTTPGetAction{Port: uint16(srv.Listener.Addr().(*net.TCPAddr).Port)}, InitialDelaySeconds: 1, PeriodSeconds: 1, FailureThreshold: 1}, func(ok bool, err error) { got <- ok })
+	select {
+	case <-got:
+	case <-time.After(20 * time.Second):
+		t.Fatal("no failure callback after 20s of a hung endpoint (period 1s, failureThreshold 1)")
+	}
+}
+
+func TestTerminationGrace(t *testing.T) {
+	t.Chdir(t.TempDir())
+	got := 0
+	for i := 0; i < 10; i++ {
+		os.Remove("term")
+		e := start(t, `{"terminationGracePeriodSeconds":2,"tasks":{"a":{"sh":"trap 'sleep 0.2; echo x >> term; exit 0' TERM; while :; do sleep 0.05; done"}}}`, nil, "a")
+		time.Sleep(400 * time.Millisecond)
+		e.cancel()
+		<-e.done
+		got += lines("term")
+	}
+	if got != 10 {
+		t.Fatalf("SIGTERM handler finished in %d/10 runs", got)
+	}
+}
+
+// Many engines at once, no hook; counts edits to a waiting task that end the workflow.
+func TestRerunWhileWaitingForSemaphoreStress(t *testing.T) {
+	dir := t.TempDir()
+	t.Chdir(dir)
+	const n = 60
+	es := make([]*engine, n)
+	for i := range es {
+		src := fmt.Sprintf("src%d", i)
+		os.WriteFile(src, nil, 0o644)
+		es[i] = start(t, `{"semaphores":{"s":1},"tasks":{
+	 "a":{"semaphore":"s","sh":"exec sleep 60"},
+	 "p":{"sh":"sleep 0.5"},
+	 "b":{"semaphore":"s","dependencies":["p"],"watch":["`+src+`"],"sh":"true"}}}`, nil, "a", "b")
+	}
+	time.Sleep(4 * time.Second)
+	for i := range es {
+		os.WriteFile(fmt.Sprintf("src%d", i), []byte("1"), 0o644)
+	}
+	time.Sleep(3 * time.Second)
+	ended := 0
+	var last error
+	for _, e := range es {
+		if e.exited(0) {
+			ended++
+			last = e.err
+		}
+	}
+	if ended > 0 {
+		t.Fatalf("%d/%d workflows ended by a file change to a waiting task, e.g. %v", ended, n, last)
+	}
+}
+
+func TestLowerCaseType(t *testing.T) {
+	t.Chdir(t.TempDir())
+	e := start(t, `{"tasks":{"s":{"type":"service","sh":"exec sleep 30"},"c":{"dependencies":["s"],"sh":"echo x >> runs"}}}`, nil, "c")
+	e.exited(2 * time.Second)
+	if lines("runs") != 1 {
+		t.Fatal(`type "service" (spelling in the field's doc comment) is treated as a job; child never starts`)
+	}
+}

@@ -1,0 +1,17 @@
+name = "verify"
+defaultTargets = ["Verify"]
+
+[leanOptions]
+autoImplicit = false
+experimental.vcgen = true
+experimental.intrinsic = true
+
+[[require]]
+name = "go2lean"
+path = "../../verify/golib/go2lean/lean"
+
+[[lean_lib]]
+name = "Verify"
+srcDir = "."
+roots = [
+]

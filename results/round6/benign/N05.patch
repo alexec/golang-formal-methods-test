@@ -1,0 +1,69 @@
+--- a/internal/run.go
++++ b/internal/run.go
+@@ -525,14 +525,7 @@
+ 							sendStatus(node)
+ 							events <- poisonPill
+ 						}
+-						n, err := file.Write(p)
+-						if err != nil {
+-							return n, err
+-						}
+-						if err := file.Sync(); err != nil {
+-							return n, err
+-						}
+-						return n, nil
++						return writeAndSync(file, p)
+ 					})
+ 
+ 					if t.Log != "" {
+@@ -548,25 +541,24 @@
+ 						return
+ 					}
+ 
+-					if err != nil {
++					failed := err != nil
++					if failed {
+ 						setNodeStatus(node, "failed", fmt.Sprint(err))
+ 					} else {
+ 						setNodeStatus(node, "succeeded", "")
+ 					}
+ 					// setNodeStatus sent a poison pill, so the main loop can cancel ctx
+ 					// now (the last requested task is done, or a task failed). The hook
+-					runLifecycleHook(hook.ForTask(err != nil, t.GetOnSuccess(), t.GetOnFailure()), wf, out, logger)
+-
+-					if err != nil {
+-						if t.GetRestartPolicy() != "Never" {
+-							restart()
+-						}
+-						return
+-					}
++					runLifecycleHook(hook.ForTask(failed, t.GetOnSuccess(), t.GetOnFailure()), wf, out, logger)
+ 
+-					if t.GetRestartPolicy() == "Always" {
++					// "Always" restarts after any exit, any other policy but "Never" only after a failure
++					policy := t.GetRestartPolicy()
++					if policy == "Always" || (failed && policy != "Never") {
+ 						restart()
+ 					}
++					if failed {
++						return
++					}
+ 					queueChildren()
+ 
+ 				}(node, runCtx, runCancel)
+@@ -577,6 +569,15 @@
+ 	}
+ }
+ 
++// writeAndSync writes p to the file and syncs it, so that readers see the data immediately.
++func writeAndSync(file *os.File, p []byte) (int, error) {
++	n, err := file.Write(p)
++	if err != nil {
++		return n, err
++	}
++	return n, file.Sync()
++}
++
+ // runLifecycleHook runs the named task as a lifecycle hook, logging any errors.
+ // It is a best-effort operation: if the hook task fails, the error is logged
+ // but does not affect the triggering task's outcome.

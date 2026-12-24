@@ -1,0 +1,105 @@
+package types
+
+import (
+	"encoding/json"
+	"os"
+	"path/filepath"
+	"testing"
+	"time"
+)
+
+func TestAuditPortRoundTrip(t *testing.T) {
+	for _, p := range []Port{{8080, 8080}, {80, 8080}, {8080, 0}, {1, 65535}} {
+		b, err := json.Marshal(p)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var q Port
+		if err := json.Unmarshal(b, &q); err != nil {
+			t.Fatal(err)
+		}
+		if q.ContainerPort != p.ContainerPort || q.GetHostPort() != p.GetHostPort() {
+			t.Errorf("Port %#v -> %s -> %#v", p, b, q)
+		}
+	}
+}
+
+func TestAuditPortsRoundTrip(t *testing.T) {
+	p := Ports{{80, 8080}, {443, 8443}}
+	b, _ := json.Marshal(p)
+	var q Ports
+	if err := json.Unmarshal(b, &q); err != nil {
+		t.Fatal(err)
+	}
+	if len(q) != 2 || q[0] != p[0] || q[1] != p[1] {
+		t.Errorf("%v -> %s -> %#v", p, b, q)
+	}
+}
+
+func TestAuditPortsIntRange(t *testing.T) {
+	for _, s := range []string{"70000", "-1", "65536"} {
+		var q Ports
+		if err := json.Unmarshal([]byte(s), &q); err == nil {
+			t.Errorf("ports: %s accepted as %#v", s, q)
+		}
+	}
+}
+
+func TestAuditPortsNull(t *testing.T) {
+	var task Task
+	if err := json.Unmarshal([]byte(`{"sh":"true","ports":null}`), &task); err != nil {
+		t.Fatal(err)
+	}
+	if len(task.Ports) != 0 {
+		t.Errorf("ports: null parsed as %#v, type %s", task.Ports, task.GetType())
+	}
+}
+
+func TestAuditPortsIntList(t *testing.T) {
+	var q Ports
+	if err := json.Unmarshal([]byte(`[8080]`), &q); err != nil {
+		t.Errorf("ports: [8080]: %v", err)
+	}
+}
+
+func file(t *testing.T, path string, age time.Duration) {
+	t.Helper()
+	if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(path, nil, 0644); err != nil {
+		t.Fatal(err)
+	}
+	m := time.Now().Add(-age)
+	if err := os.Chtimes(path, m, m); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestAuditSkipOneStaleTarget(t *testing.T) {
+	d := t.TempDir()
+	file(t, d+"/old", 3*time.Hour)
+	file(t, d+"/src", 2*time.Hour)
+	file(t, d+"/new", 1*time.Hour)
+	for _, targets := range []Strings{{"old"}, {"new"}, {"old", "new"}, {"new", "old"}} {
+		task := Task{WorkingDir: d, Watch: Strings{"src"}, Targets: targets}
+		want := len(targets) == 1 && targets[0] == "new"
+		if got := task.Skip(); got != want {
+			t.Errorf("targets %v: Skip=%v want %v", targets, got, want)
+		}
+	}
+}
+
+func TestAuditSkipDirectorySource(t *testing.T) {
+	d := t.TempDir()
+	file(t, d+"/src/main.go", time.Hour)
+	file(t, d+"/out", 2*time.Hour)
+	m := time.Now().Add(-3 * time.Hour) // editing a file leaves the mtime of its directory alone
+	if err := os.Chtimes(d+"/src", m, m); err != nil {
+		t.Fatal(err)
+	}
+	task := Task{WorkingDir: d, Watch: Strings{"src"}, Targets: Strings{"out"}}
+	if task.Skip() {
+		t.Error("skipped although src/main.go is newer than out")
+	}
+}

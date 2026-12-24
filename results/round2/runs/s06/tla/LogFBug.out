@@ -1,0 +1,321 @@
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=46875 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 52 and seed 4782521179775352426 with 4 workers on 4 cores with 3040MB heap and 64MB offheap memory [pid: 16049] (Linux 6.18.44-fc-v4990 amd64, Ubuntu 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /home/user/w-27965284/tla/LogFBug.tla
+Parsing file /home/user/w-27965284/tla/Sched.tla
+Parsing file /tmp/Naturals.tla
+Parsing file /tmp/Sequences.tla
+Parsing file /tmp/FiniteSets.tla
+Parsing file /tmp/TLC.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Sched
+Semantic processing of module LogFBug
+Starting... (2026-12-22 19:21:04)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-22 19:21:05.
+Error: Invariant NoHang is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ phase = [S |-> "pending"]
+/\ completed = FALSE
+/\ ready = [S |-> FALSE]
+/\ runs = [ S |->
+      << [pc |-> "none", c |-> FALSE, ok |-> TRUE, rp |-> "off", lp |-> "off"],
+         [ pc |-> "none",
+           c |-> FALSE,
+           ok |-> TRUE,
+           rp |-> "off",
+           lp |-> "off" ] >> ]
+/\ badStart = {}
+/\ stalls = [S |-> 0]
+/\ ctxDone = FALSE
+/\ mode = "main"
+/\ n = [S |-> 0]
+/\ q = <<[t |-> "S", k |-> "name"]>>
+/\ unready = {}
+/\ lock = [S |-> 0]
+/\ realFail = {}
+/\ last = [S |-> <<>>]
+/\ sfrom = [S |-> ""]
+/\ seat = 0
+/\ result = "none"
+/\ watch = [S |-> 0]
+/\ gen = [S |-> 0]
+/\ ints = 0
+
+State 2: <Main line 67, col 9 to line 71, col 81 of module Sched>
+/\ phase = [S |-> "pending"]
+/\ completed = FALSE
+/\ ready = [S |-> FALSE]
+/\ runs = [ S |->
+      << [pc |-> "lock", c |-> FALSE, ok |-> TRUE, rp |-> "off", lp |-> "off"],
+         [ pc |-> "none",
+           c |-> FALSE,
+           ok |-> TRUE,
+           rp |-> "off",
+           lp |-> "off" ] >> ]
+/\ badStart = {}
+/\ stalls = [S |-> 0]
+/\ ctxDone = FALSE
+/\ mode = "main"
+/\ n = [S |-> 1]
+/\ q = <<>>
+/\ unready = {}
+/\ lock = [S |-> 0]
+/\ realFail = {}
+/\ last = [S |-> <<<< >>>>]
+/\ sfrom = [S |-> ""]
+/\ seat = 0
+/\ result = "none"
+/\ watch = [S |-> 0]
+/\ gen = [S |-> 0]
+/\ ints = 0
+
+State 3: <Run line 131, col 43 to line 131, col 94 of module Sched>
+/\ phase = [S |-> "waiting"]
+/\ completed = FALSE
+/\ ready = [S |-> FALSE]
+/\ runs = [ S |->
+      << [pc |-> "begin", c |-> FALSE, ok |-> TRUE, rp |-> "off", lp |-> "off"],
+         [ pc |-> "none",
+           c |-> FALSE,
+           ok |-> TRUE,
+           rp |-> "off",
+           lp |-> "off" ] >> ]
+/\ badStart = {}
+/\ stalls = [S |-> 0]
+/\ ctxDone = FALSE
+/\ mode = "main"
+/\ n = [S |-> 1]
+/\ q = <<[t |-> "", k |-> "pill"]>>
+/\ unready = {}
+/\ lock = [S |-> 1]
+/\ realFail = {}
+/\ last = [S |-> <<<< >>>>]
+/\ sfrom = [S |-> ""]
+/\ seat = 0
+/\ result = "none"
+/\ watch = [S |-> 0]
+/\ gen = [S |-> 0]
+/\ ints = 0
+
+State 4: <Main line 67, col 9 to line 71, col 81 of module Sched>
+/\ phase = [S |-> "waiting"]
+/\ completed = FALSE
+/\ ready = [S |-> FALSE]
+/\ runs = [ S |->
+      << [pc |-> "begin", c |-> FALSE, ok |-> TRUE, rp |-> "off", lp |-> "off"],
+         [ pc |-> "none",
+           c |-> FALSE,
+           ok |-> TRUE,
+           rp |-> "off",
+           lp |-> "off" ] >> ]
+/\ badStart = {}
+/\ stalls = [S |-> 0]
+/\ ctxDone = FALSE
+/\ mode = "main"
+/\ n = [S |-> 1]
+/\ q = <<>>
+/\ unready = {}
+/\ lock = [S |-> 1]
+/\ realFail = {}
+/\ last = [S |-> <<<< >>>>]
+/\ sfrom = [S |-> ""]
+/\ seat = 0
+/\ result = "none"
+/\ watch = [S |-> 0]
+/\ gen = [S |-> 0]
+/\ ints = 0
+
+State 5: <Run line 131, col 43 to line 131, col 94 of module Sched>
+/\ phase = [S |-> "starting"]
+/\ completed = FALSE
+/\ ready = [S |-> FALSE]
+/\ runs = [ S |->
+      << [ pc |-> "logfail",
+           c |-> FALSE,
+           ok |-> TRUE,
+           rp |-> "idle",
+           lp |-> "off" ],
+         [ pc |-> "none",
+           c |-> FALSE,
+           ok |-> TRUE,
+           rp |-> "off",
+           lp |-> "off" ] >> ]
+/\ badStart = {}
+/\ stalls = [S |-> 0]
+/\ ctxDone = FALSE
+/\ mode = "main"
+/\ n = [S |-> 1]
+/\ q = <<[t |-> "", k |-> "pill"]>>
+/\ unready = {}
+/\ lock = [S |-> 1]
+/\ realFail = {}
+/\ last = [S |-> <<<< >>>>]
+/\ sfrom = [S |-> ""]
+/\ seat = 0
+/\ result = "none"
+/\ watch = [S |-> 0]
+/\ gen = [S |-> 0]
+/\ ints = 0
+
+State 6: <Main line 67, col 9 to line 71, col 81 of module Sched>
+/\ phase = [S |-> "starting"]
+/\ completed = FALSE
+/\ ready = [S |-> FALSE]
+/\ runs = [ S |->
+      << [ pc |-> "logfail",
+           c |-> FALSE,
+           ok |-> TRUE,
+           rp |-> "idle",
+           lp |-> "off" ],
+         [ pc |-> "none",
+           c |-> FALSE,
+           ok |-> TRUE,
+           rp |-> "off",
+           lp |-> "off" ] >> ]
+/\ badStart = {}
+/\ stalls = [S |-> 0]
+/\ ctxDone = FALSE
+/\ mode = "main"
+/\ n = [S |-> 1]
+/\ q = <<>>
+/\ unready = {}
+/\ lock = [S |-> 1]
+/\ realFail = {}
+/\ last = [S |-> <<<< >>>>]
+/\ sfrom = [S |-> ""]
+/\ seat = 0
+/\ result = "none"
+/\ watch = [S |-> 0]
+/\ gen = [S |-> 0]
+/\ ints = 0
+
+State 7: <Run line 131, col 43 to line 131, col 94 of module Sched>
+/\ phase = [S |-> "failed"]
+/\ completed = FALSE
+/\ ready = [S |-> FALSE]
+/\ runs = [ S |->
+      << [ pc |-> "exit",
+           c |-> FALSE,
+           ok |-> FALSE,
+           rp |-> "idle",
+           lp |-> "off" ],
+         [ pc |-> "none",
+           c |-> FALSE,
+           ok |-> TRUE,
+           rp |-> "off",
+           lp |-> "off" ] >> ]
+/\ badStart = {}
+/\ stalls = [S |-> 0]
+/\ ctxDone = FALSE
+/\ mode = "main"
+/\ n = [S |-> 1]
+/\ q = <<[t |-> "", k |-> "pill"]>>
+/\ unready = {}
+/\ lock = [S |-> 1]
+/\ realFail = {"S"}
+/\ last = [S |-> <<<< >>>>]
+/\ sfrom = [S |-> ""]
+/\ seat = 0
+/\ result = "none"
+/\ watch = [S |-> 0]
+/\ gen = [S |-> 0]
+/\ ints = 0
+
+State 8: <Main line 67, col 9 to line 71, col 81 of module Sched>
+/\ phase = [S |-> "failed"]
+/\ completed = FALSE
+/\ ready = [S |-> FALSE]
+/\ runs = [ S |->
+      << [ pc |-> "exit",
+           c |-> FALSE,
+           ok |-> FALSE,
+           rp |-> "idle",
+           lp |-> "off" ],
+         [ pc |-> "none",
+           c |-> FALSE,
+           ok |-> TRUE,
+           rp |-> "off",
+           lp |-> "off" ] >> ]
+/\ badStart = {}
+/\ stalls = [S |-> 0]
+/\ ctxDone = FALSE
+/\ mode = "main"
+/\ n = [S |-> 1]
+/\ q = <<>>
+/\ unready = {}
+/\ lock = [S |-> 1]
+/\ realFail = {"S"}
+/\ last = [S |-> <<<< >>>>]
+/\ sfrom = [S |-> ""]
+/\ seat = 0
+/\ result = "none"
+/\ watch = [S |-> 0]
+/\ gen = [S |-> 0]
+/\ ints = 0
+
+State 9: <Run line 131, col 43 to line 131, col 94 of module Sched>
+/\ phase = [S |-> "failed"]
+/\ completed = FALSE
+/\ ready = [S |-> FALSE]
+/\ runs = [ S |->
+      << [pc |-> "done", c |-> TRUE, ok |-> FALSE, rp |-> "idle", lp |-> "off"],
+         [ pc |-> "none",
+           c |-> FALSE,
+           ok |-> TRUE,
+           rp |-> "off",
+           lp |-> "off" ] >> ]
+/\ badStart = {}
+/\ stalls = [S |-> 0]
+/\ ctxDone = FALSE
+/\ mode = "main"
+/\ n = [S |-> 1]
+/\ q = <<[t |-> "", k |-> "pill"]>>
+/\ unready = {}
+/\ lock = [S |-> 0]
+/\ realFail = {"S"}
+/\ last = [S |-> <<<< >>>>]
+/\ sfrom = [S |-> ""]
+/\ seat = 0
+/\ result = "none"
+/\ watch = [S |-> 0]
+/\ gen = [S |-> 0]
+/\ ints = 0
+
+State 10: <Main line 67, col 9 to line 71, col 81 of module Sched>
+/\ phase = [S |-> "failed"]
+/\ completed = FALSE
+/\ ready = [S |-> FALSE]
+/\ runs = [ S |->
+      << [pc |-> "done", c |-> TRUE, ok |-> FALSE, rp |-> "idle", lp |-> "off"],
+         [ pc |-> "none",
+           c |-> FALSE,
+           ok |-> TRUE,
+           rp |-> "off",
+           lp |-> "off" ] >> ]
+/\ badStart = {}
+/\ stalls = [S |-> 0]
+/\ ctxDone = FALSE
+/\ mode = "main"
+/\ n = [S |-> 1]
+/\ q = <<>>
+/\ unready = {}
+/\ lock = [S |-> 0]
+/\ realFail = {"S"}
+/\ last = [S |-> <<<< >>>>]
+/\ sfrom = [S |-> ""]
+/\ seat = 0
+/\ result = "none"
+/\ watch = [S |-> 0]
+/\ gen = [S |-> 0]
+/\ ints = 0
+
+29 states generated, 21 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 11.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 2 and the 95th percentile is 2).
+Finished in 00s at (2026-12-22 19:21:05)

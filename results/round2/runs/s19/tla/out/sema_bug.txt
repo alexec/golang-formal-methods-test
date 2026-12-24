@@ -1,0 +1,82 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 44 and seed 8241046881924271365 with 1 worker on 4 cores with 3040MB heap and 64MB offheap memory [pid: 32743] (Linux 6.18.44-fc-v4990 amd64, Ubuntu 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /home/user/w-344a3e87/tla/Sema.tla
+Parsing file /home/user/w-344a3e87/tla/tmp/Integers.tla
+Parsing file /home/user/w-344a3e87/tla/tmp/Sequences.tla
+Parsing file /home/user/w-344a3e87/tla/tmp/Naturals.tla
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module Sema
+Starting... (2026-12-22 19:35:04)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-22 19:35:04.
+Error: Invariant NoSpuriousExit is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ run = 0
+/\ active = 0
+/\ watched = FALSE
+/\ phase = "pending"
+/\ exited = FALSE
+/\ pc = "idle"
+/\ events = <<"A">>
+
+State 2: <Main line 10, col 9 to line 13, col 51 of module Sema>
+/\ run = 1
+/\ active = 0
+/\ watched = FALSE
+/\ phase = "pending"
+/\ exited = FALSE
+/\ pc = "idle"
+/\ events = <<>>
+
+State 3: <Watch line 20, col 10 to line 21, col 56 of module Sema>
+/\ run = 1
+/\ active = 0
+/\ watched = TRUE
+/\ phase = "pending"
+/\ exited = FALSE
+/\ pc = "idle"
+/\ events = <<"A">>
+
+State 4: <Lock line 14, col 9 to line 16, col 45 of module Sema>
+/\ run = 1
+/\ active = 1
+/\ watched = TRUE
+/\ phase = "waiting"
+/\ exited = FALSE
+/\ pc = "acquire"
+/\ events = <<"A", "pill">>
+
+State 5: <Main line 10, col 9 to line 13, col 51 of module Sema>
+/\ run = 2
+/\ active = 1
+/\ watched = TRUE
+/\ phase = "waiting"
+/\ exited = FALSE
+/\ pc = "acquire"
+/\ events = <<"pill">>
+
+State 6: <AcquireErr line 17, col 15 to line 19, col 95 of module Sema>
+/\ run = 2
+/\ active = 1
+/\ watched = TRUE
+/\ phase = "failed"
+/\ exited = FALSE
+/\ pc = "idle"
+/\ events = <<"pill", "pill">>
+
+State 7: <Main line 10, col 9 to line 13, col 51 of module Sema>
+/\ run = 2
+/\ active = 1
+/\ watched = TRUE
+/\ phase = "failed"
+/\ exited = TRUE
+/\ pc = "idle"
+/\ events = <<"pill">>
+
+18 states generated, 16 distinct states found, 1 states left on queue.
+The depth of the complete state graph search is 7.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 2 and the 95th percentile is 2).
+Finished in 00s at (2026-12-22 19:35:04)

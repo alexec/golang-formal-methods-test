@@ -1,0 +1,5 @@
+Project, Model, Fun, Type, Mandatory, Info, Line Num, Filename, Link
+,main++main3,main,new channel,false,Name :events_ch,4,https://github.com//blob///home/user/w-68e7afad/skel/watch_ok/m.go#L3,
+,main++main3,main,new channel,false,Name :errs_ch,5,https://github.com//blob///home/user/w-68e7afad/skel/watch_ok/m.go#L3,
+,main++main3,main,Comm Param,false,2,10,https://github.com//blob///home/user/w-68e7afad/skel/watch_ok/m.go#L3,
+,main++main3,main,Integer as a for upper bound,false,2,10,https://github.com//blob///home/user/w-68e7afad/skel/watch_ok/m.go#L3,

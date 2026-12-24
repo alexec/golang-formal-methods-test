@@ -1,0 +1,69 @@
+--- a/internal/run.go
++++ b/internal/run.go
+@@ -292,17 +292,7 @@
+ 					}
+ 
+ 					// Check if task is complete and should be removed from tracking
+-					isComplete := false
+-					switch phase {
+-					case "succeeded", "skipped":
+-						isComplete = true
+-					case "running", "stalled":
+-						// Services are complete when running (ready to serve)
+-						// Jobs are only complete when succeeded
+-						isComplete = node.Task.GetType() == types.TaskTypeService
+-					}
+-
+-					if isComplete {
++					if isComplete(phase, node.Task.GetType()) {
+ 						delete(remainingTasks, node.Name)
+ 						if node.Task.GetRestartPolicy() != "Always" {
+ 							delete(pendingTasks, node.Name)
+@@ -321,13 +311,7 @@
+ 						allRunning = true
+ 						logger.Println("🔵 all requested tasks are running:")
+ 						// print a list of running tasks, and their ports
+-						for _, node := range subgraph.Nodes {
+-							if p := node.getPhase(); (p == "running" || p == "stalled") && node.Task.Ports != nil {
+-								for _, port := range node.Task.Ports {
+-									logger.Printf(" - %s: http://localhost:%d\n", node.Name, port.HostPort)
+-								}
+-							}
+-						}
++						logRunningPorts(logger, subgraph.Nodes)
+ 						setTerminalTitle(workflowTitle(name, subgraph.Nodes))
+ 						ringTerminalBell()
+ 					}
+@@ -576,6 +560,32 @@
+ 		}
+ 	}
+ }
++
++// isComplete tells if a task in the given phase no longer holds back the workflow.
++func isComplete(phase string, taskType types.TaskType) bool {
++	switch phase {
++	case "succeeded", "skipped":
++		return true
++	case "running", "stalled":
++		// Services are complete when running (ready to serve)
++		// Jobs are only complete when succeeded
++		return taskType == types.TaskTypeService
++	default:
++		return false
++	}
++}
++
++// logRunningPorts logs the URL of each host port of the running tasks.
++func logRunningPorts(logger *log.Logger, nodes map[string]*TaskNode) {
++	for _, node := range nodes {
++		if p := node.getPhase(); p != "running" && p != "stalled" {
++			continue
++		}
++		for _, port := range node.Task.Ports {
++			logger.Printf(" - %s: http://localhost:%d\n", node.Name, port.HostPort)
++		}
++	}
++}
+ 
+ // runLifecycleHook runs the named task as a lifecycle hook, logging any errors.
+ // It is a best-effort operation: if the hook task fails, the error is logged

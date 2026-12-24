@@ -1,0 +1,2348 @@
+internal/proc/container.go:62:2: this value of err is never used (SA4006)
+internal/proc/container.go:316:21: func (*container).execInContainer is unused (U1000)
+internal/proc/container.go:318:16: github.com/docker/docker/api/types.ExecConfig is deprecated: use [container.ExecOptions].  (SA1019)
+internal/proc/container.go:331:59: github.com/docker/docker/api/types.ExecStartCheck is deprecated: use [container.ExecStartOptions] or [container.ExecAttachOptions].  (SA1019)
+internal/proc/kubernetes.go:326:12: error strings should not be capitalized (ST1005)
+internal/proc/kubernetes.go:326:12: error strings should not end with punctuation or newlines (ST1005)
+internal/proc/kubernetes.go:331:12: error strings should not be capitalized (ST1005)
+internal/proc/kubernetes.go:331:12: error strings should not end with punctuation or newlines (ST1005)
+internal/proc/kubernetes.go:445:15: func (*k8s).execInContainer is unused (U1000)
+level=warning msg="The linter 'gomodguard' is deprecated (since v2.12.0) due to: new major version. Replaced by gomodguard_v2."
+level=warning msg="Suggested new configuration:\nlinters:\n  enable:\n    - gomodguard_v2\n"
+level=warning msg="The linter 'exhaustruct' is deprecated (since v2.13.0) due to: new major version. Replaced by exhaustruct_v5."
+level=warning msg="The linter 'wsl' is deprecated (since v2.2.0) due to: new major version. Replaced by wsl_v5."
+level=warning msg="[linter] `allow-multiline-assign` is deprecated and always allowed in wsl >= v5"
+level=warning msg="Suggested new configuration:\nlinters:\n  enable:\n    - wsl_v5\n  settings:\n    wsl_v5:\n      allow-first-in-block: true\n      allow-whole-block: false\n      branch-max-lines: 2\n"
+internal/proc/container.go:192:19: Non-inherited new context, use function like `context.WithXXX` instead (contextcheck)
+		if err := c.stop(context.Background()); err != nil {
+		                ^
+internal/proc/container.go:211:34: Non-inherited new context, use function like `context.WithXXX` instead (contextcheck)
+	waitC, errC := cli.ContainerWait(context.Background(), id, dockercontainer.WaitConditionNotRunning)
+	                                ^
+internal/run.go:273:20: Function `runLifecycleHook` should pass the context parameter (contextcheck)
+			runLifecycleHook(hook.ForGraph(len(failures) > 0, graphCompleted, wf.Lifecycle.GetOnSuccess(), wf.Lifecycle.GetOnFailure()), wf, os.Stdout, logger)
+			                ^
+internal/run.go:565:22: Function `runLifecycleHook` should pass the context parameter (contextcheck)
+					runLifecycleHook(hook.ForTask(err != nil, t.GetOnSuccess(), t.GetOnFailure()), wf, out, logger)
+					                ^
+internal/probe.go:14:1: calculated cyclomatic complexity for function probeLoop is 13, max is 10 (cyclop)
+func probeLoop(ctx context.Context, probe types.Probe, callback func(ok bool, err error)) {
+^
+internal/terminal.go:43:1: calculated cyclomatic complexity for function workflowTitle is 13, max is 10 (cyclop)
+func workflowTitle(name string, nodes map[string]*TaskNode) string {
+^
+internal/probe.go:11:2: import 'github.com/kitproj/kit/internal/types' is not allowed from list 'Main' (depguard)
+	"github.com/kitproj/kit/internal/types"
+	^
+internal/proc/container.go:16:2: import 'github.com/distribution/reference' is not allowed from list 'Main' (depguard)
+	"github.com/distribution/reference"
+	^
+internal/proc/container.go:17:2: import 'github.com/docker/cli/cli/config' is not allowed from list 'Main' (depguard)
+	"github.com/docker/cli/cli/config"
+	^
+internal/proc/container.go:18:2: import 'github.com/docker/docker/api/types' is not allowed from list 'Main' (depguard)
+	dockertypes "github.com/docker/docker/api/types"
+	^
+internal/proc/container.go:19:2: import 'github.com/docker/docker/api/types/container' is not allowed from list 'Main' (depguard)
+	dockercontainer "github.com/docker/docker/api/types/container"
+	^
+internal/proc/container.go:20:2: import 'github.com/docker/docker/api/types/image' is not allowed from list 'Main' (depguard)
+	dockerimage "github.com/docker/docker/api/types/image"
+	^
+internal/proc/container.go:21:2: import 'github.com/docker/docker/api/types/network' is not allowed from list 'Main' (depguard)
+	"github.com/docker/docker/api/types/network"
+	^
+internal/proc/container.go:22:2: import 'github.com/docker/docker/api/types/strslice' is not allowed from list 'Main' (depguard)
+	"github.com/docker/docker/api/types/strslice"
+	^
+internal/proc/container.go:23:2: import 'github.com/docker/docker/client' is not allowed from list 'Main' (depguard)
+	"github.com/docker/docker/client"
+	^
+internal/proc/container.go:24:2: import 'github.com/docker/docker/errdefs' is not allowed from list 'Main' (depguard)
+	"github.com/docker/docker/errdefs"
+	^
+internal/proc/container.go:25:2: import 'github.com/docker/docker/pkg/archive' is not allowed from list 'Main' (depguard)
+	"github.com/docker/docker/pkg/archive"
+	^
+internal/proc/container.go:26:2: import 'github.com/docker/docker/pkg/stdcopy' is not allowed from list 'Main' (depguard)
+	"github.com/docker/docker/pkg/stdcopy"
+	^
+internal/proc/container.go:27:2: import 'github.com/docker/docker/registry' is not allowed from list 'Main' (depguard)
+	"github.com/docker/docker/registry"
+	^
+internal/proc/container.go:28:2: import 'github.com/docker/go-connections/nat' is not allowed from list 'Main' (depguard)
+	"github.com/docker/go-connections/nat"
+	^
+internal/proc/container.go:29:2: import 'github.com/kitproj/kit/internal/types' is not allowed from list 'Main' (depguard)
+	"github.com/kitproj/kit/internal/types"
+	^
+internal/proc/container.go:30:2: import 'github.com/opencontainers/image-spec/specs-go/v1' is not allowed from list 'Main' (depguard)
+	v1 "github.com/opencontainers/image-spec/specs-go/v1"
+	^
+internal/proc/container.go:31:2: import 'k8s.io/utils/strings/slices' is not allowed from list 'Main' (depguard)
+	"k8s.io/utils/strings/slices"
+	^
+internal/proc/host.go:14:2: import 'github.com/kitproj/kit/internal/types' is not allowed from list 'Main' (depguard)
+	"github.com/kitproj/kit/internal/types"
+	^
+internal/proc/kubernetes.go:20:2: import 'github.com/kitproj/kit/internal/types' is not allowed from list 'Main' (depguard)
+	"github.com/kitproj/kit/internal/types"
+	^
+internal/proc/kubernetes.go:21:2: import 'k8s.io/api/core/v1' is not allowed from list 'Main' (depguard)
+	corev1 "k8s.io/api/core/v1"
+	^
+internal/proc/kubernetes.go:22:2: import 'k8s.io/apimachinery/pkg/api/errors' is not allowed from list 'Main' (depguard)
+	apierrors "k8s.io/apimachinery/pkg/api/errors"
+	^
+internal/proc/kubernetes.go:23:2: import 'k8s.io/apimachinery/pkg/apis/meta/v1' is not allowed from list 'Main' (depguard)
+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	^
+internal/proc/kubernetes.go:24:2: import 'k8s.io/apimachinery/pkg/apis/meta/v1/unstructured' is not allowed from list 'Main' (depguard)
+	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
+	^
+internal/proc/kubernetes.go:25:2: import 'k8s.io/apimachinery/pkg/runtime/schema' is not allowed from list 'Main' (depguard)
+	"k8s.io/apimachinery/pkg/runtime/schema"
+	^
+internal/proc/kubernetes.go:26:2: import 'k8s.io/client-go/discovery' is not allowed from list 'Main' (depguard)
+	"k8s.io/client-go/discovery"
+	^
+internal/proc/kubernetes.go:27:2: import 'k8s.io/client-go/dynamic' is not allowed from list 'Main' (depguard)
+	"k8s.io/client-go/dynamic"
+	^
+internal/proc/kubernetes.go:28:2: import 'k8s.io/client-go/informers' is not allowed from list 'Main' (depguard)
+	"k8s.io/client-go/informers"
+	^
+internal/proc/kubernetes.go:29:2: import 'k8s.io/client-go/kubernetes' is not allowed from list 'Main' (depguard)
+	"k8s.io/client-go/kubernetes"
+	^
+internal/proc/kubernetes.go:30:2: import 'k8s.io/client-go/kubernetes/scheme' is not allowed from list 'Main' (depguard)
+	"k8s.io/client-go/kubernetes/scheme"
+	^
+internal/proc/kubernetes.go:31:2: import 'k8s.io/client-go/rest' is not allowed from list 'Main' (depguard)
+	"k8s.io/client-go/rest"
+	^
+internal/proc/kubernetes.go:32:2: import 'k8s.io/client-go/tools/cache' is not allowed from list 'Main' (depguard)
+	"k8s.io/client-go/tools/cache"
+	^
+internal/proc/kubernetes.go:33:2: import 'k8s.io/client-go/tools/clientcmd' is not allowed from list 'Main' (depguard)
+	"k8s.io/client-go/tools/clientcmd"
+	^
+internal/proc/kubernetes.go:34:2: import 'k8s.io/client-go/tools/portforward' is not allowed from list 'Main' (depguard)
+	"k8s.io/client-go/tools/portforward"
+	^
+internal/proc/kubernetes.go:35:2: import 'k8s.io/client-go/tools/remotecommand' is not allowed from list 'Main' (depguard)
+	"k8s.io/client-go/tools/remotecommand"
+	^
+internal/proc/kubernetes.go:36:2: import 'k8s.io/client-go/transport/spdy' is not allowed from list 'Main' (depguard)
+	"k8s.io/client-go/transport/spdy"
+	^
+internal/proc/kubernetes.go:37:2: import 'k8s.io/utils/strings/slices' is not allowed from list 'Main' (depguard)
+	"k8s.io/utils/strings/slices"
+	^
+internal/proc/kubernetes.go:38:2: import 'sigs.k8s.io/yaml' is not allowed from list 'Main' (depguard)
+	"sigs.k8s.io/yaml"
+	^
+internal/proc/proc.go:8:2: import 'github.com/kitproj/kit/internal/types' is not allowed from list 'Main' (depguard)
+	"github.com/kitproj/kit/internal/types"
+	^
+internal/run.go:17:2: import 'github.com/fsnotify/fsnotify' is not allowed from list 'Main' (depguard)
+	"github.com/fsnotify/fsnotify"
+	^
+internal/run.go:18:2: import 'github.com/kitproj/kit/internal/proc' is not allowed from list 'Main' (depguard)
+	"github.com/kitproj/kit/internal/proc"
+	^
+internal/run.go:19:2: import 'github.com/kitproj/kit/internal/types' is not allowed from list 'Main' (depguard)
+	"github.com/kitproj/kit/internal/types"
+	^
+internal/run.go:20:2: import 'github.com/kitproj/kit/internal/util' is not allowed from list 'Main' (depguard)
+	"github.com/kitproj/kit/internal/util"
+	^
+internal/run.go:21:2: import 'github.com/kitproj/kit/internal/verified/hook' is not allowed from list 'Main' (depguard)
+	"github.com/kitproj/kit/internal/verified/hook"
+	^
+internal/run.go:22:2: import 'github.com/pkg/browser' is not allowed from list 'Main' (depguard)
+	"github.com/pkg/browser"
+	^
+internal/run.go:23:2: import 'k8s.io/utils/strings/slices' is not allowed from list 'Main' (depguard)
+	"k8s.io/utils/strings/slices"
+	^
+internal/task_node.go:10:2: import 'github.com/kitproj/kit/internal/types' is not allowed from list 'Main' (depguard)
+	"github.com/kitproj/kit/internal/types"
+	^
+internal/task_node.go:11:2: import 'github.com/kitproj/kit/internal/verified/phase' is not allowed from list 'Main' (depguard)
+	"github.com/kitproj/kit/internal/verified/phase"
+	^
+internal/terminal.go:10:2: import 'golang.org/x/term' is not allowed from list 'Main' (depguard)
+	"golang.org/x/term"
+	^
+internal/types/env_var.go:7:2: import 'github.com/kitproj/kit/internal/verified/envvar' is not allowed from list 'Main' (depguard)
+	"github.com/kitproj/kit/internal/verified/envvar"
+	^
+internal/types/task.go:9:2: import 'k8s.io/apimachinery/pkg/apis/meta/v1' is not allowed from list 'Main' (depguard)
+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	^
+internal/util/key_sema.go:7:2: import 'golang.org/x/sync/semaphore' is not allowed from list 'Main' (depguard)
+	"golang.org/x/sync/semaphore"
+	^
+internal/proc/container.go:39:2: embedded fields should be listed before regular fields (embeddedstructfieldcheck)
+	types.Task
+	^
+internal/proc/host.go:20:2: embedded fields should be listed before regular fields (embeddedstructfieldcheck)
+	types.Task
+	^
+internal/proc/kubernetes.go:49:2: embedded fields should be listed before regular fields (embeddedstructfieldcheck)
+	types.Task
+	^
+internal/types/named_task.go:7:2: embedded fields should be listed before regular fields (embeddedstructfieldcheck)
+	Task
+	^
+internal/probe.go:38:14: do not define dynamic errors, use wrapped static errors instead: "fmt.Errorf(\"%s: %q\", resp.Status, data)" (err113)
+						return fmt.Errorf("%s: %q", resp.Status, data)
+						       ^
+internal/probe.go:43:11: do not define dynamic errors, use wrapped static errors instead: "fmt.Errorf(\"probe not supported\")" (err113)
+				panic(fmt.Errorf("probe not supported"))
+				      ^
+internal/proc/container.go:123:11: do not define dynamic errors, use wrapped static errors instead: "fmt.Errorf(\"unable to load docker config: %s\", errBuf.String())" (err113)
+			return fmt.Errorf("unable to load docker config: %s", errBuf.String())
+			       ^
+internal/proc/container.go:215:11: do not define dynamic errors, use wrapped static errors instead: "fmt.Errorf(\"exit code %d\", wait.StatusCode)" (err113)
+			return fmt.Errorf("exit code %d", wait.StatusCode)
+			       ^
+internal/proc/container.go:351:15: do not define dynamic errors, use wrapped static errors instead: "fmt.Errorf(\"exec command failed with exit code %d, stderr: %s\", inspectResp.ExitCode, stderr.String())" (err113)
+		return nil, fmt.Errorf("exec command failed with exit code %d, stderr: %s", inspectResp.ExitCode, stderr.String())
+		            ^
+internal/run.go:33:11: do not define dynamic errors, use wrapped static errors instead: "fmt.Errorf(\"task %q not found in workflow\", name)" (err113)
+			return fmt.Errorf("task %q not found in workflow", name)
+			       ^
+internal/run.go:47:11: do not define dynamic errors, use wrapped static errors instead: "fmt.Errorf(\"skipped task %q not found in workflow\", name)" (err113)
+			return fmt.Errorf("skipped task %q not found in workflow", name)
+			       ^
+internal/run.go:60:12: do not define dynamic errors, use wrapped static errors instead: "fmt.Errorf(\"task %q depends on unknown task %q\", name, dependency)" (err113)
+				return fmt.Errorf("task %q depends on unknown task %q", name, dependency)
+				       ^
+internal/run.go:66:10: do not define dynamic errors, use wrapped static errors instead: "fmt.Errorf(\"dependency cycle detected: %s\", strings.Join(cycle, \" -> \"))" (err113)
+		return fmt.Errorf("dependency cycle detected: %s", strings.Join(cycle, " -> "))
+		       ^
+internal/run.go:209:12: do not define dynamic errors, use wrapped static errors instead: "fmt.Errorf(\"failed to open browser: %v\", err)" (err113)
+				return fmt.Errorf("failed to open browser: %v", err)
+				       ^
+internal/run.go:278:12: do not define dynamic errors, use wrapped static errors instead: "fmt.Errorf(\"failed tasks: %v\", failures)" (err113)
+				return fmt.Errorf("failed tasks: %v", failures)
+				       ^
+internal/types/env_var.go:23:10: do not define dynamic errors, use wrapped static errors instead: "fmt.Errorf(\"invalid EnvVar string %q\", s)" (err113)
+		return fmt.Errorf("invalid EnvVar string %q", s)
+		       ^
+internal/types/port.go:58:10: do not define dynamic errors, use wrapped static errors instead: "fmt.Errorf(\"invalid port string %q\", s)" (err113)
+		return fmt.Errorf("invalid port string %q", s)
+		       ^
+internal/types/task.go:25:10: do not define dynamic errors, use wrapped static errors instead: "fmt.Errorf(\"only one of command or sh is allowed\")" (err113)
+		return fmt.Errorf("only one of command or sh is allowed")
+		       ^
+internal/types/task.go:30:10: do not define dynamic errors, use wrapped static errors instead: "fmt.Errorf(\"manifests cannot be set together with image, command, or sh\")" (err113)
+		return fmt.Errorf("manifests cannot be set together with image, command, or sh")
+		       ^
+internal/probe.go:35:27: Error return value of `resp.Body.Close` is not checked (errcheck)
+					defer resp.Body.Close()
+					                     ^
+internal/proc/container.go:58:12: Error return value of `cli.Close` is not checked (errcheck)
+		cli.Close()
+		         ^
+internal/proc/container.go:86:16: Error return value of `r.Close` is not checked (errcheck)
+		defer r.Close()
+		             ^
+internal/proc/container.go:92:24: Error return value of `resp.Body.Close` is not checked (errcheck)
+		defer resp.Body.Close()
+		                     ^
+internal/proc/container.go:205:18: Error return value of `logs.Close` is not checked (errcheck)
+	defer logs.Close()
+	                ^
+internal/proc/container.go:265:17: Error return value of `cli.Close` is not checked (errcheck)
+	defer cli.Close()
+	               ^
+internal/proc/kubernetes.go:328:24: Error return value of `podLogs.Close` is not checked (errcheck)
+				defer podLogs.Close()
+				                   ^
+internal/run.go:162:22: Error return value of `watcher.Close` is not checked (errcheck)
+		defer watcher.Close()
+		                   ^
+internal/run.go:522:22: Error return value of `file.Close` is not checked (errcheck)
+					defer file.Close()
+					                ^
+internal/server.go:115:19: Error return value of `file.Close` is not checked (errcheck)
+		defer file.Close()
+		                ^
+internal/types/envfile.go:30:18: Error return value of `file.Close` is not checked (errcheck)
+	defer file.Close()
+	                ^
+internal/proc/container.go:46:13: Error return value of `encoding/json.Marshal` is not checked: unsafe type `*github.com/kitproj/kit/internal/types.Probe` found (errchkjson)
+	data, _ := json.Marshal(c.Task)
+	           ^
+internal/proc/kubernetes.go:216:15: Error return value of `encoding/json.Marshal` is not checked: unsafe type `interface{}` found (errchkjson)
+			data, _ := json.Marshal(u.Object)
+			           ^
+internal/proc/container.go:67:42: container.RemoveOptions is missing fields RemoveVolumes, RemoveLinks (exhaustruct)
+		if err := cli.ContainerRemove(ctx, id, dockercontainer.RemoveOptions{Force: true}); err != nil {
+		                                       ^
+internal/proc/container.go:82:63: archive.TarOptions is missing fields IncludeFiles, ExcludePatterns, Compression, NoLchown, IDMap, ChownOpts, IncludeSourceDir, WhiteoutFormat, NoOverwriteDirNonDir, RebaseNames, InUserNS, BestEffortXattrs (exhaustruct)
+		r, err := archive.TarWithOptions(filepath.Dir(dockerfile), &archive.TarOptions{})
+		                                                            ^
+internal/proc/container.go:88:39: types.ImageBuildOptions is missing fields SuppressOutput, RemoteContext, NoCache, Remove, ForceRemove, PullParent, Isolation, CPUSetCPUs, CPUSetMems, CPUShares, CPUQuota, CPUPeriod, Memory, MemorySwap, CgroupParent, NetworkMode, ShmSize, Ulimits, BuildArgs, AuthConfigs, Context, Labels, Squash, CacheFrom, SecurityOpt, ExtraHosts, Target, SessionID, Platform, Version, BuildID, Outputs (exhaustruct)
+		resp, err := cli.ImageBuild(ctx, r, dockertypes.ImageBuildOptions{Dockerfile: filepath.Base(dockerfile), Tags: []string{c.name}})
+		                                    ^
+internal/proc/container.go:135:41: image.PullOptions is missing fields All, PrivilegeFunc, Platform (exhaustruct)
+		r, err := cli.ImagePull(ctx, c.Image, dockerimage.PullOptions{
+		                                      ^
+internal/proc/container.go:163:37: container.Config is missing fields Domainname, AttachStdin, AttachStdout, AttachStderr, OpenStdin, StdinOnce, Healthcheck, ArgsEscaped, Volumes, NetworkDisabled, MacAddress, OnBuild, StopSignal, StopTimeout, Shell (exhaustruct)
+	_, err = cli.ContainerCreate(ctx, &dockercontainer.Config{
+	                                   ^
+internal/proc/container.go:174:6: container.HostConfig is missing fields ContainerIDFile, LogConfig, NetworkMode, RestartPolicy, AutoRemove, VolumeDriver, VolumesFrom, ConsoleSize, Annotations, CapAdd, CapDrop, CgroupnsMode, DNS, DNSOptions, DNSSearch, ExtraHosts, GroupAdd, IpcMode, Cgroup, Links, OomScoreAdj, PidMode, Privileged, PublishAllPorts, ReadonlyRootfs, SecurityOpt, StorageOpt, Tmpfs, UTSMode, UsernsMode, ShmSize, Sysctls, Runtime, Isolation, Resources, Mounts, MaskedPaths, ReadonlyPaths, Init (exhaustruct)
+	}, &dockercontainer.HostConfig{
+	    ^
+internal/proc/container.go:177:6: network.NetworkingConfig is missing field EndpointsConfig (exhaustruct)
+	}, &network.NetworkingConfig{}, &v1.Platform{}, c.name)
+	    ^
+internal/proc/container.go:187:39: container.StartOptions is missing fields CheckpointID, CheckpointDir (exhaustruct)
+	if err = cli.ContainerStart(ctx, id, dockercontainer.StartOptions{}); err != nil {
+	                                     ^
+internal/proc/container.go:196:46: container.LogsOptions is missing fields Until, Timestamps, Tail, Details (exhaustruct)
+	logs, err := cli.ContainerLogs(ctx, c.name, dockercontainer.LogsOptions{
+	                                            ^
+internal/proc/container.go:233:42: nat.PortBinding is missing field HostIP (exhaustruct)
+		portBindings[port] = []nat.PortBinding{{
+		                                       ^
+internal/proc/container.go:276:35: container.StopOptions is missing field Signal (exhaustruct)
+	err = cli.ContainerStop(ctx, id, dockercontainer.StopOptions{
+	                                 ^
+internal/proc/container.go:288:38: container.ListOptions is missing fields Size, Latest, Since, Before, Limit, Filters (exhaustruct)
+	list, err := cli.ContainerList(ctx, dockercontainer.ListOptions{All: true})
+	                                    ^
+internal/proc/container.go:318:16: container.ExecOptions is missing fields User, Privileged, Tty, ConsoleSize, AttachStdin, Detach, DetachKeys, Env, WorkingDir (exhaustruct)
+	execConfig := dockertypes.ExecConfig{
+	              ^
+internal/proc/container.go:331:59: container.ExecStartOptions is missing fields Detach, Tty, ConsoleSize (exhaustruct)
+	resp, err := c.cli.ContainerExecAttach(ctx, execResp.ID, dockertypes.ExecStartCheck{})
+	                                                         ^
+internal/proc/container.go:357:20: proc.container is missing fields name, log, spec, cli, Task, containerID (exhaustruct)
+var _ Interface = &container{}
+                   ^
+internal/proc/host.go:39:21: syscall.SysProcAttr is missing fields Chroot, Credential, Ptrace, Setsid, Setctty, Noctty, Ctty, Foreground, Pgid, Pdeathsig, Cloneflags, Unshareflags, UidMappings, GidMappings, GidMappingsEnableSetgroups, AmbientCaps, UseCgroupFD, CgroupFD, PidFD (exhaustruct)
+	cmd.SysProcAttr = &syscall.SysProcAttr{
+	                   ^
+internal/proc/kubernetes.go:98:4: clientcmd.ClientConfigLoadingRules is missing fields Precedence, MigrationRules, DoNotResolvePaths, DefaultClientConfig, WarnIfAllMissing (exhaustruct)
+		&clientcmd.ClientConfigLoadingRules{ExplicitPath: kubeConfig},
+		 ^
+internal/proc/kubernetes.go:99:4: clientcmd.ConfigOverrides is missing fields AuthInfo, ClusterDefaults, ClusterInfo, Context, CurrentContext, Timeout (exhaustruct)
+		&clientcmd.ConfigOverrides{},
+		 ^
+internal/proc/kubernetes.go:221:99: v1.GetOptions is missing fields TypeMeta, ResourceVersion (exhaustruct)
+			existing, err := dynamicClient.Resource(gvr).Namespace(u.GetNamespace()).Get(ctx, u.GetName(), metav1.GetOptions{})
+			                                                                                               ^
+internal/proc/kubernetes.go:237:92: v1.DeleteOptions is missing fields TypeMeta, GracePeriodSeconds, Preconditions, OrphanDependents, PropagationPolicy, DryRun (exhaustruct)
+				err = dynamicClient.Resource(gvr).Namespace(u.GetNamespace()).Delete(ctx, u.GetName(), metav1.DeleteOptions{})
+				                                                                                       ^
+internal/proc/kubernetes.go:243:93: v1.GetOptions is missing fields TypeMeta, ResourceVersion (exhaustruct)
+					_, err = dynamicClient.Resource(gvr).Namespace(u.GetNamespace()).Get(ctx, u.GetName(), metav1.GetOptions{})
+					                                                                                       ^
+internal/proc/kubernetes.go:253:84: v1.CreateOptions is missing fields TypeMeta, DryRun, FieldManager, FieldValidation (exhaustruct)
+			_, err = dynamicClient.Resource(gvr).Namespace(u.GetNamespace()).Create(ctx, u, metav1.CreateOptions{})
+			                                                                                ^
+internal/proc/kubernetes.go:319:70: v1.PodLogOptions is missing fields TypeMeta, Previous, SinceSeconds, Timestamps, TailLines, LimitBytes, InsecureSkipTLSVerifyBackend (exhaustruct)
+				req := clientset.CoreV1().Pods(pod.Namespace).GetLogs(pod.Name, &corev1.PodLogOptions{
+				                                                                 ^
+internal/proc/kubernetes.go:370:42: http.Client is missing fields CheckRedirect, Jar, Timeout (exhaustruct)
+					dialer := spdy.NewDialer(upgrader, &http.Client{Transport: transport}, "POST", req.URL())
+					                                    ^
+internal/proc/kubernetes.go:389:39: cache.ResourceEventHandlerFuncs is missing field DeleteFunc (exhaustruct)
+	_, err = podInformer.AddEventHandler(cache.ResourceEventHandlerFuncs{
+	                                     ^
+internal/proc/kubernetes.go:452:23: v1.PodExecOptions is missing fields TypeMeta, Stdin, TTY (exhaustruct)
+	req.VersionedParams(&corev1.PodExecOptions{
+	                     ^
+internal/proc/kubernetes.go:465:40: remotecommand.StreamOptions is missing fields Stdin, Tty, TerminalSizeQueue (exhaustruct)
+	err = executor.StreamWithContext(ctx, remotecommand.StreamOptions{
+	                                      ^
+internal/proc/proc.go:18:11: proc.container is missing fields cli, containerID (exhaustruct)
+		return &container{
+		        ^
+internal/proc/proc.go:26:11: proc.host is missing field pid (exhaustruct)
+		return &host{
+		        ^
+internal/proc/proc.go:33:11: proc.k8s is missing fields podsMu, pods, clientset, restConfig (exhaustruct)
+		return &k8s{
+		        ^
+internal/run.go:80:27: internal.TaskNode is missing fields Message, gen, status (exhaustruct)
+		subgraph.AddNode(name, &TaskNode{
+		                        ^
+internal/run.go:414:27: internal.logWriter is missing fields buffer, mu (exhaustruct)
+					var out io.Writer = &logWriter{
+					                     ^
+internal/types/http_get_action.go:21:10: url.URL is missing fields Opaque, User, Fragment, RawQuery, RawPath, RawFragment, ForceQuery, OmitHost (exhaustruct)
+	return &url.URL{Scheme: a.GetProto(), Host: fmt.Sprintf("localhost:%v", a.Port), Path: a.Path}
+	        ^
+internal/types/ports.go:41:8: types.Port is missing fields ContainerPort, HostPort (exhaustruct)
+		y := Port{}
+		     ^
+internal/types/probe.go:29:8: types.<anonymous> is missing fields TCPSocket, HTTPGet, InitialDelaySeconds, PeriodSeconds, SuccessThreshold, FailureThreshold (exhaustruct)
+		x := struct {
+		     ^
+internal/types/probe.go:104:11: url.URL is missing fields Scheme, Opaque, User, Host, Path, Fragment, RawQuery, RawPath, RawFragment, ForceQuery, OmitHost (exhaustruct)
+		return &url.URL{}
+		        ^
+internal/types/task.go:113:11: types.Probe is missing fields HTTPGet, InitialDelaySeconds, PeriodSeconds, SuccessThreshold, FailureThreshold (exhaustruct)
+		return &Probe{TCPSocket: &TCPSocketAction{Port: t.Ports[0].GetHostPort()}}
+		        ^
+internal/types/tcp_socket_action.go:15:10: url.URL is missing fields Opaque, User, Path, Fragment, RawQuery, RawPath, RawFragment, ForceQuery, OmitHost (exhaustruct)
+	return &url.URL{Scheme: "tcp", Host: fmt.Sprintf("localhost:%v", a.Port)}
+	        ^
+internal/proc/kubernetes.go:280:3: type assertion must be checked (forcetypeassert)
+		pod := obj.(*corev1.Pod)
+		^
+internal/run.go:352:6: type assertion must be checked (forcetypeassert)
+					taskName = x.(string)
+					^
+internal/server.go:32:10: type assertion must be checked (forcetypeassert)
+				case value.(chan *TaskNode) <- event:
+				     ^
+internal/server.go:99:5: type assertion must be checked (forcetypeassert)
+				w.(http.Flusher).Flush()
+				^
+internal/server.go:128:5: type assertion must be checked (forcetypeassert)
+				w.(http.Flusher).Flush()
+				^
+internal/util/key_lock.go:11:2: type assertion must be checked (forcetypeassert)
+	mutex := actual.(*sync.Mutex)
+	^
+internal/util/key_sema.go:28:2: type assertion must be checked (forcetypeassert)
+	mutex := actual.(*semaphore.Weighted)
+	^
+internal/task_node.go:43:1: unexported method "setStatus" for struct "TaskNode" should be placed after the exported method "MarshalJSON" (funcorder)
+func (n *TaskNode) setStatus(phase, message string) {
+^
+internal/task_node.go:56:1: unexported method "markStalled" for struct "TaskNode" should be placed after the exported method "MarshalJSON" (funcorder)
+func (n *TaskNode) markStalled(timeout time.Duration) (string, bool) {
+^
+internal/task_node.go:69:1: unexported method "unstall" for struct "TaskNode" should be placed after the exported method "MarshalJSON" (funcorder)
+func (n *TaskNode) unstall() (string, bool) {
+^
+internal/task_node.go:84:1: unexported method "getGen" for struct "TaskNode" should be placed after the exported method "MarshalJSON" (funcorder)
+func (n *TaskNode) getGen() int {
+^
+internal/task_node.go:90:1: unexported method "getPhase" for struct "TaskNode" should be placed after the exported method "MarshalJSON" (funcorder)
+func (n *TaskNode) getPhase() string {
+^
+internal/task_node.go:96:1: unexported method "getMessage" for struct "TaskNode" should be placed after the exported method "MarshalJSON" (funcorder)
+func (n *TaskNode) getMessage() string {
+^
+internal/task_node.go:102:1: unexported method "setCancel" for struct "TaskNode" should be placed after the exported method "MarshalJSON" (funcorder)
+func (n *TaskNode) setCancel(cancel func()) {
+^
+internal/task_node.go:108:1: unexported method "doCancel" for struct "TaskNode" should be placed after the exported method "MarshalJSON" (funcorder)
+func (n *TaskNode) doCancel() {
+^
+internal/color.go:7:5: colors is a global variable (gochecknoglobals)
+var colors = []int{
+    ^
+internal/run.go:26:5: poisonPill is a global variable (gochecknoglobals)
+var poisonPill = struct{}{}
+    ^
+internal/terminal.go:13:5: terminalWriter is a global variable (gochecknoglobals)
+var terminalWriter io.Writer = os.Stdout
+    ^
+internal/terminal.go:15:5: isTerminalWriter is a global variable (gochecknoglobals)
+var isTerminalWriter = func(w io.Writer) bool {
+    ^
+internal/terminal.go:20:5: terminalMu is a global variable (gochecknoglobals)
+var terminalMu sync.Mutex
+    ^
+internal/terminal.go:22:5: titleReplacer is a global variable (gochecknoglobals)
+var titleReplacer = strings.NewReplacer("\a", "", "\x1b", "", "\r", " ", "\n", " ")
+    ^
+internal/util/key_lock.go:5:5: locks is a global variable (gochecknoglobals)
+var locks = &sync.Map{}
+    ^
+internal/proc/container.go:43:1: cognitive complexity 52 of func `(*container).Run` is high (> 30) (gocognit)
+func (c *container) Run(ctx context.Context, stdout, stderr io.Writer) error {
+^
+internal/proc/kubernetes.go:57:1: cognitive complexity 156 of func `(*k8s).Run` is high (> 30) (gocognit)
+func (k *k8s) Run(ctx context.Context, stdout io.Writer, stderr io.Writer) error {
+^
+internal/run.go:28:1: cognitive complexity 356 of func `RunSubgraph` is high (> 30) (gocognit)
+func RunSubgraph(ctx context.Context, cancel context.CancelFunc, port int, openBrowser bool, logger *log.Logger, wf *types.Workflow, taskNames []string, tasksToSkip []string) error {
+^
+internal/server.go:23:1: cognitive complexity 55 of func `StartServer` is high (> 30) (gocognit)
+func StartServer(ctx context.Context, port int, wg *sync.WaitGroup, dag DAG[*TaskNode], events chan *TaskNode) {
+^
+internal/run.go:261:10: string `failed` has 3 occurrences, make it a constant (goconst)
+				case "failed":
+				     ^
+internal/run.go:305:24: string `skipped` has 3 occurrences, make it a constant (goconst)
+					case "succeeded", "skipped":
+					                  ^
+internal/run.go:307:11: string `running` has 5 occurrences, make it a constant (goconst)
+					case "running", "stalled":
+					     ^
+internal/task_node.go:47:38: string `skipped` has 3 occurrences, make it a constant (goconst)
+	if phase == "succeeded" || phase == "skipped" {
+	                                    ^
+internal/task_node.go:59:41: string `running` has 5 occurrences, make it a constant (goconst)
+	if n.Phase != "starting" && n.Phase != "running" {
+	                                       ^
+internal/task_node.go:64:12: string `stalled` has 5 occurrences, make it a constant (goconst)
+	n.Phase = "stalled"
+	          ^
+internal/terminal.go:53:8: string `failed` has 3 occurrences, make it a constant (goconst)
+		case "failed":
+		     ^
+internal/terminal.go:55:8: string `running` has 5 occurrences, make it a constant (goconst)
+		case "running", "stalled":
+		     ^
+internal/terminal.go:60:21: string `skipped` has 3 occurrences, make it a constant (goconst)
+		case "succeeded", "skipped":
+		                  ^
+internal/run.go:321:5: ifElseChain: rewrite if-else to switch statement (gocritic)
+				if len(pendingTasks) == 0 {
+				^
+internal/types/workflow_v1.go:8:2: deprecatedComment: `Deprecated: ` notices should be in a dedicated paragraph, separated from the rest (gocritic)
+	// Deprecated: ignored.
+	^
+internal/types/workflow_v1.go:11:2: deprecatedComment: `Deprecated: ` notices should be in a dedicated paragraph, separated from the rest (gocritic)
+	// Deprecated: ignored.
+	^
+internal/types/workflow_v1.go:14:2: deprecatedComment: `Deprecated: ` notices should be in a dedicated paragraph, separated from the rest (gocritic)
+	// Deprecated: ignored.
+	^
+internal/color.go:6:1: Comment should end in a period (godot)
+// not too dark or light
+^
+internal/proc/kubernetes.go:52:1: Comment should end in a period (godot)
+// previously we used the K8s common labels, but because charts use them themselves (e.g. Helm) we cannot and must create our own annotations
+^
+internal/types/envfile.go:12:1: Comment should end in a period (godot)
+// Environ reads the returns the environ
+^
+internal/types/tcp_socket_action.go:8:1: Comment should end in a period (godot)
+// TCPSocketAction describes an action based on opening a socket
+^
+internal/proc/container.go:129:15: G117: Marshaled struct field "Password" (JSON key "password") matches secret pattern (gosec)
+		buf, err := json.Marshal(authConfig)
+		            ^
+internal/proc/container.go:190:2: G118: Goroutine uses context.Background/TODO while request-scoped context is available (gosec)
+	go func() {
+	^
+internal/proc/host.go:35:9: G204: Subprocess launched with variable (gosec)
+	cmd := exec.CommandContext(ctx, path, append(command[1:], h.Args...)...)
+	       ^
+internal/proc/kubernetes.go:132:16: G304: Potential file inclusion via variable (gosec)
+		data, err := os.ReadFile(file)
+		             ^
+internal/proc/kubernetes.go:337:29: G115: integer overflow conversion int32 -> uint16 (gosec)
+				hostPort := ports[uint16(containerPort)]
+				                        ^
+internal/run.go:109:12: G301: Expect directory permissions to be 0750 or less (gosec)
+	if err := os.MkdirAll("logs", 0755); err != nil && !errors.Is(err, os.ErrExist) {
+	          ^
+internal/server.go:69:9: G404: Use of weak random number generator (math/rand or math/rand/v2 instead of crypto/rand) (gosec)
+		id := rand.Int()
+		      ^
+internal/server.go:152:13: G112: Potential Slowloris Attack because ReadHeaderTimeout is not configured in the http.Server (gosec)
+	server := &http.Server{
+		Addr:    fmt.Sprintf("localhost:%d", port),
+		Handler: mux,
+		BaseContext: func(listener net.Listener) context.Context {
+			return ctx
+		},
+	}
+internal/types/envfile.go:26:15: G304: Potential file inclusion via variable (gosec)
+	file, err := os.Open(path)
+	             ^
+internal/types/ports.go:33:45: G115: integer overflow conversion int -> uint16 (gosec)
+		*p = append(*p, Port{ContainerPort: uint16(i)})
+		                                          ^
+internal/proc/container.go:62:20: ineffectual assignment to err (ineffassign)
+	id, existingHash, err := c.getContainer(ctx, cli)
+	                  ^
+internal/proc/kubernetes.go:268:1: The line is 151 characters long, which exceeds the maximum of 120 characters. (lll)
+	factory := informers.NewSharedInformerFactoryWithOptions(clientset, 10*time.Second, informers.WithTweakListOptions(func(options *metav1.ListOptions) {
+^
+internal/run.go:94:1: The line is 165 characters long, which exceeds the maximum of 120 characters. (lll)
+	// schedule the tasks in the subgraph that are ready to run , this is done by sending the task name to the events channel of any task that does not have any parents
+^
+internal/run.go:355:1: The line is 123 characters long, which exceeds the maximum of 120 characters. (lll)
+				// we will only execute this task, if its parents are "succeeded" or "skipped" or ("running" and the task is a service)
+^
+internal/types/env_vars.go:34:1: The line is 144 characters long, which exceeds the maximum of 120 characters. (lll)
+// Environ returns a list of environment variables. If an environment variable is defined in both the task and the host, the host value is used.
+^
+internal/types/metadata.go:6:1: The line is 147 characters long, which exceeds the maximum of 120 characters. (lll)
+	// Annotations is an unstructured key value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata.
+^
+internal/types/task.go:37:1: The line is 123 characters long, which exceeds the maximum of 120 characters. (lll)
+	// Type is the type of the task: "service" or "job". If omitted, if there are ports, it's a service, otherwise it's a job.
+^
+internal/types/task.go:41:1: The line is 122 characters long, which exceeds the maximum of 120 characters. (lll)
+	// Where to log the output of the task. E.g. if the task is verbose. Defaults to /dev/stdout. Maybe a file, or /dev/null.
+^
+internal/types/task.go:49:1: The line is 136 characters long, which exceeds the maximum of 120 characters. (lll)
+	// A probe to check if the task is ready to serve requests. If omitted, the task is assumed to be ready if when the first port is open.
+^
+internal/types/task.go:57:1: The line is 123 characters long, which exceeds the maximum of 120 characters. (lll)
+	// A directories or files of Kubernetes manifests to apply. Once running the task will wait for the resources to be ready.
+^
+internal/types/task.go:83:1: The line is 121 characters long, which exceeds the maximum of 120 characters. (lll)
+	// A list of files this task will create. If these exist, and they're newer than the watched files, the task is skipped.
+^
+internal/types/task.go:87:1: The line is 135 characters long, which exceeds the maximum of 120 characters. (lll)
+	// The timeout for the task to be considered stalled. If omitted, the task will be considered stalled after 30 seconds of no activity.
+^
+internal/probe.go:36:28: Magic number: 300, in <condition> detected (mnd)
+					if resp.StatusCode >= 300 {
+					                      ^
+internal/run.go:92:47: Magic number: 2, in <argument> detected (mnd)
+	events := make(chan any, len(subgraph.Nodes)*2)
+	                                             ^
+internal/run.go:122:41: Magic number: 100, in <argument> detected (mnd)
+		debounceTimers[path] = time.AfterFunc(100*time.Millisecond, f)
+		                                      ^
+internal/run.go:196:39: Magic number: 100, in <argument> detected (mnd)
+	statusEvents := make(chan *TaskNode, 100)
+	                                     ^
+internal/run.go:510:25: Magic number: 3, in <argument> detected (mnd)
+						case <-time.After(3 * time.Second):
+						                  ^
+internal/server.go:72:34: Magic number: 100, in <argument> detected (mnd)
+		stream := make(chan *TaskNode, 100)
+		                               ^
+internal/types/http_get_action.go:52:10: Magic number: 443, in <return> detected (mnd)
+		return 443
+		       ^
+internal/types/http_get_action.go:54:9: Magic number: 80, in <return> detected (mnd)
+	return 80
+	       ^
+internal/types/port.go:50:7: Magic number: 2, in <case> detected (mnd)
+	case 2:
+	     ^
+internal/types/probe.go:132:10: Magic number: 5, in <return> detected (mnd)
+		return 5 * time.Second
+		       ^
+internal/types/probe.go:139:10: Magic number: 20, in <return> detected (mnd)
+		return 20 // 1m
+		       ^
+internal/types/spec.go:29:9: Magic number: 3, in <return> detected (mnd)
+	return 3 * time.Second
+	       ^
+internal/types/task.go:219:9: Magic number: 30, in <return> detected (mnd)
+	return 30 * time.Second
+	       ^
+internal/proc/kubernetes.go:139:23: stringsseq: Ranging over SplitSeq is more efficient (modernize)
+		for _, doc := range bytes.Split(data, []byte("\n---\n")) {
+		                    ^
+internal/server.go:161:2: waitgroupgo: Goroutine creation can be simplified using WaitGroup.Go (modernize)
+	go func() {
+	^
+internal/types/env_vars.go:29:3: mapsloop: Replace m[k]=v loop with maps.Copy (modernize)
+		(*v)[name] = value
+		^
+internal/types/tasks.go:25:3: mapsloop: Replace m[k]=v loop with maps.Copy (modernize)
+		(*t)[name] = task
+		^
+internal/types/workflow_v1.go:15:20: omitzero: Omitempty has no effect on nested struct fields (modernize)
+	Metadata Metadata `json:"metadata,omitempty"`
+	                  ^
+internal/proc/container.go:78:1: `if id != ""` has complex nested blocks (complexity: 18) (nestif)
+	if id != "" {
+^
+internal/proc/kubernetes.go:222:1: `if err != nil` has complex nested blocks (complexity: 5) (nestif)
+			if err != nil {
+^
+internal/run.go:139:1: `if info.IsDir()` has complex nested blocks (complexity: 7) (nestif)
+			if info.IsDir() {
+^
+internal/color.go:25:2: return with no blank line before (nlreturn)
+	return colors[code%len(colors)]
+	^
+internal/dag.go:66:3: return with no blank line before (nlreturn)
+		return nil
+		^
+internal/dag.go:75:2: return with no blank line before (nlreturn)
+	return nil
+	^
+internal/dag.go:93:2: return with no blank line before (nlreturn)
+	return visited
+	^
+internal/dispatch.go:26:2: return with no blank line before (nlreturn)
+	return false
+	^
+internal/probe.go:40:6: return with no blank line before (nlreturn)
+					return nil
+					^
+internal/proc/container.go:217:3: return with no blank line before (nlreturn)
+		return nil
+		^
+internal/proc/container.go:237:2: return with no blank line before (nlreturn)
+	return portSet, portBindings, nil
+	^
+internal/proc/container.go:253:2: return with no blank line before (nlreturn)
+	return binds, nil
+	^
+internal/proc/container.go:282:2: return with no blank line before (nlreturn)
+	return nil
+	^
+internal/proc/container.go:295:4: return with no blank line before (nlreturn)
+			return id, existing.Labels[hashLabel], nil
+			^
+internal/proc/container.go:298:2: return with no blank line before (nlreturn)
+	return "", "", nil
+	^
+internal/proc/container.go:305:2: return with no blank line before (nlreturn)
+	return err
+	^
+internal/proc/container.go:312:2: return with no blank line before (nlreturn)
+	return err
+	^
+internal/proc/host.go:62:2: return with no blank line before (nlreturn)
+	return cmd.Wait()
+	^
+internal/proc/host.go:80:2: return with no blank line before (nlreturn)
+	return nil
+	^
+internal/proc/host.go:87:2: return with no blank line before (nlreturn)
+	return nil
+	^
+internal/proc/kubernetes.go:78:4: return with no blank line before (nlreturn)
+			return nil
+			^
+internal/proc/kubernetes.go:165:6: break with no blank line before (nlreturn)
+					break
+					^
+internal/proc/kubernetes.go:232:6: continue with no blank line before (nlreturn)
+					continue
+					^
+internal/proc/proc.go:40:2: return with no blank line before (nlreturn)
+	return &noop{}
+	^
+internal/run.go:103:3: return with no blank line before (nlreturn)
+		return nil
+		^
+internal/run.go:150:6: return with no blank line before (nlreturn)
+					return nil
+					^
+internal/run.go:280:4: return with no blank line before (nlreturn)
+			return nil
+			^
+internal/run.go:299:7: continue with no blank line before (nlreturn)
+						continue
+						^
+internal/run.go:447:7: return with no blank line before (nlreturn)
+						return
+						^
+internal/run.go:465:8: return with no blank line before (nlreturn)
+							return
+							^
+internal/run.go:520:7: return with no blank line before (nlreturn)
+						return
+						^
+internal/run.go:542:7: return with no blank line before (nlreturn)
+						return n, nil
+						^
+internal/run.go:555:7: return with no blank line before (nlreturn)
+						return
+						^
+internal/run.go:571:7: return with no blank line before (nlreturn)
+						return
+						^
+internal/run.go:602:3: return with no blank line before (nlreturn)
+		return
+		^
+internal/server.go:35:5: return with no blank line before (nlreturn)
+				return true
+				^
+internal/server.go:46:4: return with no blank line before (nlreturn)
+			return
+			^
+internal/server.go:59:4: return with no blank line before (nlreturn)
+			return
+			^
+internal/server.go:93:6: return with no blank line before (nlreturn)
+					return
+					^
+internal/server.go:108:4: return with no blank line before (nlreturn)
+			return
+			^
+internal/server.go:113:4: return with no blank line before (nlreturn)
+			return
+			^
+internal/server.go:126:6: return with no blank line before (nlreturn)
+					return
+					^
+internal/server.go:133:5: return with no blank line before (nlreturn)
+				return
+				^
+internal/server.go:147:5: return with no blank line before (nlreturn)
+				return
+				^
+internal/task_node.go:65:2: return with no blank line before (nlreturn)
+	return n.Message, true
+	^
+internal/task_node.go:81:2: return with no blank line before (nlreturn)
+	return n.Phase, true
+	^
+internal/task_node.go:87:2: return with no blank line before (nlreturn)
+	return n.gen
+	^
+internal/task_node.go:93:2: return with no blank line before (nlreturn)
+	return n.Phase
+	^
+internal/task_node.go:99:2: return with no blank line before (nlreturn)
+	return n.Message
+	^
+internal/task_node.go:121:2: return with no blank line before (nlreturn)
+	return json.Marshal((*alias)(n))
+	^
+internal/terminal.go:17:2: return with no blank line before (nlreturn)
+	return ok && term.IsTerminal(int(file.Fd()))
+	^
+internal/types/env_var.go:27:2: return with no blank line before (nlreturn)
+	return nil
+	^
+internal/types/env_var.go:41:3: return with no blank line before (nlreturn)
+		return nil
+		^
+internal/types/env_var.go:47:2: return with no blank line before (nlreturn)
+	return v.Unstring(s)
+	^
+internal/types/env_var.go:55:2: return with no blank line before (nlreturn)
+	return json.Marshal(s)
+	^
+internal/types/env_vars.go:22:3: return with no blank line before (nlreturn)
+		return nil
+		^
+internal/types/env_vars.go:31:2: return with no blank line before (nlreturn)
+	return nil
+	^
+internal/types/env_vars.go:40:2: return with no blank line before (nlreturn)
+	return environ, nil
+	^
+internal/types/envfile.go:22:2: return with no blank line before (nlreturn)
+	return environ, nil
+	^
+internal/types/envfile.go:40:2: return with no blank line before (nlreturn)
+	return environ, scanner.Err()
+	^
+internal/types/http_get_action.go:33:2: return with no blank line before (nlreturn)
+	return nil
+	^
+internal/types/http_get_action.go:40:2: return with no blank line before (nlreturn)
+	return strings.ToLower(a.Scheme)
+	^
+internal/types/lifecycle.go:17:2: return with no blank line before (nlreturn)
+	return l.OnSuccess
+	^
+internal/types/lifecycle.go:26:2: return with no blank line before (nlreturn)
+	return l.OnFailure
+	^
+internal/types/port.go:29:3: return with no blank line before (nlreturn)
+		return nil
+		^
+internal/types/port.go:35:2: return with no blank line before (nlreturn)
+	return p.Unstring(x)
+	^
+internal/types/port.go:49:3: return with no blank line before (nlreturn)
+		return err
+		^
+internal/types/port.go:56:3: return with no blank line before (nlreturn)
+		return err
+		^
+internal/types/port.go:66:2: return with no blank line before (nlreturn)
+	return fmt.Sprintf("%d:%d", p.ContainerPort, p.GetHostPort())
+	^
+internal/types/port.go:75:2: return with no blank line before (nlreturn)
+	return p.HostPort
+	^
+internal/types/ports.go:29:3: return with no blank line before (nlreturn)
+		return nil
+		^
+internal/types/ports.go:34:3: return with no blank line before (nlreturn)
+		return nil
+		^
+internal/types/ports.go:56:2: return with no blank line before (nlreturn)
+	return json.Marshal(x)
+	^
+internal/types/ports.go:64:2: return with no blank line before (nlreturn)
+	return m
+	^
+internal/types/probe.go:46:3: return with no blank line before (nlreturn)
+		return nil
+		^
+internal/types/probe.go:52:2: return with no blank line before (nlreturn)
+	return p.Unstring(s)
+	^
+internal/types/probe.go:88:2: return with no blank line before (nlreturn)
+	return err
+	^
+internal/types/probe.go:93:2: return with no blank line before (nlreturn)
+	return uint16(port)
+	^
+internal/types/probe.go:120:2: return with no blank line before (nlreturn)
+	return u
+	^
+internal/types/probe.go:127:2: return with no blank line before (nlreturn)
+	return time.Duration(p.InitialDelaySeconds) * time.Second
+	^
+internal/types/probe.go:134:2: return with no blank line before (nlreturn)
+	return time.Duration(p.PeriodSeconds) * time.Second
+	^
+internal/types/probe.go:141:2: return with no blank line before (nlreturn)
+	return int(p.FailureThreshold)
+	^
+internal/types/probe.go:148:2: return with no blank line before (nlreturn)
+	return int(p.SuccessThreshold)
+	^
+internal/types/spec.go:39:2: return with no blank line before (nlreturn)
+	return append(environ, e...), err
+	^
+internal/types/strings.go:22:3: return with no blank line before (nlreturn)
+		return nil
+		^
+internal/types/strings.go:37:2: return with no blank line before (nlreturn)
+	return nil
+	^
+internal/types/task.go:32:2: return with no blank line before (nlreturn)
+	return nil
+	^
+internal/types/task.go:102:2: return with no blank line before (nlreturn)
+	return ports
+	^
+internal/types/task.go:115:2: return with no blank line before (nlreturn)
+	return nil
+	^
+internal/types/task.go:125:2: return with no blank line before (nlreturn)
+	return nil
+	^
+internal/types/task.go:136:2: return with no blank line before (nlreturn)
+	return "Never"
+	^
+internal/types/task.go:149:2: return with no blank line before (nlreturn)
+	return "noop"
+	^
+internal/types/task.go:158:2: return with no blank line before (nlreturn)
+	return append(environ, s...), err
+	^
+internal/types/task.go:168:2: return with no blank line before (nlreturn)
+	return nil
+	^
+internal/types/task.go:211:2: return with no blank line before (nlreturn)
+	return TaskTypeJob
+	^
+internal/types/tasks.go:18:3: return with no blank line before (nlreturn)
+		return nil
+		^
+internal/types/tasks.go:27:2: return with no blank line before (nlreturn)
+	return nil
+	^
+internal/types/workflow.go:18:3: return with no blank line before (nlreturn)
+		return nil
+		^
+internal/util/key_lock.go:12:2: return with no blank line before (nlreturn)
+	return mutex
+	^
+internal/util/key_sema.go:29:2: return with no blank line before (nlreturn)
+	return mutex
+	^
+internal/verified/envvar/envvar.go:15:2: return with no blank line before (nlreturn)
+	return i
+	^
+internal/verified/hook/hook.go:12:2: return with no blank line before (nlreturn)
+	return onSuccess
+	^
+internal/verified/hook/hook.go:27:2: return with no blank line before (nlreturn)
+	return ""
+	^
+internal/probe.go:28:22: net.Dial must not be called. use (*net.Dialer).DialContext (noctx)
+				_, err = net.Dial("tcp", fmt.Sprintf("localhost:%v", tcp.Port))
+				                 ^
+internal/probe.go:31:27: net/http.Get must not be called. use net/http.NewRequestWithContext and (*net/http.Client).Do(*http.Request) (noctx)
+					resp, err := http.Get(httpGet.GetURL())
+					                     ^
+internal/proc/container.go:80:15: avoid inline error handling using `if err := ...; err != nil`; use plain assignment `err := ...` (noinlineerr)
+	} else if _, err := os.Stat(dockerfile); err == nil {
+	             ^
+internal/proc/container.go:94:9: avoid inline error handling using `if err = ...; err != nil`; use plain assignment `err = ...` (noinlineerr)
+		if _, err = io.Copy(stdout, resp.Body); err != nil {
+		      ^
+internal/proc/container.go:141:9: avoid inline error handling using `if err = ...; err != nil`; use plain assignment `err = ...` (noinlineerr)
+		if _, err = io.Copy(stdout, r); err != nil {
+		      ^
+internal/proc/container.go:144:6: avoid inline error handling using `if err = ...; err != nil`; use plain assignment `err = ...` (noinlineerr)
+		if err = r.Close(); err != nil {
+		   ^
+internal/proc/container.go:158:8: avoid inline error handling using `if err := ...; err != nil`; use plain assignment `err := ...` (noinlineerr)
+	if _, err := os.Stat(filepath.Join(c.Image, "Dockerfile")); err == nil {
+	      ^
+internal/proc/container.go:206:8: avoid inline error handling using `if err = ...; err != nil`; use plain assignment `err = ...` (noinlineerr)
+	if _, err = stdcopy.StdCopy(stdout, stderr, logs); err != nil {
+	      ^
+internal/proc/host.go:58:6: avoid inline error handling using `if err := ...; err != nil`; use plain assignment `err := ...` (noinlineerr)
+		if err := h.stop(pgid); err != nil {
+		   ^
+internal/proc/host.go:71:5: avoid inline error handling using `if err := ...; err != nil`; use plain assignment `err := ...` (noinlineerr)
+	if err := target.Signal(syscall.SIGTERM); ignoreProcessFinishedErr(err) != nil {
+	   ^
+internal/proc/kubernetes.go:382:9: avoid inline error handling using `if err := ...; err != nil`; use plain assignment `err := ...` (noinlineerr)
+					if err := fw.ForwardPorts(); err != nil {
+					   ^
+internal/run.go:39:6: avoid inline error handling using `if err := ...; err != nil`; use plain assignment `err := ...` (noinlineerr)
+		if err := task.Validate(); err != nil {
+		   ^
+internal/run.go:146:10: avoid inline error handling using `if err := ...; err != nil`; use plain assignment `err := ...` (noinlineerr)
+						if err := watcher.Add(path); err != nil {
+						   ^
+internal/run.go:157:8: avoid inline error handling using `if err := ...; err != nil`; use plain assignment `err := ...` (noinlineerr)
+				if err := watcher.Add(watchPath); err != nil {
+				   ^
+internal/run.go:179:16: avoid inline error handling using `if err := ...; err != nil`; use plain assignment `err := ...` (noinlineerr)
+						if info, err := os.Stat(event.Name); err == nil && info.IsDir() {
+						         ^
+internal/run.go:208:7: avoid inline error handling using `if err := ...; err != nil`; use plain assignment `err := ...` (noinlineerr)
+			if err := browser.OpenURL(fmt.Sprintf("http://localhost:%d", port)); err != nil {
+			   ^
+internal/run.go:463:10: avoid inline error handling using `if err := ...; err != nil`; use plain assignment `err := ...` (noinlineerr)
+						if err := sema.Acquire(ctx, 1); err != nil {
+						   ^
+internal/run.go:539:10: avoid inline error handling using `if err := ...; err != nil`; use plain assignment `err := ...` (noinlineerr)
+						if err := file.Sync(); err != nil {
+						   ^
+internal/run.go:605:5: avoid inline error handling using `if err := ...; err != nil`; use plain assignment `err := ...` (noinlineerr)
+	if err := p.Run(ctx, out, out); err != nil {
+	   ^
+internal/server.go:131:7: avoid inline error handling using `if err := ...; err != nil`; use plain assignment `err := ...` (noinlineerr)
+			if err := scanner.Err(); err != nil {
+			   ^
+internal/server.go:164:6: avoid inline error handling using `if err := ...; err != nil`; use plain assignment `err := ...` (noinlineerr)
+		if err := server.Shutdown(ctx); err != nil {
+		   ^
+internal/server.go:171:5: avoid inline error handling using `if err := ...; err != nil`; use plain assignment `err := ...` (noinlineerr)
+	if err := server.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
+	   ^
+internal/types/env_var.go:36:6: avoid inline error handling using `if err := ...; err != nil`; use plain assignment `err := ...` (noinlineerr)
+		if err := json.Unmarshal(data, &x); err != nil {
+		   ^
+internal/types/env_var.go:44:5: avoid inline error handling using `if err := ...; err != nil`; use plain assignment `err := ...` (noinlineerr)
+	if err := json.Unmarshal(data, &s); err != nil {
+	   ^
+internal/types/env_vars.go:16:6: avoid inline error handling using `if err := ...; err != nil`; use plain assignment `err := ...` (noinlineerr)
+		if err := json.Unmarshal(data, &x); err != nil {
+		   ^
+internal/types/env_vars.go:25:5: avoid inline error handling using `if err := ...; err != nil`; use plain assignment `err := ...` (noinlineerr)
+	if err := json.Unmarshal(data, &x); err != nil {
+	   ^
+internal/types/port.go:24:6: avoid inline error handling using `if err := ...; err != nil`; use plain assignment `err := ...` (noinlineerr)
+		if err := json.Unmarshal(data, &x); err != nil {
+		   ^
+internal/types/port.go:32:5: avoid inline error handling using `if err := ...; err != nil`; use plain assignment `err := ...` (noinlineerr)
+	if err := json.Unmarshal(data, &x); err != nil {
+	   ^
+internal/types/ports.go:23:6: avoid inline error handling using `if err := ...; err != nil`; use plain assignment `err := ...` (noinlineerr)
+		if err := json.Unmarshal(data, &x); err != nil {
+		   ^
+internal/types/ports.go:32:5: avoid inline error handling using `if err := ...; err != nil`; use plain assignment `err := ...` (noinlineerr)
+	if err := json.Unmarshal(data, &i); err == nil {
+	   ^
+internal/types/ports.go:37:5: avoid inline error handling using `if err := ...; err != nil`; use plain assignment `err := ...` (noinlineerr)
+	if err := json.Unmarshal(data, &x); err != nil {
+	   ^
+internal/types/ports.go:42:6: avoid inline error handling using `if err := ...; err != nil`; use plain assignment `err := ...` (noinlineerr)
+		if err := y.Unstring(port); err != nil {
+		   ^
+internal/types/probe.go:37:6: avoid inline error handling using `if err := ...; err != nil`; use plain assignment `err := ...` (noinlineerr)
+		if err := json.Unmarshal(data, &x); err != nil {
+		   ^
+internal/types/probe.go:49:5: avoid inline error handling using `if err := ...; err != nil`; use plain assignment `err := ...` (noinlineerr)
+	if err := json.Unmarshal(data, &s); err != nil {
+	   ^
+internal/types/strings.go:16:6: avoid inline error handling using `if err := ...; err != nil`; use plain assignment `err := ...` (noinlineerr)
+		if err := json.Unmarshal(data, &x); err != nil {
+		   ^
+internal/types/strings.go:25:5: avoid inline error handling using `if err := ...; err != nil`; use plain assignment `err := ...` (noinlineerr)
+	if err := json.Unmarshal(data, &s); err != nil {
+	   ^
+internal/types/tasks.go:12:6: avoid inline error handling using `if err := ...; err != nil`; use plain assignment `err := ...` (noinlineerr)
+		if err := json.Unmarshal(data, &x); err != nil {
+		   ^
+internal/types/tasks.go:21:5: avoid inline error handling using `if err := ...; err != nil`; use plain assignment `err := ...` (noinlineerr)
+	if err := json.Unmarshal(data, &x); err != nil {
+	   ^
+internal/types/workflow.go:13:5: avoid inline error handling using `if err := ...; err != nil`; use plain assignment `err := ...` (noinlineerr)
+	if err := json.Unmarshal(data, &x); err != nil {
+	   ^
+internal/func_writer.go:5:38: named return "n" with type "int" found (nonamedreturns)
+func (f funcWriter) Write(p []byte) (n int, err error) {
+                                     ^
+internal/proc/container.go:47:18: integer-format: fmt.Sprintf can be replaced with faster strconv.FormatUint (perfsprint)
+	expectedHash := fmt.Sprintf("%x", adler32.Checksum(data))
+	                ^
+internal/proc/container.go:227:35: integer-format: fmt.Sprint can be replaced with faster strconv.FormatUint (perfsprint)
+		port, err := nat.NewPort("tcp", fmt.Sprint(p.ContainerPort))
+		                                ^
+internal/proc/container.go:234:14: integer-format: fmt.Sprint can be replaced with faster strconv.FormatUint (perfsprint)
+			HostPort: fmt.Sprint(hostPort),
+			          ^
+internal/proc/kubernetes.go:217:32: integer-format: fmt.Sprintf can be replaced with faster strconv.FormatUint (perfsprint)
+			annotations[versionLabel] = fmt.Sprintf("%x", adler32.Checksum(data))
+			                            ^
+internal/run.go:75:36: string-format: fmt.Sprintf can be replaced with string concatenation (perfsprint)
+		logFile := filepath.Join("logs", fmt.Sprintf("%s.log", name))
+		                                 ^
+internal/terminal.go:45:10: string-format: fmt.Sprintf can be replaced with string concatenation (perfsprint)
+		return fmt.Sprintf("kit %s", name)
+		       ^
+internal/types/port.go:64:10: integer-format: fmt.Sprint can be replaced with faster strconv.FormatUint (perfsprint)
+		return fmt.Sprint(p.ContainerPort)
+		       ^
+internal/types/probe.go:114:29: integer-format: fmt.Sprint can be replaced with faster strconv.Itoa (perfsprint)
+		x.Add("successThreshold", fmt.Sprint(p.GetSuccessThreshold()))
+		                          ^
+internal/types/probe.go:117:29: integer-format: fmt.Sprint can be replaced with faster strconv.Itoa (perfsprint)
+		x.Add("failureThreshold", fmt.Sprint(p.GetFailureThreshold()))
+		                          ^
+internal/types/env_vars.go:36:6: Consider preallocating environ with capacity len(v) (prealloc)
+	var environ []string
+	    ^
+internal/types/ports.go:52:6: Consider preallocating x with capacity len(p) (prealloc)
+	var x Strings
+	    ^
+internal/types/task.go:98:6: Consider preallocating ports with capacity len(t.Ports) (prealloc)
+	var ports []uint16
+	    ^
+internal/types/env_var.go:11:6: the methods of "EnvVar" use pointer receiver and non-pointer receiver. (recvcheck)
+type EnvVar struct {
+     ^
+internal/types/http_get_action.go:11:6: the methods of "HTTPGetAction" use pointer receiver and non-pointer receiver. (recvcheck)
+type HTTPGetAction struct {
+     ^
+internal/types/port.go:11:6: the methods of "Port" use pointer receiver and non-pointer receiver. (recvcheck)
+type Port struct {
+     ^
+internal/types/probe.go:12:6: the methods of "Probe" use pointer receiver and non-pointer receiver. (recvcheck)
+type Probe struct {
+     ^
+internal/color.go:1:1: package-comments: should have a package comment (revive)
+package internal
+^
+internal/dag.go:5:6: exported: exported type DAG should have comment or be unexported (revive)
+type DAG[Node any] struct {
+     ^
+internal/dag.go:16:1: exported: exported function NewDAG should have comment or be unexported (revive)
+func NewDAG[Node any](name string) DAG[Node] {
+^
+internal/dag.go:25:1: exported: comment on exported method DAG.AddNode should be of the form "AddNode ..." (revive)
+// add a node to the graph
+^
+internal/dag.go:30:1: exported: comment on exported method DAG.AddEdge should be of the form "AddEdge ..." (revive)
+// add an edge to the graph
+^
+internal/dag.go:78:1: exported: exported method DAG.Subgraph should have comment or be unexported (revive)
+func (d *DAG[Node]) Subgraph(nodeNames []string) map[string]bool {
+^
+internal/proc/container.go:1:1: package-comments: should have a package comment (revive)
+package proc
+^
+internal/proc/kubernetes.go:326:23: error-strings: error strings should not be capitalized or end with punctuation or a newline (revive)
+					panic(fmt.Errorf("Error opening stream: %s\n", err))
+					                 ^
+internal/proc/kubernetes.go:331:23: error-strings: error strings should not be capitalized or end with punctuation or a newline (revive)
+					panic(fmt.Errorf("Error copying stream: %s\n", err))
+					                 ^
+internal/proc/noop.go:10:19: unused-parameter: parameter 'ctx' seems to be unused, consider removing or renaming it as _ (revive)
+func (n noop) Run(ctx context.Context, stdout, stderr io.Writer) error {
+                  ^
+internal/proc/proc.go:11:6: exported: exported type Interface should have comment or be unexported (revive)
+type Interface interface {
+     ^
+internal/proc/proc.go:16:1: exported: exported function New should have comment or be unexported (revive)
+func New(name string, t types.Task, log *log.Logger, spec types.Spec) Interface {
+^
+internal/server.go:29:23: unused-parameter: parameter 'key' seems to be unused, consider removing or renaming it as _ (revive)
+			streams.Range(func(key, value any) bool {
+			                   ^
+internal/server.go:54:53: unused-parameter: parameter 'r' seems to be unused, consider removing or renaming it as _ (revive)
+	mux.HandleFunc("/dag", func(w http.ResponseWriter, r *http.Request) {
+	                                                   ^
+internal/server.go:155:21: unused-parameter: parameter 'listener' seems to be unused, consider removing or renaming it as _ (revive)
+		BaseContext: func(listener net.Listener) context.Context {
+		                  ^
+internal/task_node.go:14:6: exported: exported type TaskNode should have comment or be unexported (revive)
+type TaskNode struct {
+     ^
+internal/types/env_var.go:1:1: package-comments: should have a package comment (revive)
+package types
+^
+internal/types/env_var.go:10:1: exported: comment on exported type EnvVar should be of the form "EnvVar ..." (with optional leading article) (revive)
+// A environment variable.
+^
+internal/types/env_var.go:20:1: exported: exported method EnvVar.Unstring should have comment or be unexported (revive)
+func (v *EnvVar) Unstring(s string) error {
+^
+internal/types/env_var.go:30:1: exported: exported method EnvVar.UnmarshalJSON should have comment or be unexported (revive)
+func (v *EnvVar) UnmarshalJSON(data []byte) error {
+^
+internal/types/env_var.go:50:1: exported: exported method EnvVar.MarshalJSON should have comment or be unexported (revive)
+func (v EnvVar) MarshalJSON() ([]byte, error) {
+^
+internal/types/env_vars.go:8:1: exported: comment on exported type EnvVars should be of the form "EnvVars ..." (with optional leading article) (revive)
+// A list of environment variables.
+^
+internal/types/env_vars.go:11:1: exported: comment on exported method EnvVars.UnmarshalJSON should be of the form "UnmarshalJSON ..." (revive)
+// the legacy format for env vars was an array of named env vars
+^
+internal/types/envfile.go:10:6: exported: exported type Envfile should have comment or be unexported (revive)
+type Envfile Strings
+     ^
+internal/types/environ.go:7:1: exported: exported function Environ should have comment or be unexported (revive)
+func Environ(spec Spec, task Task) ([]string, error) {
+^
+internal/types/host_path.go:3:6: exported: exported type HostPath should have comment or be unexported (revive)
+type HostPath struct {
+     ^
+internal/types/http_get_action.go:20:1: exported: exported method HTTPGetAction.URL should have comment or be unexported (revive)
+func (a HTTPGetAction) URL() *url.URL {
+^
+internal/types/http_get_action.go:24:1: exported: exported method HTTPGetAction.Unstring should have comment or be unexported (revive)
+func (a *HTTPGetAction) Unstring(s string) error {
+^
+internal/types/http_get_action.go:36:1: exported: exported method HTTPGetAction.GetProto should have comment or be unexported (revive)
+func (a HTTPGetAction) GetProto() string {
+^
+internal/types/http_get_action.go:43:1: exported: exported method HTTPGetAction.GetURL should have comment or be unexported (revive)
+func (a HTTPGetAction) GetURL() string {
+^
+internal/types/http_get_action.go:47:1: exported: exported method HTTPGetAction.GetPort should have comment or be unexported (revive)
+func (a HTTPGetAction) GetPort() uint16 {
+^
+internal/types/metadata.go:3:6: exported: exported type Metadata should have comment or be unexported (revive)
+type Metadata struct {
+     ^
+internal/types/named_task.go:4:6: exported: exported type NamedTask should have comment or be unexported (revive)
+type NamedTask struct {
+     ^
+internal/types/port.go:10:1: exported: comment on exported type Port should be of the form "Port ..." (with optional leading article) by using its correct casing, not "port ..." (revive)
+// A port to expose.
+^
+internal/types/port.go:18:1: exported: exported method Port.UnmarshalJSON should have comment or be unexported (revive)
+func (p *Port) UnmarshalJSON(data []byte) error {
+^
+internal/types/port.go:38:1: exported: exported method Port.MarshalJSON should have comment or be unexported (revive)
+func (p Port) MarshalJSON() ([]byte, error) {
+^
+internal/types/port.go:42:1: exported: exported method Port.Unstring should have comment or be unexported (revive)
+func (p *Port) Unstring(s string) error {
+^
+internal/types/ports.go:5:1: exported: comment on exported type Ports should be of the form "Ports ..." (with optional leading article) (revive)
+// A list of ports to expose.
+^
+internal/types/ports.go:20:1: exported: exported method Ports.UnmarshalJSON should have comment or be unexported (revive)
+func (p *Ports) UnmarshalJSON(data []byte) error {
+^
+internal/types/ports.go:51:1: exported: exported method Ports.MarshalJSON should have comment or be unexported (revive)
+func (p Ports) MarshalJSON() ([]byte, error) {
+^
+internal/types/ports.go:59:1: exported: exported method Ports.Map should have comment or be unexported (revive)
+func (p Ports) Map() map[uint16]uint16 {
+^
+internal/types/probe.go:11:1: exported: comment on exported type Probe should be of the form "Probe ..." (with optional leading article) by using its correct casing, not "probe ..." (revive)
+// A probe to check if the task is alive, it will be restarted if not.
+^
+internal/types/probe.go:27:1: exported: exported method Probe.UnmarshalJSON should have comment or be unexported (revive)
+func (p *Probe) UnmarshalJSON(data []byte) error {
+^
+internal/types/probe.go:55:1: exported: exported method Probe.MarshalJSON should have comment or be unexported (revive)
+func (p Probe) MarshalJSON() ([]byte, error) {
+^
+internal/types/probe.go:63:1: exported: exported method Probe.Unstring should have comment or be unexported (revive)
+func (p *Probe) Unstring(s string) error {
+^
+internal/types/probe.go:96:1: exported: exported method Probe.URL should have comment or be unexported (revive)
+func (p Probe) URL() *url.URL {
+^
+internal/types/probe.go:123:1: exported: exported method Probe.GetInitialDelay should have comment or be unexported (revive)
+func (p Probe) GetInitialDelay() time.Duration {
+^
+internal/types/probe.go:130:1: exported: exported method Probe.GetPeriod should have comment or be unexported (revive)
+func (p Probe) GetPeriod() time.Duration {
+^
+internal/types/probe.go:137:1: exported: exported method Probe.GetFailureThreshold should have comment or be unexported (revive)
+func (p Probe) GetFailureThreshold() int {
+^
+internal/types/probe.go:144:1: exported: exported method Probe.GetSuccessThreshold should have comment or be unexported (revive)
+func (p Probe) GetSuccessThreshold() int {
+^
+internal/types/spec.go:5:1: exported: comment on exported type Spec should be of the form "Spec ..." (with optional leading article) (revive)
+// Task is a unit of work that should be run.
+^
+internal/types/spec.go:25:1: exported: exported method Spec.GetTerminationGracePeriod should have comment or be unexported (revive)
+func (s *Spec) GetTerminationGracePeriod() time.Duration {
+^
+internal/types/spec.go:32:1: exported: comment on exported method Spec.Environ should be of the form "Environ ..." (revive)
+// Retuns the environment variables for the spec.
+^
+internal/types/strings.go:11:6: exported: exported type Strings should have comment or be unexported (revive)
+type Strings []string
+     ^
+internal/types/strings.go:13:1: exported: exported method Strings.UnmarshalJSON should have comment or be unexported (revive)
+func (p *Strings) UnmarshalJSON(data []byte) error {
+^
+internal/types/task.go:12:1: exported: exported method Task.HasMutex should have comment or be unexported (revive)
+func (t *Task) HasMutex() bool {
+^
+internal/types/task.go:35:1: exported: comment on exported type Task should be of the form "Task ..." (with optional leading article) by using its correct casing, not "task ..." (revive)
+// A task is a container or a command to run.
+^
+internal/types/task.go:97:1: exported: exported method Task.GetHostPorts should have comment or be unexported (revive)
+func (t *Task) GetHostPorts() []uint16 {
+^
+internal/types/task.go:105:1: exported: exported method Task.GetReadinessProbe should have comment or be unexported (revive)
+func (t *Task) GetReadinessProbe() *Probe {
+^
+internal/types/task.go:118:1: exported: exported method Task.GetLivenessProbe should have comment or be unexported (revive)
+func (t *Task) GetLivenessProbe() *Probe {
+^
+internal/types/task.go:129:1: exported: exported method Task.GetRestartPolicy should have comment or be unexported (revive)
+func (t *Task) GetRestartPolicy() string {
+^
+internal/types/task.go:152:1: exported: exported method Task.Environ should have comment or be unexported (revive)
+func (t *Task) Environ() ([]string, error) {
+^
+internal/types/task.go:161:1: exported: exported method Task.GetCommand should have comment or be unexported (revive)
+func (t *Task) GetCommand() Strings {
+^
+internal/types/task.go:204:1: exported: exported method Task.GetType should have comment or be unexported (revive)
+func (t *Task) GetType() TaskType {
+^
+internal/types/task.go:215:1: exported: exported method Task.GetStalledTimeout should have comment or be unexported (revive)
+func (t *Task) GetStalledTimeout() time.Duration {
+^
+internal/types/task_type.go:3:6: exported: exported type TaskType should have comment or be unexported (revive)
+type TaskType string
+     ^
+internal/types/task_type.go:6:2: exported: exported const TaskTypeJob should have comment (or a comment on this block) or be unexported (revive)
+	TaskTypeJob     TaskType = "Job"
+	^
+internal/types/tasks.go:5:6: exported: exported type Tasks should have comment or be unexported (revive)
+type Tasks map[string]Task
+     ^
+internal/types/tasks.go:7:1: exported: comment on exported method Tasks.UnmarshalJSON should be of the form "UnmarshalJSON ..." (revive)
+// the legacy format for tasks was an array of named tasks
+^
+internal/types/tcp_socket_action.go:14:1: exported: exported method TCPSocketAction.URL should have comment or be unexported (revive)
+func (a TCPSocketAction) URL() *url.URL {
+^
+internal/types/volume.go:3:6: exported: exported type Volume should have comment or be unexported (revive)
+type Volume struct {
+     ^
+internal/types/workflow.go:7:6: exported: exported type Workflow should have comment or be unexported (revive)
+type Workflow Spec
+     ^
+internal/types/workflow.go:9:1: exported: comment on exported method Workflow.UnmarshalJSON should be of the form "UnmarshalJSON ..." (revive)
+// when unmarshalling legacy format, we need to convert it to the new format
+^
+internal/types/workflow_v1.go:9:2: var-naming: struct field ApiVersion should be APIVersion (revive)
+	ApiVersion string `json:"apiVersion,omitempty"`
+	^
+internal/util/key_lock.go:1:1: package-comments: should have a package comment (revive)
+package util
+^
+internal/util/key_sema.go:10:6: exported: exported type Semaphores should have comment or be unexported (revive)
+type Semaphores struct {
+     ^
+internal/util/key_sema.go:15:1: exported: exported function NewSemaphores should have comment or be unexported (revive)
+func NewSemaphores(seatPerKey map[string]int) *Semaphores {
+^
+internal/util/key_sema.go:22:1: exported: exported method Semaphores.Get should have comment or be unexported (revive)
+func (s Semaphores) Get(key string) *semaphore.Weighted {
+^
+internal/proc/container.go:316:21: func (*container).execInContainer is unused (unused)
+func (c *container) execInContainer(ctx context.Context, command []string) ([]byte, error) {
+                    ^
+internal/proc/kubernetes.go:445:15: func (*k8s).execInContainer is unused (unused)
+func (k *k8s) execInContainer(ctx context.Context, namespace, podName, containerName string, command []string) ([]byte, error) {
+              ^
+internal/log_writer.go:19:28: parameter name 'p' is too short for the scope of its usage (varnamelen)
+func (lw *logWriter) Write(p []byte) (int, error) {
+                           ^
+internal/proc/container.go:226:6: variable name 'p' is too short for the scope of its usage (varnamelen)
+	for _, p := range c.Ports {
+	    ^
+internal/proc/container.go:266:2: variable name 'id' is too short for the scope of its usage (varnamelen)
+	id, _, err := c.getContainer(ctx, cli)
+	^
+internal/proc/kubernetes.go:151:7: variable name 'u' is too short for the scope of its usage (varnamelen)
+		for _, u := range uns {
+		    ^
+internal/proc/kubernetes.go:296:7: variable name 'c' is too short for the scope of its usage (varnamelen)
+		for _, c := range append(pod.Spec.InitContainers, pod.Spec.Containers...) {
+		    ^
+internal/run.go:116:32: parameter name 'f' is too short for the scope of its usage (varnamelen)
+	debounce := func(path string, f func()) {
+	                              ^
+internal/run.go:194:2: variable name 'wg' is too short for the scope of its usage (varnamelen)
+	wg := &sync.WaitGroup{}
+	^
+internal/run.go:282:11: variable name 'x' is too short for the scope of its usage (varnamelen)
+			switch x := event.(type) {
+			       ^
+internal/run.go:411:6: variable name 't' is too short for the scope of its usage (varnamelen)
+					t := node.Task
+					^
+internal/run.go:471:6: variable name 'p' is too short for the scope of its usage (varnamelen)
+					p := proc.New(taskName, t, logger, types.Spec(*wf))
+					^
+internal/run.go:526:29: parameter name 'p' is too short for the scope of its usage (varnamelen)
+					buf := funcWriter(func(p []byte) (int, error) {
+					                       ^
+internal/run.go:535:7: variable name 'n' is too short for the scope of its usage (varnamelen)
+						n, err := file.Write(p)
+						^
+internal/run.go:593:40: parameter name 'wf' is too short for the scope of its usage (varnamelen)
+func runLifecycleHook(taskName string, wf *types.Workflow, out io.Writer, logger *log.Logger) {
+                                       ^
+internal/server.go:41:27: parameter name 'w' is too short for the scope of its usage (varnamelen)
+	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+	                         ^
+internal/server.go:67:33: parameter name 'w' is too short for the scope of its usage (varnamelen)
+	mux.HandleFunc("/events", func(w http.ResponseWriter, r *http.Request) {
+	                               ^
+internal/server.go:103:38: parameter name 'w' is too short for the scope of its usage (varnamelen)
+	mux.HandleFunc("/logs/{task}", func(w http.ResponseWriter, r *http.Request) {
+	                                    ^
+internal/types/env_var.go:32:7: variable name 'x' is too short for the scope of its usage (varnamelen)
+		var x struct {
+		    ^
+internal/types/http_get_action.go:25:2: variable name 'x' is too short for the scope of its usage (varnamelen)
+	x, err := url.Parse(s)
+	^
+internal/types/port.go:20:7: variable name 'x' is too short for the scope of its usage (varnamelen)
+		var x struct {
+		    ^
+internal/types/probe.go:64:2: variable name 'u' is too short for the scope of its usage (varnamelen)
+	u, err := url.Parse(s)
+	^
+internal/types/probe.go:79:2: variable name 'q' is too short for the scope of its usage (varnamelen)
+	q := u.Query()
+	^
+internal/types/probe.go:97:6: variable name 'u' is too short for the scope of its usage (varnamelen)
+	var u *url.URL
+	    ^
+internal/types/probe.go:106:6: variable name 'x' is too short for the scope of its usage (varnamelen)
+	var x = url.Values{}
+	    ^
+internal/verified/envvar/envvar.go:8:2: variable name 'i' is too short for the scope of its usage (varnamelen)
+	i := 0
+	^
+internal/proc/container.go:314:1: unnecessary trailing newline (whitespace)
+}
+^
+internal/proc/kubernetes.go:405:1: unnecessary trailing newline (whitespace)
+}
+^
+internal/run.go:126:39: unnecessary leading newline (whitespace)
+	for _, node := range subgraph.Nodes {
+	                                     ^
+internal/run.go:255:41: unnecessary leading newline (whitespace)
+			for _, node := range subgraph.Nodes {
+			                                     ^
+internal/run.go:394:78: unnecessary leading newline (whitespace)
+				go func(node *TaskNode, ctx context.Context, cancel context.CancelFunc) {
+				                                                                         ^
+internal/run.go:579:5: unnecessary trailing newline (whitespace)
+				}(node, runCtx, runCancel)
+				^
+internal/types/task.go:127:1: unnecessary trailing newline (whitespace)
+}
+^
+internal/types/task.go:213:1: unnecessary trailing newline (whitespace)
+}
+^
+internal/proc/container.go:229:21: error returned from external package is unwrapped: sig: func github.com/docker/go-connections/nat.NewPort(proto string, port string) (github.com/docker/go-connections/nat.Port, error) (wrapcheck)
+			return nil, nil, err
+			                 ^
+internal/proc/container.go:247:18: error returned from external package is unwrapped: sig: func path/filepath.Abs(path string) (string, error) (wrapcheck)
+					return nil, err
+					            ^
+internal/proc/container.go:290:18: error returned from external package is unwrapped: sig: func (*github.com/docker/docker/client.Client).ContainerList(ctx context.Context, options github.com/docker/docker/api/types/container.ListOptions) ([]github.com/docker/docker/api/types.Container, error) (wrapcheck)
+		return "", "", err
+		               ^
+internal/run.go:537:18: error returned from external package is unwrapped: sig: func (*os.File).Write(b []byte) (n int, err error) (wrapcheck)
+							return n, err
+							          ^
+internal/run.go:540:18: error returned from external package is unwrapped: sig: func (*os.File).Sync() error (wrapcheck)
+							return n, err
+							          ^
+internal/types/env_var.go:37:11: error returned from external package is unwrapped: sig: func encoding/json.Unmarshal(data []byte, v any) error (wrapcheck)
+			return err
+			       ^
+internal/types/env_var.go:45:10: error returned from external package is unwrapped: sig: func encoding/json.Unmarshal(data []byte, v any) error (wrapcheck)
+		return err
+		       ^
+internal/types/env_vars.go:17:11: error returned from external package is unwrapped: sig: func encoding/json.Unmarshal(data []byte, v any) error (wrapcheck)
+			return err
+			       ^
+internal/types/env_vars.go:26:10: error returned from external package is unwrapped: sig: func encoding/json.Unmarshal(data []byte, v any) error (wrapcheck)
+		return err
+		       ^
+internal/types/envfile.go:28:15: error returned from external package is unwrapped: sig: func os.Open(name string) (*os.File, error) (wrapcheck)
+		return nil, err
+		            ^
+internal/types/http_get_action.go:27:10: error returned from external package is unwrapped: sig: func net/url.Parse(rawURL string) (*net/url.URL, error) (wrapcheck)
+		return err
+		       ^
+internal/types/port.go:25:11: error returned from external package is unwrapped: sig: func encoding/json.Unmarshal(data []byte, v any) error (wrapcheck)
+			return err
+			       ^
+internal/types/port.go:33:10: error returned from external package is unwrapped: sig: func encoding/json.Unmarshal(data []byte, v any) error (wrapcheck)
+		return err
+		       ^
+internal/types/port.go:39:9: error returned from external package is unwrapped: sig: func encoding/json.Marshal(v any) ([]byte, error) (wrapcheck)
+	return json.Marshal(p.String())
+	       ^
+internal/types/port.go:52:11: error returned from external package is unwrapped: sig: func strconv.ParseUint(s string, base int, bitSize int) (uint64, error) (wrapcheck)
+			return err
+			       ^
+internal/types/ports.go:24:11: error returned from external package is unwrapped: sig: func encoding/json.Unmarshal(data []byte, v any) error (wrapcheck)
+			return err
+			       ^
+internal/types/ports.go:38:10: error returned from external package is unwrapped: sig: func encoding/json.Unmarshal(data []byte, v any) error (wrapcheck)
+		return err
+		       ^
+internal/types/probe.go:38:11: error returned from external package is unwrapped: sig: func encoding/json.Unmarshal(data []byte, v any) error (wrapcheck)
+			return err
+			       ^
+internal/types/probe.go:50:10: error returned from external package is unwrapped: sig: func encoding/json.Unmarshal(data []byte, v any) error (wrapcheck)
+		return err
+		       ^
+internal/types/probe.go:56:9: error returned from external package is unwrapped: sig: func encoding/json.Marshal(v any) ([]byte, error) (wrapcheck)
+	return json.Marshal(p.String())
+	       ^
+internal/types/probe.go:66:10: error returned from external package is unwrapped: sig: func net/url.Parse(rawURL string) (*net/url.URL, error) (wrapcheck)
+		return err
+		       ^
+internal/types/strings.go:17:11: error returned from external package is unwrapped: sig: func encoding/json.Unmarshal(data []byte, v any) error (wrapcheck)
+			return err
+			       ^
+internal/types/strings.go:26:10: error returned from external package is unwrapped: sig: func encoding/json.Unmarshal(data []byte, v any) error (wrapcheck)
+		return err
+		       ^
+internal/types/tasks.go:13:11: error returned from external package is unwrapped: sig: func encoding/json.Unmarshal(data []byte, v any) error (wrapcheck)
+			return err
+			       ^
+internal/types/tasks.go:22:10: error returned from external package is unwrapped: sig: func encoding/json.Unmarshal(data []byte, v any) error (wrapcheck)
+		return err
+		       ^
+internal/types/workflow.go:14:10: error returned from external package is unwrapped: sig: func encoding/json.Unmarshal(data []byte, v any) error (wrapcheck)
+		return err
+		       ^
+internal/types/workflow.go:21:9: error returned from external package is unwrapped: sig: func encoding/json.Unmarshal(data []byte, v any) error (wrapcheck)
+	return json.Unmarshal(data, (*Spec)(p))
+	       ^
+internal/dag.go:43:2: assignments should only be cuddled with other assignments (wsl)
+	state := make(map[string]int, len(d.Nodes))
+	^
+internal/dag.go:44:2: declarations should never be cuddled (wsl)
+	var stack []string
+	^
+internal/dag.go:45:2: declarations should never be cuddled (wsl)
+	var visit func(string) []string
+	^
+internal/dag.go:48:3: append only allowed to cuddle with appended value (wsl)
+		stack = append(stack, name)
+		^
+internal/dag.go:49:3: only one cuddle assignment allowed before range statement (wsl)
+		for _, child := range d.Children[name] {
+		^
+internal/dag.go:64:3: assignments should only be cuddled with other assignments (wsl)
+		stack = stack[:len(stack)-1]
+		^
+internal/dag.go:68:2: only one cuddle assignment allowed before range statement (wsl)
+	for name := range d.Nodes {
+	^
+internal/dag.go:80:2: declarations should never be cuddled (wsl)
+	var visit func(string)
+	^
+internal/dag.go:85:3: assignments should only be cuddled with other assignments (wsl)
+		visited[name] = true
+		^
+internal/dag.go:86:3: only one cuddle assignment allowed before range statement (wsl)
+		for _, parent := range d.Parents[name] {
+		^
+internal/dag.go:90:2: only one cuddle assignment allowed before range statement (wsl)
+	for _, name := range nodeNames {
+	^
+internal/dispatch.go:21:2: only one cuddle assignment allowed before range statement (wsl)
+	for parent, gen := range parentGens {
+	^
+internal/probe.go:18:2: only cuddled expressions if assigning variable or using from line above (wsl)
+	time.Sleep(initialDelay)
+	^
+internal/probe.go:19:2: assignments should only be cuddled with other assignments (wsl)
+	successes, failures := 0, 0
+	^
+internal/probe.go:21:2: for statement without condition should never be cuddled (wsl)
+	for {
+	^
+internal/probe.go:62:4: expressions should not be cuddled with blocks (wsl)
+			time.Sleep(period)
+			^
+internal/proc/container.go:53:2: assignments should only be cuddled with other assignments (wsl)
+	c.cli = cli
+	^
+internal/proc/container.go:70:3: assignments should only be cuddled with other assignments (wsl)
+		id = ""
+		^
+internal/proc/container.go:83:3: only one cuddle assignment allowed before if statement (wsl)
+		if err != nil {
+		^
+internal/proc/container.go:89:3: only one cuddle assignment allowed before if statement (wsl)
+		if err != nil {
+		^
+internal/proc/container.go:104:3: assignments should only be cuddled with other assignments (wsl)
+		repoInfo, err := registry.ParseRepositoryInfo(ref)
+		^
+internal/proc/container.go:105:3: only one cuddle assignment allowed before if statement (wsl)
+		if err != nil {
+		^
+internal/proc/container.go:110:3: if statements should only be cuddled with assignments used in the if statement itself (wsl)
+		if repoInfo.Index.Official {
+		^
+internal/proc/container.go:120:3: assignments should only be cuddled with other assignments (wsl)
+		errBuf := &bytes.Buffer{}
+		^
+internal/proc/container.go:122:3: only one cuddle assignment allowed before if statement (wsl)
+		if errBuf.Len() > 0 {
+		^
+internal/proc/container.go:125:3: assignments should only be cuddled with other assignments (wsl)
+		authConfig, err := cf.GetAuthConfig(server)
+		^
+internal/proc/container.go:126:3: only one cuddle assignment allowed before if statement (wsl)
+		if err != nil {
+		^
+internal/proc/container.go:130:3: only one cuddle assignment allowed before if statement (wsl)
+		if err != nil {
+		^
+internal/proc/container.go:133:3: assignments should only be cuddled with other assignments (wsl)
+		encodedAuth := base64.URLEncoding.EncodeToString(buf)
+		^
+internal/proc/container.go:153:2: assignments should only be cuddled with other assignments (wsl)
+	binds, err := c.createBinds()
+	^
+internal/proc/container.go:154:2: only one cuddle assignment allowed before if statement (wsl)
+	if err != nil {
+	^
+internal/proc/container.go:157:2: assignments should only be cuddled with other assignments (wsl)
+	image := c.Image
+	^
+internal/proc/container.go:178:2: only one cuddle assignment allowed before if statement (wsl)
+	if ignoreConflict(err) != nil {
+	^
+internal/proc/container.go:181:2: assignments should only be cuddled with other assignments (wsl)
+	id, _, err = c.getContainer(ctx, cli)
+	^
+internal/proc/container.go:182:2: only one cuddle assignment allowed before if statement (wsl)
+	if err != nil {
+	^
+internal/proc/container.go:202:2: only one cuddle assignment allowed before if statement (wsl)
+	if err != nil {
+	^
+internal/proc/container.go:231:3: assignments should only be cuddled with other assignments (wsl)
+		portSet[port] = struct{}{}
+		^
+internal/proc/container.go:242:2: ranges should only be cuddled with assignments used in the iteration (wsl)
+	for _, mount := range c.VolumeMounts {
+	^
+internal/proc/container.go:249:5: append only allowed to cuddle with appended value (wsl)
+				binds = append(binds, fmt.Sprintf("%s:%s", abs, mount.MountPath))
+				^
+internal/proc/container.go:260:2: assignments should only be cuddled with other assignments (wsl)
+	log := c.log
+	^
+internal/proc/container.go:262:2: only one cuddle assignment allowed before if statement (wsl)
+	if err != nil {
+	^
+internal/proc/container.go:267:2: only one cuddle assignment allowed before if statement (wsl)
+	if err != nil {
+	^
+internal/proc/container.go:270:2: if statements should only be cuddled with assignments (wsl)
+	if id == "" {
+	^
+internal/proc/container.go:273:2: expressions should not be cuddled with blocks (wsl)
+	log.Printf("stopping container\n")
+	^
+internal/proc/container.go:274:2: assignments should only be cuddled with other assignments (wsl)
+	grace := c.spec.GetTerminationGracePeriod()
+	^
+internal/proc/container.go:279:2: only one cuddle assignment allowed before if statement (wsl)
+	if ignoreNotExist(err) != nil {
+	^
+internal/proc/container.go:292:2: only one cuddle assignment allowed before range statement (wsl)
+	for _, existing := range list {
+	^
+internal/proc/container.go:340:2: only one cuddle assignment allowed before if statement (wsl)
+	if err != nil {
+	^
+internal/proc/host.go:46:2: assignments should only be cuddled with other assignments (wsl)
+	err = cmd.Start()
+	^
+internal/proc/host.go:47:2: only one cuddle assignment allowed before if statement (wsl)
+	if err != nil {
+	^
+internal/proc/host.go:56:2: only one cuddle assignment allowed before go statement (wsl)
+	go func() {
+	^
+internal/proc/host.go:70:2: assignments should only be cuddled with other assignments (wsl)
+	log := h.log
+	^
+internal/proc/host.go:74:2: assignments should only be cuddled with other assignments (wsl)
+	gracePeriod := h.spec.GetTerminationGracePeriod()
+	^
+internal/proc/host.go:76:2: assignments should only be cuddled with other assignments (wsl)
+	err = target.Signal(os.Kill)
+	^
+internal/proc/host.go:77:2: only one cuddle assignment allowed before if statement (wsl)
+	if ignoreProcessFinishedErr(err) != nil {
+	^
+internal/proc/kubernetes.go:62:2: ranges should only be cuddled with assignments used in the iteration (wsl)
+	for _, manifest := range k.Manifests {
+	^
+internal/proc/kubernetes.go:73:4: assignments should only be cuddled with other assignments (wsl)
+			ext := filepath.Ext(path)
+			^
+internal/proc/kubernetes.go:74:4: only one cuddle assignment allowed before if statement (wsl)
+			if ext != ".yaml" && ext != ".yml" {
+			^
+internal/proc/kubernetes.go:77:4: append only allowed to cuddle with appended value (wsl)
+			files = append(files, path)
+			^
+internal/proc/kubernetes.go:136:3: declarations should never be cuddled (wsl)
+		var uns []*unstructured.Unstructured
+		^
+internal/proc/kubernetes.go:142:4: only one cuddle assignment allowed before if statement (wsl)
+			if err != nil {
+			^
+internal/proc/kubernetes.go:145:4: append only allowed to cuddle with appended value (wsl)
+			uns = append(uns, &unstructured.Unstructured{Object: manifest})
+			^
+internal/proc/kubernetes.go:159:4: declarations should never be cuddled (wsl)
+			var namespaced bool
+			^
+internal/proc/kubernetes.go:160:4: assignments should only be cuddled with other assignments (wsl)
+			kind := u.GetKind()
+			^
+internal/proc/kubernetes.go:161:4: only one cuddle assignment allowed before range statement (wsl)
+			for _, apiResource := range apiResources.APIResources {
+			^
+internal/proc/kubernetes.go:178:4: if statements should only be cuddled with assignments (wsl)
+			if u.GetAnnotations() == nil {
+			^
+internal/proc/kubernetes.go:181:4: assignments should only be cuddled with other assignments (wsl)
+			labels := u.GetLabels()
+			^
+internal/proc/kubernetes.go:192:5: assignments should only be cuddled with other assignments (wsl)
+				labels[nameLabel] = k.name
+				^
+internal/proc/kubernetes.go:194:5: only one cuddle assignment allowed before if statement (wsl)
+				if err != nil {
+				^
+internal/proc/kubernetes.go:203:5: assignments should only be cuddled with other assignments (wsl)
+				labels[nameLabel] = k.name
+				^
+internal/proc/kubernetes.go:205:5: only one cuddle assignment allowed before if statement (wsl)
+				if err != nil {
+				^
+internal/proc/kubernetes.go:247:6: expressions should not be cuddled with blocks (wsl)
+					time.Sleep(1 * time.Second)
+					^
+internal/proc/kubernetes.go:301:4: go statements can only invoke functions assigned on line above (wsl)
+			go func() {
+			^
+internal/proc/kubernetes.go:325:5: only one cuddle assignment allowed before if statement (wsl)
+				if err != nil {
+				^
+internal/proc/kubernetes.go:330:5: only one cuddle assignment allowed before if statement (wsl)
+				if err != nil && !errors.Is(err, context.Canceled) {
+				^
+internal/proc/kubernetes.go:334:4: only one cuddle assignment allowed before range statement (wsl)
+			for _, port := range c.Ports {
+			^
+internal/proc/kubernetes.go:395:2: only one cuddle assignment allowed before if statement (wsl)
+	if err != nil {
+	^
+internal/proc/kubernetes.go:439:2: only cuddled expressions if assigning variable or using from line above (wsl)
+	sort.Slice(uns, func(i, j int) bool {
+	^
+internal/proc/proc.go:25:2: if statements should only be cuddled with assignments (wsl)
+	if len(t.GetCommand()) > 0 {
+	^
+internal/proc/proc.go:32:2: if statements should only be cuddled with assignments (wsl)
+	if len(t.Manifests) > 0 {
+	^
+internal/run.go:58:3: ranges should only be cuddled with assignments used in the iteration (wsl)
+		for _, dependency := range t.Dependencies {
+		^
+internal/run.go:62:4: expressions should not be cuddled with blocks (wsl)
+			dag.AddEdge(dependency, name)
+			^
+internal/run.go:65:2: if statements should only be cuddled with assignments (wsl)
+	if cycle := dag.findCycle(); cycle != nil {
+	^
+internal/run.go:68:2: assignments should only be cuddled with other assignments (wsl)
+	visited := dag.Subgraph(taskNames)
+	^
+internal/run.go:72:2: only one cuddle assignment allowed before range statement (wsl)
+	for name := range visited {
+	^
+internal/run.go:87:3: ranges should only be cuddled with assignments used in the iteration (wsl)
+		for _, parent := range dag.Parents[name] {
+		^
+internal/run.go:115:2: assignments should only be cuddled with other assignments (wsl)
+	debounceTimers := map[string]*time.Timer{}
+	^
+internal/run.go:119:3: if statements should only be cuddled with assignments (wsl)
+		if timer, ok := debounceTimers[path]; ok {
+		^
+internal/run.go:133:3: only one cuddle assignment allowed before range statement (wsl)
+		for _, source := range node.Task.Watch {
+		^
+internal/run.go:136:4: only one cuddle assignment allowed before if statement (wsl)
+			if err != nil {
+			^
+internal/run.go:145:6: if statements should only be cuddled with assignments (wsl)
+					if info.IsDir() {
+					^
+internal/run.go:182:7: expressions should not be cuddled with blocks (wsl)
+						debounce(event.Name, func() {
+						^
+internal/run.go:207:3: if statements should only be cuddled with assignments (wsl)
+		if openBrowser {
+		^
+internal/run.go:215:2: ranges should only be cuddled with assignments used in the iteration (wsl)
+	for name, taskNode := range subgraph.Nodes {
+	^
+internal/run.go:233:21: block should not start with a whitespace (wsl)
+		case <-ctx.Done():
+		                  ^
+internal/run.go:240:4: go statements can only invoke functions assigned on line above (wsl)
+			go func() {
+			^
+internal/run.go:260:5: only one cuddle assignment allowed before switch statement (wsl)
+				switch phase {
+				^
+internal/run.go:265:6: append only allowed to cuddle with appended value (wsl)
+					failures = append(failures, node.Name)
+					^
+internal/run.go:288:5: only one cuddle assignment allowed before range statement (wsl)
+				for _, x := range taskNames {
+				^
+internal/run.go:304:6: switch statements should only be cuddled with variables switched (wsl)
+					switch phase {
+					^
+internal/run.go:315:7: if statements should only be cuddled with assignments (wsl)
+						if node.Task.GetRestartPolicy() != "Always" {
+						^
+internal/run.go:323:6: assignments should only be cuddled with other assignments (wsl)
+					graphCompleted = true
+					^
+internal/run.go:324:6: only cuddled expressions if assigning variable or using from line above (wsl)
+					setTerminalTitle(workflowTitle(name, subgraph.Nodes))
+					^
+internal/run.go:330:7: only cuddled expressions if assigning variable or using from line above (wsl)
+						logger.Println("🔵 all requested tasks are running:")
+						^
+internal/run.go:339:7: expressions should not be cuddled with blocks (wsl)
+						setTerminalTitle(workflowTitle(name, subgraph.Nodes))
+						^
+internal/run.go:357:5: ranges should only be cuddled with assignments used in the iteration (wsl)
+				for _, parentName := range subgraph.Parents[taskName] {
+				^
+internal/run.go:361:7: assignments should only be cuddled with other assignments (wsl)
+						blocked = true
+						^
+internal/run.go:373:5: if statements should only be cuddled with assignments (wsl)
+				if _, ok := x.(childEvent); ok && !lastRuns.fresh(taskName, parentGens) {
+				^
+internal/run.go:377:5: expressions should not be cuddled with blocks (wsl)
+				lastRuns.record(taskName, parentGens)
+				^
+internal/run.go:383:5: assignments should only be cuddled with other assignments (wsl)
+				allRunning = false
+				^
+internal/run.go:453:7: only cuddled expressions if assigning variable or using from line above (wsl)
+						setNodeStatus(node, "waiting", "waiting for mutex")
+						^
+internal/run.go:462:7: only cuddled expressions if assigning variable or using from line above (wsl)
+						setNodeStatus(node, "waiting", "waiting for semaphore")
+						^
+internal/run.go:467:7: expressions should not be cuddled with blocks (wsl)
+						setNodeStatus(node, "waiting", "acquired semaphore")
+						^
+internal/run.go:468:7: only one cuddle assignment allowed before defer statement (wsl)
+						defer sema.Release(1)
+						^
+internal/run.go:482:6: if statements should only be cuddled with assignments (wsl)
+					if probe := t.GetReadinessProbe(); probe != nil {
+					^
+internal/run.go:528:7: if statements should only be cuddled with assignments (wsl)
+						if _, ok := node.unstall(); ok {
+						^
+internal/run.go:536:7: only one cuddle assignment allowed before if statement (wsl)
+						if err != nil {
+						^
+internal/run.go:577:6: expressions should not be cuddled with blocks (wsl)
+					queueChildren()
+					^
+internal/run.go:597:2: assignments should only be cuddled with other assignments (wsl)
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM, syscall.SIGHUP)
+	^
+internal/run.go:598:2: only one cuddle assignment allowed before defer statement (wsl)
+	defer stop()
+	^
+internal/run.go:599:2: assignments should only be cuddled with other assignments (wsl)
+	t, ok := wf.Tasks[taskName]
+	^
+internal/run.go:600:2: only one cuddle assignment allowed before if statement (wsl)
+	if !ok {
+	^
+internal/run.go:604:2: assignments should only be cuddled with other assignments (wsl)
+	p := proc.New(taskName, t, logger, types.Spec(*wf))
+	^
+internal/server.go:48:3: expressions should not be cuddled with blocks (wsl)
+		w.Header().Set("Content-Type", "text/html")
+		^
+internal/server.go:50:3: only one cuddle assignment allowed before if statement (wsl)
+		if err != nil {
+		^
+internal/server.go:61:3: expressions should not be cuddled with blocks (wsl)
+		w.Header().Set("Content-Type", "application/json")
+		^
+internal/server.go:63:3: only one cuddle assignment allowed before if statement (wsl)
+		if err != nil {
+		^
+internal/server.go:78:3: expressions should not be cuddled with blocks (wsl)
+		streams.Store(id, stream)
+		^
+internal/server.go:79:3: only one cuddle assignment allowed before defer statement (wsl)
+		defer func() {
+		^
+internal/server.go:85:3: for statement without condition should never be cuddled (wsl)
+		for {
+		^
+internal/server.go:95:5: assignments should only be cuddled with other assignments (wsl)
+				_, err = fmt.Fprintf(w, "data: %s\n\n", marshal)
+				^
+internal/server.go:96:5: only one cuddle assignment allowed before if statement (wsl)
+				if err != nil {
+				^
+internal/server.go:106:3: only one cuddle assignment allowed before if statement (wsl)
+		if !ok {
+		^
+internal/server.go:110:3: assignments should only be cuddled with other assignments (wsl)
+		file, err := os.Open(node.logFile)
+		^
+internal/server.go:111:3: only one cuddle assignment allowed before if statement (wsl)
+		if err != nil {
+		^
+internal/server.go:124:5: only one cuddle assignment allowed before if statement (wsl)
+				if err != nil {
+				^
+internal/task_node.go:72:2: if statements should only be cuddled with assignments (wsl)
+	if n.Phase != "stalled" {
+	^
+internal/task_node.go:75:2: if statements should only be cuddled with assignments (wsl)
+	if strings.HasSuffix(n.Message, "starting") {
+	^
+internal/task_node.go:80:2: assignments should only be cuddled with other assignments (wsl)
+	n.Message = "output received"
+	^
+internal/task_node.go:119:2: expressions should not be cuddled with declarations or returns (wsl)
+	n.status.RLock()
+	^
+internal/terminal.go:27:2: if statements should only be cuddled with assignments (wsl)
+	if terminalWriter == nil || !isTerminalWriter(terminalWriter) {
+	^
+internal/terminal.go:30:2: assignments should only be cuddled with other assignments (wsl)
+	title = titleReplacer.Replace(title)
+	^
+internal/terminal.go:37:2: if statements should only be cuddled with assignments (wsl)
+	if terminalWriter == nil || !isTerminalWriter(terminalWriter) {
+	^
+internal/terminal.go:40:2: assignments should only be cuddled with other assignments (wsl)
+	_, _ = io.WriteString(terminalWriter, "\a")
+	^
+internal/terminal.go:51:2: only one cuddle assignment allowed before range statement (wsl)
+	for _, node := range nodes {
+	^
+internal/types/env_var.go:25:2: assignments should only be cuddled with other assignments (wsl)
+	v.Name = s[:i]
+	^
+internal/types/env_var.go:39:3: assignments should only be cuddled with other assignments (wsl)
+		v.Name = x.Name
+		^
+internal/types/env_var.go:43:2: declarations should never be cuddled (wsl)
+	var s string
+	^
+internal/types/env_vars.go:14:2: if statements should only be cuddled with assignments used in the if statement itself (wsl)
+	if data[0] == '[' {
+	^
+internal/types/env_vars.go:19:3: only one cuddle assignment allowed before range statement (wsl)
+		for _, env := range x {
+		^
+internal/types/env_vars.go:24:2: declarations should never be cuddled (wsl)
+	var x = map[string]string{}
+	^
+internal/types/env_vars.go:28:2: only one cuddle assignment allowed before range statement (wsl)
+	for name, value := range x {
+	^
+internal/types/envfile.go:15:2: ranges should only be cuddled with assignments used in the iteration (wsl)
+	for _, e := range f {
+	^
+internal/types/envfile.go:20:3: append only allowed to cuddle with appended value (wsl)
+		environ = append(environ, lines...)
+		^
+internal/types/envfile.go:31:2: declarations should never be cuddled (wsl)
+	var environ []string
+	^
+internal/types/envfile.go:32:2: assignments should only be cuddled with other assignments (wsl)
+	scanner := bufio.NewScanner(file)
+	^
+internal/types/envfile.go:33:2: only one cuddle assignment allowed before for statement (wsl)
+	for scanner.Scan() {
+	^
+internal/types/envfile.go:38:3: append only allowed to cuddle with appended value (wsl)
+		environ = append(environ, line)
+		^
+internal/types/environ.go:12:2: assignments should only be cuddled with other assignments (wsl)
+	taskEnviron, err := task.Environ()
+	^
+internal/types/environ.go:13:2: only one cuddle assignment allowed before if statement (wsl)
+	if err != nil {
+	^
+internal/types/http_get_action.go:29:2: assignments should only be cuddled with other assignments (wsl)
+	a.Scheme = x.Scheme
+	^
+internal/types/http_get_action.go:51:2: if statements should only be cuddled with assignments (wsl)
+	if a.GetProto() == "https" {
+	^
+internal/types/port.go:27:3: assignments should only be cuddled with other assignments (wsl)
+		p.ContainerPort = x.ContainerPort
+		^
+internal/types/port.go:31:2: declarations should never be cuddled (wsl)
+	var x string
+	^
+internal/types/port.go:46:2: only one cuddle assignment allowed before switch statement (wsl)
+	switch len(parts) {
+	^
+internal/types/port.go:54:3: assignments should only be cuddled with other assignments (wsl)
+		hostPort, err := strconv.ParseUint(parts[1], 10, 16)
+		^
+internal/types/ports.go:26:3: only one cuddle assignment allowed before range statement (wsl)
+		for _, port := range x {
+		^
+internal/types/ports.go:31:2: declarations should never be cuddled (wsl)
+	var i int
+	^
+internal/types/ports.go:36:2: declarations should never be cuddled (wsl)
+	var x = Strings{}
+	^
+internal/types/ports.go:40:2: only one cuddle assignment allowed before range statement (wsl)
+	for _, port := range x {
+	^
+internal/types/ports.go:45:3: append only allowed to cuddle with appended value (wsl)
+		*p = append(*p, y)
+		^
+internal/types/probe.go:40:3: assignments should only be cuddled with other assignments (wsl)
+		p.TCPSocket = x.TCPSocket
+		^
+internal/types/probe.go:48:2: declarations should never be cuddled (wsl)
+	var s string
+	^
+internal/types/probe.go:68:2: assignments should only be cuddled with other assignments (wsl)
+	port := parsePort(u.Port())
+	^
+internal/types/probe.go:69:2: only one cuddle assignment allowed before if statement (wsl)
+	if u.Scheme == "tcp" {
+	^
+internal/types/probe.go:98:2: anonymous switch statements should never be cuddled (wsl)
+	switch {
+	^
+internal/types/probe.go:107:2: only one cuddle assignment allowed before if statement (wsl)
+	if p.InitialDelaySeconds > 0 {
+	^
+internal/types/probe.go:110:2: if statements should only be cuddled with assignments (wsl)
+	if p.PeriodSeconds > 0 {
+	^
+internal/types/probe.go:113:2: if statements should only be cuddled with assignments (wsl)
+	if p.SuccessThreshold > 0 {
+	^
+internal/types/probe.go:116:2: if statements should only be cuddled with assignments (wsl)
+	if p.FailureThreshold > 0 {
+	^
+internal/types/probe.go:119:2: assignments should only be cuddled with other assignments (wsl)
+	u.RawQuery = x.Encode()
+	^
+internal/types/spec.go:38:2: assignments should only be cuddled with other assignments (wsl)
+	e, err := s.Env.Environ()
+	^
+internal/types/strings.go:19:3: only one cuddle assignment allowed before range statement (wsl)
+		for _, s := range x {
+		^
+internal/types/strings.go:24:2: declarations should never be cuddled (wsl)
+	var s string
+	^
+internal/types/strings.go:28:2: assignments should only be cuddled with other assignments (wsl)
+	r := csv.NewReader(bytes.NewBufferString(s))
+	^
+internal/types/strings.go:31:2: only one cuddle assignment allowed before if statement (wsl)
+	if err != nil {
+	^
+internal/types/strings.go:34:2: only one cuddle assignment allowed before range statement (wsl)
+	for _, s := range x {
+	^
+internal/types/task.go:109:2: if statements should only be cuddled with assignments (wsl)
+	if t.ReadinessProbe != nil {
+	^
+internal/types/task.go:112:2: if statements should only be cuddled with assignments (wsl)
+	if len(t.Ports) > 0 {
+	^
+internal/types/task.go:122:2: if statements should only be cuddled with assignments (wsl)
+	if t.LivenessProbe != nil {
+	^
+internal/types/task.go:133:2: if statements should only be cuddled with assignments (wsl)
+	if t.GetType() == TaskTypeService {
+	^
+internal/types/task.go:143:2: if statements should only be cuddled with assignments (wsl)
+	if len(t.GetCommand()) > 0 {
+	^
+internal/types/task.go:146:2: if statements should only be cuddled with assignments (wsl)
+	if t.Args != nil {
+	^
+internal/types/task.go:157:2: assignments should only be cuddled with other assignments (wsl)
+	s, err := t.Env.Environ()
+	^
+internal/types/task.go:165:2: if statements should only be cuddled with assignments (wsl)
+	if t.Sh != "" {
+	^
+internal/types/task.go:179:2: ranges should only be cuddled with assignments used in the iteration (wsl)
+	for _, source := range t.Watch {
+	^
+internal/types/task.go:184:3: if statements should only be cuddled with assignments (wsl)
+		if stat.ModTime().After(youngestSource) {
+		^
+internal/types/task.go:190:2: ranges should only be cuddled with assignments used in the iteration (wsl)
+	for _, target := range t.Targets {
+	^
+internal/types/task.go:196:3: if statements should only be cuddled with assignments (wsl)
+		if stat.ModTime().Before(oldestTarget) {
+		^
+internal/types/task.go:208:2: if statements should only be cuddled with assignments (wsl)
+	if len(t.Ports) > 0 || t.LivenessProbe != nil || t.ReadinessProbe != nil {
+	^
+internal/types/tasks.go:10:2: if statements should only be cuddled with assignments used in the if statement itself (wsl)
+	if data[0] == '[' {
+	^
+internal/types/tasks.go:15:3: only one cuddle assignment allowed before range statement (wsl)
+		for _, task := range x {
+		^
+internal/types/tasks.go:20:2: declarations should never be cuddled (wsl)
+	var x = map[string]Task{}
+	^
+internal/types/tasks.go:24:2: only one cuddle assignment allowed before range statement (wsl)
+	for name, task := range x {
+	^
+internal/types/workflow.go:16:2: if statements should only be cuddled with assignments (wsl)
+	if len(x.Spec.Tasks) > 0 {
+	^
+internal/util/key_sema.go:27:2: assignments should only be cuddled with other assignments (wsl)
+	actual, _ := s.values.LoadOrStore(key, semaphore.NewWeighted(int64(seats)))
+	^
+internal/verified/envvar/envvar.go:12:2: if statements should only be cuddled with assignments (wsl)
+	if i == len(s) {
+	^
+internal/verified/hook/hook.go:24:2: if statements should only be cuddled with assignments (wsl)
+	if completed {
+	^
+internal/dag.go:46:2: missing whitespace above this line (invalid statement above assign) (wsl_v5)
+	visit = func(name string) []string {
+	^
+internal/dag.go:81:2: missing whitespace above this line (invalid statement above assign) (wsl_v5)
+	visit = func(name string) {
+	^
+internal/probe.go:15:1: unnecessary whitespace (leading-whitespace) (wsl_v5)
+
+^
+internal/probe.go:57:5: missing whitespace above this line (no shared variables above expr) (wsl_v5)
+				callback(true, nil)
+				^
+internal/probe.go:60:5: missing whitespace above this line (no shared variables above expr) (wsl_v5)
+				callback(false, err)
+				^
+internal/proc/container.go:44:1: unnecessary whitespace (leading-whitespace) (wsl_v5)
+
+^
+internal/proc/container.go:87:3: missing whitespace above this line (invalid statement above expr) (wsl_v5)
+		log.Printf("building image from %q", dockerfile)
+		^
+internal/proc/container.go:93:3: missing whitespace above this line (invalid statement above expr) (wsl_v5)
+		log.Printf("building image from %q (logs)", dockerfile)
+		^
+internal/proc/container.go:121:3: missing whitespace above this line (too many statements above if) (wsl_v5)
+		cf := config.LoadDefaultConfigFile(errBuf)
+		^
+internal/proc/container.go:261:2: missing whitespace above this line (too many statements above if) (wsl_v5)
+	cli, err := client.NewClientWithOpts(client.FromEnv, client.WithAPIVersionNegotiation())
+	^
+internal/proc/container.go:313:1: unnecessary whitespace (trailing-whitespace) (wsl_v5)
+
+^
+internal/proc/container.go:339:2: missing whitespace above this line (invalid statement above assign) (wsl_v5)
+	_, err = stdcopy.StdCopy(&stdout, &stderr, resp.Reader)
+	^
+internal/proc/kubernetes.go:58:1: unnecessary whitespace (leading-whitespace) (wsl_v5)
+
+^
+internal/proc/kubernetes.go:141:4: missing whitespace above this line (invalid statement above assign) (wsl_v5)
+			err = yaml.Unmarshal(doc, &manifest)
+			^
+internal/proc/kubernetes.go:193:5: missing whitespace above this line (too many statements above if) (wsl_v5)
+				err = unstructured.SetNestedMap(u.Object, labels, "spec", "selector", "matchLabels")
+				^
+internal/proc/kubernetes.go:204:5: missing whitespace above this line (too many statements above if) (wsl_v5)
+				err = unstructured.SetNestedMap(u.Object, labels, "spec", "template", "metadata", "labels")
+				^
+internal/proc/kubernetes.go:324:5: missing whitespace above this line (too many statements above if) (wsl_v5)
+				podLogs, err := req.Stream(ctx)
+				^
+internal/proc/kubernetes.go:329:5: missing whitespace above this line (invalid statement above assign) (wsl_v5)
+				_, err = io.Copy(stdout, podLogs)
+				^
+internal/proc/kubernetes.go:404:1: unnecessary whitespace (trailing-whitespace) (wsl_v5)
+
+^
+internal/proc/kubernetes.go:469:1: unnecessary whitespace (err) (wsl_v5)
+
+^
+internal/run.go:29:1: unnecessary whitespace (leading-whitespace) (wsl_v5)
+
+^
+internal/run.go:71:2: missing whitespace above this line (too many statements above range) (wsl_v5)
+	subgraph := NewDAG[*TaskNode](name)
+	^
+internal/run.go:127:1: unnecessary whitespace (leading-whitespace) (wsl_v5)
+
+^
+internal/run.go:135:4: missing whitespace above this line (too many statements above if) (wsl_v5)
+			info, err := os.Stat(watchPath)
+			^
+internal/run.go:174:8: missing whitespace above this line (invalid statement above send) (wsl_v5)
+							events <- node.Name
+							^
+internal/run.go:184:8: missing whitespace above this line (invalid statement above send) (wsl_v5)
+							events <- node.Name
+							^
+internal/run.go:234:1: unnecessary whitespace (leading-whitespace) (wsl_v5)
+
+^
+internal/run.go:250:4: missing whitespace above this line (invalid statement above expr) (wsl_v5)
+			wg.Wait()
+			^
+internal/run.go:256:1: unnecessary whitespace (leading-whitespace) (wsl_v5)
+
+^
+internal/run.go:259:5: missing whitespace above this line (too many statements above switch) (wsl_v5)
+				phase := node.getPhase()
+				^
+internal/run.go:395:1: unnecessary whitespace (leading-whitespace) (wsl_v5)
+
+^
+internal/run.go:428:7: missing whitespace above this line (invalid statement above send) (wsl_v5)
+						events <- poisonPill
+						^
+internal/run.go:438:9: missing whitespace above this line (invalid statement above send) (wsl_v5)
+								events <- childEvent(child)
+								^
+internal/run.go:456:7: missing whitespace above this line (no shared variables above defer) (wsl_v5)
+						defer mu.Unlock()
+						^
+internal/run.go:513:8: missing whitespace above this line (invalid statement above send) (wsl_v5)
+							events <- node.Name
+							^
+internal/run.go:533:8: missing whitespace above this line (invalid statement above send) (wsl_v5)
+							events <- poisonPill
+							^
+internal/run.go:578:1: unnecessary whitespace (trailing-whitespace) (wsl_v5)
+
+^
+internal/server.go:24:1: unnecessary whitespace (leading-whitespace) (wsl_v5)
+
+^
+internal/server.go:49:3: missing whitespace above this line (too many statements above if) (wsl_v5)
+		_, err = w.Write([]byte(indexHTML))
+		^
+internal/server.go:62:3: missing whitespace above this line (too many statements above if) (wsl_v5)
+		_, err = w.Write(marshal)
+		^
+internal/server.go:68:1: unnecessary whitespace (leading-whitespace) (wsl_v5)
+
+^
+internal/server.go:105:3: missing whitespace above this line (too many statements above if) (wsl_v5)
+		node, ok := dag.Nodes[task]
+		^
+internal/server.go:123:5: missing whitespace above this line (too many statements above if) (wsl_v5)
+				_, err := fmt.Fprintf(w, "data: %s\n\n", line)
+				^
+internal/server.go:163:3: missing whitespace above this line (invalid statement above expr) (wsl_v5)
+		<-ctx.Done()
+		^
+internal/task_node.go:46:2: missing whitespace above this line (too many statements above if) (wsl_v5)
+	n.Message = message
+	^
+internal/types/strings.go:30:2: missing whitespace above this line (too many statements above if) (wsl_v5)
+	x, err := r.Read()
+	^
+internal/types/task.go:126:1: unnecessary whitespace (trailing-whitespace) (wsl_v5)
+
+^
+internal/types/task.go:212:1: unnecessary whitespace (trailing-whitespace) (wsl_v5)
+
+^
+764 issues:
+* contextcheck: 4
+* cyclop: 2
+* depguard: 51
+* embeddedstructfieldcheck: 4
+* err113: 15
+* errcheck: 11
+* errchkjson: 2
+* exhaustruct: 38
+* forcetypeassert: 7
+* funcorder: 8
+* gochecknoglobals: 7
+* gocognit: 4
+* goconst: 9
+* gocritic: 4
+* godot: 4
+* gosec: 10
+* ineffassign: 1
+* lll: 11
+* mnd: 13
+* modernize: 5
+* nestif: 3
+* nlreturn: 100
+* noctx: 2
+* noinlineerr: 37
+* nonamedreturns: 1
+* perfsprint: 9
+* prealloc: 3
+* recvcheck: 4
+* revive: 78
+* unused: 2
+* varnamelen: 24
+* whitespace: 8
+* wrapcheck: 27
+* wsl: 208
+* wsl_v5: 48

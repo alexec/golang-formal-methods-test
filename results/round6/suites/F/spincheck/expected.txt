@@ -1,0 +1,107 @@
+# scenario.value = what the specification demands. The harness records the
+# value, SPIN compares it. Reviewed by hand against the documentation comments
+# in internal/types; values that show a present defect are left out.
+args.args = 2:zero:o n e:two
+bad-command.started = 0
+docker-build.calls = build:a create:a start
+docker-build.image = a
+docker-fail.calls = create:a start
+docker-job.calls = pull:example.com/img:1 create:a start
+docker-job.command = [run it] [x y]example.com/img:1
+docker-job.env = 12
+docker-job.config = u /w true [/host:/m] [80/tcp>8081 90/tcp>90] 2
+docker-job.log = true true
+docker-job.again = true start
+docker-job.changed = true remove pull:example.com/img:1 create:a start
+docker-service.calls = pull:example.com/img:1 create:a start stop:1
+env.KHOST = spec
+env.KHOST2 = task
+env.SPEC = spec
+env.SPECFILE = specfile
+env.BOTH = task
+env.FILETASK = task
+env.TASK = task
+env.TASKFILE = taskfile
+env.EQ = a=b=c
+env.wd = wd
+grace.terms = 1
+k8s-apply.calls = create:other create:other/configmaps/cm create:ctx/deployments/dep create:ctx/services/svc
+k8s-apply.labels = axada
+k8s-apply.again = true 
+k8s-apply.changed = true delete:other/configmaps/cm create:other/configmaps/cm
+k8s-namespace.calls = create:other create:other/configmaps/cm create:mine/deployments/dep create:mine/services/svc
+logs.a = true true true false
+logs.b = true true
+logs.log-a = true true true
+logs.log-b = false
+stall.up = running
+stall.b = succeeded
+stall.a = running
+stubborn.helper-dead = true
+title-done.last = done
+title-done.starting = true
+title-done.bell = true
+title-failed.last = failed (a)
+title-failed.starting = true
+title-failed.bell = true
+title-ready.bell-ready = true
+title-ready.starting = true
+title-ready.bell = true
+types.ports0 = 8080>8080 map 8080>8080 json ["8080"] host [8080]
+types.ports1 = 8080>8080 map 8080>8080 json ["8080"] host [8080]
+types.ports2 = 80>8080 map 80>8080 json ["80:8080"] host [8080]
+types.ports3 = 80>8080 90>90 map 80>8080 90>90 json ["80:8080","90"] host [8080 90]
+types.ports4 = 80>8080 90>90 map 80>8080 90>90 json ["80:8080","90"] host [8080 90]
+types.ports5 = 80>81 82>82 map 80>81 82>82 json ["80:81","82"] host [81 82]
+types.ports6 = error
+types.ports7 = error
+types.ports8 = error
+types.ports9 = error
+types.strings0 = a|b c|d
+types.strings1 = a|b c
+types.strings2 = a
+types.strings3 = error
+types.strings4 = error
+types.envvar0 = A,1
+types.envvar1 = A,b=c
+types.envvar2 = A,
+types.envvar3 = error,
+types.envvar5 = A,v=w
+types.envvars0 = A=3 B=2
+types.envvars1 = A=1 B=x=y
+types.probe0 = tcp 90 5s 5s 1 20 tcp://localhost:90
+types.probe1 = http://localhost:90/p 2s 7s 3 4 http://localhost:90/p?failureThreshold=4&initialDelay=2s&period=7s&successThreshold=3
+types.probe4 = http://localhost:90 1m0s 1m0s 1 20 http://localhost:90?period=1m0s
+types.probe5 = https://localhost:91/z 8s 9s 7 6 https://localhost:91/z?failureThreshold=6&initialDelay=8s&period=9s&successThreshold=7
+types.probe6 = tcp 92 5s 5s 1 20 tcp://localhost:92
+types.task0 = Job Never ready - live - stall 30s cmd [] str "noop" mutex false
+types.task1 = Service Always ready tcp://localhost:80 live - stall 30s cmd [] str "noop" mutex false
+types.task2 = Service Always ready - live tcp://localhost:1 stall 30s cmd [] str "noop" mutex false
+types.task3 = Service Always ready tcp://localhost:1 live - stall 30s cmd [] str "noop" mutex false
+types.task4 = Job Never ready tcp://localhost:81 live - stall 30s cmd [] str "noop" mutex false
+types.task5 = Service Always ready - live - stall 30s cmd [] str "noop" mutex false
+types.task6 = Service OnFailure ready tcp://localhost:80 live - stall 30s cmd [] str "noop" mutex false
+types.task7 = Job Always ready - live - stall 30s cmd [] str "noop" mutex false
+types.task8 = Job Never ready - live - stall 30s cmd ["a" "b"] str "a b" mutex false
+types.task9 = Job Never ready - live - stall 30s cmd ["sh" "-c" "x y"] str "sh -c x y" mutex false
+types.task10 = Job Never ready - live - stall 5s cmd [] str "i" mutex false
+types.task11 = Job Never ready - live - stall 30s cmd [] str "q r" mutex true
+types.workflow0 = a:x: 7s 3 0
+types.workflow1 = a:x: b:y:a 3s 0 0
+types.workflow2 = a:z: 3s 0 2
+types.workflow3 = error 3s 0 0
+types.skip0 = false
+types.skip1 = true
+types.skip2 = true
+types.skip3 = false
+types.skip4 = false
+types.skip5 = false
+types.skip6 = false
+ui-fail.a = failed
+ui.b-pending = pending
+ui.phases = succeeded running skipped
+ui.edges = true
+ui.page = 200 true
+ui.no-log = 404
+defect-grace.terms = 2
+stall.a-stalls = 0

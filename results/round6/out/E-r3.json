@@ -1,0 +1,37 @@
+{
+ "clean": {
+  "rc": 0,
+  "seconds": 18.3,
+  "tail": "check.sh: all checks pass\n"
+ },
+ "C04": {
+  "rc": 1,
+  "seconds": 54.5,
+  "tail": "<< \"BROKEN\",\n   \"watch\",\n   <<8, [t |-> \"start-c-2\", v |-> \"x\", k |-> \"TO\", n |-> 0]>>,\n   {\"an expected event did not happen in time\"} >>\ncheck.sh: TLC found a violation\n"
+ },
+ "C06": {
+  "rc": 1,
+  "seconds": 51.9,
+  "tail": "<< \"BROKEN\",\n   \"cancelstorm\",\n   <<3, [t |-> \"HANG\", v |-> \"x\", k |-> \"X\", n |-> 0]>>,\n   {\"the engine crashed or did not return\"} >>\ncheck.sh: TLC found a violation\n"
+ },
+ "C17": {
+  "rc": 1,
+  "seconds": 47.2,
+  "tail": "<< \"BROKEN\",\n   \"readiness\",\n   <<41, [t |-> \"killed-s\", v |-> \"x\", k |-> \"TO\", n |-> 0]>>,\n   {\"an expected event did not happen in time\"} >>\ncheck.sh: TLC found a violation\n"
+ },
+ "C24": {
+  "rc": 1,
+  "seconds": 19.9,
+  "tail": "<<\"BROKEN\", \"tables\", \"results\", {\"wrong result: <<\\\"workflow legacy a\\\", \\\"30s |  | false |  |  |  |  |  |  | noop | false\\\">>\", \"wrong result: <<\\\"workflow list\\\", \\\"3s |  |  |  | 0 | false | false | 2\\\">>\", \"wrong result: <<\\\"workflow list a\\\", \\\"30s |  | false |  |  |  |  | sh/-c/x |  | sh -c x | false\\\">>\", \"wrong result: <<\\\"workflow list b\\\", \\\"30s | a | false |  |  |  |  |  |  | noop | false\\\">>\"}>>\ncheck.sh: TLC found a violation\n"
+ },
+ "C27": {
+  "rc": 1,
+  "seconds": 19.8,
+  "tail": "<<\"BROKEN\", \"tables\", \"results\", {\"wrong result: <<\\\"ports \\\\\\\"80 81:90\\\\\\\"\\\", \\\"map[80:80 81:90] | [\\\\\\\"80\\\\\\\",\\\\\\\"81:90\\\\\\\"] | [80 90]\\\">>\", \"wrong result: <<\\\"ports \\\\\\\"80\\\\\\\"\\\", \\\"map[80:80] | [\\\\\\\"80\\\\\\\"] | [80]\\\">>\", \"wrong result: <<\\\"ports 80\\\", \\\"map[80:80] | [\\\\\\\"80\\\\\\\"] | [80]\\\">>\", \"wrong result: <<\\\"ports [\\\\\\\"80\\\\\\\",\\\\\\\"81:90\\\\\\\"]\\\", \\\"map[80:80 81:90] | [\\\\\\\"80\\\\\\\",\\\\\\\"81:90\\\\\\\"] | [80 90]\\\">>\", \"wrong result: <<\\\"ports [{\\\\\\\"containerPort\\\\\\\":5}]\\\", \\\"map[5:5] | [\\\\\\\"5\\\\\\\"] | [5]\\\">>\"}>>\ncheck.sh: TLC found a violation\n"
+ },
+ "C38": {
+  "rc": 1,
+  "seconds": 87.5,
+  "tail": "<< \"BROKEN\",\n   \"cancelstorm\",\n   <<3, [t |-> \"HANG\", v |-> \"\", k |-> \"X\", n |-> 0]>>,\n   {\"the engine crashed or did not return\"} >>\ncheck.sh: TLC found a violation\n"
+ }
+}

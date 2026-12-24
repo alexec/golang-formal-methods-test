@@ -1,0 +1,69 @@
+package types
+
+import (
+	"encoding/json"
+	"testing"
+)
+
+func TestDefaultProbePort(t *testing.T) {
+	for _, in := range []string{`"80:8080"`, `[{"containerPort":80,"hostPort":8080}]`, `8080`, `"8080"`} {
+		var k Task
+		if err := json.Unmarshal([]byte(`{"ports":`+in+`}`), &k); err != nil {
+			t.Fatal(err)
+		}
+		if p := k.GetReadinessProbe().TCPSocket.Port; p != 8080 {
+			t.Errorf("ports %s: probe port %d, want 8080", in, p)
+		}
+	}
+}
+
+func TestPortsOutOfRange(t *testing.T) {
+	for _, in := range []string{`70000`, `65536`, `-1`, `"70000"`, `"80:70000"`, `[{"containerPort":70000}]`} {
+		var p Ports
+		if err := json.Unmarshal([]byte(in), &p); err == nil {
+			t.Errorf("ports %s accepted as %+v, want error", in, []Port(p))
+		}
+	}
+}
+
+func TestPortsNull(t *testing.T) {
+	var k Task
+	if err := json.Unmarshal([]byte(`{"ports":null}`), &k); err != nil {
+		t.Fatal(err)
+	}
+	if len(k.Ports) != 0 || k.GetType() != TaskTypeJob {
+		t.Errorf("ports null -> %+v type %s, want none/Job", []Port(k.Ports), k.GetType())
+	}
+}
+
+func TestPortsNumberList(t *testing.T) {
+	var p Ports
+	if err := json.Unmarshal([]byte(`[8080]`), &p); err != nil {
+		t.Errorf("[8080]: %v", err)
+	}
+}
+
+func TestPortsSameContainerPort(t *testing.T) {
+	var p Ports
+	if err := json.Unmarshal([]byte(`"80:8080 80:8081"`), &p); err != nil {
+		t.Fatal(err)
+	}
+	if len(p.Map()) != len(p) {
+		t.Errorf("%d mappings declared, Map keeps %v", len(p), p.Map())
+	}
+}
+
+func FuzzPortRoundTrip(f *testing.F) {
+	for _, s := range []string{"80", "80:81", "80:", ":80", "80:0", "0:80", "1:2:3", "65536", "+1"} {
+		f.Add(s)
+	}
+	f.Fuzz(func(t *testing.T, s string) {
+		var a, b Port
+		if a.Unstring(s) != nil {
+			return
+		}
+		if err := b.Unstring(a.String()); err != nil || a.GetHostPort() != b.GetHostPort() || a.ContainerPort != b.ContainerPort {
+			t.Errorf("%q -> %+v -> %q -> %+v (%v)", s, a, a.String(), b, err)
+		}
+	})
+}

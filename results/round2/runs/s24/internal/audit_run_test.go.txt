@@ -1,0 +1,271 @@
+package internal
+
+import (
+	"bytes"
+	"context"
+	"fmt"
+	"log"
+	"net"
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"strings"
+	"sync"
+	"sync/atomic"
+	"testing"
+	"time"
+
+	"github.com/kitproj/kit/internal/types"
+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+)
+
+type syncBuf struct {
+	mu sync.Mutex
+	b  bytes.Buffer
+}
+
+func (s *syncBuf) Write(p []byte) (int, error) { s.mu.Lock(); defer s.mu.Unlock(); return s.b.Write(p) }
+func (s *syncBuf) String() string              { s.mu.Lock(); defer s.mu.Unlock(); return s.b.String() }
+
+type result struct {
+	err      error
+	timedOut bool // the test's own deadline stopped the run
+	log      string
+}
+
+// runWF runs the workflow in the current directory for at most d.
+func runWF(t *testing.T, d time.Duration, tasks types.Tasks, sem map[string]int, names ...string) result {
+	t.Helper()
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	var timedOut atomic.Bool
+	tm := time.AfterFunc(d, func() { timedOut.Store(true); cancel() })
+	defer tm.Stop()
+	grace := int32(1)
+	b := &syncBuf{}
+	wf := &types.Workflow{Tasks: tasks, Semaphores: sem, TerminationGracePeriodSeconds: &grace}
+	err := RunSubgraph(ctx, cancel, 0, false, log.New(b, "", log.Lmicroseconds), wf, names, nil)
+	r := result{err, timedOut.Load(), b.String()}
+	t.Logf("err=%v timedOut=%v trace=%q\n%s", r.err, r.timedOut, trace(), r.log)
+	return r
+}
+
+// trace returns the words the tasks appended to the file "trace".
+func trace() string {
+	b, _ := os.ReadFile("trace")
+	return strings.Join(strings.Fields(string(b)), " ")
+}
+
+func setup(t *testing.T) { t.Chdir(t.TempDir()) }
+
+func deadPort(t *testing.T) uint16 {
+	l, err := net.Listen("tcp", "localhost:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer l.Close()
+	return uint16(l.Addr().(*net.TCPAddr).Port)
+}
+
+func httpProbe(t *testing.T, h http.HandlerFunc) *types.Probe {
+	l, err := net.Listen("tcp", "localhost:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := httptest.NewUnstartedServer(h)
+	s.Listener.Close()
+	s.Listener = l
+	s.Start()
+	t.Cleanup(s.Close)
+	return &types.Probe{HTTPGet: &types.HTTPGetAction{Port: uint16(l.Addr().(*net.TCPAddr).Port)}, PeriodSeconds: 1}
+}
+
+func TestAuditAllDepsBlock(t *testing.T) {
+	for _, deps := range []types.Strings{{"fast", "slow"}, {"slow", "fast"}} {
+		t.Run(strings.Join(deps, "_"), func(t *testing.T) {
+			setup(t)
+			runWF(t, 10*time.Second, types.Tasks{
+				"fast":  {Sh: "echo fast >>trace"},
+				"slow":  {Sh: "sleep 1; echo slow >>trace"},
+				"child": {Sh: "echo child >>trace", Dependencies: deps},
+			}, nil, "child")
+			if got := trace(); got != "fast slow child" {
+				t.Errorf("order %q", got)
+			}
+		})
+	}
+}
+
+func TestAuditRestartPolicy(t *testing.T) {
+	for _, p := range []string{"Always", "OnFailure"} {
+		t.Run(p, func(t *testing.T) {
+			setup(t)
+			runWF(t, 5*time.Second, types.Tasks{"a": {Sh: "echo run >>trace; exit 1", RestartPolicy: p}}, nil, "a")
+			if n := strings.Count(trace(), "run"); n < 2 {
+				t.Errorf("ran %d time(s) in 5s", n)
+			}
+		})
+	}
+}
+
+func TestAuditRestartAfterLivenessFailure(t *testing.T) {
+	setup(t)
+	runWF(t, 9*time.Second, types.Tasks{"a": {Sh: "echo run >>trace; exec sleep 60", RestartPolicy: "Always",
+		LivenessProbe: &types.Probe{TCPSocket: &types.TCPSocketAction{Port: deadPort(t)}, PeriodSeconds: 1, FailureThreshold: 1}}}, nil, "a")
+	if n := strings.Count(trace(), "run"); n < 2 {
+		t.Errorf("ran %d time(s) in 9s", n)
+	}
+}
+
+func TestAuditLivenessFailureReported(t *testing.T) {
+	setup(t)
+	r := runWF(t, 9*time.Second, types.Tasks{"a": {Sh: "exec sleep 60", RestartPolicy: "Never",
+		LivenessProbe: &types.Probe{TCPSocket: &types.TCPSocketAction{Port: deadPort(t)}, PeriodSeconds: 1, FailureThreshold: 1}},
+		// a running job keeps the graph open
+		"b": {Sh: "sleep 30"}}, nil, "a", "b")
+	if r.err == nil {
+		t.Error("RunSubgraph returned nil after a liveness failure")
+	}
+}
+
+func TestAuditRestartAfterLogFileError(t *testing.T) {
+	setup(t)
+	time.AfterFunc(time.Second, func() { os.Mkdir("sub", 0755) })
+	runWF(t, 6*time.Second, types.Tasks{"a": {Sh: "echo run >>trace; sleep 60", Log: "sub/a.log", RestartPolicy: "Always"}}, nil, "a")
+	if trace() == "" {
+		t.Error("never restarted after the log file error")
+	}
+}
+
+func TestAuditReadinessWithoutPorts(t *testing.T) {
+	setup(t)
+	runWF(t, 4*time.Second, types.Tasks{
+		"svc": {Sh: "exec sleep 60", ReadinessProbe: &types.Probe{TCPSocket: &types.TCPSocketAction{Port: deadPort(t)}, PeriodSeconds: 1}},
+		"c":   {Sh: "echo child >>trace", Dependencies: types.Strings{"svc"}},
+	}, nil, "c")
+	if trace() != "" {
+		t.Error("child ran though svc never became ready")
+	}
+}
+
+func TestAuditStalledStartingService(t *testing.T) {
+	for _, stall := range []time.Duration{200 * time.Millisecond, time.Minute} {
+		t.Run(stall.String(), func(t *testing.T) {
+			setup(t)
+			p := deadPort(t)
+			runWF(t, 4*time.Second, types.Tasks{
+				"job": {Sh: "sleep 1"},
+				"svc": {Sh: "exec sleep 60", Ports: types.Ports{{ContainerPort: p, HostPort: p}}, StalledTimeout: &metav1.Duration{Duration: stall}},
+				"c":   {Sh: "echo child >>trace", Dependencies: types.Strings{"job", "svc"}},
+			}, nil, "c")
+			if trace() != "" {
+				t.Error("child ran though svc never became ready")
+			}
+		})
+	}
+}
+
+func TestAuditLateProbeResult(t *testing.T) {
+	setup(t)
+	// the probe starts at 1s and answers at 3s; the service died at 2s
+	p := httpProbe(t, func(w http.ResponseWriter, r *http.Request) { time.Sleep(2 * time.Second) })
+	runWF(t, 5*time.Second, types.Tasks{
+		"svc": {Sh: "sleep 2; echo dead >>trace; exit 1", Ports: types.Ports{{ContainerPort: 1, HostPort: 1}}, ReadinessProbe: p, RestartPolicy: "Always"},
+		"c":   {Sh: "echo child >>trace", Dependencies: types.Strings{"svc"}},
+	}, nil, "c")
+	if strings.Contains(trace(), "dead child") {
+		t.Error("child ran after svc died")
+	}
+}
+
+func TestAuditReadinessBlip(t *testing.T) {
+	setup(t)
+	var n atomic.Int32
+	p := httpProbe(t, func(w http.ResponseWriter, r *http.Request) {
+		if n.Add(1) == 3 {
+			w.WriteHeader(500)
+		}
+	})
+	runWF(t, 7*time.Second, types.Tasks{
+		"svc": {Sh: "exec sleep 60", Ports: types.Ports{{ContainerPort: 1, HostPort: 1}}, ReadinessProbe: p},
+		"c":   {Sh: "echo child >>trace; exec sleep 60", Dependencies: types.Strings{"svc"}},
+	}, nil, "c")
+	if got := trace(); got != "child" {
+		t.Errorf("one failed check of 20 allowed: child runs = %q", got)
+	}
+}
+
+func TestAuditChildRunsOnceWithHook(t *testing.T) {
+	setup(t)
+	runWF(t, 10*time.Second, types.Tasks{
+		"a":    {Sh: "true", Lifecycle: &types.Lifecycle{OnSuccess: "hook"}},
+		"hook": {Sh: "sleep 2"},
+		"b":    {Sh: "sleep 1"},
+		"c":    {Sh: "echo child >>trace; sleep 3", Dependencies: types.Strings{"a", "b"}},
+	}, nil, "c")
+	if got := trace(); got != "child" {
+		t.Errorf("child runs = %q", got)
+	}
+}
+
+func TestAuditCancelWhileWaitingForSemaphore(t *testing.T) {
+	setup(t)
+	r := runWF(t, time.Second, types.Tasks{
+		"a": {Sh: "exec sleep 60", Semaphore: "s"},
+		"b": {Sh: "exec sleep 60", Semaphore: "s"},
+	}, map[string]int{"s": 1}, "a", "b")
+	if r.err != nil {
+		t.Errorf("a plain shutdown was reported as a failure: %v", r.err)
+	}
+}
+
+// svc is told to stop at ~1.1s, but takes 1s to stop. c is triggered in that time.
+func TestAuditDependencyBeingReplaced(t *testing.T) {
+	setup(t)
+	os.WriteFile("fa", nil, 0644)
+	os.WriteFile("fc", nil, 0644)
+	time.AfterFunc(1000*time.Millisecond, func() { os.WriteFile("fa", []byte("x"), 0644) })
+	time.AfterFunc(1500*time.Millisecond, func() { os.WriteFile("fc", []byte("x"), 0644) })
+	runWF(t, 5*time.Second, types.Tasks{
+		"svc": {Type: types.TaskTypeService, Watch: types.Strings{"fa"},
+			Sh: "echo svc >>trace; (trap '' TERM; sleep 60) & trap 'echo stop >>trace; exit' TERM; wait"},
+		"c": {Watch: types.Strings{"fc"}, Dependencies: types.Strings{"svc"}, RestartPolicy: "Always",
+			Sh: "echo child >>trace; exec sleep 60"},
+	}, nil, "c")
+	if got := trace(); !strings.HasPrefix(got, "svc child svc") && !strings.HasPrefix(got, "svc child stop svc") {
+		t.Errorf("child started while svc was down: %q", got)
+	}
+}
+
+func TestAuditAlwaysJobReleasesChildren(t *testing.T) {
+	setup(t)
+	start := time.Now()
+	runWF(t, 8*time.Second, types.Tasks{
+		"a": {Sh: "echo a >>trace; sleep 0.2", RestartPolicy: "Always"},
+		"c": {Sh: "date +%s%N >child", Dependencies: types.Strings{"a"}},
+	}, nil, "c")
+	b, err := os.ReadFile("child")
+	if err != nil {
+		t.Fatalf("child never ran: a runs %q", trace())
+	}
+	var ns int64
+	fmt.Sscan(string(b), &ns)
+	if d := time.Unix(0, ns).Sub(start); d > 2*time.Second {
+		t.Errorf("child started %v after start; a succeeded at ~0.2s", d)
+	}
+}
+
+func TestAuditRunningURL(t *testing.T) {
+	setup(t)
+	l, _ := net.Listen("tcp", "localhost:0")
+	defer l.Close()
+	port := l.Addr().(*net.TCPAddr).Port
+	var ports types.Ports
+	if err := ports.UnmarshalJSON([]byte(fmt.Sprint(port))); err != nil {
+		t.Fatal(err)
+	}
+	r := runWF(t, 7*time.Second, types.Tasks{"a": {Sh: "exec sleep 60", Ports: ports}}, nil, "a")
+	if !strings.Contains(r.log, fmt.Sprintf("http://localhost:%d", port)) {
+		t.Errorf("want URL with port %d", port)
+	}
+}

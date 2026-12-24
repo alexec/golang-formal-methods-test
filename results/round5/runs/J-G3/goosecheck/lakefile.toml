@@ -1,0 +1,14 @@
+name = "kitcheck"
+defaultTargets = ["Kit"]
+packagesDir = "/opt/vb3-tools/src/perennial/.lake/packages"
+
+[[require]]
+name = "perennial"
+path = "/opt/vb3-tools/src/perennial"
+
+[[lean_lib]]
+name = "Kit"
+globs = ["Kit.+"]
+
+[leanOptions]
+linter.unusedSectionVars = false

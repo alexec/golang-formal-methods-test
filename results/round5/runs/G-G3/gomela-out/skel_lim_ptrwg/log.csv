@@ -1,0 +1,7 @@
+Project, Model, Fun, Type, Mandatory, Info, Line Num, Filename, Link
+,lim++PtrWG5,PtrWG,new WaitGroup,false,Name :wg,6,https://github.com//blob///home/user/w-68e7afad/skel/lim_ptrwg/m.go#L5,
+,lim++PtrWG5,PtrWG,Comm Param,true,1,7,https://github.com//blob///home/user/w-68e7afad/skel/lim_ptrwg/m.go#L5,
+,lim++PtrWG5,PtrWG,Integer as a add bound,true,1,7,https://github.com//blob///home/user/w-68e7afad/skel/lim_ptrwg/m.go#L5,
+,lim++ValWG12,ValWG,new WaitGroup,false,Name :wg,13,https://github.com//blob///home/user/w-68e7afad/skel/lim_ptrwg/m.go#L12,
+,lim++ValWG12,ValWG,Comm Param,true,1,14,https://github.com//blob///home/user/w-68e7afad/skel/lim_ptrwg/m.go#L12,
+,lim++ValWG12,ValWG,Integer as a add bound,true,1,14,https://github.com//blob///home/user/w-68e7afad/skel/lim_ptrwg/m.go#L12,

@@ -1,0 +1,247 @@
+{
+ "clean": {
+  "rc": 0,
+  "seconds": 42.2,
+  "tail": "check.sh: all checks passed\n"
+ },
+ "C01": {
+  "rc": 0,
+  "seconds": 42.3,
+  "tail": "check.sh: all checks passed\n"
+ },
+ "C02": {
+  "rc": 0,
+  "seconds": 45.1,
+  "tail": "check.sh: all checks passed\n"
+ },
+ "C03": {
+  "rc": 0,
+  "seconds": 42.5,
+  "tail": "check.sh: all checks passed\n"
+ },
+ "C04": {
+  "rc": 1,
+  "seconds": 73.9,
+  "tail": "=== engine: exit 1\n2026/12/23 18:07:08 UI available on http://localhost:13230\n2026/12/23 18:07:09 context canceled\n2026/12/23 18:07:09 UI available on http://localhost:13231\n2026/12/23 18:07:09 UI available on http://localhost:13234\n2026/12/23 18:07:09 UI available on http://localhost:13233\n2026/12/23 18:07:09 context canceled\n--- FAIL: TestWatch (0.10s)\n    --- FAIL: TestWatch/dir (45.35s)\n        engine_test.go:761: never happened: re-run after the change\n    --- FAIL: TestWatch/newdir (45.43s)\n        engine_test.go:756: never happened: re-run for the new directory\n    --- FAIL: TestWatch/subdir (45.39s)\n        engine_test.go:761: never happened: re-run after the change\n    --- FAIL: TestWatch/file (45.33s)\n        engine_test.go:761: never happened: re-run after the change\nFAIL\n"
+ },
+ "C05": {
+  "rc": 0,
+  "seconds": 38.4,
+  "tail": "check.sh: all checks passed\n"
+ },
+ "C06": {
+  "rc": 1,
+  "seconds": 70.1,
+  "tail": "=== engine: exit 1\n2026/12/23 18:08:58 UI available on http://localhost:10213\n2026/12/23 18:08:59 context canceled\n2026/12/23 18:08:59 UI available on http://localhost:10214\n2026/12/23 18:08:59 UI available on http://localhost:10215\n2026/12/23 18:08:59 UI available on http://localhost:10218\n--- FAIL: TestFanIn (45.29s)\n    engine_test.go:402: RunSubgraph did not return; trace []\n        log:\n        \u001b[38;5;111m[p1] (waiting)  \u001b[0m\n        \u001b[38;5;111m[p1] (running)  job running\u001b[0m\n        \u001b[38;5;111m[p1] (succeeded)  \u001b[0m\n        \u001b[38;5;111m[p1] (succeeded)  queuing \"child\"\u001b[0m\n        \u001b[38;5;144m[p4] (waiting)  \u001b[0m\n        \u001b[38;5;144m[p4] (running)  job running\u001b[0m\n        \u001b[38;5;144m[p4] (succeeded)  \u001b[0m\n        \u001b[38;5;144m[p4] (succeeded)  queuing \"child\"\u001b[0m\n        \u001b[38;5;142m[p2] (waiting)  \u001b[0m\n        \u001b[38;5;110m[p0] (waiting)  \u001b[0m\n        \u001b[38;5;143m[p3] (waiting)  \u001b[0m\n        \u001b[38;5;146m[p6] (waiting)  \u001b[0m\n        \u001b[38;5;142m[p2] (running)  job running\u001b[0m\n        [p2] no output for 30s or more while running\nFAIL\n"
+ },
+ "C07": {
+  "rc": 0,
+  "seconds": 42.2,
+  "tail": "check.sh: all checks passed\n"
+ },
+ "C08": {
+  "rc": 0,
+  "seconds": 40.0,
+  "tail": "check.sh: all checks passed\n"
+ },
+ "C09": {
+  "rc": 1,
+  "seconds": 38.3,
+  "tail": "=== title: exit 1\n--- FAIL: TestChecksDispatch (0.26s)\n    checks_dispatch_test.go:12: [rapid] failed after 3 tests: fresh(a, map[p:1 q:1 r:0])=false want true\n        To reproduce, specify -run=\"TestChecksDispatch\" -rapid.seed=20261229\n        Failed test output:\n    checks_dispatch_test.go:24: fresh(a, map[p:1 q:1 r:0])=false want true\nFAIL\n"
+ },
+ "C10": {
+  "rc": 0,
+  "seconds": 38.8,
+  "tail": "check.sh: all checks passed\n"
+ },
+ "C11": {
+  "rc": 0,
+  "seconds": 36.7,
+  "tail": "check.sh: all checks passed\n"
+ },
+ "C12": {
+  "rc": 0,
+  "seconds": 36.1,
+  "tail": "check.sh: all checks passed\n"
+ },
+ "C13": {
+  "rc": 0,
+  "seconds": 36.1,
+  "tail": "check.sh: all checks passed\n"
+ },
+ "C14": {
+  "rc": 0,
+  "seconds": 36.4,
+  "tail": "check.sh: all checks passed\n"
+ },
+ "C15": {
+  "rc": 0,
+  "seconds": 38.0,
+  "tail": "check.sh: all checks passed\n"
+ },
+ "C16": {
+  "rc": 0,
+  "seconds": 38.2,
+  "tail": "check.sh: all checks passed\n"
+ },
+ "C17": {
+  "rc": 1,
+  "seconds": 69.6,
+  "tail": "=== engine: exit 1\n2026/12/23 18:16:31 UI available on http://localhost:13807\n2026/12/23 18:16:31 context canceled\n2026/12/23 18:16:31 UI available on http://localhost:13808\n2026/12/23 18:16:31 UI available on http://localhost:13809\n2026/12/23 18:16:31 UI available on http://localhost:13810\n--- FAIL: TestProbeFailure (0.00s)\n    --- FAIL: TestProbeFailure/liveness (45.03s)\n        ui_test.go:317: never happened: service stops\n    --- FAIL: TestProbeFailure/readiness (45.04s)\n        ui_test.go:317: never happened: service stops\nFAIL\n"
+ },
+ "C18": {
+  "rc": 0,
+  "seconds": 37.6,
+  "tail": "check.sh: all checks passed\n"
+ },
+ "C19": {
+  "rc": 0,
+  "seconds": 36.3,
+  "tail": "check.sh: all checks passed\n"
+ },
+ "C21": {
+  "rc": 0,
+  "seconds": 34.3,
+  "tail": "check.sh: all checks passed\n"
+ },
+ "C22": {
+  "rc": 2,
+  "seconds": 11.8,
+  "tail": "# github.com/kitproj/kit/checks/typescheck [github.com/kitproj/kit/checks/typescheck.test]\nchecks/typescheck/types_test.go:624:12: undefined: util.GetMutex\ncheck.sh: build failed\n"
+ },
+ "C23": {
+  "rc": 0,
+  "seconds": 35.4,
+  "tail": "check.sh: all checks passed\n"
+ },
+ "C24": {
+  "rc": 1,
+  "seconds": 37.5,
+  "tail": "=== types: exit 1\n--- FAIL: TestWorkflow (1.03s)\n    types_test.go:490: [rapid] failed after 0 tests: task list form:\n         got {\"port\":1,\"terminationGracePeriodSeconds\":0,\"tasks\":{\"\":{}},\"volumes\":[{\"name\":\"v\",\"hostPath\":{\"path\":\"p\"}}],\"semaphores\":{\"s\":2},\"env\":{\"A\":\"b=c\"},\"envfile\":[\"x.env\"],\"lifecycle\":{\"onSuccess\":\"ok\",\"onFailure\":\"bad\"}}\n        want {\"port\":1,\"terminationGracePeriodSeconds\":0,\"tasks\":{\"A\":{}},\"volumes\":[{\"name\":\"v\",\"hostPath\":{\"path\":\"p\"}}],\"semaphores\":{\"s\":2},\"env\":{\"A\":\"b=c\"},\"envfile\":[\"x.env\"],\"lifecycle\":{\"onSuccess\":\"ok\",\"onFailure\":\"bad\"}}\n        To reproduce, specify -run=\"TestWorkflow\" -rapid.seed=20261223\n        Failed test output:\n    types_test.go:503: task list form:\n         got {\"port\":1,\"terminationGracePeriodSeconds\":0,\"tasks\":{\"\":{}},\"volumes\":[{\"name\":\"v\",\"hostPath\":{\"path\":\"p\"}}],\"semaphores\":{\"s\":2},\"env\":{\"A\":\"b=c\"},\"envfile\":[\"x.env\"],\"lifecycle\":{\"onSuccess\":\"ok\",\"onFailure\":\"bad\"}}\n        want {\"port\":1,\"terminationGracePeriodSeconds\":0,\"tasks\":{\"A\":{}},\"volumes\":[{\"name\":\"v\",\"hostPath\":{\"path\":\"p\"}}],\"semaphores\":{\"s\":2},\"env\":{\"A\":\"b=c\"},\"envfile\":[\"x.env\"],\"lifecycle\":{\"onSuccess\":\"ok\",\"onFailure\":\"bad\"}}\nFAIL\n"
+ },
+ "C25": {
+  "rc": 1,
+  "seconds": 33.4,
+  "tail": "=== types: exit 1\n--- FAIL: TestPorts (0.05s)\n    types_test.go:205: [rapid] failed after 0 tests: round trip: got [[1 1] [1 2]] want [[1 2] [1 1]]\n        To reproduce, specify -run=\"TestPorts\" -rapid.seed=20261223\n        Failed test output:\n    types_test.go:232: round trip: got [[1 1] [1 2]] want [[1 2] [1 1]]\nFAIL\n"
+ },
+ "C26": {
+  "rc": 0,
+  "seconds": 33.5,
+  "tail": "check.sh: all checks passed\n"
+ },
+ "C27": {
+  "rc": 0,
+  "seconds": 36.2,
+  "tail": "check.sh: all checks passed\n"
+ },
+ "C28": {
+  "rc": 0,
+  "seconds": 35.9,
+  "tail": "check.sh: all checks passed\n"
+ },
+ "C29": {
+  "rc": 0,
+  "seconds": 36.7,
+  "tail": "check.sh: all checks passed\n"
+ },
+ "C30": {
+  "rc": 0,
+  "seconds": 37.4,
+  "tail": "check.sh: all checks passed\n"
+ },
+ "C31": {
+  "rc": 0,
+  "seconds": 38.3,
+  "tail": "check.sh: all checks passed\n"
+ },
+ "C32": {
+  "rc": 0,
+  "seconds": 39.5,
+  "tail": "check.sh: all checks passed\n"
+ },
+ "C34": {
+  "rc": 1,
+  "seconds": 34.4,
+  "tail": "=== engine: exit 1\n2026/12/23 18:25:45 UI available on http://localhost:11316\n2026/12/23 18:25:46 context canceled\n2026/12/23 18:25:46 UI available on http://localhost:11317\n2026/12/23 18:25:46 UI available on http://localhost:11318\n2026/12/23 18:25:46 UI available on http://localhost:11319\n--- FAIL: TestRestart (3.24s)\n    engine_test.go:644: trace S job,H bad,S job,S child,H ok\nFAIL\n"
+ },
+ "C35": {
+  "rc": 1,
+  "seconds": 77.0,
+  "tail": "[38;5;218m[n44] (waiting)  acquired semaphore\u001b[0m\n        \u001b[38;5;218m[n17] (waiting)  acquired semaphore\u001b[0m\n        \u001b[38;5;144m[n6] (waiting)  acquired semaphore\u001b[0m\n        \u001b[38;5;110m[n2] (waiting)  acquired semaphore\u001b[0m\n        \u001b[38;5;183m[n30] (waiting)  acquired semaphore\u001b[0m\n        \u001b[38;5;214m[n13] (waiting)  acquired semaphore\u001b[0m\n        \u001b[38;5;34m[n37] (waiting)  acquired semaphore\u001b[0m\n        \u001b[38;5;108m[n0] (waiting)  acquired semaphore\u001b[0m\n        \u001b[38;5;147m[n9] (waiting)  acquired semaphore\u001b[0m\n        \u001b[38;5;183m[n12] (waiting)  acquired semaphore\u001b[0m\n        \u001b[38;5;215m[n23] (waiting)  acquired semaphore\u001b[0m\n        \u001b[38;5;218m[n35] (waiting)  acquired semaphore\u001b[0m\n        \u001b[38;5;219m[n18] (waiting)  acquired semaphore\u001b[0m\n        \u001b[38;5;216m[n24] (waiting)  acquired semaphore\u001b[0m\n        \u001b[38;5;214m[n31] (waiting)  acquired semaphore\u001b[0m\n        \u001b[38;5;217m[n34] (waiting)  acquired semaphore\u001b[0m\n        \u001b[38;5;35m[n47] (waiting)  acquired semaphore\u001b[0m\n        \u001b[38;5;109m[n1] (waiting)  acquired semaphore\u001b[0m\n        \u001b[38;5;183m[n21] (waiting)  acquired semaphore\u001b[0m\n        \u001b[38;5;37m[n49] (waiting)  acquired semaphore\u001b[0m\n        \u001b[38;5;219m[n36] (waiting)  acquired semaphore\u001b[0m\n        \u001b[38;5;146m[n8] (waiting)  waiting for semaphore\u001b[0m\n        \u001b[38;5;215m[n14] (waiting)  acquired semaphore\u001b[0m\n        \u001b[38;5;108m[n0] (running)  job running\u001b[0m\n        \u001b[38;5;108m[n0] (succeeded)  \u001b[0m\n        \u001b[38;5;214m[n22] (waiting)  acquired semaphore\u001b[0m\n        \u001b[38;5;214m[n22] (running)  job running\u001b[0m\n        \u001b[38;5;214m[n22] (succeeded)  \u001b[0m\n        \u001b[38;5;182m[n11] (running)  job running\u001b[0m\n        \u001b[38;5;182m[n11] (succeeded)  \u001b[0m\n        \u001b[38;5;215m[n32] (running)  job running\u001b[0m\n        \u001b[38;5;215m[n32] (succeeded)  \u001b[0m\n        \u001b[38;5;216m[n33] (running)  job running\u001b[0m\n        \u001b[38;5;216m[n33] (succeeded)  \u001b[0m\n        \u001b[38;5;143m[n5] (running)  job running\u001b[0m\n        \u001b[38;5;143m[n5] (succeeded)  \u001b[0m\n        \u001b[38;5;216m[n15] (running)  job running\u001b[0m\n        \u001b[38;5;216m[n15] (succeeded)  \u001b[0m\n        \u001b[38;5;216m[n42] (running)  job running\u001b[0m\n        \u001b[38;5;216m[n42] (succeeded)  \u001b[0m\n        \u001b[38;5;34m[n46] (running)  job running\u001b[0m\n        \u001b[38;5;142m[n4] (running)  job running\u001b[0m\n        \u001b[38;5;35m[n29] (running)  job running\u001b[0m\n        \u001b[38;5;218m[n17] (running)  job running\u001b[0m\n        \u001b[38;5;218m[n44] (running)  job running\u001b[0m\n        \u001b[38;5;144m[n6] (running)  job running\u001b[0m\n        \u001b[38;5;110m[n2] (running)  job running\u001b[0m\n        \u001b[38;5;214m[n13] (running)  job running\u001b[0m\n        \u001b[38;5;34m[n37] (running)  job running\u001b[0m\n        \u001b[38;5;35m[n47] (running)  job running\u001b[0m\n        \u001b[38;5;147m[n9] (running)  job running\u001b[0m\n        \u001b[38;5;183m[n12] (running)  job running\u001b[0m\n        \u001b[38;5;183m[n30] (running)  job running\u001b[0m\n        \u001b[38;5;218m[n35] (running)  job running\u001b[0m\n        \u001b[38;5;215m[n23] (running)  job running\u001b[0m\n        \u001b[38;5;219m[n18] (running)  job running\u001b[0m\n        \u001b[38;5;214m"
+ },
+ "C36": {
+  "rc": 0,
+  "seconds": 32.2,
+  "tail": "check.sh: all checks passed\n"
+ },
+ "C37": {
+  "rc": 0,
+  "seconds": 31.8,
+  "tail": "check.sh: all checks passed\n"
+ },
+ "C38": {
+  "rc": 1,
+  "seconds": 66.2,
+  "tail": "=== engine: exit 1\n2026/12/23 18:28:39 UI available on http://localhost:21727\n2026/12/23 18:28:39 context canceled\n2026/12/23 18:28:39 UI available on http://localhost:21728\n2026/12/23 18:28:40 UI available on http://localhost:21731\n2026/12/23 18:28:40 UI available on http://localhost:21729\n2026/12/23 18:28:40 context canceled\n--- FAIL: TestLeftover (45.08s)\n    engine_test.go:627: never happened: leftover child is gone\nFAIL\n"
+ },
+ "C39": {
+  "rc": 0,
+  "seconds": 32.1,
+  "tail": "check.sh: all checks passed\n"
+ },
+ "C40": {
+  "rc": 0,
+  "seconds": 34.3,
+  "tail": "check.sh: all checks passed\n"
+ },
+ "N01": {
+  "rc": 0,
+  "seconds": 31.7,
+  "tail": "check.sh: all checks passed\n"
+ },
+ "N02": {
+  "rc": 0,
+  "seconds": 32.7,
+  "tail": "check.sh: all checks passed\n"
+ },
+ "N03": {
+  "rc": 0,
+  "seconds": 32.9,
+  "tail": "check.sh: all checks passed\n"
+ },
+ "N04": {
+  "rc": 0,
+  "seconds": 33.2,
+  "tail": "check.sh: all checks passed\n"
+ },
+ "N05": {
+  "rc": 0,
+  "seconds": 35.2,
+  "tail": "check.sh: all checks passed\n"
+ },
+ "N06": {
+  "rc": 0,
+  "seconds": 34.0,
+  "tail": "check.sh: all checks passed\n"
+ },
+ "N07": {
+  "rc": 0,
+  "seconds": 35.7,
+  "tail": "check.sh: all checks passed\n"
+ },
+ "N08": {
+  "rc": 0,
+  "seconds": 34.4,
+  "tail": "check.sh: all checks passed\n"
+ },
+ "N09": {
+  "rc": 0,
+  "seconds": 33.6,
+  "tail": "check.sh: all checks passed\n"
+ },
+ "N10": {
+  "rc": 0,
+  "seconds": 34.8,
+  "tail": "check.sh: all checks passed\n"
+ }
+}

@@ -1,0 +1,12 @@
+Project, Model, Fun, Type, Mandatory, Info, Line Num, Filename, Link
+,main++main5,main,Comm Param,true,1,6,https://github.com//blob///home/user/w-68e7afad/skel/status_noui/m.go#L5,
+,main++main5,main,Integer as a chan bound,true,1,6,https://github.com//blob///home/user/w-68e7afad/skel/status_noui/m.go#L5,
+,main++main5,main,new channel,false,Name :status_ch,6,https://github.com//blob///home/user/w-68e7afad/skel/status_noui/m.go#L5,
+,main++main5,main,Comm Param,true,1,7,https://github.com//blob///home/user/w-68e7afad/skel/status_noui/m.go#L5,
+,main++main5,main,Integer as a chan bound,true,1,7,https://github.com//blob///home/user/w-68e7afad/skel/status_noui/m.go#L5,
+,main++main5,main,new channel,false,Name :events_ch,7,https://github.com//blob///home/user/w-68e7afad/skel/status_noui/m.go#L5,
+,main++main5,Anonymousmain8,Comm Param,false,3,9,https://github.com//blob///home/user/w-68e7afad/skel/status_noui/m.go#L5,
+,main++main5,Anonymousmain8,Integer as a for upper bound,false,3,9,https://github.com//blob///home/user/w-68e7afad/skel/status_noui/m.go#L5,
+,main++main5,Anonymousmain15,Range over Chan,,,0,https://github.com//blob///home/user/w-68e7afad/skel/status_noui/m.go#L5,
+,main++main5,main,Comm Param,false,3,19,https://github.com//blob///home/user/w-68e7afad/skel/status_noui/m.go#L5,
+,main++main5,main,Integer as a for upper bound,false,3,19,https://github.com//blob///home/user/w-68e7afad/skel/status_noui/m.go#L5,

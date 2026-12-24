@@ -1,0 +1,2701 @@
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=46875 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Warning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the "-XX:+UseParallelGC" property.
+(Use the -nowarning option to disable this warning.)
+Running breadth-first search Model-Checking with fp 34 and seed -8131125820055652624 with 4 workers on 4 cores with 3420MB heap and 64MB offheap memory [pid: 782] (Linux 6.18.44-fc-v4990 amd64, Ubuntu 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /home/user/w-daabd479/tla/MC_DoubleRun.tla
+Parsing file /home/user/w-daabd479/tla/Sched.tla
+Parsing file /tmp/Naturals.tla
+Parsing file /tmp/Sequences.tla
+Parsing file /tmp/FiniteSets.tla
+Parsing file /tmp/TLC.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Sched
+Semantic processing of module MC_DoubleRun
+Starting... (2026-12-22 19:15:52)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-22 19:15:52.
+Error: Invariant OneExec is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ phase = [a |-> "pending", b |-> "pending", c |-> "pending"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 0, b |-> 0, c |-> 0]
+/\ events = << [t |-> "a", k |-> "plain", from |-> "-"],
+   [t |-> "b", k |-> "plain", from |-> "-"] >>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 0, b |-> 0, c |-> 0]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 0
+/\ lock = [a |-> 0, b |-> 0, c |-> 0]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 99, b |-> 99, c |-> 99],
+  b |-> [a |-> 99, b |-> 99, c |-> 99],
+  c |-> [a |-> 99, b |-> 99, c |-> 99] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 0, b |-> 0, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 2: <MainTask line 62, col 3 to line 82, col 93 of module Sched>
+/\ phase = [a |-> "pending", b |-> "pending", c |-> "pending"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 0, b |-> 0, c |-> 0]
+/\ events = <<[t |-> "b", k |-> "plain", from |-> "-"]>>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 0, b |-> 0, c |-> 0]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 1
+/\ lock = [a |-> 0, b |-> 0, c |-> 0]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 99, b |-> 99, c |-> 99],
+  c |-> [a |-> 99, b |-> 99, c |-> 99] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "lock",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 0, b |-> 0, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 3: <Lock line 93, col 12 to line 97, col 120 of module Sched>
+/\ phase = [a |-> "pending", b |-> "pending", c |-> "pending"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 0, c |-> 0]
+/\ events = <<[t |-> "b", k |-> "plain", from |-> "-"]>>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 0, b |-> 0, c |-> 0]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 1
+/\ lock = [a |-> 1, b |-> 0, c |-> 0]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 99, b |-> 99, c |-> 99],
+  c |-> [a |-> 99, b |-> 99, c |-> 99] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "wait",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 0, b |-> 0, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 4: <MainTask line 62, col 3 to line 82, col 93 of module Sched>
+/\ phase = [a |-> "pending", b |-> "pending", c |-> "pending"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 0, c |-> 0]
+/\ events = <<>>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 0, b |-> 0, c |-> 0]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 2
+/\ lock = [a |-> 1, b |-> 0, c |-> 0]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 0, b |-> 0, c |-> 0],
+  c |-> [a |-> 99, b |-> 99, c |-> 99] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "wait",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "b",
+     pc |-> "lock",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 0, b |-> 0, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 5: <Wait line 98, col 12 to line 100, col 124 of module Sched>
+/\ phase = [a |-> "waiting", b |-> "pending", c |-> "pending"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 0, c |-> 0]
+/\ events = <<>>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 0, b |-> 0, c |-> 0]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 2
+/\ lock = [a |-> 1, b |-> 0, c |-> 0]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 0, b |-> 0, c |-> 0],
+  c |-> [a |-> 99, b |-> 99, c |-> 99] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "poison",
+     cont |-> "body",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "b",
+     pc |-> "lock",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 0, b |-> 0, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 6: <PoisonSend line 102, col 12 to line 103, col 123 of module Sched>
+/\ phase = [a |-> "waiting", b |-> "pending", c |-> "pending"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 0, c |-> 0]
+/\ events = <<[t |-> "-", k |-> "poison", from |-> "-"]>>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 0, b |-> 0, c |-> 0]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 2
+/\ lock = [a |-> 1, b |-> 0, c |-> 0]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 0, b |-> 0, c |-> 0],
+  c |-> [a |-> 99, b |-> 99, c |-> 99] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "body",
+     cont |-> "body",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "b",
+     pc |-> "lock",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 0, b |-> 0, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 7: <MainPoison line 56, col 3 to line 60, col 106 of module Sched>
+/\ phase = [a |-> "waiting", b |-> "pending", c |-> "pending"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 0, c |-> 0]
+/\ events = <<>>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 0, b |-> 0, c |-> 0]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 2
+/\ lock = [a |-> 1, b |-> 0, c |-> 0]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 0, b |-> 0, c |-> 0],
+  c |-> [a |-> 99, b |-> 99, c |-> 99] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "body",
+     cont |-> "body",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "b",
+     pc |-> "lock",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 0, b |-> 0, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 8: <Body line 111, col 3 to line 118, col 111 of module Sched>
+/\ phase = [a |-> "running", b |-> "pending", c |-> "pending"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 0, c |-> 0]
+/\ events = <<>>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 0, b |-> 0, c |-> 0]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 2
+/\ lock = [a |-> 1, b |-> 0, c |-> 0]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 0, b |-> 0, c |-> 0],
+  c |-> [a |-> 99, b |-> 99, c |-> 99] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "poison",
+     cont |-> "exec",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "b",
+     pc |-> "lock",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 0, b |-> 0, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 9: <PoisonSend line 102, col 12 to line 103, col 123 of module Sched>
+/\ phase = [a |-> "running", b |-> "pending", c |-> "pending"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 0, c |-> 0]
+/\ events = <<[t |-> "-", k |-> "poison", from |-> "-"]>>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 0, b |-> 0, c |-> 0]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 2
+/\ lock = [a |-> 1, b |-> 0, c |-> 0]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 0, b |-> 0, c |-> 0],
+  c |-> [a |-> 99, b |-> 99, c |-> 99] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "exec",
+     cont |-> "exec",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "b",
+     pc |-> "lock",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 0, b |-> 0, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 10: <MainPoison line 56, col 3 to line 60, col 106 of module Sched>
+/\ phase = [a |-> "running", b |-> "pending", c |-> "pending"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 0, c |-> 0]
+/\ events = <<>>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 0, b |-> 0, c |-> 0]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 2
+/\ lock = [a |-> 1, b |-> 0, c |-> 0]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 0, b |-> 0, c |-> 0],
+  c |-> [a |-> 99, b |-> 99, c |-> 99] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "exec",
+     cont |-> "exec",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "b",
+     pc |-> "lock",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 0, b |-> 0, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 11: <Exec line 128, col 12 to line 131, col 114 of module Sched>
+/\ phase = [a |-> "running", b |-> "pending", c |-> "pending"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 0, c |-> 0]
+/\ events = <<>>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 1, b |-> 0, c |-> 0]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 2
+/\ lock = [a |-> 1, b |-> 0, c |-> 0]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 0, b |-> 0, c |-> 0],
+  c |-> [a |-> 99, b |-> 99, c |-> 99] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "proc",
+     cont |-> "exec",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "b",
+     pc |-> "lock",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 0, b |-> 0, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 12: <Proc line 134, col 3 to line 150, col 89 of module Sched>
+/\ phase = [a |-> "succeeded", b |-> "pending", c |-> "pending"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 0, c |-> 0]
+/\ events = <<>>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 1, b |-> 0, c |-> 0]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 2
+/\ lock = [a |-> 1, b |-> 0, c |-> 0]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 0, b |-> 0, c |-> 0],
+  c |-> [a |-> 99, b |-> 99, c |-> 99] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "poison",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "b",
+     pc |-> "lock",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 0, b |-> 0, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 13: <Lock line 93, col 12 to line 97, col 120 of module Sched>
+/\ phase = [a |-> "succeeded", b |-> "pending", c |-> "pending"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 2, c |-> 0]
+/\ events = <<>>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 1, b |-> 0, c |-> 0]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 2
+/\ lock = [a |-> 1, b |-> 2, c |-> 0]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 0, b |-> 0, c |-> 0],
+  c |-> [a |-> 99, b |-> 99, c |-> 99] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "poison",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "b",
+     pc |-> "wait",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 0, b |-> 0, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 14: <PoisonSend line 102, col 12 to line 103, col 123 of module Sched>
+/\ phase = [a |-> "succeeded", b |-> "pending", c |-> "pending"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 2, c |-> 0]
+/\ events = <<[t |-> "-", k |-> "poison", from |-> "-"]>>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 1, b |-> 0, c |-> 0]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 2
+/\ lock = [a |-> 1, b |-> 2, c |-> 0]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 0, b |-> 0, c |-> 0],
+  c |-> [a |-> 99, b |-> 99, c |-> 99] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "gen2",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "b",
+     pc |-> "wait",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 0, b |-> 0, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 15: <MainPoison line 56, col 3 to line 60, col 106 of module Sched>
+/\ phase = [a |-> "succeeded", b |-> "pending", c |-> "pending"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 2, c |-> 0]
+/\ events = <<>>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 1, b |-> 0, c |-> 0]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 2
+/\ lock = [a |-> 1, b |-> 2, c |-> 0]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 0, b |-> 0, c |-> 0],
+  c |-> [a |-> 99, b |-> 99, c |-> 99] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "gen2",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "b",
+     pc |-> "wait",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 0, b |-> 0, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 16: <Wait line 98, col 12 to line 100, col 124 of module Sched>
+/\ phase = [a |-> "succeeded", b |-> "waiting", c |-> "pending"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 2, c |-> 0]
+/\ events = <<>>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 1, b |-> 0, c |-> 0]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 2
+/\ lock = [a |-> 1, b |-> 2, c |-> 0]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 0, b |-> 0, c |-> 0],
+  c |-> [a |-> 99, b |-> 99, c |-> 99] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "gen2",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "b",
+     pc |-> "poison",
+     cont |-> "body",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 0, b |-> 0, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 17: <Gen line 121, col 12 to line 123, col 126 of module Sched>
+/\ phase = [a |-> "succeeded", b |-> "waiting", c |-> "pending"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 2, c |-> 0]
+/\ events = <<>>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 1, b |-> 0, c |-> 0]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 2
+/\ lock = [a |-> 1, b |-> 2, c |-> 0]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 0, b |-> 0, c |-> 0],
+  c |-> [a |-> 99, b |-> 99, c |-> 99] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "q2",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "b",
+     pc |-> "poison",
+     cont |-> "body",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 1, b |-> 0, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 18: <Queue line 215, col 28 to line 215, col 116 of module Sched>
+/\ phase = [a |-> "succeeded", b |-> "waiting", c |-> "pending"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 2, c |-> 0]
+/\ events = <<[t |-> "c", k |-> "child", from |-> "a"]>>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 1, b |-> 0, c |-> 0]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 2
+/\ lock = [a |-> 1, b |-> 2, c |-> 0]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 0, b |-> 0, c |-> 0],
+  c |-> [a |-> 99, b |-> 99, c |-> 99] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "b",
+     pc |-> "poison",
+     cont |-> "body",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 1, b |-> 0, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 19: <PoisonSend line 102, col 12 to line 103, col 123 of module Sched>
+/\ phase = [a |-> "succeeded", b |-> "waiting", c |-> "pending"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 2, c |-> 0]
+/\ events = << [t |-> "c", k |-> "child", from |-> "a"],
+   [t |-> "-", k |-> "poison", from |-> "-"] >>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 1, b |-> 0, c |-> 0]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 2
+/\ lock = [a |-> 1, b |-> 2, c |-> 0]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 0, b |-> 0, c |-> 0],
+  c |-> [a |-> 99, b |-> 99, c |-> 99] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "b",
+     pc |-> "body",
+     cont |-> "body",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 1, b |-> 0, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 20: <Body line 111, col 3 to line 118, col 111 of module Sched>
+/\ phase = [a |-> "succeeded", b |-> "running", c |-> "pending"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 2, c |-> 0]
+/\ events = << [t |-> "c", k |-> "child", from |-> "a"],
+   [t |-> "-", k |-> "poison", from |-> "-"] >>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 1, b |-> 0, c |-> 0]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 2
+/\ lock = [a |-> 1, b |-> 2, c |-> 0]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 0, b |-> 0, c |-> 0],
+  c |-> [a |-> 99, b |-> 99, c |-> 99] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "b",
+     pc |-> "poison",
+     cont |-> "exec",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 1, b |-> 0, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 21: <PoisonSend line 102, col 12 to line 103, col 123 of module Sched>
+/\ phase = [a |-> "succeeded", b |-> "running", c |-> "pending"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 2, c |-> 0]
+/\ events = << [t |-> "c", k |-> "child", from |-> "a"],
+   [t |-> "-", k |-> "poison", from |-> "-"],
+   [t |-> "-", k |-> "poison", from |-> "-"] >>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 1, b |-> 0, c |-> 0]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 2
+/\ lock = [a |-> 1, b |-> 2, c |-> 0]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 0, b |-> 0, c |-> 0],
+  c |-> [a |-> 99, b |-> 99, c |-> 99] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "b",
+     pc |-> "exec",
+     cont |-> "exec",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 1, b |-> 0, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 22: <Exec line 128, col 12 to line 131, col 114 of module Sched>
+/\ phase = [a |-> "succeeded", b |-> "running", c |-> "pending"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 2, c |-> 0]
+/\ events = << [t |-> "c", k |-> "child", from |-> "a"],
+   [t |-> "-", k |-> "poison", from |-> "-"],
+   [t |-> "-", k |-> "poison", from |-> "-"] >>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 1, b |-> 1, c |-> 0]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 2
+/\ lock = [a |-> 1, b |-> 2, c |-> 0]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 0, b |-> 0, c |-> 0],
+  c |-> [a |-> 99, b |-> 99, c |-> 99] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "b",
+     pc |-> "proc",
+     cont |-> "exec",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 1, b |-> 0, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 23: <Proc line 134, col 3 to line 150, col 89 of module Sched>
+/\ phase = [a |-> "succeeded", b |-> "succeeded", c |-> "pending"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 2, c |-> 0]
+/\ events = << [t |-> "c", k |-> "child", from |-> "a"],
+   [t |-> "-", k |-> "poison", from |-> "-"],
+   [t |-> "-", k |-> "poison", from |-> "-"] >>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 1, b |-> 1, c |-> 0]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 2
+/\ lock = [a |-> 1, b |-> 2, c |-> 0]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 0, b |-> 0, c |-> 0],
+  c |-> [a |-> 99, b |-> 99, c |-> 99] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "b",
+     pc |-> "poison",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 1, b |-> 0, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 24: <MainTask line 62, col 3 to line 82, col 93 of module Sched>
+/\ phase = [a |-> "succeeded", b |-> "succeeded", c |-> "pending"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 2, c |-> 0]
+/\ events = << [t |-> "-", k |-> "poison", from |-> "-"],
+   [t |-> "-", k |-> "poison", from |-> "-"] >>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 1, b |-> 1, c |-> 0]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 3
+/\ lock = [a |-> 1, b |-> 2, c |-> 0]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 0, b |-> 0, c |-> 0],
+  c |-> [a |-> 1, b |-> 0, c |-> 0] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "b",
+     pc |-> "poison",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "c",
+     pc |-> "lock",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 1, b |-> 0, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 25: <MainPoison line 56, col 3 to line 60, col 106 of module Sched>
+/\ phase = [a |-> "succeeded", b |-> "succeeded", c |-> "pending"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 2, c |-> 0]
+/\ events = <<[t |-> "-", k |-> "poison", from |-> "-"]>>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 1, b |-> 1, c |-> 0]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 3
+/\ lock = [a |-> 1, b |-> 2, c |-> 0]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 0, b |-> 0, c |-> 0],
+  c |-> [a |-> 1, b |-> 0, c |-> 0] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "b",
+     pc |-> "poison",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "c",
+     pc |-> "lock",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 1, b |-> 0, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 26: <MainPoison line 56, col 3 to line 60, col 106 of module Sched>
+/\ phase = [a |-> "succeeded", b |-> "succeeded", c |-> "pending"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 2, c |-> 0]
+/\ events = <<>>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 1, b |-> 1, c |-> 0]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 3
+/\ lock = [a |-> 1, b |-> 2, c |-> 0]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 0, b |-> 0, c |-> 0],
+  c |-> [a |-> 1, b |-> 0, c |-> 0] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "b",
+     pc |-> "poison",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "c",
+     pc |-> "lock",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 1, b |-> 0, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 27: <PoisonSend line 102, col 12 to line 103, col 123 of module Sched>
+/\ phase = [a |-> "succeeded", b |-> "succeeded", c |-> "pending"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 2, c |-> 0]
+/\ events = <<[t |-> "-", k |-> "poison", from |-> "-"]>>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 1, b |-> 1, c |-> 0]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 3
+/\ lock = [a |-> 1, b |-> 2, c |-> 0]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 0, b |-> 0, c |-> 0],
+  c |-> [a |-> 1, b |-> 0, c |-> 0] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "b",
+     pc |-> "gen2",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "c",
+     pc |-> "lock",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 1, b |-> 0, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 28: <Gen line 121, col 12 to line 123, col 126 of module Sched>
+/\ phase = [a |-> "succeeded", b |-> "succeeded", c |-> "pending"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 2, c |-> 0]
+/\ events = <<[t |-> "-", k |-> "poison", from |-> "-"]>>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 1, b |-> 1, c |-> 0]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 3
+/\ lock = [a |-> 1, b |-> 2, c |-> 0]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 0, b |-> 0, c |-> 0],
+  c |-> [a |-> 1, b |-> 0, c |-> 0] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "b",
+     pc |-> "q2",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "c",
+     pc |-> "lock",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 1, b |-> 1, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 29: <Queue line 215, col 28 to line 215, col 116 of module Sched>
+/\ phase = [a |-> "succeeded", b |-> "succeeded", c |-> "pending"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 2, c |-> 0]
+/\ events = << [t |-> "-", k |-> "poison", from |-> "-"],
+   [t |-> "c", k |-> "child", from |-> "b"] >>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 1, b |-> 1, c |-> 0]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 3
+/\ lock = [a |-> 1, b |-> 2, c |-> 0]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 0, b |-> 0, c |-> 0],
+  c |-> [a |-> 1, b |-> 0, c |-> 0] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "b",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "c",
+     pc |-> "lock",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 1, b |-> 1, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 30: <Lock line 93, col 12 to line 97, col 120 of module Sched>
+/\ phase = [a |-> "succeeded", b |-> "succeeded", c |-> "pending"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 2, c |-> 3]
+/\ events = << [t |-> "-", k |-> "poison", from |-> "-"],
+   [t |-> "c", k |-> "child", from |-> "b"] >>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 1, b |-> 1, c |-> 0]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 3
+/\ lock = [a |-> 1, b |-> 2, c |-> 3]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 0, b |-> 0, c |-> 0],
+  c |-> [a |-> 1, b |-> 0, c |-> 0] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "b",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "c",
+     pc |-> "wait",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 1, b |-> 1, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 31: <Wait line 98, col 12 to line 100, col 124 of module Sched>
+/\ phase = [a |-> "succeeded", b |-> "succeeded", c |-> "waiting"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 2, c |-> 3]
+/\ events = << [t |-> "-", k |-> "poison", from |-> "-"],
+   [t |-> "c", k |-> "child", from |-> "b"] >>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 1, b |-> 1, c |-> 0]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 3
+/\ lock = [a |-> 1, b |-> 2, c |-> 3]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 0, b |-> 0, c |-> 0],
+  c |-> [a |-> 1, b |-> 0, c |-> 0] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "b",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "c",
+     pc |-> "poison",
+     cont |-> "body",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 1, b |-> 1, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 32: <PoisonSend line 102, col 12 to line 103, col 123 of module Sched>
+/\ phase = [a |-> "succeeded", b |-> "succeeded", c |-> "waiting"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 2, c |-> 3]
+/\ events = << [t |-> "-", k |-> "poison", from |-> "-"],
+   [t |-> "c", k |-> "child", from |-> "b"],
+   [t |-> "-", k |-> "poison", from |-> "-"] >>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 1, b |-> 1, c |-> 0]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 3
+/\ lock = [a |-> 1, b |-> 2, c |-> 3]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 0, b |-> 0, c |-> 0],
+  c |-> [a |-> 1, b |-> 0, c |-> 0] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "b",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "c",
+     pc |-> "body",
+     cont |-> "body",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 1, b |-> 1, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 33: <MainPoison line 56, col 3 to line 60, col 106 of module Sched>
+/\ phase = [a |-> "succeeded", b |-> "succeeded", c |-> "waiting"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 2, c |-> 3]
+/\ events = << [t |-> "c", k |-> "child", from |-> "b"],
+   [t |-> "-", k |-> "poison", from |-> "-"] >>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 1, b |-> 1, c |-> 0]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 3
+/\ lock = [a |-> 1, b |-> 2, c |-> 3]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 0, b |-> 0, c |-> 0],
+  c |-> [a |-> 1, b |-> 0, c |-> 0] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "b",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "c",
+     pc |-> "body",
+     cont |-> "body",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 1, b |-> 1, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 34: <Body line 111, col 3 to line 118, col 111 of module Sched>
+/\ phase = [a |-> "succeeded", b |-> "succeeded", c |-> "running"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 2, c |-> 3]
+/\ events = << [t |-> "c", k |-> "child", from |-> "b"],
+   [t |-> "-", k |-> "poison", from |-> "-"] >>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 1, b |-> 1, c |-> 0]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 3
+/\ lock = [a |-> 1, b |-> 2, c |-> 3]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 0, b |-> 0, c |-> 0],
+  c |-> [a |-> 1, b |-> 0, c |-> 0] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "b",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "c",
+     pc |-> "poison",
+     cont |-> "exec",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 1, b |-> 1, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 35: <PoisonSend line 102, col 12 to line 103, col 123 of module Sched>
+/\ phase = [a |-> "succeeded", b |-> "succeeded", c |-> "running"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 2, c |-> 3]
+/\ events = << [t |-> "c", k |-> "child", from |-> "b"],
+   [t |-> "-", k |-> "poison", from |-> "-"],
+   [t |-> "-", k |-> "poison", from |-> "-"] >>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 1, b |-> 1, c |-> 0]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 3
+/\ lock = [a |-> 1, b |-> 2, c |-> 3]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 0, b |-> 0, c |-> 0],
+  c |-> [a |-> 1, b |-> 0, c |-> 0] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "b",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "c",
+     pc |-> "exec",
+     cont |-> "exec",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 1, b |-> 1, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 36: <Exec line 128, col 12 to line 131, col 114 of module Sched>
+/\ phase = [a |-> "succeeded", b |-> "succeeded", c |-> "running"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 2, c |-> 3]
+/\ events = << [t |-> "c", k |-> "child", from |-> "b"],
+   [t |-> "-", k |-> "poison", from |-> "-"],
+   [t |-> "-", k |-> "poison", from |-> "-"] >>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 1, b |-> 1, c |-> 1]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 3
+/\ lock = [a |-> 1, b |-> 2, c |-> 3]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 0, b |-> 0, c |-> 0],
+  c |-> [a |-> 1, b |-> 0, c |-> 0] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "b",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "c",
+     pc |-> "proc",
+     cont |-> "exec",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "-",
+     pc |-> "none",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 1, b |-> 1, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 37: <MainTask line 62, col 3 to line 82, col 93 of module Sched>
+/\ phase = [a |-> "succeeded", b |-> "succeeded", c |-> "running"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 2, c |-> 3]
+/\ events = << [t |-> "-", k |-> "poison", from |-> "-"],
+   [t |-> "-", k |-> "poison", from |-> "-"] >>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 1, b |-> 1, c |-> 1]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 4
+/\ lock = [a |-> 1, b |-> 2, c |-> 3]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 0, b |-> 0, c |-> 0],
+  c |-> [a |-> 1, b |-> 1, c |-> 0] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "b",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> TRUE,
+     t |-> "c",
+     pc |-> "proc",
+     cont |-> "exec",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "c",
+     pc |-> "lock",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 1, b |-> 1, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 38: <Proc line 134, col 3 to line 150, col 89 of module Sched>
+/\ phase = [a |-> "succeeded", b |-> "succeeded", c |-> "cancelled"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 2, c |-> 3]
+/\ events = << [t |-> "-", k |-> "poison", from |-> "-"],
+   [t |-> "-", k |-> "poison", from |-> "-"] >>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 1, b |-> 1, c |-> 1]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 4
+/\ lock = [a |-> 1, b |-> 2, c |-> 3]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 0, b |-> 0, c |-> 0],
+  c |-> [a |-> 1, b |-> 1, c |-> 0] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "b",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> TRUE,
+     t |-> "c",
+     pc |-> "poison",
+     cont |-> "end",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "c",
+     pc |-> "lock",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 1, b |-> 1, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 39: <PoisonSend line 102, col 12 to line 103, col 123 of module Sched>
+/\ phase = [a |-> "succeeded", b |-> "succeeded", c |-> "cancelled"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 2, c |-> 3]
+/\ events = << [t |-> "-", k |-> "poison", from |-> "-"],
+   [t |-> "-", k |-> "poison", from |-> "-"],
+   [t |-> "-", k |-> "poison", from |-> "-"] >>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 1, b |-> 1, c |-> 1]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 4
+/\ lock = [a |-> 1, b |-> 2, c |-> 3]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 0, b |-> 0, c |-> 0],
+  c |-> [a |-> 1, b |-> 1, c |-> 0] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "b",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> TRUE,
+     t |-> "c",
+     pc |-> "end",
+     cont |-> "end",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "c",
+     pc |-> "lock",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 1, b |-> 1, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 40: <End line 159, col 11 to line 162, col 117 of module Sched>
+/\ phase = [a |-> "succeeded", b |-> "succeeded", c |-> "cancelled"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 2, c |-> 3]
+/\ events = << [t |-> "-", k |-> "poison", from |-> "-"],
+   [t |-> "-", k |-> "poison", from |-> "-"],
+   [t |-> "-", k |-> "poison", from |-> "-"],
+   [t |-> "-", k |-> "poison", from |-> "-"] >>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 1, b |-> 1, c |-> 1]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 4
+/\ lock = [a |-> 1, b |-> 2, c |-> 0]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 0, b |-> 0, c |-> 0],
+  c |-> [a |-> 1, b |-> 1, c |-> 0] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "b",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> TRUE,
+     t |-> "c",
+     pc |-> "done",
+     cont |-> "end",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "c",
+     pc |-> "lock",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 1, b |-> 1, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 41: <Lock line 93, col 12 to line 97, col 120 of module Sched>
+/\ phase = [a |-> "succeeded", b |-> "succeeded", c |-> "cancelled"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 2, c |-> 4]
+/\ events = << [t |-> "-", k |-> "poison", from |-> "-"],
+   [t |-> "-", k |-> "poison", from |-> "-"],
+   [t |-> "-", k |-> "poison", from |-> "-"],
+   [t |-> "-", k |-> "poison", from |-> "-"] >>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 1, b |-> 1, c |-> 1]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 4
+/\ lock = [a |-> 1, b |-> 2, c |-> 4]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 0, b |-> 0, c |-> 0],
+  c |-> [a |-> 1, b |-> 1, c |-> 0] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "b",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> TRUE,
+     t |-> "c",
+     pc |-> "done",
+     cont |-> "end",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "c",
+     pc |-> "wait",
+     cont |-> "-",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 1, b |-> 1, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 42: <Wait line 98, col 12 to line 100, col 124 of module Sched>
+/\ phase = [a |-> "succeeded", b |-> "succeeded", c |-> "waiting"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 2, c |-> 4]
+/\ events = << [t |-> "-", k |-> "poison", from |-> "-"],
+   [t |-> "-", k |-> "poison", from |-> "-"],
+   [t |-> "-", k |-> "poison", from |-> "-"],
+   [t |-> "-", k |-> "poison", from |-> "-"] >>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 1, b |-> 1, c |-> 1]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 4
+/\ lock = [a |-> 1, b |-> 2, c |-> 4]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 0, b |-> 0, c |-> 0],
+  c |-> [a |-> 1, b |-> 1, c |-> 0] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "b",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> TRUE,
+     t |-> "c",
+     pc |-> "done",
+     cont |-> "end",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "c",
+     pc |-> "poison",
+     cont |-> "body",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 1, b |-> 1, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 43: <PoisonSend line 102, col 12 to line 103, col 123 of module Sched>
+/\ phase = [a |-> "succeeded", b |-> "succeeded", c |-> "waiting"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 2, c |-> 4]
+/\ events = << [t |-> "-", k |-> "poison", from |-> "-"],
+   [t |-> "-", k |-> "poison", from |-> "-"],
+   [t |-> "-", k |-> "poison", from |-> "-"],
+   [t |-> "-", k |-> "poison", from |-> "-"],
+   [t |-> "-", k |-> "poison", from |-> "-"] >>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 1, b |-> 1, c |-> 1]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 4
+/\ lock = [a |-> 1, b |-> 2, c |-> 4]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 0, b |-> 0, c |-> 0],
+  c |-> [a |-> 1, b |-> 1, c |-> 0] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "b",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> TRUE,
+     t |-> "c",
+     pc |-> "done",
+     cont |-> "end",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "c",
+     pc |-> "body",
+     cont |-> "body",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 1, b |-> 1, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 44: <Body line 111, col 3 to line 118, col 111 of module Sched>
+/\ phase = [a |-> "succeeded", b |-> "succeeded", c |-> "running"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 2, c |-> 4]
+/\ events = << [t |-> "-", k |-> "poison", from |-> "-"],
+   [t |-> "-", k |-> "poison", from |-> "-"],
+   [t |-> "-", k |-> "poison", from |-> "-"],
+   [t |-> "-", k |-> "poison", from |-> "-"],
+   [t |-> "-", k |-> "poison", from |-> "-"] >>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 1, b |-> 1, c |-> 1]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 4
+/\ lock = [a |-> 1, b |-> 2, c |-> 4]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 0, b |-> 0, c |-> 0],
+  c |-> [a |-> 1, b |-> 1, c |-> 0] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "b",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> TRUE,
+     t |-> "c",
+     pc |-> "done",
+     cont |-> "end",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "c",
+     pc |-> "poison",
+     cont |-> "exec",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 1, b |-> 1, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 45: <PoisonSend line 102, col 12 to line 103, col 123 of module Sched>
+/\ phase = [a |-> "succeeded", b |-> "succeeded", c |-> "running"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 2, c |-> 4]
+/\ events = << [t |-> "-", k |-> "poison", from |-> "-"],
+   [t |-> "-", k |-> "poison", from |-> "-"],
+   [t |-> "-", k |-> "poison", from |-> "-"],
+   [t |-> "-", k |-> "poison", from |-> "-"],
+   [t |-> "-", k |-> "poison", from |-> "-"],
+   [t |-> "-", k |-> "poison", from |-> "-"] >>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 1, b |-> 1, c |-> 1]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 4
+/\ lock = [a |-> 1, b |-> 2, c |-> 4]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 0, b |-> 0, c |-> 0],
+  c |-> [a |-> 1, b |-> 1, c |-> 0] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "b",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> TRUE,
+     t |-> "c",
+     pc |-> "done",
+     cont |-> "end",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "c",
+     pc |-> "exec",
+     cont |-> "exec",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 1, b |-> 1, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+State 46: <Exec line 128, col 12 to line 131, col 114 of module Sched>
+/\ phase = [a |-> "succeeded", b |-> "succeeded", c |-> "running"]
+/\ staleExec = FALSE
+/\ cref = [a |-> 1, b |-> 2, c |-> 4]
+/\ events = << [t |-> "-", k |-> "poison", from |-> "-"],
+   [t |-> "-", k |-> "poison", from |-> "-"],
+   [t |-> "-", k |-> "poison", from |-> "-"],
+   [t |-> "-", k |-> "poison", from |-> "-"],
+   [t |-> "-", k |-> "poison", from |-> "-"],
+   [t |-> "-", k |-> "poison", from |-> "-"] >>
+/\ badStart = FALSE
+/\ root = FALSE
+/\ execs = [a |-> 1, b |-> 1, c |-> 2]
+/\ prev = [a |-> "-", b |-> "-", c |-> "-"]
+/\ n = 4
+/\ lock = [a |-> 1, b |-> 2, c |-> 4]
+/\ realFail = {}
+/\ last = [ a |-> [a |-> 0, b |-> 0, c |-> 0],
+  b |-> [a |-> 0, b |-> 0, c |-> 0],
+  c |-> [a |-> 1, b |-> 1, c |-> 0] ]
+/\ lost = FALSE
+/\ run = << [ c |-> FALSE,
+     t |-> "a",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "b",
+     pc |-> "end",
+     cont |-> "gen2",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> TRUE,
+     t |-> "c",
+     pc |-> "done",
+     cont |-> "end",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ],
+   [ c |-> FALSE,
+     t |-> "c",
+     pc |-> "proc",
+     cont |-> "exec",
+     hold |-> FALSE,
+     pb |-> "off",
+     succ |-> 0,
+     ready |-> FALSE,
+     pf |-> FALSE ] >>
+/\ reason = "-"
+/\ gen = [a |-> 1, b |-> 1, c |-> 0]
+/\ avail = 1
+/\ budget = [c |-> 0, s |-> 0, w |-> 0, f |-> 0, p |-> 0]
+
+23123 states generated, 8027 distinct states found, 140 states left on queue.
+The depth of the complete state graph search is 48.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 4 and the 95th percentile is 2).
+Finished in 01s at (2026-12-22 19:15:53)

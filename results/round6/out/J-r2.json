@@ -1,0 +1,22 @@
+{
+ "clean": {
+  "rc": 0,
+  "seconds": 40.1,
+  "tail": "Dag: ok\nNode: ok\nTypes: ok\ncheck: exit 0 after 40s\n"
+ },
+ "C04": {
+  "rc": 2,
+  "seconds": 31.3,
+  "tail": "graph: cannot slice the code\nslicer: .:TaskNode.nextGen: no such method\nDag: could not run\nNode: could not run\nTypes: ok\ncheck: exit 2 after 31s\n"
+ },
+ "C09": {
+  "rc": 1,
+  "seconds": 36.0,
+  "tail": "Dag: VIOLATION, these proofs about the current code fail:\n  dispatches_record (line 25:2: error: wp_apply: cannot apply iprop(\u25b7 (d \u21a6$ <[?k := ?v]>m -\u2217 ?m.303 #()) -\u2217)\n  dispatches_fresh_new (line 38:2: error: iapply: cannot apply \u03a6)\n  dispatches_fresh_seen (line 53:2: error: wp_auto: no progress)\nDag: FAILED\nNode: ok\nTypes: ok\ncheck: exit 1 after 36s\n"
+ },
+ "C15": {
+  "rc": 2,
+  "seconds": 33.4,
+  "tail": "Node: the proofs name something the code no longer has:\n./.vb3work.15753/Node.lean:189:6: error: wp_apply: cannot apply iprop(\u25b7 (sync.ownRWMutex ?rw ?P -\u2217 ?m.1268 #()) -\u2217\n./.vb3work.15753/Node.lean:192:6: error: type mismatch\n./.vb3work.15753/Node.lean:182:2: error: unsolved goals\n./.vb3work.15753/Node.lean:198:17: error: Ambiguous term\n./.vb3work.15753/Node.lean:198:26: error: Ambiguous term\nDag: ok\nNode: could not run\nTypes: ok\ncheck: exit 2 after 33s\n"
+ }
+}

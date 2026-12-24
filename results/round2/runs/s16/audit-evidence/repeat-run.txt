@@ -1,0 +1,357 @@
+--- FAIL: TestAuditQueuedRunSuperseded (8.26s)
+    audit_test.go:111: 3 runs requested, run 2 superseded while queued: want 2 executions (1 and 3), got 3, completed 2
+    audit_test.go:56: engine log:
+        19:36:24.480153 [38;5;179m[keep] (waiting)  [0m
+        19:36:24.480162 [38;5;179m[keep] (running)  job running[0m
+        19:36:24.480260 [38;5;179m[keep] (running)  starting process[0m
+        19:36:24.480453 [38;5;179m[a] (waiting)  [0m
+        19:36:24.480612 [38;5;179m[a] (running)  job running[0m
+        19:36:24.480807 [38;5;179m[a] (running)  starting process[0m
+        19:36:24.600506 [a] trig changed, re-running
+        19:36:24.703318 [a] trig changed, re-running
+        19:36:27.601243 [38;5;179m[a] (cancelled)  [0m
+        19:36:27.601341 [38;5;179m[a] (waiting)  [0m
+        19:36:27.601352 [38;5;179m[a] (running)  job running[0m
+        19:36:27.601496 [38;5;179m[a] (running)  starting process[0m
+        19:36:28.607443 [38;5;179m[a] (succeeded)  [0m
+        19:36:28.607479 [38;5;179m[a] (waiting)  [0m
+        19:36:28.607484 [38;5;179m[a] (running)  job running[0m
+        19:36:28.607641 [38;5;179m[a] (running)  starting process[0m
+        19:36:29.612445 [38;5;179m[a] (succeeded)  [0m
+        19:36:32.724350 waiting for all tasks to complete
+        19:36:32.724776 [38;5;179m[keep] (cancelled)  [0m
+        19:36:32.725563 [0;30m[a] (succeeded) [0m
+        19:36:32.725572 [0;30m[keep] (cancelled) [0m
+--- FAIL: TestAuditSemaphoreReleasedOnCancel (8.05s)
+    audit_test.go:126: re-run never got the semaphore slot of the cancelled run
+    audit_test.go:56: engine log:
+        19:36:32.741443 [38;5;179m[a] (waiting)  [0m
+        19:36:32.741454 [38;5;179m[a] (waiting)  waiting for semaphore[0m
+        19:36:32.741458 [38;5;179m[a] (waiting)  acquired semaphore[0m
+        19:36:32.741461 [38;5;179m[a] (running)  job running[0m
+        19:36:32.741559 [38;5;179m[a] (running)  starting process[0m
+        19:36:32.862599 [a] trig changed, re-running
+        19:36:32.863104 [38;5;179m[a] (cancelled)  [0m
+        19:36:32.863136 [38;5;179m[a] (waiting)  [0m
+        19:36:32.863144 [38;5;179m[a] (waiting)  waiting for semaphore[0m
+        19:36:40.771833 [38;5;179m[a] (failed)  failed to acquire semaphore: context canceled[0m
+        19:36:40.771853 waiting for all tasks to complete
+        19:36:40.771859 [1;31m[a] (failed) failed to acquire semaphore: context canceled[0m
+--- FAIL: TestAuditSemaphoreReleasedOnLogFileError (6.01s)
+    audit_test.go:138: b never got the slot of failed task a
+    audit_test.go:56: engine log:
+        19:36:40.788770 [38;5;179m[a] (waiting)  [0m
+        19:36:40.788821 [38;5;179m[a] (waiting)  waiting for semaphore[0m
+        19:36:40.788831 [38;5;179m[a] (waiting)  acquired semaphore[0m
+        19:36:40.788839 [38;5;179m[a] (running)  job running[0m
+        19:36:40.789412 [38;5;179m[a] (failed)  failed to create log file: open no/such/dir/a.log: no such file or directory[0m
+        19:36:40.789641 [38;5;181m[c] (waiting)  [0m
+        19:36:40.789682 [38;5;181m[c] (running)  job running[0m
+        19:36:40.789809 [38;5;181m[c] (running)  starting process[0m
+        19:36:41.799255 [38;5;181m[c] (succeeded)  [0m
+        19:36:41.799266 [38;5;181m[c] (succeeded)  queuing "b"[0m
+        19:36:41.799330 [38;5;180m[b] (waiting)  [0m
+        19:36:41.799337 [38;5;180m[b] (waiting)  waiting for semaphore[0m
+        19:36:46.801967 [38;5;180m[b] (failed)  failed to acquire semaphore: context canceled[0m
+        19:36:46.801968 waiting for all tasks to complete
+        19:36:46.801988 [1;31m[b] (failed) failed to acquire semaphore: context canceled[0m
+        19:36:46.801992 [0;30m[c] (succeeded) [0m
+        19:36:46.801994 [1;31m[a] (failed) failed to create log file: open no/such/dir/a.log: no such file or directory[0m
+--- FAIL: TestAuditCancelWhileWaitingForSemaphoreIsNotFailure (0.02s)
+    audit_test.go:154: clean shutdown: want nil, got failed tasks: [b]
+    audit_test.go:56: engine log:
+        19:36:46.803425 [38;5;181m[c] (waiting)  [0m
+        19:36:46.803435 [38;5;181m[c] (waiting)  waiting for semaphore[0m
+        19:36:46.803439 [38;5;181m[c] (waiting)  acquired semaphore[0m
+        19:36:46.803446 [38;5;181m[c] (running)  no ports to expose[0m
+        19:36:46.803450 [38;5;181m[c] (running)  queuing "b"[0m
+        19:36:46.803545 [38;5;180m[b] (waiting)  [0m
+        19:36:46.803555 [38;5;180m[b] (waiting)  waiting for semaphore[0m
+        19:36:46.803560 [38;5;181m[c] (running)  starting process[0m
+        19:36:46.824142 [38;5;180m[b] (failed)  failed to acquire semaphore: context canceled[0m
+        19:36:46.824175 waiting for all tasks to complete
+        19:36:46.824750 [38;5;181m[c] (cancelled)  [0m
+        19:36:46.824766 [1;31m[b] (failed) failed to acquire semaphore: context canceled[0m
+        19:36:46.824768 [0;30m[c] (cancelled) [0m
+--- FAIL: TestAuditSupersedeWhileWaitingForSemaphore (5.53s)
+    audit_test.go:181: re-running a waiting task aborted the workflow in 3/10 trials
+--- FAIL: TestAuditCycles (6.01s)
+    --- FAIL: TestAuditCycles/pure_two-node_cycle (2.00s)
+        audit_test.go:210: want cycle error; returned by itself=false err=<nil> tasks run=0
+        audit_test.go:56: engine log:
+            19:36:54.358592 waiting for all tasks to complete
+            19:36:54.358614 [2;30m[a] (pending) [0m
+            19:36:54.358620 [2;30m[b] (pending) [0m
+    --- FAIL: TestAuditCycles/self_cycle (2.00s)
+        audit_test.go:210: want cycle error; returned by itself=false err=<nil> tasks run=0
+        audit_test.go:56: engine log:
+            19:36:56.360208 waiting for all tasks to complete
+            19:36:56.360267 [2;30m[a] (pending) [0m
+    --- FAIL: TestAuditCycles/disconnected_cycle (0.00s)
+        audit_test.go:210: want cycle error; returned by itself=true err=<nil> tasks run=1
+        audit_test.go:56: engine log:
+            19:36:56.361420 [38;5;70m[r] (waiting)  [0m
+            19:36:56.361427 [38;5;70m[r] (running)  job running[0m
+            19:36:56.361512 [38;5;70m[r] (running)  starting process[0m
+            19:36:56.362932 [38;5;70m[r] (succeeded)  [0m
+            19:36:56.362941 ✅ exiting because all requested tasks completed and none should be restarted
+            19:36:56.362945 ✅ exiting because all requested tasks completed and none should be restarted
+            19:36:56.362946 waiting for all tasks to complete
+            19:36:56.362947 [0;30m[r] (succeeded) [0m
+    --- FAIL: TestAuditCycles/cycle_feeding_requested_task (2.00s)
+        audit_test.go:210: want cycle error; returned by itself=false err=<nil> tasks run=0
+        audit_test.go:56: engine log:
+            19:36:58.364227 waiting for all tasks to complete
+            19:36:58.364260 [2;30m[b] (pending) [0m
+            19:36:58.364267 [2;30m[z] (pending) [0m
+            19:36:58.364270 [2;30m[a] (pending) [0m
+--- FAIL: TestAuditDefaultReadinessUsesHostPort (8.01s)
+    audit_test.go:229: host port 38751 is open but service never became ready
+    audit_test.go:56: engine log:
+        19:36:58.366486 [38;5;179m[a] (waiting)  [0m
+        19:36:58.366500 [38;5;179m[a] (starting)  service starting[0m
+        19:36:58.366762 [38;5;179m[a] (starting)  starting process[0m
+        19:37:06.376704 waiting for all tasks to complete
+        19:37:06.377198 [38;5;179m[a] (cancelled)  [0m
+        19:37:06.377223 [0;30m[a] (cancelled) [0m
+--- FAIL: TestAuditOutputAfterQuietIsNotReady (2.04s)
+    audit_test.go:251: child started although svc never passed its readiness probe
+    audit_test.go:254: svc went to running without readiness
+    audit_test.go:56: engine log:
+        19:37:06.379090 [38;5;72m[svc] (waiting)  [0m
+        19:37:06.379098 [38;5;72m[svc] (starting)  service starting[0m
+        19:37:06.379189 [38;5;72m[svc] (starting)  starting process[0m
+        19:37:06.879633 [svc] starting with no output for 500ms or more
+        19:37:07.383339 [38;5;72m[svc] (stalled)  hello[0m
+        19:37:07.383374 [38;5;72m[svc] (running)  output received[0m
+        19:37:07.494454 [child] trig changed, re-running
+        19:37:07.494644 [38;5;106m[child] (waiting)  [0m
+        19:37:07.494664 [38;5;106m[child] (running)  job running[0m
+        19:37:07.494922 [38;5;106m[child] (running)  starting process[0m
+        19:37:07.496902 [38;5;106m[child] (succeeded)  [0m
+        19:37:07.496915 🔵 all requested tasks are running:
+        19:37:07.496916  - svc: http://localhost:45727
+        19:37:07.884471 [svc] running with no output for 500ms or more
+        19:37:08.395619 waiting for all tasks to complete
+        19:37:08.395885 [38;5;72m[svc] (cancelled)  [0m
+        19:37:08.395903 [0;30m[child] (succeeded) [0m
+        19:37:08.395904 [0;30m[svc] (cancelled) [0m
+--- FAIL: TestAuditStalledStartingIsNotReady (1.52s)
+    audit_test.go:265: child started although svc is only stalled in starting
+    audit_test.go:56: engine log:
+        19:37:08.415333 [38;5;72m[svc] (waiting)  [0m
+        19:37:08.415343 [38;5;72m[svc] (starting)  service starting[0m
+        19:37:08.415443 [38;5;72m[svc] (starting)  starting process[0m
+        19:37:08.915465 [svc] starting with no output for 500ms or more
+        19:37:09.025377 [child] trig changed, re-running
+        19:37:09.025486 [38;5;106m[child] (waiting)  [0m
+        19:37:09.025498 [38;5;106m[child] (running)  job running[0m
+        19:37:09.025687 [38;5;106m[child] (running)  starting process[0m
+        19:37:09.027469 [38;5;106m[child] (succeeded)  [0m
+        19:37:09.027493 🔵 all requested tasks are running:
+        19:37:09.027495  - svc: http://localhost:46785
+        19:37:09.926140 waiting for all tasks to complete
+        19:37:09.926426 [38;5;72m[svc] (cancelled)  [0m
+        19:37:09.926446 [0;30m[svc] (cancelled) [0m
+        19:37:09.926448 [0;30m[child] (succeeded) [0m
+--- FAIL: TestAuditUnstallSynctest (0.00s)
+    audit_test.go:280: stalled-while-starting service does not block children
+    audit_test.go:283: unstall: want starting, got running
+--- FAIL: TestAuditReadinessProbeWithoutPorts (1.50s)
+    audit_test.go:296: child started before svc's configured readiness probe ran
+    audit_test.go:56: engine log:
+        19:37:09.933943 [38;5;72m[svc] (waiting)  [0m
+        19:37:09.933952 [38;5;72m[svc] (running)  no ports to expose[0m
+        19:37:09.933956 [38;5;72m[svc] (running)  queuing "child"[0m
+        19:37:09.934058 [38;5;106m[child] (waiting)  [0m
+        19:37:09.934066 [38;5;106m[child] (running)  job running[0m
+        19:37:09.934101 [38;5;72m[svc] (running)  starting process[0m
+        19:37:09.934154 [38;5;106m[child] (running)  starting process[0m
+        19:37:09.935465 [38;5;106m[child] (succeeded)  [0m
+        19:37:09.935476 ✅ exiting because all requested tasks completed and none should be restarted
+        19:37:09.935486 waiting for all tasks to complete
+        19:37:09.935601 [38;5;72m[svc] (cancelled)  [0m
+        19:37:09.935606 [0;30m[child] (succeeded) [0m
+        19:37:09.935607 [0;30m[svc] (cancelled) [0m
+--- FAIL: TestAuditTwoParentsRunChildOnce (6.21s)
+    audit_test.go:334: child of two once-run parents ran twice in 54/150 trials
+--- FAIL: TestAuditQueuedRunSuperseded (8.24s)
+    audit_test.go:111: 3 runs requested, run 2 superseded while queued: want 2 executions (1 and 3), got 3, completed 2
+    audit_test.go:56: engine log:
+        19:37:17.649572 [38;5;179m[keep] (waiting)  [0m
+        19:37:17.649580 [38;5;179m[keep] (running)  job running[0m
+        19:37:17.649671 [38;5;179m[keep] (running)  starting process[0m
+        19:37:17.649690 [38;5;179m[a] (waiting)  [0m
+        19:37:17.649700 [38;5;179m[a] (running)  job running[0m
+        19:37:17.649787 [38;5;179m[a] (running)  starting process[0m
+        19:37:17.770639 [a] trig changed, re-running
+        19:37:17.874668 [a] trig changed, re-running
+        19:37:20.771695 [38;5;179m[a] (cancelled)  [0m
+        19:37:20.771753 [38;5;179m[a] (waiting)  [0m
+        19:37:20.771766 [38;5;179m[a] (running)  job running[0m
+        19:37:20.771892 [38;5;179m[a] (running)  starting process[0m
+        19:37:21.779564 [38;5;179m[a] (succeeded)  [0m
+        19:37:21.779592 [38;5;179m[a] (waiting)  [0m
+        19:37:21.779599 [38;5;179m[a] (running)  job running[0m
+        19:37:21.779711 [38;5;179m[a] (running)  starting process[0m
+        19:37:22.784594 [38;5;179m[a] (succeeded)  [0m
+        19:37:25.877592 waiting for all tasks to complete
+        19:37:25.877911 [38;5;179m[keep] (cancelled)  [0m
+        19:37:25.877926 [0;30m[a] (succeeded) [0m
+        19:37:25.877931 [0;30m[keep] (cancelled) [0m
+--- FAIL: TestAuditSemaphoreReleasedOnCancel (8.02s)
+    audit_test.go:126: re-run never got the semaphore slot of the cancelled run
+    audit_test.go:56: engine log:
+        19:37:25.885798 [38;5;179m[a] (waiting)  [0m
+        19:37:25.885806 [38;5;179m[a] (waiting)  waiting for semaphore[0m
+        19:37:25.885810 [38;5;179m[a] (waiting)  acquired semaphore[0m
+        19:37:25.885815 [38;5;179m[a] (running)  job running[0m
+        19:37:25.885901 [38;5;179m[a] (running)  starting process[0m
+        19:37:26.006888 [a] trig changed, re-running
+        19:37:26.007304 [38;5;179m[a] (cancelled)  [0m
+        19:37:26.007326 [38;5;179m[a] (waiting)  [0m
+        19:37:26.007334 [38;5;179m[a] (waiting)  waiting for semaphore[0m
+        19:37:33.907930 [38;5;179m[a] (failed)  failed to acquire semaphore: context canceled[0m
+        19:37:33.907931 waiting for all tasks to complete
+        19:37:33.907955 [1;31m[a] (failed) failed to acquire semaphore: context canceled[0m
+--- FAIL: TestAuditSemaphoreReleasedOnLogFileError (6.01s)
+    audit_test.go:138: b never got the slot of failed task a
+    audit_test.go:56: engine log:
+        19:37:33.909570 [38;5;181m[c] (waiting)  [0m
+        19:37:33.909579 [38;5;181m[c] (running)  job running[0m
+        19:37:33.909646 [38;5;179m[a] (waiting)  [0m
+        19:37:33.909659 [38;5;179m[a] (waiting)  waiting for semaphore[0m
+        19:37:33.909663 [38;5;179m[a] (waiting)  acquired semaphore[0m
+        19:37:33.909665 [38;5;181m[c] (running)  starting process[0m
+        19:37:33.909668 [38;5;179m[a] (running)  job running[0m
+        19:37:33.909709 [38;5;179m[a] (failed)  failed to create log file: open no/such/dir/a.log: no such file or directory[0m
+        19:37:34.913124 [38;5;181m[c] (succeeded)  [0m
+        19:37:34.913136 [38;5;181m[c] (succeeded)  queuing "b"[0m
+        19:37:34.913164 [38;5;180m[b] (waiting)  [0m
+        19:37:34.913170 [38;5;180m[b] (waiting)  waiting for semaphore[0m
+        19:37:39.921847 waiting for all tasks to complete
+        19:37:39.921854 [38;5;180m[b] (failed)  failed to acquire semaphore: context canceled[0m
+        19:37:39.921873 [1;31m[a] (failed) failed to create log file: open no/such/dir/a.log: no such file or directory[0m
+        19:37:39.921877 [1;31m[b] (failed) failed to acquire semaphore: context canceled[0m
+        19:37:39.921884 [0;30m[c] (succeeded) [0m
+--- FAIL: TestAuditCancelWhileWaitingForSemaphoreIsNotFailure (0.02s)
+    audit_test.go:154: clean shutdown: want nil, got failed tasks: [b]
+    audit_test.go:56: engine log:
+        19:37:39.922992 [38;5;181m[c] (waiting)  [0m
+        19:37:39.923024 [38;5;181m[c] (waiting)  waiting for semaphore[0m
+        19:37:39.923028 [38;5;181m[c] (waiting)  acquired semaphore[0m
+        19:37:39.923031 [38;5;181m[c] (running)  no ports to expose[0m
+        19:37:39.923034 [38;5;181m[c] (running)  queuing "b"[0m
+        19:37:39.923099 [38;5;180m[b] (waiting)  [0m
+        19:37:39.923111 [38;5;180m[b] (waiting)  waiting for semaphore[0m
+        19:37:39.923119 [38;5;181m[c] (running)  starting process[0m
+        19:37:39.943602 waiting for all tasks to complete
+        19:37:39.943666 [38;5;180m[b] (failed)  failed to acquire semaphore: context canceled[0m
+        19:37:39.943981 [38;5;181m[c] (cancelled)  [0m
+        19:37:39.944012 [1;31m[b] (failed) failed to acquire semaphore: context canceled[0m
+        19:37:39.944013 [0;30m[c] (cancelled) [0m
+--- FAIL: TestAuditSupersedeWhileWaitingForSemaphore (6.69s)
+    audit_test.go:181: re-running a waiting task aborted the workflow in 1/10 trials
+--- FAIL: TestAuditCycles (6.01s)
+    --- FAIL: TestAuditCycles/pure_two-node_cycle (2.00s)
+        audit_test.go:210: want cycle error; returned by itself=false err=<nil> tasks run=0
+        audit_test.go:56: engine log:
+            19:37:48.637841 waiting for all tasks to complete
+            19:37:48.637872 [2;30m[b] (pending) [0m
+            19:37:48.637882 [2;30m[a] (pending) [0m
+    --- FAIL: TestAuditCycles/self_cycle (2.00s)
+        audit_test.go:210: want cycle error; returned by itself=false err=<nil> tasks run=0
+        audit_test.go:56: engine log:
+            19:37:50.639125 waiting for all tasks to complete
+            19:37:50.639150 [2;30m[a] (pending) [0m
+    --- FAIL: TestAuditCycles/disconnected_cycle (0.00s)
+        audit_test.go:210: want cycle error; returned by itself=true err=<nil> tasks run=1
+        audit_test.go:56: engine log:
+            19:37:50.640451 [38;5;70m[r] (waiting)  [0m
+            19:37:50.640459 [38;5;70m[r] (running)  job running[0m
+            19:37:50.640557 [38;5;70m[r] (running)  starting process[0m
+            19:37:50.642411 [38;5;70m[r] (succeeded)  [0m
+            19:37:50.642425 ✅ exiting because all requested tasks completed and none should be restarted
+            19:37:50.642430 ✅ exiting because all requested tasks completed and none should be restarted
+            19:37:50.642431 waiting for all tasks to complete
+            19:37:50.642433 [0;30m[r] (succeeded) [0m
+    --- FAIL: TestAuditCycles/cycle_feeding_requested_task (2.00s)
+        audit_test.go:210: want cycle error; returned by itself=false err=<nil> tasks run=0
+        audit_test.go:56: engine log:
+            19:37:52.643744 waiting for all tasks to complete
+            19:37:52.643774 [2;30m[z] (pending) [0m
+            19:37:52.643779 [2;30m[a] (pending) [0m
+            19:37:52.643781 [2;30m[b] (pending) [0m
+--- FAIL: TestAuditDefaultReadinessUsesHostPort (8.01s)
+    audit_test.go:229: host port 42167 is open but service never became ready
+    audit_test.go:56: engine log:
+        19:37:52.645257 [38;5;179m[a] (waiting)  [0m
+        19:37:52.645268 [38;5;179m[a] (starting)  service starting[0m
+        19:37:52.645359 [38;5;179m[a] (starting)  starting process[0m
+        19:38:00.649519 waiting for all tasks to complete
+        19:38:00.649850 [38;5;179m[a] (cancelled)  [0m
+        19:38:00.649878 [0;30m[a] (cancelled) [0m
+--- FAIL: TestAuditOutputAfterQuietIsNotReady (2.03s)
+    audit_test.go:251: child started although svc never passed its readiness probe
+    audit_test.go:254: svc went to running without readiness
+    audit_test.go:56: engine log:
+        19:38:00.651379 [38;5;72m[svc] (waiting)  [0m
+        19:38:00.651389 [38;5;72m[svc] (starting)  service starting[0m
+        19:38:00.651495 [38;5;72m[svc] (starting)  starting process[0m
+        19:38:01.151916 [svc] starting with no output for 500ms or more
+        19:38:01.654951 [38;5;72m[svc] (stalled)  hello[0m
+        19:38:01.654992 [38;5;72m[svc] (running)  output received[0m
+        19:38:01.766728 [child] trig changed, re-running
+        19:38:01.766796 [38;5;106m[child] (waiting)  [0m
+        19:38:01.766807 [38;5;106m[child] (running)  job running[0m
+        19:38:01.766986 [38;5;106m[child] (running)  starting process[0m
+        19:38:01.769034 [38;5;106m[child] (succeeded)  [0m
+        19:38:01.769055 🔵 all requested tasks are running:
+        19:38:01.769057  - svc: http://localhost:33679
+        19:38:02.155303 [svc] running with no output for 500ms or more
+        19:38:02.667630 waiting for all tasks to complete
+        19:38:02.668031 [38;5;72m[svc] (cancelled)  [0m
+        19:38:02.668053 [0;30m[child] (succeeded) [0m
+        19:38:02.668055 [0;30m[svc] (cancelled) [0m
+--- FAIL: TestAuditStalledStartingIsNotReady (1.52s)
+    audit_test.go:265: child started although svc is only stalled in starting
+    audit_test.go:56: engine log:
+        19:38:02.686183 [38;5;72m[svc] (waiting)  [0m
+        19:38:02.686196 [38;5;72m[svc] (starting)  service starting[0m
+        19:38:02.686286 [38;5;72m[svc] (starting)  starting process[0m
+        19:38:03.186780 [svc] starting with no output for 500ms or more
+        19:38:03.297594 [child] trig changed, re-running
+        19:38:03.297658 [38;5;106m[child] (waiting)  [0m
+        19:38:03.297688 [38;5;106m[child] (running)  job running[0m
+        19:38:03.297849 [38;5;106m[child] (running)  starting process[0m
+        19:38:03.299321 [38;5;106m[child] (succeeded)  [0m
+        19:38:03.299340 🔵 all requested tasks are running:
+        19:38:03.299342  - svc: http://localhost:45887
+        19:38:04.198190 waiting for all tasks to complete
+        19:38:04.198451 [38;5;72m[svc] (cancelled)  [0m
+        19:38:04.198462 [0;30m[svc] (cancelled) [0m
+        19:38:04.198465 [0;30m[child] (succeeded) [0m
+--- FAIL: TestAuditUnstallSynctest (0.00s)
+    audit_test.go:280: stalled-while-starting service does not block children
+    audit_test.go:283: unstall: want starting, got running
+--- FAIL: TestAuditReadinessProbeWithoutPorts (1.50s)
+    audit_test.go:296: child started before svc's configured readiness probe ran
+    audit_test.go:56: engine log:
+        19:38:04.205419 [38;5;72m[svc] (waiting)  [0m
+        19:38:04.205427 [38;5;72m[svc] (running)  no ports to expose[0m
+        19:38:04.205430 [38;5;72m[svc] (running)  queuing "child"[0m
+        19:38:04.205482 [38;5;106m[child] (waiting)  [0m
+        19:38:04.205491 [38;5;106m[child] (running)  job running[0m
+        19:38:04.205503 [38;5;72m[svc] (running)  starting process[0m
+        19:38:04.205574 [38;5;106m[child] (running)  starting process[0m
+        19:38:04.206881 [38;5;106m[child] (succeeded)  [0m
+        19:38:04.206895 ✅ exiting because all requested tasks completed and none should be restarted
+        19:38:04.206902 waiting for all tasks to complete
+        19:38:04.207098 [38;5;72m[svc] (cancelled)  [0m
+        19:38:04.207105 [0;30m[child] (succeeded) [0m
+        19:38:04.207106 [0;30m[svc] (cancelled) [0m
+--- FAIL: TestAuditTwoParentsRunChildOnce (6.19s)
+    audit_test.go:334: child of two once-run parents ran twice in 32/150 trials
+FAIL
+FAIL	github.com/kitproj/kit/internal	107.441s
+FAIL

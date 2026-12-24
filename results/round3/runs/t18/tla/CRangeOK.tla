@@ -1,0 +1,3 @@
+---- MODULE CRangeOK ----
+EXTENDS Config
+====

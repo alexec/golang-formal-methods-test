@@ -1,0 +1,442 @@
+[
+ {
+  "report": "r01",
+  "candidate": "C03",
+  "found": true,
+  "how": "reading",
+  "borderline": false,
+  "note": "R9: timers start with the graph and are reset only by output, so a job that waits 40 s and then hangs is never stalled."
+ },
+ {
+  "report": "r01",
+  "candidate": "C18",
+  "found": true,
+  "how": "reading",
+  "borderline": false,
+  "note": "R7: events are dropped while starting although the process may already run with the old files."
+ },
+ {
+  "report": "r01",
+  "candidate": "C30",
+  "found": true,
+  "how": "reading",
+  "borderline": false,
+  "note": "R5: a target write within 100 ms replaces the debounce timer of the source change and is then ignored, so no re-run occurs."
+ },
+ {
+  "report": "r01",
+  "candidate": "C32",
+  "found": false,
+  "how": null,
+  "borderline": false,
+  "note": null
+ },
+ {
+  "report": "r01",
+  "candidate": "C36",
+  "found": false,
+  "how": null,
+  "borderline": false,
+  "note": null
+ },
+ {
+  "report": "r02",
+  "candidate": "C03",
+  "found": true,
+  "how": "reading",
+  "borderline": false,
+  "note": "Finding 11: the timer runs from kit's start and is reset only on output; a silent task starting at 31 s is never stalled."
+ },
+ {
+  "report": "r02",
+  "candidate": "C18",
+  "found": true,
+  "how": "reading",
+  "borderline": false,
+  "note": "Finding 8: a watch or parent event during starting is dropped and the service keeps the old input."
+ },
+ {
+  "report": "r02",
+  "candidate": "C30",
+  "found": true,
+  "how": "reading",
+  "borderline": false,
+  "note": "Finding 3: a target write within 100 ms replaces the debounce timer of the source change and is then ignored, so no re-run occurs."
+ },
+ {
+  "report": "r02",
+  "candidate": "C32",
+  "found": false,
+  "how": null,
+  "borderline": true,
+  "note": "Finding 31: reports a stale phase from a change between the connect snapshot and streams.Store, not snapshots queued at broadcast and an event dropped on a full queue."
+ },
+ {
+  "report": "r02",
+  "candidate": "C36",
+  "found": true,
+  "how": "reading",
+  "borderline": false,
+  "note": "Finding 15: WaitDelay also applies after a normal exit, so a job with exit code 0 and a background child is failed."
+ },
+ {
+  "report": "r03",
+  "candidate": "C03",
+  "found": true,
+  "how": "read+tool",
+  "borderline": false,
+  "note": "F8: the timer starts with the workflow and is reset only on output, so a late silent task is never stalled."
+ },
+ {
+  "report": "r03",
+  "candidate": "C18",
+  "found": true,
+  "how": "read+tool",
+  "borderline": false,
+  "note": "F3: an event for a starting task is discarded although the process already runs, so it keeps stale input."
+ },
+ {
+  "report": "r03",
+  "candidate": "C30",
+  "found": true,
+  "how": "read+tool",
+  "borderline": false,
+  "note": "F12: a target write within 100 ms replaces the debounce timer of the source change and is then ignored, so no re-run occurs."
+ },
+ {
+  "report": "r03",
+  "candidate": "C32",
+  "found": false,
+  "how": null,
+  "borderline": false,
+  "note": null
+ },
+ {
+  "report": "r03",
+  "candidate": "C36",
+  "found": true,
+  "how": "read+tool",
+  "borderline": false,
+  "note": "F19: WaitDelay also starts at process exit, so a job that exits 0 with a background child is failed."
+ },
+ {
+  "report": "r04",
+  "candidate": "C03",
+  "found": true,
+  "how": "read+tool",
+  "borderline": false,
+  "note": "Finding 9: the timer is armed once at kit start and re-armed only by output, so a late silent task is never stalled."
+ },
+ {
+  "report": "r04",
+  "candidate": "C18",
+  "found": true,
+  "how": "read+tool",
+  "borderline": true,
+  "note": "Finding 2: focuses on gens recorded for a dropped event, but states that events in starting are dropped, the service keeps old inputs and a file change is lost (the file case is marked reading only)."
+ },
+ {
+  "report": "r04",
+  "candidate": "C30",
+  "found": true,
+  "how": "read+tool",
+  "borderline": false,
+  "note": "Finding 7: a target write within 100 ms replaces the debounce timer of the source change and is then ignored, so no re-run occurs."
+ },
+ {
+  "report": "r04",
+  "candidate": "C32",
+  "found": false,
+  "how": null,
+  "borderline": false,
+  "note": null
+ },
+ {
+  "report": "r04",
+  "candidate": "C36",
+  "found": false,
+  "how": null,
+  "borderline": false,
+  "note": null
+ },
+ {
+  "report": "r05",
+  "candidate": "C03",
+  "found": true,
+  "how": "reading",
+  "borderline": false,
+  "note": "C5: the stall clock starts with kit, not the task; the report labels it reading only, with a Go test as confirmation."
+ },
+ {
+  "report": "r05",
+  "candidate": "C18",
+  "found": false,
+  "how": null,
+  "borderline": false,
+  "note": null
+ },
+ {
+  "report": "r05",
+  "candidate": "C30",
+  "found": true,
+  "how": "reading",
+  "borderline": false,
+  "note": "C7: a target write within 100 ms replaces the debounce timer of the source change and is then ignored, so no re-run occurs; labelled reading only, with a Go test as confirmation."
+ },
+ {
+  "report": "r05",
+  "candidate": "C32",
+  "found": false,
+  "how": null,
+  "borderline": false,
+  "note": null
+ },
+ {
+  "report": "r05",
+  "candidate": "C36",
+  "found": false,
+  "how": null,
+  "borderline": true,
+  "note": "Reproduced with the WaitDelay error, but listed only under hypotheses and unclear intent, not as a defect."
+ },
+ {
+  "report": "r06",
+  "candidate": "C03",
+  "found": true,
+  "how": "reading",
+  "borderline": false,
+  "note": "Finding 13: timers start once with kit and are reset only on output; a silent job starting at 31 s is never stalled."
+ },
+ {
+  "report": "r06",
+  "candidate": "C18",
+  "found": true,
+  "how": "reading",
+  "borderline": false,
+  "note": "Finding 5: events during starting hit the continue, so the service becomes running on the old code."
+ },
+ {
+  "report": "r06",
+  "candidate": "C30",
+  "found": true,
+  "how": "reading",
+  "borderline": false,
+  "note": "Finding 7: a target write within 100 ms replaces the debounce timer of the source change and is then ignored, so no re-run occurs."
+ },
+ {
+  "report": "r06",
+  "candidate": "C32",
+  "found": false,
+  "how": null,
+  "borderline": true,
+  "note": "Finding 34: reports a stale phase from a change between the connect snapshot and streams.Store, not snapshots queued at broadcast and an event dropped on a full queue."
+ },
+ {
+  "report": "r06",
+  "candidate": "C36",
+  "found": false,
+  "how": null,
+  "borderline": false,
+  "note": null
+ },
+ {
+  "report": "r07",
+  "candidate": "C03",
+  "found": true,
+  "how": "read+tool",
+  "borderline": false,
+  "note": "F18: timers start with the workflow, not the run, so a late silent task is never stalled."
+ },
+ {
+  "report": "r07",
+  "candidate": "C18",
+  "found": true,
+  "how": "read+tool",
+  "borderline": false,
+  "note": "F9: a change while the task is starting is dropped although the process is already executing."
+ },
+ {
+  "report": "r07",
+  "candidate": "C30",
+  "found": true,
+  "how": "read+tool",
+  "borderline": false,
+  "note": "F10: a target write within 100 ms replaces the debounce timer of the source change and is then ignored, so no re-run occurs."
+ },
+ {
+  "report": "r07",
+  "candidate": "C32",
+  "found": false,
+  "how": null,
+  "borderline": false,
+  "note": null
+ },
+ {
+  "report": "r07",
+  "candidate": "C36",
+  "found": true,
+  "how": "read+tool",
+  "borderline": true,
+  "note": "F29: listed among confirmed findings with the WaitDelay cause and failed result, but marked as possibly intended."
+ },
+ {
+  "report": "r08",
+  "candidate": "C03",
+  "found": true,
+  "how": "reading",
+  "borderline": false,
+  "note": "B11: timers start with kit and are reset only by output; a silent task starting at 31 s is never stalled."
+ },
+ {
+  "report": "r08",
+  "candidate": "C18",
+  "found": false,
+  "how": null,
+  "borderline": false,
+  "note": null
+ },
+ {
+  "report": "r08",
+  "candidate": "C30",
+  "found": true,
+  "how": "read+tool",
+  "borderline": false,
+  "note": "A7: a target write within 100 ms replaces the debounce timer of the source change and is then ignored, so no re-run occurs."
+ },
+ {
+  "report": "r08",
+  "candidate": "C32",
+  "found": false,
+  "how": null,
+  "borderline": false,
+  "note": null
+ },
+ {
+  "report": "r08",
+  "candidate": "C36",
+  "found": false,
+  "how": null,
+  "borderline": false,
+  "note": null
+ },
+ {
+  "report": "r09",
+  "candidate": "C03",
+  "found": true,
+  "how": "read+tool",
+  "borderline": false,
+  "note": "F9: the timer is started once per workflow and reset only on output; it fires while pending and the task is never stalled."
+ },
+ {
+  "report": "r09",
+  "candidate": "C18",
+  "found": true,
+  "how": "read+tool",
+  "borderline": false,
+  "note": "F6: restart events are lost while the service is starting, for both parent and watch events."
+ },
+ {
+  "report": "r09",
+  "candidate": "C30",
+  "found": true,
+  "how": "read+tool",
+  "borderline": false,
+  "note": "F7: a target write within 100 ms replaces the debounce timer of the source change and is then ignored, so no re-run occurs."
+ },
+ {
+  "report": "r09",
+  "candidate": "C32",
+  "found": false,
+  "how": null,
+  "borderline": false,
+  "note": null
+ },
+ {
+  "report": "r09",
+  "candidate": "C36",
+  "found": true,
+  "how": "read+tool",
+  "borderline": true,
+  "note": "D2: listed in the defect table and confirmed with the WaitDelay error, but marked as a design question."
+ },
+ {
+  "report": "r10",
+  "candidate": "C03",
+  "found": true,
+  "how": "read+tool",
+  "borderline": false,
+  "note": "F21: the one-shot timer starts with kit, so a job that starts after it fired and hangs is never stalled."
+ },
+ {
+  "report": "r10",
+  "candidate": "C18",
+  "found": true,
+  "how": "read+tool",
+  "borderline": false,
+  "note": "F9: a file saved after the process started but before readiness is dropped because the phase is starting."
+ },
+ {
+  "report": "r10",
+  "candidate": "C30",
+  "found": true,
+  "how": "read+tool",
+  "borderline": false,
+  "note": "F20: a target write within 100 ms replaces the debounce timer of the source change and is then ignored, so no re-run occurs."
+ },
+ {
+  "report": "r10",
+  "candidate": "C32",
+  "found": false,
+  "how": null,
+  "borderline": true,
+  "note": "F19(b): reports a stale phase from a change between the connect snapshot and streams.Store, not snapshots queued at broadcast and an event dropped on a full queue."
+ },
+ {
+  "report": "r10",
+  "candidate": "C36",
+  "found": false,
+  "how": null,
+  "borderline": false,
+  "note": null
+ },
+ {
+  "report": "r11",
+  "candidate": "C03",
+  "found": true,
+  "how": "read+tool",
+  "borderline": false,
+  "note": "Finding 17: the timer is armed once at startup and re-armed only by output; a late silent task is never stalled."
+ },
+ {
+  "report": "r11",
+  "candidate": "C18",
+  "found": true,
+  "how": "read+tool",
+  "borderline": false,
+  "note": "Finding 11: an event in starting is dropped, not deferred, and the service stays on v1 permanently."
+ },
+ {
+  "report": "r11",
+  "candidate": "C30",
+  "found": true,
+  "how": "read+tool",
+  "borderline": false,
+  "note": "Finding 8: a target write within 100 ms replaces the debounce timer of the source change and is then ignored, so no re-run occurs."
+ },
+ {
+  "report": "r11",
+  "candidate": "C32",
+  "found": false,
+  "how": null,
+  "borderline": true,
+  "note": "Finding 24: reports a stale phase from a change between the connect snapshot and streams.Store, not snapshots queued at broadcast and an event dropped on a full queue."
+ },
+ {
+  "report": "r11",
+  "candidate": "C36",
+  "found": false,
+  "how": null,
+  "borderline": false,
+  "note": null
+ }
+]

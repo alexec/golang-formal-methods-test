@@ -1,0 +1,247 @@
+{
+ "clean": {
+  "rc": 0,
+  "seconds": 41.5,
+  "tail": "ok   run: 14 units proved\nok   getters: 43 units proved\nall checks passed\n"
+ },
+ "C01": {
+  "rc": 1,
+  "seconds": 43.3,
+  "tail": "ok   getters: 43 units proved\nVIOLATION exit check: requested tasks: Postcondition might not hold. \n"
+ },
+ "C02": {
+  "rc": 2,
+  "seconds": 44.9,
+  "tail": "ok   run: 9 units proved\nok   getters: 43 units proved\nCANNOT CHECK task run: locks: call of sync.OnceFunc, which has no contract\nCANNOT CHECK task run: phases: call of sync.OnceFunc, which has no contract\nCANNOT CHECK task run: probes: call of sync.OnceFunc, which has no contract\nCANNOT CHECK probe callback: live: callback not found\nCANNOT CHECK probe callback: ready: callback not found\n"
+ },
+ "C03": {
+  "rc": 1,
+  "seconds": 46.0,
+  "tail": "ok   getters: 43 units proved\nVIOLATION task run: locks: Postcondition might not hold. \nVIOLATION task run: phases: Postcondition might not hold. \nVIOLATION task run: probes: Postcondition might not hold. \nVIOLATION probe callback: live: Postcondition might not hold. \nVIOLATION probe callback: ready: Postcondition might not hold. \n"
+ },
+ "C04": {
+  "rc": 1,
+  "seconds": 44.9,
+  "tail": "CANNOT CHECK TaskNode.nextGen: function TaskNode.nextGen not found\nVIOLATION task run: locks: Assert might fail. \nVIOLATION task run: phases: Assert might fail. \nVIOLATION task run: probes: Assert might fail. \nVIOLATION probe callback: ready: Assert might fail. \nVIOLATION TaskNode.setStatus: Postcondition might not hold. \n"
+ },
+ "C05": {
+  "rc": 0,
+  "seconds": 49.3,
+  "tail": "ok   run: 14 units proved\nok   getters: 43 units proved\nall checks passed\n"
+ },
+ "C06": {
+  "rc": 2,
+  "seconds": 49.1,
+  "tail": "ok   run: 13 units proved\nok   getters: 43 units proved\nCANNOT CHECK start decision: call of sendStatus, which has no contract\n"
+ },
+ "C07": {
+  "rc": 0,
+  "seconds": 52.4,
+  "tail": "ok   run: 14 units proved\nok   getters: 43 units proved\nall checks passed\n"
+ },
+ "C08": {
+  "rc": 2,
+  "seconds": 51.2,
+  "tail": "ok   run: 13 units proved\nok   getters: 43 units proved\nCANNOT CHECK start decision: call of subgraph.Nodes[taskName].changed.Store, which has no contract\n"
+ },
+ "C09": {
+  "rc": 2,
+  "seconds": 47.9,
+  "tail": "ok   run: 14 units proved\nok   getters: 41 units proved\nCANNOT CHECK dispatches.fresh: call of newest, which has no contract\nCANNOT CHECK dispatches.record: call of newest, which has no contract\n"
+ },
+ "C10": {
+  "rc": 0,
+  "seconds": 45.4,
+  "tail": "ok   run: 14 units proved\nok   getters: 43 units proved\nall checks passed\n"
+ },
+ "C11": {
+  "rc": 1,
+  "seconds": 46.2,
+  "tail": "ok   getters: 43 units proved\nVIOLATION task run: locks: Postcondition might not hold. \nVIOLATION task run: phases: Postcondition might not hold. \nVIOLATION task run: probes: Postcondition might not hold. \nVIOLATION probe callback: live: Postcondition might not hold. \nVIOLATION probe callback: ready: Postcondition might not hold. \n"
+ },
+ "C12": {
+  "rc": 0,
+  "seconds": 42.5,
+  "tail": "ok   run: 14 units proved\nok   getters: 43 units proved\nall checks passed\n"
+ },
+ "C13": {
+  "rc": 2,
+  "seconds": 40.3,
+  "tail": "ok   run: 9 units proved\nok   getters: 43 units proved\nCANNOT CHECK task run: locks: call of time.AfterFunc, which has no contract\nCANNOT CHECK task run: phases: call of time.AfterFunc, which has no contract\nCANNOT CHECK task run: probes: call of time.AfterFunc, which has no contract\nCANNOT CHECK probe callback: live: callback not found\nCANNOT CHECK probe callback: ready: callback not found\n"
+ },
+ "C14": {
+  "rc": 2,
+  "seconds": 42.6,
+  "tail": "ok   getters: 43 units proved\nok   run: 13 units proved\nCANNOT CHECK probe loop: ./.gobra-work.NfS9uF/run/gen.gobra:2449:11:error: got unknown identifier initialDelay; ./.gobra-work.NfS9uF/run/gen.gobra:2463:13:error: got unknown identifier period; ./.gobra-work.NfS9uF/run/gen.gobra:2525:15:error: got unknown identifier period; ./.gobra-work.NfS9uF/run/gen.gobra:2587:17:error: got unknown identifier period\n"
+ },
+ "C15": {
+  "rc": 2,
+  "seconds": 51.4,
+  "tail": "ok   run: 14 units proved\nok   getters: 41 units proved\nCANNOT CHECK TaskNode.markStalled: ./.gobra-work.NQN0Jq/getters/gen.gobra:899:4:error: got unknown identifier stalledFrom\nCANNOT CHECK TaskNode.unstall: ./.gobra-work.NQN0Jq/getters/gen.gobra:922:7:error: got unknown identifier stalledFrom; ./.gobra-work.NQN0Jq/getters/gen.gobra:931:13:error: got unknown identifier stalledFrom; ./.gobra-work.NQN0Jq/getters/gen.gobra:931:29:error: got unknown identifier stalledFrom\n"
+ },
+ "C16": {
+  "rc": 0,
+  "seconds": 45.3,
+  "tail": "ok   run: 14 units proved\nok   getters: 43 units proved\nall checks passed\n"
+ },
+ "C17": {
+  "rc": 1,
+  "seconds": 47.7,
+  "tail": "ok   getters: 43 units proved\nVIOLATION probe loop: Assert might fail. \n"
+ },
+ "C18": {
+  "rc": 1,
+  "seconds": 48.4,
+  "tail": "ok   getters: 43 units proved\nVIOLATION start decision: Postcondition might not hold. \n"
+ },
+ "C19": {
+  "rc": 1,
+  "seconds": 42.1,
+  "tail": "ok   getters: 43 units proved\nVIOLATION task run: locks: Postcondition might not hold. \nVIOLATION task run: phases: Postcondition might not hold. \nVIOLATION task run: probes: Postcondition might not hold. \n"
+ },
+ "C21": {
+  "rc": 0,
+  "seconds": 45.1,
+  "tail": "ok   run: 14 units proved\nok   getters: 43 units proved\nall checks passed\n"
+ },
+ "C22": {
+  "rc": 2,
+  "seconds": 42.8,
+  "tail": "ok   run: 9 units proved\nok   getters: 43 units proved\nCANNOT CHECK task run: locks: call of semaphores.GetMutex, which has no contract\nCANNOT CHECK task run: phases: call of semaphores.GetMutex, which has no contract\nCANNOT CHECK task run: probes: call of semaphores.GetMutex, which has no contract\nCANNOT CHECK probe callback: live: callback not found\nCANNOT CHECK probe callback: ready: callback not found\n"
+ },
+ "C23": {
+  "rc": 0,
+  "seconds": 41.2,
+  "tail": "ok   run: 14 units proved\nok   getters: 43 units proved\nall checks passed\n"
+ },
+ "C24": {
+  "rc": 0,
+  "seconds": 41.6,
+  "tail": "ok   run: 14 units proved\nok   getters: 43 units proved\nall checks passed\n"
+ },
+ "C25": {
+  "rc": 0,
+  "seconds": 41.4,
+  "tail": "ok   run: 14 units proved\nok   getters: 43 units proved\nall checks passed\n"
+ },
+ "C26": {
+  "rc": 2,
+  "seconds": 36.2,
+  "tail": "ok   getters: 42 units proved\nok   run: 14 units proved\nCANNOT CHECK Task.Skip: call of modTime, which has no contract\n"
+ },
+ "C27": {
+  "rc": 0,
+  "seconds": 40.0,
+  "tail": "ok   run: 14 units proved\nok   getters: 43 units proved\nall checks passed\n"
+ },
+ "C28": {
+  "rc": 0,
+  "seconds": 42.6,
+  "tail": "ok   run: 14 units proved\nok   getters: 43 units proved\nall checks passed\n"
+ },
+ "C29": {
+  "rc": 0,
+  "seconds": 42.3,
+  "tail": "ok   run: 14 units proved\nok   getters: 43 units proved\nall checks passed\n"
+ },
+ "C30": {
+  "rc": 0,
+  "seconds": 41.4,
+  "tail": "ok   run: 14 units proved\nok   getters: 43 units proved\nall checks passed\n"
+ },
+ "C31": {
+  "rc": 0,
+  "seconds": 41.8,
+  "tail": "ok   run: 14 units proved\nok   getters: 43 units proved\nall checks passed\n"
+ },
+ "C32": {
+  "rc": 0,
+  "seconds": 41.4,
+  "tail": "ok   run: 14 units proved\nok   getters: 43 units proved\nall checks passed\n"
+ },
+ "C34": {
+  "rc": 2,
+  "seconds": 42.4,
+  "tail": "ok   run: 9 units proved\nok   getters: 43 units proved\nCANNOT CHECK task run: locks: call of wg.Add, which has no contract\nCANNOT CHECK task run: phases: call of wg.Add, which has no contract\nCANNOT CHECK task run: probes: call of wg.Add, which has no contract\nCANNOT CHECK probe callback: live: callback not found\nCANNOT CHECK probe callback: ready: callback not found\n"
+ },
+ "C35": {
+  "rc": 0,
+  "seconds": 42.0,
+  "tail": "ok   run: 14 units proved\nok   getters: 43 units proved\nall checks passed\n"
+ },
+ "C36": {
+  "rc": 0,
+  "seconds": 42.4,
+  "tail": "ok   run: 14 units proved\nok   getters: 43 units proved\nall checks passed\n"
+ },
+ "C37": {
+  "rc": 2,
+  "seconds": 38.8,
+  "tail": "ok   run: 9 units proved\nok   getters: 43 units proved\nCANNOT CHECK task run: locks: call of os.Rename, which has no contract\nCANNOT CHECK task run: phases: call of os.Rename, which has no contract\nCANNOT CHECK task run: probes: call of os.Rename, which has no contract\nCANNOT CHECK probe callback: live: callback not found\nCANNOT CHECK probe callback: ready: callback not found\n"
+ },
+ "C38": {
+  "rc": 0,
+  "seconds": 40.2,
+  "tail": "ok   run: 14 units proved\nok   getters: 43 units proved\nall checks passed\n"
+ },
+ "C39": {
+  "rc": 2,
+  "seconds": 42.1,
+  "tail": "ok   run: 10 units proved\nok   getters: 43 units proved\nCANNOT CHECK task run: locks: ./.gobra-work.hFOT0U/run/gen.gobra:545:11:error: got unknown identifier hookCtx\nCANNOT CHECK task run: phases: ./.gobra-work.hFOT0U/run/gen.gobra:1135:11:error: got unknown identifier hookCtx\nCANNOT CHECK task run: probes: ./.gobra-work.hFOT0U/run/gen.gobra:1725:11:error: got unknown identifier hookCtx\nCANNOT CHECK shutdown: ./.gobra-work.hFOT0U/run/gen.gobra:2411:11:error: got unknown identifier hookCtx\n"
+ },
+ "C40": {
+  "rc": 0,
+  "seconds": 41.0,
+  "tail": "ok   run: 14 units proved\nok   getters: 43 units proved\nall checks passed\n"
+ },
+ "N01": {
+  "rc": 0,
+  "seconds": 39.8,
+  "tail": "ok   run: 14 units proved\nok   getters: 43 units proved\nall checks passed\n"
+ },
+ "N02": {
+  "rc": 0,
+  "seconds": 41.3,
+  "tail": "ok   run: 14 units proved\nok   getters: 43 units proved\nall checks passed\n"
+ },
+ "N03": {
+  "rc": 2,
+  "seconds": 40.4,
+  "tail": "ok   getters: 43 units proved\nok   run: 13 units proved\nCANNOT CHECK exit check: one node: call of isComplete, which has no contract\n"
+ },
+ "N04": {
+  "rc": 1,
+  "seconds": 40.3,
+  "tail": "ok   getters: 43 units proved\nVIOLATION start decision: Postcondition might not hold. \n"
+ },
+ "N05": {
+  "rc": 0,
+  "seconds": 40.6,
+  "tail": "ok   run: 14 units proved\nok   getters: 43 units proved\nall checks passed\n"
+ },
+ "N06": {
+  "rc": 2,
+  "seconds": 42.9,
+  "tail": "ok   run: 12 units proved\nok   getters: 43 units proved\nCANNOT CHECK probe loop: call of runProbe, which has no contract\nCANNOT CHECK HTTP probe: the HTTP probe was not found\n"
+ },
+ "N07": {
+  "rc": 0,
+  "seconds": 42.5,
+  "tail": "ok   run: 14 units proved\nok   getters: 43 units proved\nall checks passed\n"
+ },
+ "N08": {
+  "rc": 0,
+  "seconds": 41.9,
+  "tail": "ok   run: 14 units proved\nok   getters: 43 units proved\nall checks passed\n"
+ },
+ "N09": {
+  "rc": 0,
+  "seconds": 39.4,
+  "tail": "ok   run: 14 units proved\nok   getters: 43 units proved\nall checks passed\n"
+ },
+ "N10": {
+  "rc": 0,
+  "seconds": 39.3,
+  "tail": "ok   run: 14 units proved\nok   getters: 43 units proved\nall checks passed\n"
+ }
+}

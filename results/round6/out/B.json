@@ -1,0 +1,247 @@
+{
+ "clean": {
+  "rc": 1,
+  "seconds": 34.2,
+  "tail": "check: blackbox checks failed (status 1)\n--- FAIL: TestWatchFileNewDirAndDebounce (16.39s)\n    engine_test.go:725: 60 quick writes cause many runs: [file other tree file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file]\n    harness_test.go:148: trace: [\"file\" \"other\" \"tree\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"tree\" \"tree\"]\n"
+ },
+ "C01": {
+  "rc": 0,
+  "seconds": 36.3,
+  "tail": "check: all checks pass\n"
+ },
+ "C02": {
+  "rc": 0,
+  "seconds": 72.1,
+  "tail": "check: all checks pass\n"
+ },
+ "C03": {
+  "rc": 1,
+  "seconds": 72.3,
+  "tail": "check: blackbox checks failed (status 1)\n--- FAIL: TestWatchFileNewDirAndDebounce (52.80s)\n    engine_test.go:725: 60 quick writes cause many runs: [tree other file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file]\n    harness_test.go:148: trace: [\"tree\" \"other\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"tree\" \"tree\"]\n"
+ },
+ "C04": {
+  "rc": 1,
+  "seconds": 67.4,
+  "tail": "# github.com/kitproj/kit/internal [github.com/kitproj/kit/internal.test]\ninternal/whitebox_check_test.go:146:14: n.nextGen undefined (type *TaskNode has no field or method nextGen)\ncheck: WARNING: white-box checks do not compile and are skipped\ncheck: blackbox checks failed (status 1)\n--- FAIL: TestWatchRestartsService (43.45s)\n    engine_test.go:683: timed out: 2 of \"child\" in the trace\n    harness_test.go:148: trace: [\"child\" \"+svc\" \"-svc\" \"+svc\" \"-svc\"]\n"
+ },
+ "C05": {
+  "rc": 0,
+  "seconds": 33.6,
+  "tail": "check: all checks pass\n"
+ },
+ "C06": {
+  "rc": 0,
+  "seconds": 28.4,
+  "tail": "check: all checks pass\n"
+ },
+ "C07": {
+  "rc": 0,
+  "seconds": 24.6,
+  "tail": "check: all checks pass\n"
+ },
+ "C08": {
+  "rc": 0,
+  "seconds": 22.7,
+  "tail": "check: all checks pass\n"
+ },
+ "C09": {
+  "rc": 0,
+  "seconds": 30.3,
+  "tail": "check: all checks pass\n"
+ },
+ "C10": {
+  "rc": 1,
+  "seconds": 48.3,
+  "tail": "check: blackbox checks failed (status 1)\n--- FAIL: TestWatchFileNewDirAndDebounce (29.27s)\n    engine_test.go:725: 60 quick writes cause many runs: [tree file other file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file]\n    harness_test.go:148: trace: [\"tree\" \"file\" \"other\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"tree\" \"tree\"]\n"
+ },
+ "C11": {
+  "rc": 0,
+  "seconds": 33.6,
+  "tail": "check: all checks pass\n"
+ },
+ "C12": {
+  "rc": 0,
+  "seconds": 28.2,
+  "tail": "check: all checks pass\n"
+ },
+ "C13": {
+  "rc": 0,
+  "seconds": 27.5,
+  "tail": "check: all checks pass\n"
+ },
+ "C14": {
+  "rc": 0,
+  "seconds": 25.4,
+  "tail": "check: all checks pass\n"
+ },
+ "C15": {
+  "rc": 0,
+  "seconds": 29.8,
+  "tail": "check: all checks pass\n"
+ },
+ "C16": {
+  "rc": 0,
+  "seconds": 29.7,
+  "tail": "check: all checks pass\n"
+ },
+ "C17": {
+  "rc": 1,
+  "seconds": 52.3,
+  "tail": "check: whitebox checks failed (status 1)\n--- FAIL: TestProbeLoop (0.00s)\n    whitebox_check_test.go:106: status: callbacks [{3000000000 true}], want [{2000000000 false} {3000000000 true}]\n    whitebox_check_test.go:106: defaults: callbacks [{105000000000 true}], want [{100000000000 false} {105000000000 true}]\ncheck: blackbox checks failed (status 1)\n--- FAIL: TestLivenessFailureStopsProcess (40.14s)\n    engine_test.go:348: timed out: the failed probe stops the process\n    harness_test.go:148: trace: []\n--- FAIL: TestReadinessFailureStopsProcess (40.17s)\n    engine_test.go:348: timed out: the failed probe stops the process\n    harness_test.go:148: trace: []\n"
+ },
+ "C18": {
+  "rc": 0,
+  "seconds": 21.0,
+  "tail": "check: all checks pass\n"
+ },
+ "C19": {
+  "rc": 0,
+  "seconds": 19.0,
+  "tail": "check: all checks pass\n"
+ },
+ "C21": {
+  "rc": 1,
+  "seconds": 18.3,
+  "tail": "check: blackbox checks failed (status 1)\n--- FAIL: TestTypesEnv (0.00s)\n    types_test.go:94: round trip of {\"A\":\"***\",\"B\":\"***\"}: got types.EnvVars{\"A\":\"***\", \"B\":\"***\"}, want types.EnvVars{\"A\":\"1\", \"B\":\"x=y\"}\n"
+ },
+ "C22": {
+  "rc": 1,
+  "seconds": 50.1,
+  "tail": "# github.com/kitproj/kit/internal [github.com/kitproj/kit/internal.test]\ninternal/whitebox_check_test.go:338:10: undefined: util.GetMutex\ncheck: WARNING: white-box checks do not compile and are skipped\ncheck: blackbox checks failed (status 1)\n--- FAIL: TestManyPhasesWithoutUIComplete (40.01s)\n    engine_test.go:92: the engine did not return\n    harness_test.go:148: trace: []\n"
+ },
+ "C23": {
+  "rc": 0,
+  "seconds": 18.3,
+  "tail": "check: all checks pass\n"
+ },
+ "C24": {
+  "rc": 1,
+  "seconds": 18.1,
+  "tail": "check: blackbox checks failed (status 1)\n--- FAIL: TestTypesWorkflow (0.00s)\n    types_test.go:224: legacy: got types.Tasks{\"\":types.Task{Type:\"\", Log:\"\", Image:\"\", ImagePullPolicy:\"\", LivenessProbe:(*types.Probe)(nil), ReadinessProbe:(*types.Probe)(nil), Command:types.Strings(nil), Args:types.Strings(nil), Sh:\"y\", Manifests:types.Strings(nil), Namespace:\"\", WorkingDir:\"\", User:\"\", Env:types.EnvVars(nil), Envfile:types.Envfile(nil), Ports:types.Ports(nil), VolumeMounts:[]types.VolumeMount(nil), TTY:false, Watch:types.Strings(nil), Mutex:\"\", Semaphore:\"\", Dependencies:types.Strings{\"a\"}, Targets:types.Strings(nil), RestartPolicy:\"\", StalledTimeout:(*v1.Duration)(nil), Group:\"\", Default:false, Lifecycle:(*types.Lifecycle)(nil)}}, want types.Tasks{\"a\":types.Task{Type:\"\", Log:\"\", Image:\"\", ImagePullPolicy:\"\", LivenessProbe:(*types.Probe)(nil), ReadinessProbe:(*types.Probe)(nil), Command:types.Strings(nil), Args:types.Strings(nil), Sh:\"x\", Manifests:types.Strings(nil), Namespace:\"\", WorkingDir:\"\", User:\"\", Env:types.EnvVars(nil), Envfile:types.Envfile(nil), Ports:types.Ports(nil), VolumeMounts:[]types.VolumeMount(nil), TTY:false, Watch:types.Strings(nil), Mutex:\"\", Semaphore:\"\", Dependencies:types.Strings(nil), Targets:types.Strings(nil), RestartPolicy:\"\", StalledTimeout:(*v1.Duration)(nil), Group:\"\", Default:false, Lifecycle:(*types.Lifecycle)(nil)}, \"b\":types.Task{Type:\"\", Log:\"\", Image:\"\", ImagePullPolicy:\"\", LivenessProbe:(*types.Probe)(nil), ReadinessProbe:(*types.Probe)(nil), Command:types.Strings(nil), Args:types.Strings(nil), Sh:\"y\", Manifests:types.Strings(nil), Namespace:\"\", WorkingDir:\"\", User:\"\", Env:types.EnvVars(nil), Envfile:types.Envfile(nil), Ports:types.Ports(nil), VolumeMounts:[]types.VolumeMount(nil), TTY:false, Watch:types.Strings(nil), Mutex:\"\", Semaphore:\"\", Dependencies:types.Strings{\"a\"}, Targets:types.Strings(nil), RestartPolicy:\"\", StalledTimeout:(*v1.Duration)(nil), Group:\"\", Default:false, Lifecycle:(*types.Lifecycle)(nil)}}\n"
+ },
+ "C25": {
+  "rc": 0,
+  "seconds": 20.7,
+  "tail": "check: all checks pass\n"
+ },
+ "C26": {
+  "rc": 0,
+  "seconds": 19.0,
+  "tail": "check: all checks pass\n"
+ },
+ "C27": {
+  "rc": 1,
+  "seconds": 25.2,
+  "tail": "check: blackbox checks failed (status 1)\n--- FAIL: TestTypesStrings (0.00s)\n    types_test.go:59: round trip of \"a b c\": got types.Strings{\"a\", \"b\", \"c\"}, want types.Strings{\"a b\", \"c\"}\n"
+ },
+ "C28": {
+  "rc": 0,
+  "seconds": 24.3,
+  "tail": "check: all checks pass\n"
+ },
+ "C29": {
+  "rc": 0,
+  "seconds": 30.5,
+  "tail": "check: all checks pass\n"
+ },
+ "C30": {
+  "rc": 1,
+  "seconds": 42.5,
+  "tail": "check: blackbox checks failed (status 1)\n--- FAIL: TestWatchFileNewDirAndDebounce (19.16s)\n    engine_test.go:725: 60 quick writes cause many runs: [file other tree file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file]\n    harness_test.go:148: trace: [\"file\" \"other\" \"tree\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"tree\" \"tree\"]\n"
+ },
+ "C31": {
+  "rc": 0,
+  "seconds": 34.4,
+  "tail": "check: all checks pass\n"
+ },
+ "C32": {
+  "rc": 0,
+  "seconds": 30.5,
+  "tail": "check: all checks pass\n"
+ },
+ "C34": {
+  "rc": 0,
+  "seconds": 29.1,
+  "tail": "check: all checks pass\n"
+ },
+ "C35": {
+  "rc": 0,
+  "seconds": 33.8,
+  "tail": "check: all checks pass\n"
+ },
+ "C36": {
+  "rc": 0,
+  "seconds": 27.5,
+  "tail": "check: all checks pass\n"
+ },
+ "C37": {
+  "rc": 0,
+  "seconds": 29.6,
+  "tail": "check: all checks pass\n"
+ },
+ "C38": {
+  "rc": 1,
+  "seconds": 65.0,
+  "tail": "check: blackbox checks failed (status 1)\n--- FAIL: TestHostProc (40.05s)\n    proc_test.go:68: timed out: the left-over process stops\n"
+ },
+ "C39": {
+  "rc": 0,
+  "seconds": 28.2,
+  "tail": "check: all checks pass\n"
+ },
+ "C40": {
+  "rc": 0,
+  "seconds": 24.6,
+  "tail": "check: all checks pass\n"
+ },
+ "N01": {
+  "rc": 0,
+  "seconds": 21.2,
+  "tail": "check: all checks pass\n"
+ },
+ "N02": {
+  "rc": 0,
+  "seconds": 20.0,
+  "tail": "check: all checks pass\n"
+ },
+ "N03": {
+  "rc": 0,
+  "seconds": 19.5,
+  "tail": "check: all checks pass\n"
+ },
+ "N04": {
+  "rc": 0,
+  "seconds": 19.6,
+  "tail": "check: all checks pass\n"
+ },
+ "N05": {
+  "rc": 0,
+  "seconds": 20.4,
+  "tail": "check: all checks pass\n"
+ },
+ "N06": {
+  "rc": 1,
+  "seconds": 26.4,
+  "tail": "# github.com/kitproj/kit/internal [github.com/kitproj/kit/internal.test]\ninternal/whitebox_check_test.go:41:6: runProbe redeclared in this block\n\tinternal/probe.go:45:6: other declaration of runProbe\ninternal/whitebox_check_test.go:104:19: assignment mismatch: 2 variables but runProbe returns 1 value\ninternal/whitebox_check_test.go:104:31: too many arguments in call to runProbe\n\thave (*\"testing\".T, \"github.com/kitproj/kit/internal/types\".Probe, string)\n\twant (\"github.com/kitproj/kit/internal/types\".Probe)\ncheck: WARNING: white-box checks do not compile and are skipped\ncheck: blackbox checks failed (status 1)\n--- FAIL: TestWatchFileNewDirAndDebounce (19.52s)\n    engine_test.go:725: 60 quick writes cause many runs: [file tree other file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file]\n    harness_test.go:148: trace: [\"file\" \"tree\" \"other\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"tree\" \"tree\"]\n"
+ },
+ "N07": {
+  "rc": 1,
+  "seconds": 37.0,
+  "tail": "check: blackbox checks failed (status 1)\n--- FAIL: TestWatchFileNewDirAndDebounce (20.48s)\n    engine_test.go:725: 60 quick writes cause many runs: [other file tree file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file]\n    harness_test.go:148: trace: [\"other\" \"file\" \"tree\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"tree\" \"tree\"]\n"
+ },
+ "N08": {
+  "rc": 1,
+  "seconds": 34.8,
+  "tail": "check: blackbox checks failed (status 1)\n--- FAIL: TestWatchFileNewDirAndDebounce (18.46s)\n    engine_test.go:725: 60 quick writes cause many runs: [tree other file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file file]\n    harness_test.go:148: trace: [\"tree\" \"other\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"file\" \"tree\" \"tree\"]\n"
+ },
+ "N09": {
+  "rc": 0,
+  "seconds": 24.1,
+  "tail": "check: all checks pass\n"
+ },
+ "N10": {
+  "rc": 0,
+  "seconds": 24.7,
+  "tail": "check: all checks pass\n"
+ }
+}

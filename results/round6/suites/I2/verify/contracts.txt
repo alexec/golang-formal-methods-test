@@ -1,0 +1,217 @@
+# Contracts, by package and function. prep inserts them into the current source.
+# A contract with only "ensures true" makes go2lean translate the function; it is
+# not proved, and the bounded checks in verify/lean run the model instead.
+
+func envvar.IndexEq
+ensures -1 <= result && result < len(s)
+ensures result >= 0 ==> s[result] == '='
+ensures forall j int :: 0 <= j && j < result ==> s[j] != '='
+ensures result == -1 ==> (forall j int :: 0 <= j && j < len(s) ==> s[j] != '=')
+loop
+invariant 0 <= i && i <= len(s)
+invariant forall j int :: 0 <= j && j < i ==> s[j] != '='
+decreases len(s) - i
+
+func hook.ForTask
+ensures failed ==> result == onFailure
+ensures !failed ==> result == onSuccess
+
+func hook.ForGraph
+ensures failed ==> result == onFailure
+ensures !failed && completed ==> result == onSuccess
+ensures !failed && !completed ==> result == ""
+
+func phase.Blocked
+ensures (phase == "running" || phase == "stalled") ==> result == isJob
+ensures (phase == "succeeded" || phase == "skipped") ==> !result
+ensures (phase != "running" && phase != "stalled" && phase != "succeeded" && phase != "skipped") ==> result
+
+func types.EnvVar.Unstring
+requires v != nil
+ensures result != nil ==> (forall j int :: 0 <= j && j < len(s) ==> s[j] != '=')
+ensures result == nil ==> len(v.Name) + 1 + len(v.Value) == len(s)
+ensures result == nil ==> s[len(v.Name)] == '='
+ensures result == nil ==> (forall j int :: 0 <= j && j < len(v.Name) ==> v.Name[j] == s[j] && s[j] != '=')
+ensures result == nil ==> (forall j int :: 0 <= j && j < len(v.Value) ==> v.Value[j] == s[len(v.Name) + 1 + j])
+
+func types.Port.GetHostPort
+ensures p.HostPort == 0 ==> result == p.ContainerPort
+ensures p.HostPort != 0 ==> result == p.HostPort
+
+func types.Port.Unstring
+requires p != nil && len(s) < 1000000
+ensures (result == nil && len(strings.Split(s, ":")) == 1) ==> int(p.ContainerPort) == decimal(strings.Split(s, ":")[0]) && p.HostPort == p.ContainerPort
+ensures result == nil ==> len(strings.Split(s, ":")) <= 2 && int(p.ContainerPort) == decimal(strings.Split(s, ":")[0])
+ensures (result == nil && len(strings.Split(s, ":")) == 2) ==> int(p.HostPort) == decimal(strings.Split(s, ":")[1])
+ensures (len(strings.Split(s, ":")) == 1 && 0 <= decimal(strings.Split(s, ":")[0]) && decimal(strings.Split(s, ":")[0]) <= 65535) ==> result == nil
+ensures (len(strings.Split(s, ":")) == 2 && 0 <= decimal(strings.Split(s, ":")[0]) && decimal(strings.Split(s, ":")[0]) <= 65535 && 0 <= decimal(strings.Split(s, ":")[1]) && decimal(strings.Split(s, ":")[1]) <= 65535) ==> result == nil
+
+func types.Lifecycle.GetOnSuccess
+ensures l == nil ==> result == ""
+ensures l != nil ==> result == l.OnSuccess
+
+func types.Lifecycle.GetOnFailure
+ensures l == nil ==> result == ""
+ensures l != nil ==> result == l.OnFailure
+
+func types.Ports.Len
+ensures result == len(p)
+
+func types.Ports.Less
+requires 0 <= i && i < len(p) && 0 <= j && j < len(p)
+ensures result == (p[i].HostPort < p[j].HostPort)
+
+func types.Ports.Swap
+requires 0 <= i && i < len(p) && 0 <= j && j < len(p)
+ensures len(p) == len(old(p))
+ensures p[i].HostPort == old(p)[j].HostPort && p[i].ContainerPort == old(p)[j].ContainerPort
+ensures p[j].HostPort == old(p)[i].HostPort && p[j].ContainerPort == old(p)[i].ContainerPort
+
+func types.parsePort
+ensures (0 <= decimal(s) && decimal(s) <= 65535) ==> int(result) == decimal(s)
+ensures decimal(s) < 0 ==> (result == 0 || result == 65535)
+
+func types.HTTPGetAction.GetProto
+requires len(a.Scheme) < 1000000
+ensures a.Scheme == "" ==> result == "http"
+ensures a.Scheme != "" ==> result == strings.ToLower(a.Scheme)
+
+func types.HTTPGetAction.GetPort
+requires len(a.Scheme) < 1000000
+ensures a.Port > 0 ==> result == a.Port
+ensures (a.Port == 0 && a.Scheme != "" && strings.ToLower(a.Scheme) == "https") ==> result == 443
+ensures (a.Port == 0 && (a.Scheme == "" || strings.ToLower(a.Scheme) != "https")) ==> result == 80
+
+func types.Probe.GetInitialDelay
+ensures p.InitialDelaySeconds != 0 ==> int64(result) == int64(p.InitialDelaySeconds) * 1000000000
+ensures (p.InitialDelaySeconds == 0 && p.PeriodSeconds != 0) ==> int64(result) == int64(p.PeriodSeconds) * 1000000000
+ensures (p.InitialDelaySeconds == 0 && p.PeriodSeconds == 0) ==> result == 5000000000
+
+func types.Probe.GetPeriod
+ensures p.PeriodSeconds != 0 ==> int64(result) == int64(p.PeriodSeconds) * 1000000000
+ensures p.PeriodSeconds == 0 ==> result == 5000000000
+
+func types.Probe.GetFailureThreshold
+ensures p.FailureThreshold != 0 ==> result == int(p.FailureThreshold)
+ensures p.FailureThreshold == 0 ==> result == 20
+
+func types.Probe.GetSuccessThreshold
+ensures p.SuccessThreshold != 0 ==> result == int(p.SuccessThreshold)
+ensures p.SuccessThreshold == 0 ==> result == 1
+
+func types.Spec.GetTerminationGracePeriod
+requires s != nil
+ensures s.TerminationGracePeriodSeconds != nil ==> int64(result) == int64(*s.TerminationGracePeriodSeconds) * 1000000000
+ensures s.TerminationGracePeriodSeconds == nil ==> result == 3000000000
+
+func types.Task.HasMutex
+ensures result == (t != nil && t.Mutex != "")
+
+func types.Task.Validate
+requires t != nil
+ensures (result == nil) == (!(len(t.Command) > 0 && t.Sh != "") && !(len(t.Manifests) > 0 && (len(t.Command) > 0 || t.Sh != "" || t.Image != "")))
+
+func types.Task.GetHostPorts
+requires t != nil
+ensures len(result) == len(t.Ports)
+ensures forall j int :: 0 <= j && j < len(t.Ports) ==> (t.Ports[j].HostPort != 0 ==> result[j] == t.Ports[j].HostPort) && (t.Ports[j].HostPort == 0 ==> result[j] == t.Ports[j].ContainerPort)
+loop
+invariant len(ports) == iterations()
+invariant forall j int :: 0 <= j && j < iterations() ==> (t.Ports[j].HostPort != 0 ==> ports[j] == t.Ports[j].HostPort) && (t.Ports[j].HostPort == 0 ==> ports[j] == t.Ports[j].ContainerPort)
+
+func types.Task.GetType
+requires t != nil
+ensures t.Type != "" ==> result == t.Type
+ensures (t.Type == "" && (len(t.Ports) > 0 || t.LivenessProbe != nil || t.ReadinessProbe != nil)) ==> result == "Service"
+ensures (t.Type == "" && len(t.Ports) == 0 && t.LivenessProbe == nil && t.ReadinessProbe == nil) ==> result == "Job"
+
+func types.Task.GetRestartPolicy
+requires t != nil
+ensures t.RestartPolicy != "" ==> result == t.RestartPolicy
+ensures (t.RestartPolicy == "" && t.Type == "Service") ==> result == "Always"
+ensures (t.RestartPolicy == "" && t.Type == "" && (len(t.Ports) > 0 || t.LivenessProbe != nil || t.ReadinessProbe != nil)) ==> result == "Always"
+ensures (t.RestartPolicy == "" && t.Type == "" && len(t.Ports) == 0 && t.LivenessProbe == nil && t.ReadinessProbe == nil) ==> result == "Never"
+ensures (t.RestartPolicy == "" && t.Type != "" && t.Type != "Service") ==> result == "Never"
+
+func types.Task.GetReadinessProbe
+ensures t == nil ==> result == nil
+ensures (t != nil && t.ReadinessProbe != nil) ==> result != nil && result.PeriodSeconds == t.ReadinessProbe.PeriodSeconds && result.InitialDelaySeconds == t.ReadinessProbe.InitialDelaySeconds && result.SuccessThreshold == t.ReadinessProbe.SuccessThreshold && result.FailureThreshold == t.ReadinessProbe.FailureThreshold
+ensures (t != nil && t.ReadinessProbe == nil && len(t.Ports) == 0) ==> result == nil
+ensures (t != nil && t.ReadinessProbe == nil && len(t.Ports) > 0) ==> result != nil && result.HTTPGet == nil && result.TCPSocket != nil && result.PeriodSeconds == 0 && result.InitialDelaySeconds == 0 && result.SuccessThreshold == 0 && result.FailureThreshold == 0
+ensures (t != nil && t.ReadinessProbe == nil && len(t.Ports) > 0 && t.Ports[0].HostPort != 0) ==> result.TCPSocket.Port == t.Ports[0].HostPort
+ensures (t != nil && t.ReadinessProbe == nil && len(t.Ports) > 0 && t.Ports[0].HostPort == 0) ==> result.TCPSocket.Port == t.Ports[0].ContainerPort
+
+func types.Task.GetLivenessProbe
+ensures (result == nil) == (t == nil || t.LivenessProbe == nil)
+ensures (t != nil && t.LivenessProbe != nil) ==> result.PeriodSeconds == t.LivenessProbe.PeriodSeconds && result.InitialDelaySeconds == t.LivenessProbe.InitialDelaySeconds && result.SuccessThreshold == t.LivenessProbe.SuccessThreshold && result.FailureThreshold == t.LivenessProbe.FailureThreshold
+
+func types.Task.GetCommand
+requires t != nil
+ensures len(t.Command) > 0 ==> len(result) == len(t.Command) && (forall j int :: 0 <= j && j < len(t.Command) ==> result[j] == t.Command[j])
+ensures (len(t.Command) == 0 && t.Sh != "") ==> len(result) == 3 && result[0] == "sh" && result[1] == "-c" && result[2] == t.Sh
+ensures (len(t.Command) == 0 && t.Sh == "") ==> len(result) == 0
+
+func types.Task.GetStalledTimeout
+requires t != nil
+ensures t.StalledTimeout == nil ==> result == 30000000000
+
+func types.Task.GetOnSuccess
+requires t != nil
+ensures t.Lifecycle == nil ==> result == ""
+ensures t.Lifecycle != nil ==> result == t.Lifecycle.OnSuccess
+
+func types.Task.GetOnFailure
+requires t != nil
+ensures t.Lifecycle == nil ==> result == ""
+ensures t.Lifecycle != nil ==> result == t.Lifecycle.OnFailure
+
+func core.code
+ensures true
+
+func core.color
+ensures true
+
+func core.fresh
+ensures true
+
+func core.record
+ensures true
+
+func core.TaskNode.setStatus
+requires n != nil
+ensures true
+
+func core.TaskNode.markStalled
+requires n != nil
+ensures true
+
+func core.TaskNode.unstall
+requires n != nil
+ensures true
+
+func core.TaskNode.nextGen
+requires n != nil
+ensures true
+
+func core.TaskNode.getGen
+requires n != nil
+ensures true
+
+func core.TaskNode.getPhase
+requires n != nil
+ensures true
+
+func core.TaskNode.getMessage
+requires n != nil
+ensures true
+
+func core.TaskNode.blocked
+requires n != nil
+ensures true
+
+func types.readEnvfile
+trusted
+ensures true
+
+func types.Environ
+ensures true

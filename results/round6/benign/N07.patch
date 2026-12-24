@@ -1,0 +1,40 @@
+--- a/internal/proc/container.go
++++ b/internal/proc/container.go
+@@ -106,17 +106,7 @@
+ 			return fmt.Errorf("unable to parse repository info: %w", err)
+ 		}
+ 
+-		var server string
+-		if repoInfo.Index.Official {
+-			info, err := cli.Info(ctx)
+-			if err != nil || info.IndexServerAddress == "" {
+-				server = registry.IndexServer
+-			} else {
+-				server = info.IndexServerAddress
+-			}
+-		} else {
+-			server = repoInfo.Index.Name
+-		}
++		server := registryServer(ctx, cli, repoInfo)
+ 		errBuf := &bytes.Buffer{}
+ 		cf := config.LoadDefaultConfigFile(errBuf)
+ 		if errBuf.Len() > 0 {
+@@ -220,6 +210,18 @@
+ 	}
+ }
+ 
++// registryServer returns the address to look up the registry credentials with.
++func registryServer(ctx context.Context, cli client.APIClient, repoInfo *registry.RepositoryInfo) string {
++	if !repoInfo.Index.Official {
++		return repoInfo.Index.Name
++	}
++	info, err := cli.Info(ctx)
++	if err != nil || info.IndexServerAddress == "" {
++		return registry.IndexServer
++	}
++	return info.IndexServerAddress
++}
++
+ func (c *container) createPorts() (nat.PortSet, map[nat.Port][]nat.PortBinding, error) {
+ 	portSet := nat.PortSet{}
+ 	portBindings := map[nat.Port][]nat.PortBinding{}

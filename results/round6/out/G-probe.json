@@ -1,0 +1,7 @@
+{
+ "clean": {
+  "rc": 1,
+  "seconds": 5.4,
+  "tail": "packages 7, result rows 0\ninternal:AddNode,MODEL ERROR = The receiver of func AddNode was not an ident &{DAG 12062521 Node 12062526}\ninternal:AddEdge,MODEL ERROR = The receiver of func AddEdge was not an ident &{DAG 12062628 Node 12062633}\ninternal:findCycle,MODEL ERROR = The receiver of func findCycle was not an ident &{DAG 12062863 Node 12062868}\ninternal:Subgraph,MODEL ERROR = The receiver of func Subgraph was not an ident &{DAG 12063718 Node 12063723}\ntail: option used in invalid context -- 3\n"
+ }
+}

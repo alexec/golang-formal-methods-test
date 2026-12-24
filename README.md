@@ -6,9 +6,11 @@ VerifyBench prepares isolated audit assignments from four pinned revisions of [K
 
 ## Start or resume from GitHub
 
-[Pilot report](REPORT.md) · [Round 2 report](REPORT2.md) · [Round 3 report](REPORT3.md) · [Round 4 design](ROUND4.md) · [Round 5 early results](REPORT5.md) · [Pilot analysis](results/adjudication/ANALYSIS.md) · [Pilot manifest](key.json) · [Review ledger](reviews.csv)
+[Pilot report](REPORT.md) · [Round 2 report](REPORT2.md) · [Round 3 report](REPORT3.md) · [Round 4 design](ROUND4.md) · [Round 5 early results](REPORT5.md) · [Round 6: checks against changes](REPORT6.md) · [Pilot analysis](results/adjudication/ANALYSIS.md) · [Pilot manifest](key.json) · [Review ledger](reviews.csv)
 
 ## Status and records
+
+Round 6, which ran frozen checks against planted defects, is complete: see [REPORT6.md](REPORT6.md).
 
 Round 2, with unpublished defects, is complete: see [REPORT2.md](REPORT2.md). Round 3 stopped after its difficulty screen, with too few hard defects to score: see [REPORT3.md](REPORT3.md). The 24-job pilot is complete. The decision on the full study is **revise**: see the [expansion decision](REPORT.md#expansion-decision) before starting more runs.
 

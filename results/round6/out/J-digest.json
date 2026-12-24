@@ -1,0 +1,13 @@
+{
+ "check.sh": "2a541197027ee152a7ba6386bf646012b514f45f14e930bda7a7f19f084a55af",
+ "verify/groups.sh": "bca465b521938c4444720bd8b203ed0c9599ff76dd6a77cdd5396629d3b8bdf1",
+ "verify/slicer/go.mod": "940c2a21dcf966773f0004a881f910e544ee51183590120e9672f4b8d97f0d28",
+ "verify/slicer/main.go": "96573bbaaa806b6f0d31a0abb9437cd89e0c5abcc463c079b4e25586832132df",
+ "verify/proofs/Dag.lean": "67aedc4219b332b3401bb715006dc91aea0b0e4bd55a9552da005f58c03d2271",
+ "verify/proofs/Node.lean": "202ca6c30e54e89351656ccd7b963eefbc09bfb9dd9b3423b30414e4d860d407",
+ "verify/proofs/Types.lean": "6265434479c373b92be8ad00239f8706c3c105948c7de94d3c7a5a632ae3dc14",
+ "verify/stubs/k8s.io/apimachinery/pkg/apis/meta/v1/meta.go": "d32be4a6c5642f0b4e9e035d527a543d3b2a8ef4d3e6eeb5e4e31711eaca959c",
+ "verify/stubs/strings/strings.go": "06ad9f2d49197c493842cf1b0c6ff260c4fd395a743bfc9a9bb1f693c9af0d02",
+ "verify/stubs/fmt/fmt.go": "e72c7d6f384cf28ae444dcb950ba312c463f8065c40d5691c6c04cae4f586555",
+ "verify/stubs/time/time.go": "86aaa7a87ce74bab4b990730f0d928ceda4a11b49dc5cb4ebf0615a9b0307300"
+}

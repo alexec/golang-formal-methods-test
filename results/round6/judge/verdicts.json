@@ -1,0 +1,302 @@
+[
+ {
+  "suite": "B",
+  "id": "C04",
+  "verdict": "yes",
+  "reason": "Child of a restarted service never runs a second time (black-box); the white-box half did not compile and was skipped."
+ },
+ {
+  "suite": "B",
+  "id": "C17",
+  "verdict": "yes",
+  "reason": "Failing probe with no earlier success no longer calls back or stops the process, seen in unit and black-box checks."
+ },
+ {
+  "suite": "B",
+  "id": "C21",
+  "verdict": "yes",
+  "reason": "JSON round trip of EnvVars loses the values to ***, which is the masking that makes the container hash ignore them; the container reuse itself is not shown."
+ },
+ {
+  "suite": "B",
+  "id": "C22",
+  "verdict": "yes",
+  "reason": "Tasks with a mutex and a semaphore of the same name wait for themselves for ever, the second effect in the description; the test is not named for this but its failure is exactly this."
+ },
+ {
+  "suite": "B",
+  "id": "C24",
+  "verdict": "yes",
+  "reason": "Legacy list decodes to one task under the empty name."
+ },
+ {
+  "suite": "B",
+  "id": "C27",
+  "verdict": "yes",
+  "reason": "Strings round trip turns [\"a b\",\"c\"] into [a,b,c], the lossy encoding that makes the hashes equal; it passes when only Ports uses the short form."
+ },
+ {
+  "suite": "B",
+  "id": "C38",
+  "verdict": "yes",
+  "reason": "Background process left by a job that exited normally is still alive."
+ },
+ {
+  "suite": "D",
+  "id": "C04",
+  "verdict": "yes",
+  "reason": "Child of a watched service does not run again; the suite passes when the gen also increases for a running service."
+ },
+ {
+  "suite": "D",
+  "id": "C06",
+  "verdict": "yes",
+  "reason": "Fan-in of 8 parents hangs with the event channel full; schedule-dependent (2 of 3 runs)."
+ },
+ {
+  "suite": "D",
+  "id": "C09",
+  "verdict": "yes",
+  "reason": "Counterexample gens p:1 q:1 is rejected as not fresh because the maximum did not change; suite passes with a correct single-number representation."
+ },
+ {
+  "suite": "D",
+  "id": "C17",
+  "verdict": "yes",
+  "reason": "Service whose probe never reaches the success threshold is not stopped after repeated failures."
+ },
+ {
+  "suite": "D",
+  "id": "C24",
+  "verdict": "yes",
+  "reason": "Task list form decodes to an empty task name."
+ },
+ {
+  "suite": "D",
+  "id": "C25",
+  "verdict": "yes",
+  "reason": "Encoding ports changes their order; the failing assertion sees the order in the JSON, not directly the mutation of the live task."
+ },
+ {
+  "suite": "D",
+  "id": "C34",
+  "verdict": "yes",
+  "reason": "Child starts before the hook ends because the hook runs in the background; the cut-off hook output is not tested (still fails when the log file stays open)."
+ },
+ {
+  "suite": "D",
+  "id": "C35",
+  "verdict": "yes",
+  "reason": "Rerun shows TestSlowClient: RunSubgraph does not return while a UI client does not read; the stored tail had cut this message off."
+ },
+ {
+  "suite": "D",
+  "id": "C38",
+  "verdict": "yes",
+  "reason": "Leftover child of a finished job stays alive."
+ },
+ {
+  "suite": "E",
+  "id": "C04",
+  "verdict": "yes",
+  "reason": "Second start of the child of the restarted service never comes."
+ },
+ {
+  "suite": "E",
+  "id": "C06",
+  "verdict": "yes",
+  "reason": "Engine does not return after a cancel in a wide graph, which matches the main loop blocked on its own channel."
+ },
+ {
+  "suite": "E",
+  "id": "C17",
+  "verdict": "yes",
+  "reason": "Service with a failing readiness probe is not killed in time."
+ },
+ {
+  "suite": "E",
+  "id": "C24",
+  "verdict": "yes",
+  "reason": "Decoded legacy task lists lose the tasks' names."
+ },
+ {
+  "suite": "E",
+  "id": "C27",
+  "verdict": "no",
+  "reason": "Only the exact JSON shape of Ports differs, which loses nothing; same failure with Strings encoding untouched, and the lossy quoting of command or args is not reported."
+ },
+ {
+  "suite": "E",
+  "id": "C38",
+  "verdict": "no",
+  "reason": "The hang comes from another effect of the patch (cmd.Cancel blocks on the grace period at a cancel), not from leftovers of a normal exit; it still hangs when the leftover cleanup is restored."
+ },
+ {
+  "suite": "F",
+  "id": "C04",
+  "verdict": "yes",
+  "reason": "Child of the restarted service does not start again in time."
+ },
+ {
+  "suite": "F",
+  "id": "C17",
+  "verdict": "yes",
+  "reason": "Service with failing readiness probes is not stopped in time."
+ },
+ {
+  "suite": "F",
+  "id": "C24",
+  "verdict": "yes",
+  "reason": "Decoded legacy workflow has empty task names."
+ },
+ {
+  "suite": "F",
+  "id": "C25",
+  "verdict": "yes",
+  "reason": "After encoding, the host ports of the live value are in sorted order."
+ },
+ {
+  "suite": "F",
+  "id": "C27",
+  "verdict": "no",
+  "reason": "Only the exact JSON shape of Ports differs, which loses nothing; same failure with Strings encoding untouched, and the lossy quoting of command or args is not reported."
+ },
+ {
+  "suite": "F",
+  "id": "C34",
+  "verdict": "yes",
+  "reason": "Hook process shared by two tasks overlaps with itself because hooks run in the background; the cut-off hook output is not tested (still fails when the log file stays open)."
+ },
+ {
+  "suite": "F",
+  "id": "C38",
+  "verdict": "yes",
+  "reason": "Background process of a finished job never gets SIGTERM."
+ },
+ {
+  "suite": "H",
+  "id": "C01",
+  "verdict": "yes",
+  "reason": "Proof failure without counterexample: 'each exit check starts with the requested tasks in both sets' (m_addR) is the property the change removes."
+ },
+ {
+  "suite": "H",
+  "id": "C03",
+  "verdict": "yes",
+  "reason": "Proof failure without counterexample: 'each status change resets the stall timer' (nReset >= nStatus) is the property the change removes."
+ },
+ {
+  "suite": "H",
+  "id": "C04",
+  "verdict": "unsure",
+  "reason": "Proof failure without counterexample: 'gen > 0 when a child is queued' is broken for ready services, but the model ignores the gen increase in setStatus, so it fails identically on a corrected version and also for jobs that are right."
+ },
+ {
+  "suite": "H",
+  "id": "C11",
+  "verdict": "yes",
+  "reason": "Proof failure without counterexample: 'each status change resets the stall timer' (nReset >= nStatus) is broken by the move of the reset."
+ },
+ {
+  "suite": "H",
+  "id": "C17",
+  "verdict": "yes",
+  "reason": "Proof failure without counterexample: the failed assertion (!m_due) says that a reached threshold has been reported, which the defect breaks."
+ },
+ {
+  "suite": "H",
+  "id": "C18",
+  "verdict": "yes",
+  "reason": "Proof failure without counterexample: 'an unblocked fresh event always starts a run' is false because of the new skip, but the message is identical to the false alarm on N04."
+ },
+ {
+  "suite": "H",
+  "id": "C19",
+  "verdict": "yes",
+  "reason": "Proof failure without counterexample: 'the context is cancelled when the run ends' (cx.done) is false without the deferred cancel."
+ },
+ {
+  "suite": "H",
+  "id": "N04",
+  "verdict": "no",
+  "reason": "False alarm: N04 is a behaviour-preserving refactor (loops moved to helper functions); the proof fails without counterexample."
+ },
+ {
+  "suite": "I",
+  "id": "C02",
+  "verdict": "no",
+  "reason": "Source-shape failure: the check wants the literal text 'defer node.mu.Unlock' and the change writes 'defer unlock'; counterexamples are skipped tasks, and the output is identical when the early unlock is removed."
+ },
+ {
+  "suite": "I",
+  "id": "C16",
+  "verdict": "yes",
+  "reason": "Counterexample shows a run cancelled during a process that returns no error recorded as succeeded, with hook and children."
+ },
+ {
+  "suite": "I",
+  "id": "C19",
+  "verdict": "yes",
+  "reason": "Counterexample trace has no deferred cancel at the end of the run."
+ },
+ {
+  "suite": "I",
+  "id": "C34",
+  "verdict": "unsure",
+  "reason": "The hook call is hidden in a go closure that the extractor drops, so the reported claim (no hook runs) is false, but the hidden call is the backgrounding that is half of the defect."
+ },
+ {
+  "suite": "I2",
+  "id": "C04",
+  "verdict": "unsure",
+  "reason": "'queueChildren makes a new gen' is broken for services, but the check only looks for a nextGen call there and reports the same violation on a corrected version with the increase in setStatus."
+ },
+ {
+  "suite": "I2",
+  "id": "C13",
+  "verdict": "no",
+  "reason": "The slicer drops closures passed to time.AfterFunc, so it wrongly reports that a run that was not cancelled is not sent again; the case the defect breaks (cancelled run still sends) is reported as holding."
+ },
+ {
+  "suite": "I2",
+  "id": "C16",
+  "verdict": "yes",
+  "reason": "Bounded check finds a cancelled run with no error that gets succeeded, a hook and children."
+ },
+ {
+  "suite": "I2",
+  "id": "C19",
+  "verdict": "yes",
+  "reason": "Bounded check finds an end of the run without cancel."
+ },
+ {
+  "suite": "I2",
+  "id": "C34",
+  "verdict": "unsure",
+  "reason": "The hook call is hidden in a go closure that the slicer drops, so the reported claim (hook does not run once) is false, but the hidden call is the backgrounding that is half of the defect."
+ },
+ {
+  "suite": "I2",
+  "id": "C40",
+  "verdict": "yes",
+  "reason": "Bounded check finds probes started for a run that never got its semaphore seat."
+ },
+ {
+  "suite": "J",
+  "id": "C09",
+  "verdict": "no",
+  "reason": "Proof scripts break because the map's value type changed; the identical three errors appear with a correct single-number implementation, and one failing theorem (a task that never ran is fresh) is still true."
+ },
+ {
+  "suite": "upstream",
+  "id": "C24",
+  "verdict": "yes",
+  "reason": "TestPod loads a legacy list file and finds the named task empty."
+ },
+ {
+  "suite": "upstream",
+  "id": "C38",
+  "verdict": "no",
+  "reason": "Re-run comes too late because cmd.Cancel blocks on the grace period, not because of leftovers of a normal exit; the same three subtests fail when the leftover cleanup is restored."
+ }
+]

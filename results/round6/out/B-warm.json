@@ -1,0 +1,7 @@
+{
+ "clean": {
+  "rc": 0,
+  "seconds": 21.0,
+  "tail": "check: all checks pass\n"
+ }
+}

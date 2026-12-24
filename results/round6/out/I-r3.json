@@ -1,0 +1,72 @@
+{
+ "clean": {
+  "rc": 0,
+  "seconds": 53.3,
+  "tail": "ok poison pill: when kit exits or is ready: 10512 cases\nok event: blocked, fresh and start of a task: 1344 cases\nok shutdown: the result and the graph hook: 162 cases\nok run: the order of status, run, hook, restart and children: 9216 cases\nok setNodeStatus: 9 cases\nok queueChildren: 6 cases\nok readiness and liveness callbacks: 4 cases\nok restart: 2 cases\nok findCycle: 1024 cases\nok Subgraph: 2048 cases\nok probe thresholds: 321 cases\nok markStalled and unstall: 18 cases\nok setStatus, nextGen and the getters: 5 cases\nok blocked: 54 cases\nok terminal title: 11 cases\nok color code: 6 cases\nok Port.Unstring: 15 cases\nok Port.String and GetHostPort: 10 cases\nok EnvVar: 14 cases\nok HTTPGetAction: 5 cases\nok HTTPGetAction.URL and TCPSocketAction.URL: 3 cases\nok HTTPGetAction.Unstring: 3 cases\nok parsePort: 4 cases\nok Task.GetCommand: 3 cases\nok Task.Validate: 16 cases\nok Task type, restart policy and probe: 384 cases\nok durations and thresholds: 14 cases\nok host ports: 1 cases\nok lifecycle and mutex: 10 cases\nok environment: the task wins over the workflow, env over envfile: 3 cases\nok lines of an env file: 1 cases\nok the locks of TaskNode and logWriter: 12 cases\nok ports order: 3 cases\nchecked 208 theorems, 0 with sorry or other axioms\nchecked 81 contracts, 0 without a proof\nPASS in 53 s\n"
+ },
+ "C01": {
+  "rc": 2,
+  "seconds": 0.8,
+  "tail": "metav1 \u2192 metav1/metav1_gen.lean\ngo2lean gen: go list: # github.com/kitproj/kit/internal\n./internal.go:526:8: undefined: remainingTasks\n./internal.go:528:8: undefined: pendingTasks\n./internal.go:532:8: undefined: pendingTasks\n./internal.go:538:15: undefined: remainingTasks\nCANNOT DECIDE: go2lean cannot translate the current source\n"
+ },
+ "C02": {
+  "rc": 1,
+  "seconds": 14.7,
+  "tail": "ok poison pill: when kit exits or is ready: 10512 cases\nok event: blocked, fresh and start of a task: 1344 cases\nok shutdown: the result and the graph hook: 162 cases\nVIOLATION run: the order of status, run, hook, restart and children: type , ports 0, restartPolicy , locks false, probe false, skip true, cancelled before/after false/false, errors of semaphore/log/run false/false/false: [node.mu.Lock, defer cancel, defer pill, defer wg.Done, defer unlock, status:waiting, status:skipped, queueChildren]\nVIOLATION run: the order of status, run, hook, restart and children: type , ports 0, restartPolicy , locks false, probe false, skip true, cancelled before/after false/false, errors of semaphore/log/run false/false/true: [node.mu.Lock, defer cancel, defer pill, defer wg.Done, defer unlock, status:waiting, status:skipped, queueChildren]\nVIOLATION run: the order of status, run, hook, restart and children: type , ports 0, restartPolicy , locks false, probe false, skip true, cancelled before/after false/false, errors of semaphore/log/run false/true/false: [node.mu.Lock, defer cancel, defer pill, defer wg.Done, defer unlock, status:waiting, status:skipped, queueChildren]\nok setNodeStatus: 9 cases\nok queueChildren: 6 cases\nok readiness and liveness callbacks: 4 cases\nok restart: 2 cases\nok findCycle: 1024 cases\nok Subgraph: 2048 cases\nok probe thresholds: 321 cases\nok markStalled and unstall: 18 cases\nok setStatus, nextGen and the getters: 5 cases\nok blocked: 54 cases\nok terminal title: 11 cases\nok color code: 6 cases\nok Port.Unstring: 15 cases\nok Port.String and GetHostPort: 10 cases\nok EnvVar: 14 cases\nok HTTPGetAction: 5 cases\nok HTTPGetAction.URL and TCPSocketAction.URL: 3 cases\nok HTTPGetAction.Unstring: 3 cases\nok parsePort: 4 cases\nok Task.GetCommand: 3 cases\nok Task.Validate: 16 cases\nok Task type, restart policy and probe: 384 cases\nok durations and thresholds: 14 cases\nok host ports: 1 cases\nok lifecycle and mutex: 10 cases\nok environment: the task wins over the workflow, env over envfile: 3 cases\nok lines of an env file: 1 cases\nok the locks of TaskNode and logWriter: 12 cases\nok ports order: 3 cases\nFAIL: the code does not do what verify/Checks.lean says\n"
+ },
+ "C04": {
+  "rc": 2,
+  "seconds": 0.5,
+  "tail": "prepare: function TaskNode.nextGen is not in internal\nCANNOT DECIDE: the source does not have the expected parts\n"
+ },
+ "C09": {
+  "rc": 2,
+  "seconds": 0.9,
+  "tail": "metav1 \u2192 metav1/metav1_gen.lean\ngo2lean gen: go list: # github.com/kitproj/kit/internal\n./internal.go:447:29: invalid operation: newest(parentGens) > seen (mismatched types int and map[string]int)\nCANNOT DECIDE: go2lean cannot translate the current source\n"
+ },
+ "C13": {
+  "rc": 2,
+  "seconds": 0.6,
+  "tail": "prepare: function xRestartCancelled is not in internal\nCANNOT DECIDE: the source does not have the expected parts\n"
+ },
+ "C15": {
+  "rc": 2,
+  "seconds": 0.9,
+  "tail": "metav1 \u2192 metav1/metav1_gen.lean\ngo2lean gen: internal.go:88:16: //lean:ensures: undefined: strings\ninternal.go:89:16: //lean:ensures: undefined: strings\nCANNOT DECIDE: go2lean cannot translate the current source\n"
+ },
+ "C16": {
+  "rc": 1,
+  "seconds": 14.7,
+  "tail": "ok poison pill: when kit exits or is ready: 10512 cases\nok event: blocked, fresh and start of a task: 1344 cases\nok shutdown: the result and the graph hook: 162 cases\nVIOLATION run: the order of status, run, hook, restart and children: type , ports 0, restartPolicy , locks false, probe false, skip false, cancelled before/after false/true, errors of semaphore/log/run false/false/false: [node.mu.Lock, defer cancel, defer pill, defer wg.Done, defer node.mu.Unlock, status:waiting, status:running, defer file.Close, RUN, status:succeeded, hook:S, queueChildren]\nVIOLATION run: the order of status, run, hook, restart and children: type , ports 0, restartPolicy , locks false, probe false, skip false, cancelled before/after false/true, errors of semaphore/log/run true/false/false: [node.mu.Lock, defer cancel, defer pill, defer wg.Done, defer node.mu.Unlock, status:waiting, status:running, defer file.Close, RUN, status:succeeded, hook:S, queueChildren]\nVIOLATION run: the order of status, run, hook, restart and children: type , ports 0, restartPolicy , locks false, probe true, skip false, cancelled before/after false/true, errors of semaphore/log/run false/false/false: [node.mu.Lock, defer cancel, defer pill, defer wg.Done, defer node.mu.Unlock, status:waiting, go probeLoop, status:running, queueChildren, defer file.Close, RUN, status:succeeded, hook:S, restart, queueChildren]\nok setNodeStatus: 9 cases\nok queueChildren: 6 cases\nok readiness and liveness callbacks: 4 cases\nok restart: 2 cases\nok findCycle: 1024 cases\nok Subgraph: 2048 cases\nok probe thresholds: 321 cases\nok markStalled and unstall: 18 cases\nok setStatus, nextGen and the getters: 5 cases\nok blocked: 54 cases\nok terminal title: 11 cases\nok color code: 6 cases\nok Port.Unstring: 15 cases\nok Port.String and GetHostPort: 10 cases\nok EnvVar: 14 cases\nok HTTPGetAction: 5 cases\nok HTTPGetAction.URL and TCPSocketAction.URL: 3 cases\nok HTTPGetAction.Unstring: 3 cases\nok parsePort: 4 cases\nok Task.GetCommand: 3 cases\nok Task.Validate: 16 cases\nok Task type, restart policy and probe: 384 cases\nok durations and thresholds: 14 cases\nok host ports: 1 cases\nok lifecycle and mutex: 10 cases\nok environment: the task wins over the workflow, env over envfile: 3 cases\nok lines of an env file: 1 cases\nok the locks of TaskNode and logWriter: 12 cases\nok ports order: 3 cases\nFAIL: the code does not do what verify/Checks.lean says\n"
+ },
+ "C17": {
+  "rc": 2,
+  "seconds": 0.8,
+  "tail": "metav1 \u2192 metav1/metav1_gen.lean\ngo2lean gen: go list: # github.com/kitproj/kit/internal\n./internal.go:457:5: undefined: healthy\n./internal.go:458:1: undefined: healthy\n./internal.go:465:11: undefined: healthy\n./internal.go:466:1: undefined: healthy\nCANNOT DECIDE: go2lean cannot translate the current source\n"
+ },
+ "C19": {
+  "rc": 1,
+  "seconds": 15.4,
+  "tail": "ok poison pill: when kit exits or is ready: 10512 cases\nok event: blocked, fresh and start of a task: 1344 cases\nok shutdown: the result and the graph hook: 162 cases\nVIOLATION run: the order of status, run, hook, restart and children: type , ports 0, restartPolicy , locks false, probe false, skip true, cancelled before/after false/false, errors of semaphore/log/run false/false/false: [node.mu.Lock, defer pill, defer wg.Done, defer node.mu.Unlock, status:waiting, status:skipped, queueChildren]\nVIOLATION run: the order of status, run, hook, restart and children: type , ports 0, restartPolicy , locks false, probe false, skip true, cancelled before/after false/false, errors of semaphore/log/run false/false/true: [node.mu.Lock, defer pill, defer wg.Done, defer node.mu.Unlock, status:waiting, status:skipped, queueChildren]\nVIOLATION run: the order of status, run, hook, restart and children: type , ports 0, restartPolicy , locks false, probe false, skip true, cancelled before/after false/false, errors of semaphore/log/run false/true/false: [node.mu.Lock, defer pill, defer wg.Done, defer node.mu.Unlock, status:waiting, status:skipped, queueChildren]\nok setNodeStatus: 9 cases\nok queueChildren: 6 cases\nok readiness and liveness callbacks: 4 cases\nok restart: 2 cases\nok findCycle: 1024 cases\nok Subgraph: 2048 cases\nok probe thresholds: 321 cases\nok markStalled and unstall: 18 cases\nok setStatus, nextGen and the getters: 5 cases\nok blocked: 54 cases\nok terminal title: 11 cases\nok color code: 6 cases\nok Port.Unstring: 15 cases\nok Port.String and GetHostPort: 10 cases\nok EnvVar: 14 cases\nok HTTPGetAction: 5 cases\nok HTTPGetAction.URL and TCPSocketAction.URL: 3 cases\nok HTTPGetAction.Unstring: 3 cases\nok parsePort: 4 cases\nok Task.GetCommand: 3 cases\nok Task.Validate: 16 cases\nok Task type, restart policy and probe: 384 cases\nok durations and thresholds: 14 cases\nok host ports: 1 cases\nok lifecycle and mutex: 10 cases\nok environment: the task wins over the workflow, env over envfile: 3 cases\nok lines of an env file: 1 cases\nok the locks of TaskNode and logWriter: 12 cases\nok ports order: 3 cases\nFAIL: the code does not do what verify/Checks.lean says\n"
+ },
+ "C22": {
+  "rc": 2,
+  "seconds": 0.8,
+  "tail": "metav1 \u2192 metav1/metav1_gen.lean\ngo2lean gen: go list: # github.com/kitproj/kit/internal\n./internal.go:633:4: undefined: err\nCANNOT DECIDE: go2lean cannot translate the current source\n"
+ },
+ "C34": {
+  "rc": 1,
+  "seconds": 15.0,
+  "tail": "ok poison pill: when kit exits or is ready: 10512 cases\nok event: blocked, fresh and start of a task: 1344 cases\nok shutdown: the result and the graph hook: 162 cases\nVIOLATION run: the order of status, run, hook, restart and children: type , ports 0, restartPolicy , locks false, probe false, skip false, cancelled before/after false/false, errors of semaphore/log/run false/false/false: [node.mu.Lock, defer cancel, defer pill, defer wg.Done, defer node.mu.Unlock, status:waiting, status:running, defer file.Close, RUN, status:succeeded, wg.Add, start, queueChildren]\nVIOLATION run: the order of status, run, hook, restart and children: type , ports 0, restartPolicy , locks false, probe false, skip false, cancelled before/after false/false, errors of semaphore/log/run false/false/true: [node.mu.Lock, defer cancel, defer pill, defer wg.Done, defer node.mu.Unlock, status:waiting, status:running, defer file.Close, RUN, status:failed, wg.Add, start]\nVIOLATION run: the order of status, run, hook, restart and children: type , ports 0, restartPolicy , locks false, probe false, skip false, cancelled before/after false/false, errors of semaphore/log/run true/false/false: [node.mu.Lock, defer cancel, defer pill, defer wg.Done, defer node.mu.Unlock, status:waiting, status:running, defer file.Close, RUN, status:succeeded, wg.Add, start, queueChildren]\nok setNodeStatus: 9 cases\nok queueChildren: 6 cases\nok readiness and liveness callbacks: 4 cases\nok restart: 2 cases\nok findCycle: 1024 cases\nok Subgraph: 2048 cases\nok probe thresholds: 321 cases\nok markStalled and unstall: 18 cases\nok setStatus, nextGen and the getters: 5 cases\nok blocked: 54 cases\nok terminal title: 11 cases\nok color code: 6 cases\nok Port.Unstring: 15 cases\nok Port.String and GetHostPort: 10 cases\nok EnvVar: 14 cases\nok HTTPGetAction: 5 cases\nok HTTPGetAction.URL and TCPSocketAction.URL: 3 cases\nok HTTPGetAction.Unstring: 3 cases\nok parsePort: 4 cases\nok Task.GetCommand: 3 cases\nok Task.Validate: 16 cases\nok Task type, restart policy and probe: 384 cases\nok durations and thresholds: 14 cases\nok host ports: 1 cases\nok lifecycle and mutex: 10 cases\nok environment: the task wins over the workflow, env over envfile: 3 cases\nok lines of an env file: 1 cases\nok the locks of TaskNode and logWriter: 12 cases\nok ports order: 3 cases\nFAIL: the code does not do what verify/Checks.lean says\n"
+ },
+ "C39": {
+  "rc": 2,
+  "seconds": 0.8,
+  "tail": "metav1 \u2192 metav1/metav1_gen.lean\ngo2lean gen: go list: # github.com/kitproj/kit/internal\n./internal.go:496:12: undefined: hookCtx\n./internal.go:701:17: undefined: hookCtx\nCANNOT DECIDE: go2lean cannot translate the current source\n"
+ },
+ "N04": {
+  "rc": 2,
+  "seconds": 0.8,
+  "tail": "metav1 \u2192 metav1/metav1_gen.lean\ngo2lean gen: go list: # github.com/kitproj/kit/internal\n./internal.go:607:13: undefined: x\n./internal.go:614:21: undefined: logger\n./internal.go:614:29: undefined: subgraph\n./internal.go:617:29: undefined: subgraph\nCANNOT DECIDE: go2lean cannot translate the current source\n"
+ }
+}

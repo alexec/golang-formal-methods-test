@@ -1,0 +1,247 @@
+{
+ "clean": {
+  "rc": 0,
+  "seconds": 37.6,
+  "tail": "check.sh: SPIN accepted 80 scenarios and 103 values\n"
+ },
+ "C01": {
+  "rc": 0,
+  "seconds": 34.4,
+  "tail": "check.sh: SPIN accepted 80 scenarios and 103 values\n"
+ },
+ "C02": {
+  "rc": 0,
+  "seconds": 36.4,
+  "tail": "check.sh: SPIN accepted 80 scenarios and 103 values\n"
+ },
+ "C03": {
+  "rc": 0,
+  "seconds": 34.6,
+  "tail": "check.sh: SPIN accepted 80 scenarios and 103 values\n"
+ },
+ "C04": {
+  "rc": 1,
+  "seconds": 55.9,
+  "tail": "VIOLATION scenario watch-service, event 5: a required step did not happen in time\n  got:  %s\n  want: %s\ncheck.sh: SPIN found 1 violation(s)\n"
+ },
+ "C05": {
+  "rc": 0,
+  "seconds": 35.6,
+  "tail": "check.sh: SPIN accepted 80 scenarios and 103 values\n"
+ },
+ "C06": {
+  "rc": 0,
+  "seconds": 36.6,
+  "tail": "check.sh: SPIN accepted 80 scenarios and 103 values\n"
+ },
+ "C07": {
+  "rc": 0,
+  "seconds": 36.6,
+  "tail": "check.sh: SPIN accepted 80 scenarios and 103 values\n"
+ },
+ "C08": {
+  "rc": 0,
+  "seconds": 34.3,
+  "tail": "check.sh: SPIN accepted 80 scenarios and 103 values\n"
+ },
+ "C09": {
+  "rc": 0,
+  "seconds": 37.2,
+  "tail": "check.sh: SPIN accepted 80 scenarios and 103 values\n"
+ },
+ "C10": {
+  "rc": 0,
+  "seconds": 36.7,
+  "tail": "check.sh: SPIN accepted 80 scenarios and 103 values\n"
+ },
+ "C11": {
+  "rc": 0,
+  "seconds": 34.7,
+  "tail": "check.sh: SPIN accepted 80 scenarios and 103 values\n"
+ },
+ "C12": {
+  "rc": 0,
+  "seconds": 36.4,
+  "tail": "check.sh: SPIN accepted 80 scenarios and 103 values\n"
+ },
+ "C13": {
+  "rc": 0,
+  "seconds": 33.4,
+  "tail": "check.sh: SPIN accepted 80 scenarios and 103 values\n"
+ },
+ "C14": {
+  "rc": 0,
+  "seconds": 30.3,
+  "tail": "check.sh: SPIN accepted 80 scenarios and 103 values\n"
+ },
+ "C15": {
+  "rc": 0,
+  "seconds": 33.2,
+  "tail": "check.sh: SPIN accepted 80 scenarios and 103 values\n"
+ },
+ "C16": {
+  "rc": 0,
+  "seconds": 30.5,
+  "tail": "check.sh: SPIN accepted 80 scenarios and 103 values\n"
+ },
+ "C17": {
+  "rc": 1,
+  "seconds": 61.2,
+  "tail": "VIOLATION scenario ready-fail, event 40: a required step did not happen in time\n  got:  %s\n  want: %s\ncheck.sh: SPIN found 1 violation(s)\n"
+ },
+ "C18": {
+  "rc": 0,
+  "seconds": 32.4,
+  "tail": "check.sh: SPIN accepted 80 scenarios and 103 values\n"
+ },
+ "C19": {
+  "rc": 0,
+  "seconds": 34.3,
+  "tail": "check.sh: SPIN accepted 80 scenarios and 103 values\n"
+ },
+ "C21": {
+  "rc": 0,
+  "seconds": 33.2,
+  "tail": "check.sh: SPIN accepted 80 scenarios and 103 values\n"
+ },
+ "C22": {
+  "rc": 0,
+  "seconds": 33.5,
+  "tail": "check.sh: SPIN accepted 80 scenarios and 103 values\n"
+ },
+ "C23": {
+  "rc": 0,
+  "seconds": 34.2,
+  "tail": "check.sh: SPIN accepted 80 scenarios and 103 values\n"
+ },
+ "C24": {
+  "rc": 1,
+  "seconds": 31.7,
+  "tail": "VIOLATION value types.workflow1\n  got:  :y:a 3s 0 0\n  want: a:x: b:y:a 3s 0 0\nVIOLATION value types.workflow2\n  got:  :z: 3s 0 2\n  want: a:z: 3s 0 2\ncheck.sh: SPIN found 2 violation(s)\n"
+ },
+ "C25": {
+  "rc": 1,
+  "seconds": 33.9,
+  "tail": "VIOLATION value types.ports3\n  got:  80>8080 90>90 map 80>8080 90>90 json [\\\"90\\\",\\\"80:8080\\\"] host [90 8080]\n  want: 80>8080 90>90 map 80>8080 90>90 json [\\\"80:8080\\\",\\\"90\\\"] host [8080 90]\nVIOLATION value types.ports4\n  got:  80>8080 90>90 map 80>8080 90>90 json [\\\"90\\\",\\\"80:8080\\\"] host [90 8080]\n  want: 80>8080 90>90 map 80>8080 90>90 json [\\\"80:8080\\\",\\\"90\\\"] host [8080 90]\nVIOLATION value types.ports5\n  got:  80>81 82>82 map 80>81 82>82 json [\\\"82\\\",\\\"80:81\\\"] host [82 81]\n  want: 80>81 82>82 map 80>81 82>82 json [\\\"80:81\\\",\\\"82\\\"] host [81 82]\ncheck.sh: SPIN found 3 violation(s)\n"
+ },
+ "C26": {
+  "rc": 0,
+  "seconds": 32.2,
+  "tail": "check.sh: SPIN accepted 80 scenarios and 103 values\n"
+ },
+ "C27": {
+  "rc": 1,
+  "seconds": 29.1,
+  "tail": "VIOLATION value types.ports0\n  got:  8080>8080 map 8080>8080 json \\\"8080\\\" host [8080]\n  want: 8080>8080 map 8080>8080 json [\\\"8080\\\"] host [8080]\nVIOLATION value types.ports1\n  got:  8080>8080 map 8080>8080 json \\\"8080\\\" host [8080]\n  want: 8080>8080 map 8080>8080 json [\\\"8080\\\"] host [8080]\nVIOLATION value types.ports2\n  got:  80>8080 map 80>8080 json \\\"80:8080\\\" host [8080]\n  want: 80>8080 map 80>8080 json [\\\"80:8080\\\"] host [8080]\nVIOLATION value types.ports3\n  got:  80>8080 90>90 map 80>8080 90>90 json \\\"80:8080 90\\\" host [8080 90]\n  want: 80>8080 90>90 map 80>8080 90>90 json [\\\"80:8080\\\",\\\"90\\\"] host [8080 90]\nVIOLATION value types.ports4\n  got:  80>8080 90>90 map 80>8080 90>90 json \\\"80:8080 90\\\" host [8080 90]\n  want: 80>8080 90>90 map 80>8080 90>90 json [\\\"80:8080\\\",\\\"90\\\"] host [8080 90]\nVIOLATION value types.ports5\n  got:  80>81 82>82 map 80>81 82>82 json \\\"80:81 82\\\" host [81 82]\n  want: 80>81 82>82 map 80>81 82>82 json [\\\"80:81\\\",\\\"82\\\"] host [81 82]\ncheck.sh: SPIN found 6 violation(s)\n"
+ },
+ "C28": {
+  "rc": 0,
+  "seconds": 28.8,
+  "tail": "check.sh: SPIN accepted 80 scenarios and 103 values\n"
+ },
+ "C29": {
+  "rc": 0,
+  "seconds": 30.5,
+  "tail": "check.sh: SPIN accepted 80 scenarios and 103 values\n"
+ },
+ "C30": {
+  "rc": 0,
+  "seconds": 33.8,
+  "tail": "check.sh: SPIN accepted 80 scenarios and 103 values\n"
+ },
+ "C31": {
+  "rc": 0,
+  "seconds": 33.7,
+  "tail": "check.sh: SPIN accepted 80 scenarios and 103 values\n"
+ },
+ "C32": {
+  "rc": 0,
+  "seconds": 31.6,
+  "tail": "check.sh: SPIN accepted 80 scenarios and 103 values\n"
+ },
+ "C34": {
+  "rc": 1,
+  "seconds": 27.0,
+  "tail": "VIOLATION scenario hooks-ok, event 5: two processes of one task at the same time\n  got:  %s\n  want: %s\ncheck.sh: SPIN found 1 violation(s)\n"
+ },
+ "C35": {
+  "rc": 0,
+  "seconds": 30.7,
+  "tail": "check.sh: SPIN accepted 80 scenarios and 103 values\n"
+ },
+ "C36": {
+  "rc": 0,
+  "seconds": 29.8,
+  "tail": "check.sh: SPIN accepted 80 scenarios and 103 values\n"
+ },
+ "C37": {
+  "rc": 0,
+  "seconds": 26.4,
+  "tail": "check.sh: SPIN accepted 80 scenarios and 103 values\n"
+ },
+ "C38": {
+  "rc": 1,
+  "seconds": 57.6,
+  "tail": "VIOLATION scenario orphans, event 3: a required step did not happen in time\n  got:  %s\n  want: %s\ncheck.sh: SPIN found 1 violation(s)\n"
+ },
+ "C39": {
+  "rc": 0,
+  "seconds": 26.7,
+  "tail": "check.sh: SPIN accepted 80 scenarios and 103 values\n"
+ },
+ "C40": {
+  "rc": 0,
+  "seconds": 26.1,
+  "tail": "check.sh: SPIN accepted 80 scenarios and 103 values\n"
+ },
+ "N01": {
+  "rc": 0,
+  "seconds": 27.5,
+  "tail": "check.sh: SPIN accepted 80 scenarios and 103 values\n"
+ },
+ "N02": {
+  "rc": 0,
+  "seconds": 31.6,
+  "tail": "check.sh: SPIN accepted 80 scenarios and 103 values\n"
+ },
+ "N03": {
+  "rc": 0,
+  "seconds": 32.5,
+  "tail": "check.sh: SPIN accepted 80 scenarios and 103 values\n"
+ },
+ "N04": {
+  "rc": 0,
+  "seconds": 30.2,
+  "tail": "check.sh: SPIN accepted 80 scenarios and 103 values\n"
+ },
+ "N05": {
+  "rc": 0,
+  "seconds": 32.8,
+  "tail": "check.sh: SPIN accepted 80 scenarios and 103 values\n"
+ },
+ "N06": {
+  "rc": 0,
+  "seconds": 32.9,
+  "tail": "check.sh: SPIN accepted 80 scenarios and 103 values\n"
+ },
+ "N07": {
+  "rc": 0,
+  "seconds": 28.4,
+  "tail": "check.sh: SPIN accepted 80 scenarios and 103 values\n"
+ },
+ "N08": {
+  "rc": 0,
+  "seconds": 32.1,
+  "tail": "check.sh: SPIN accepted 80 scenarios and 103 values\n"
+ },
+ "N09": {
+  "rc": 0,
+  "seconds": 30.9,
+  "tail": "check.sh: SPIN accepted 80 scenarios and 103 values\n"
+ },
+ "N10": {
+  "rc": 0,
+  "seconds": 31.9,
+  "tail": "check.sh: SPIN accepted 80 scenarios and 103 values\n"
+ }
+}

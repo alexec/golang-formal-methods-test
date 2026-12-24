@@ -1,0 +1,77 @@
+--- a/internal/run.go
++++ b/internal/run.go
+@@ -119,32 +119,8 @@
+ 			return fmt.Errorf("failed to create watcher: %w", err)
+ 		}
+ 		for _, source := range node.Task.Watch {
+-			watchPath := filepath.Join(node.Task.WorkingDir, source)
+-			info, err := os.Stat(watchPath)
+-			if err != nil {
+-				return fmt.Errorf("failed to stat %q: %w", source, err)
+-			}
+-			if info.IsDir() {
+-				// Walk the directory tree to add the directory and all subdirectories
+-				err := filepath.Walk(watchPath, func(path string, info os.FileInfo, err error) error {
+-					if err != nil {
+-						return err
+-					}
+-					if info.IsDir() {
+-						if err := watcher.Add(path); err != nil {
+-							return fmt.Errorf("failed to watch %q: %w", path, err)
+-						}
+-					}
+-					return nil
+-				})
+-				if err != nil {
+-					return fmt.Errorf("failed to walk %q: %w", source, err)
+-				}
+-			} else {
+-				// It's a file, watch it directly
+-				if err := watcher.Add(watchPath); err != nil {
+-					return fmt.Errorf("failed to watch %q: %w", source, err)
+-				}
++			if err := watchSource(watcher, node.Task.WorkingDir, source); err != nil {
++				return err
+ 			}
+ 		}
+ 		defer watcher.Close()
+@@ -577,6 +553,39 @@
+ 	}
+ }
+ 
++// watchSource adds a file, or a directory and all its subdirectories, to the watcher.
++func watchSource(watcher *fsnotify.Watcher, workingDir, source string) error {
++	watchPath := filepath.Join(workingDir, source)
++	info, err := os.Stat(watchPath)
++	if err != nil {
++		return fmt.Errorf("failed to stat %q: %w", source, err)
++	}
++	if !info.IsDir() {
++		// It's a file, watch it directly
++		if err := watcher.Add(watchPath); err != nil {
++			return fmt.Errorf("failed to watch %q: %w", source, err)
++		}
++		return nil
++	}
++	// Walk the directory tree to add the directory and all subdirectories
++	err = filepath.Walk(watchPath, func(path string, info os.FileInfo, err error) error {
++		if err != nil {
++			return err
++		}
++		if !info.IsDir() {
++			return nil
++		}
++		if err := watcher.Add(path); err != nil {
++			return fmt.Errorf("failed to watch %q: %w", path, err)
++		}
++		return nil
++	})
++	if err != nil {
++		return fmt.Errorf("failed to walk %q: %w", source, err)
++	}
++	return nil
++}
++
+ // runLifecycleHook runs the named task as a lifecycle hook, logging any errors.
+ // It is a best-effort operation: if the hook task fails, the error is logged
+ // but does not affect the triggering task's outcome.

@@ -1,0 +1,57 @@
+--- a/internal/types/env_vars.go
++++ b/internal/types/env_vars.go
+@@ -3,6 +3,7 @@
+ import (
+ 	"encoding/json"
+ 	"fmt"
++	"maps"
+ )
+ 
+ // A list of environment variables.
+@@ -25,9 +26,7 @@
+ 	if err := json.Unmarshal(data, &x); err != nil {
+ 		return err
+ 	}
+-	for name, value := range x {
+-		(*v)[name] = value
+-	}
++	maps.Copy(*v, x)
+ 	return nil
+ }
+ 
+--- a/internal/types/ports.go
++++ b/internal/types/ports.go
+@@ -23,9 +23,7 @@
+ 		if err := json.Unmarshal(data, &x); err != nil {
+ 			return err
+ 		}
+-		for _, port := range x {
+-			*p = append(*p, port)
+-		}
++		*p = append(*p, x...)
+ 		return nil
+ 	}
+ 	var i int
+--- a/internal/types/tasks.go
++++ b/internal/types/tasks.go
+@@ -1,6 +1,9 @@
+ package types
+ 
+-import "encoding/json"
++import (
++	"encoding/json"
++	"maps"
++)
+ 
+ type Tasks map[string]Task
+ 
+@@ -21,8 +24,6 @@
+ 	if err := json.Unmarshal(data, &x); err != nil {
+ 		return err
+ 	}
+-	for name, task := range x {
+-		(*t)[name] = task
+-	}
++	maps.Copy(*t, x)
+ 	return nil
+ }

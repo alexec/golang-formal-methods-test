@@ -1,0 +1,247 @@
+{
+ "clean": {
+  "rc": 2,
+  "seconds": 3.9,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "C01": {
+  "rc": 2,
+  "seconds": 3.6,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "C02": {
+  "rc": 2,
+  "seconds": 3.6,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "C03": {
+  "rc": 2,
+  "seconds": 3.5,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "C04": {
+  "rc": 2,
+  "seconds": 3.5,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "C05": {
+  "rc": 2,
+  "seconds": 3.6,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "C06": {
+  "rc": 2,
+  "seconds": 3.5,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "C07": {
+  "rc": 2,
+  "seconds": 3.5,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "C08": {
+  "rc": 2,
+  "seconds": 3.7,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "C09": {
+  "rc": 2,
+  "seconds": 3.4,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "C10": {
+  "rc": 2,
+  "seconds": 3.5,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "C11": {
+  "rc": 2,
+  "seconds": 3.5,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "C12": {
+  "rc": 2,
+  "seconds": 3.4,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "C13": {
+  "rc": 2,
+  "seconds": 3.5,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "C14": {
+  "rc": 2,
+  "seconds": 3.7,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "C15": {
+  "rc": 2,
+  "seconds": 3.7,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "C16": {
+  "rc": 2,
+  "seconds": 3.7,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "C17": {
+  "rc": 2,
+  "seconds": 3.9,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "C18": {
+  "rc": 2,
+  "seconds": 3.8,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "C19": {
+  "rc": 2,
+  "seconds": 3.6,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "C21": {
+  "rc": 2,
+  "seconds": 3.5,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "C22": {
+  "rc": 2,
+  "seconds": 3.4,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "C23": {
+  "rc": 2,
+  "seconds": 3.4,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "C24": {
+  "rc": 2,
+  "seconds": 3.4,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "C25": {
+  "rc": 2,
+  "seconds": 3.5,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "C26": {
+  "rc": 2,
+  "seconds": 3.6,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "C27": {
+  "rc": 2,
+  "seconds": 3.5,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "C28": {
+  "rc": 2,
+  "seconds": 3.5,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "C29": {
+  "rc": 2,
+  "seconds": 3.5,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "C30": {
+  "rc": 2,
+  "seconds": 3.4,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "C31": {
+  "rc": 2,
+  "seconds": 3.6,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "C32": {
+  "rc": 2,
+  "seconds": 3.7,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "C34": {
+  "rc": 2,
+  "seconds": 3.5,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "C35": {
+  "rc": 2,
+  "seconds": 3.4,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "C36": {
+  "rc": 2,
+  "seconds": 3.4,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "C37": {
+  "rc": 2,
+  "seconds": 3.4,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "C38": {
+  "rc": 2,
+  "seconds": 3.6,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "C39": {
+  "rc": 2,
+  "seconds": 3.6,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "C40": {
+  "rc": 2,
+  "seconds": 3.8,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "N01": {
+  "rc": 2,
+  "seconds": 3.6,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "N02": {
+  "rc": 2,
+  "seconds": 3.7,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "N03": {
+  "rc": 2,
+  "seconds": 3.7,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "N04": {
+  "rc": 2,
+  "seconds": 4.1,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "N05": {
+  "rc": 2,
+  "seconds": 3.8,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "N06": {
+  "rc": 2,
+  "seconds": 3.9,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "N07": {
+  "rc": 2,
+  "seconds": 3.9,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "N08": {
+  "rc": 2,
+  "seconds": 3.7,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "N09": {
+  "rc": 2,
+  "seconds": 3.8,
+  "tail": "packages 7, result rows 0\n"
+ },
+ "N10": {
+  "rc": 2,
+  "seconds": 3.6,
+  "tail": "packages 7, result rows 0\n"
+ }
+}

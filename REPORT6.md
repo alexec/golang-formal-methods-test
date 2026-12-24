@@ -91,6 +91,25 @@ go2lean could not read `run.go` or `probeLoop` as written, under either version.
 
 Gobra's "could not run" rate was as high, and its catches are failed proofs with no counterexample. For C18 its message was the same as for its false alarm.
 
+## Later run: go2lean v0.36.0
+
+This run was added after the results above were seen. A new writer built a new suite from the clean code.
+
+| | v0.35.0 | v0.36.0 |
+|---|---:|---:|
+| Confirmed catches | 3 | 5 |
+| Unsure | 2 | 0 |
+| False alarms (of 10) | 0 | 0 |
+| Defects it could not run on | 11 | 17 |
+| Harmless changes it could not run on | 3 | 5 |
+| Median seconds a change | 89 | 44 |
+
+v0.36.0 confirmed C03, C11, C16, C17 and C19. The judge rejected C14, where a check counted sleeps that the patch moved, and C34, where the extraction tool dropped the background call. All five confirmed defects were already caught by another suite, so the total over all suites stays at 19. Fuzzing with this suite confirms 13 defects. Verdicts are in [verdicts-I3.json](results/round6/judge/verdicts-I3.json).
+
+go2lean still could not read `run.go` as written. The "could not run" results came from the writer's extraction tool, which did not recognise the changed code or wrote code that did not compile. The violations are checks on fixed scenarios. The contracts proved for all inputs held on every defect the judge examined.
+
+A different agent wrote each suite, so the differences between versions are not only the versions.
+
 ## Flaky results
 
 In the first run, one Go test failed on clean code, on C03, C10 and C30, and on three harmless changes. It passed on all of them in two reruns, so none is counted. D on C06 depends on scheduling and failed in 2 of 3 runs.

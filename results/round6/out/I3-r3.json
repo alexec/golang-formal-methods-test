@@ -1,0 +1,152 @@
+{
+ "clean": {
+  "rc": 0,
+  "seconds": 50.4,
+  "tail": "package types: 32 checks ran\npackage core: 49 checks ran\npackage util: 2 checks ran\n./internal/conc: S_Shutdown: no deadlock, no panic and no data race in 104 reachable states\n./internal/conc: S_Stall: no deadlock, no panic and no data race in 45 reachable states\n./internal/conc: S_Unstall: no deadlock, no panic and no data race in 43 reachable states\n./internal/conc: S_Gen: no deadlock, no panic and no data race in 71 reachable states\n./internal/conc: S_Read: no deadlock, no panic and no data race in 74 reachable states\n./internal/conc: S_LogWriter: no deadlock, no panic and no data race in 53 reachable states\npackage conc: the safety proofs hold\npackage types: 7 contracts proved for all inputs\ntime: 49 s\nRESULT: pass\n"
+ },
+ "C01": {
+  "rc": 2,
+  "seconds": 13.2,
+  "tail": "internal/types \u2192 internal/types/types_gen.lean\n  note: this model assumes the Unicode 17.0.0 tables of Go 1.27.4 (Std.fmtSprintf, Std.strconvParseInt, Std.strconvParseUint, Std.stringsToLower, Std.urlParse): another Go can give other results for the runes that changed between Unicode versions.\ninternal/verified/envvar \u2192 internal/verified/envvar/envvar_gen.lean\ninternal/verified/hook \u2192 internal/verified/hook/hook_gen.lean\ninternal/verified/phase \u2192 internal/verified/phase/phase_gen.lean\ngo2lean gen: go list: # github.com/kitproj/kit/internal/core\n./core.go:472:14: ze.remainingTasks undefined (type *Env has no field or method remainingTasks)\n./core.go:474:15: ze.pendingTasks undefined (type *Env has no field or method pendingTasks)\n./core.go:478:12: ze.pendingTasks undefined (type *Env has no field or method pendingTasks)\n./core.go:483:19: ze.remainingTasks undefined (type *Env has no field or method remainingTasks)\nCANNOT RUN: translation by go2lean\n"
+ },
+ "C02": {
+  "rc": 2,
+  "seconds": 13.0,
+  "tail": "internal/types \u2192 internal/types/types_gen.lean\n  note: this model assumes the Unicode 17.0.0 tables of Go 1.27.4 (Std.fmtSprintf, Std.strconvParseInt, Std.strconvParseUint, Std.stringsToLower, Std.urlParse): another Go can give other results for the runes that changed between Unicode versions.\ninternal/verified/envvar \u2192 internal/verified/envvar/envvar_gen.lean\ninternal/verified/hook \u2192 internal/verified/hook/hook_gen.lean\ninternal/verified/phase \u2192 internal/verified/phase/phase_gen.lean\ngo2lean gen: go list: # github.com/kitproj/kit/internal/core\n./core.go:623:12: undefined: sync\n./core.go:623:34: ze.node.mu undefined (type TaskNode has no field or method mu)\n./core.go:739:3: undefined: unlock\nCANNOT RUN: translation by go2lean\n"
+ },
+ "C03": {
+  "rc": 1,
+  "seconds": 52.1,
+  "tail": "package types: 32 checks ran\nVIOLATION core.C_SetNodeStatus: the property is false\npackage core: 49 checks ran\npackage util: 2 checks ran\n./internal/conc: S_Shutdown: no deadlock, no panic and no data race in 104 reachable states\n./internal/conc: S_Stall: no deadlock, no panic and no data race in 45 reachable states\n./internal/conc: S_Unstall: no deadlock, no panic and no data race in 43 reachable states\n./internal/conc: S_Gen: no deadlock, no panic and no data race in 71 reachable states\n./internal/conc: S_Read: no deadlock, no panic and no data race in 74 reachable states\n./internal/conc: S_LogWriter: no deadlock, no panic and no data race in 53 reachable states\npackage conc: the safety proofs hold\npackage types: 7 contracts proved for all inputs\ntime: 51 s\nRESULT: violation\n"
+ },
+ "C04": {
+  "rc": 2,
+  "seconds": 11.6,
+  "tail": "extract: no function TaskNode.nextGen\nCANNOT RUN: the source of internal\n"
+ },
+ "C05": {
+  "rc": 2,
+  "seconds": 15.7,
+  "tail": "internal/types \u2192 internal/types/types_gen.lean\n  note: this model assumes the Unicode 17.0.0 tables of Go 1.27.4 (Std.fmtSprintf, Std.strconvParseInt, Std.strconvParseUint, Std.stringsToLower, Std.urlParse): another Go can give other results for the runes that changed between Unicode versions.\ninternal/verified/envvar \u2192 internal/verified/envvar/envvar_gen.lean\ninternal/verified/hook \u2192 internal/verified/hook/hook_gen.lean\ninternal/verified/phase \u2192 internal/verified/phase/phase_gen.lean\ngo2lean gen: go list: # github.com/kitproj/kit/internal/core\n./core.go:386:12: dag.implied undefined (type DAG has no field or method implied)\nCANNOT RUN: translation by go2lean\n"
+ },
+ "C08": {
+  "rc": 2,
+  "seconds": 15.4,
+  "tail": "internal/types \u2192 internal/types/types_gen.lean\n  note: this model assumes the Unicode 17.0.0 tables of Go 1.27.4 (Std.fmtSprintf, Std.strconvParseInt, Std.strconvParseUint, Std.stringsToLower, Std.urlParse): another Go can give other results for the runes that changed between Unicode versions.\ninternal/verified/envvar \u2192 internal/verified/envvar/envvar_gen.lean\ninternal/verified/hook \u2192 internal/verified/hook/hook_gen.lean\ninternal/verified/phase \u2192 internal/verified/phase/phase_gen.lean\ngo2lean gen: go list: # github.com/kitproj/kit/internal/core\n./core.go:34:10: undefined: atomic\n./core.go:541:4: continue is not in a loop\nCANNOT RUN: translation by go2lean\n"
+ },
+ "C09": {
+  "rc": 2,
+  "seconds": 14.6,
+  "tail": "internal/types \u2192 internal/types/types_gen.lean\n  note: this model assumes the Unicode 17.0.0 tables of Go 1.27.4 (Std.fmtSprintf, Std.strconvParseInt, Std.strconvParseUint, Std.stringsToLower, Std.urlParse): another Go can give other results for the runes that changed between Unicode versions.\ninternal/verified/envvar \u2192 internal/verified/envvar/envvar_gen.lean\ninternal/verified/hook \u2192 internal/verified/hook/hook_gen.lean\ninternal/verified/phase \u2192 internal/verified/phase/phase_gen.lean\ngo2lean gen: go list: # github.com/kitproj/kit/internal/core\n./core.go:152:9: undefined: newest\n./core.go:156:14: undefined: newest\nCANNOT RUN: translation by go2lean\n"
+ },
+ "C11": {
+  "rc": 1,
+  "seconds": 54.2,
+  "tail": "package types: 32 checks ran\nVIOLATION core.C_SetNodeStatus: the property is false\npackage core: 49 checks ran\npackage util: 2 checks ran\n./internal/conc: S_Shutdown: no deadlock, no panic and no data race in 104 reachable states\n./internal/conc: S_Stall: no deadlock, no panic and no data race in 45 reachable states\n./internal/conc: S_Unstall: no deadlock, no panic and no data race in 43 reachable states\n./internal/conc: S_Gen: no deadlock, no panic and no data race in 71 reachable states\n./internal/conc: S_Read: no deadlock, no panic and no data race in 74 reachable states\n./internal/conc: S_LogWriter: no deadlock, no panic and no data race in 53 reachable states\npackage conc: the safety proofs hold\npackage types: 7 contracts proved for all inputs\ntime: 53 s\nRESULT: violation\n"
+ },
+ "C13": {
+  "rc": 2,
+  "seconds": 11.4,
+  "tail": "extract: internal/run.go:502:37: an expression *ast.FuncLit that the extractor does not know: func() {\n\tif p := node.getPhase(); p == \"failed\" || p == \"succeeded\" {\n\t\tlogger.Println(\"restarting\")\n\t\tevents <- node.Name\n\t}\n}\nCANNOT RUN: the source of internal\n"
+ },
+ "C14": {
+  "rc": 1,
+  "seconds": 51.1,
+  "tail": "package types: 32 checks ran\nVIOLATION core.C_ProbeTCP: the property is false\nVIOLATION core.C_ProbeHTTP: the property is false\npackage core: 49 checks ran\npackage util: 2 checks ran\n./internal/conc: S_Shutdown: no deadlock, no panic and no data race in 104 reachable states\n./internal/conc: S_Stall: no deadlock, no panic and no data race in 45 reachable states\n./internal/conc: S_Unstall: no deadlock, no panic and no data race in 43 reachable states\n./internal/conc: S_Gen: no deadlock, no panic and no data race in 71 reachable states\n./internal/conc: S_Read: no deadlock, no panic and no data race in 74 reachable states\n./internal/conc: S_LogWriter: no deadlock, no panic and no data race in 53 reachable states\npackage conc: the safety proofs hold\npackage types: 7 contracts proved for all inputs\ntime: 50 s\nRESULT: violation\n"
+ },
+ "C15": {
+  "rc": 2,
+  "seconds": 14.9,
+  "tail": "internal/types \u2192 internal/types/types_gen.lean\n  note: this model assumes the Unicode 17.0.0 tables of Go 1.27.4 (Std.fmtSprintf, Std.strconvParseInt, Std.strconvParseUint, Std.stringsToLower, Std.urlParse): another Go can give other results for the runes that changed between Unicode versions.\ninternal/verified/envvar \u2192 internal/verified/envvar/envvar_gen.lean\ninternal/verified/hook \u2192 internal/verified/hook/hook_gen.lean\ninternal/verified/phase \u2192 internal/verified/phase/phase_gen.lean\ninternal/core \u2192 internal/core/core_gen.lean\n  note: this model assumes the Unicode 17.0.0 tables of Go 1.27.4 (Std.fmtSprintf): another Go can give other results for the runes that changed between Unicode versions.\ngo2lean gen: go list: # github.com/kitproj/kit/internal/conc\n./conc.go:31:4: n.stalledFrom undefined (type *TaskNode has no field or method stalledFrom)\n./conc.go:38:7: n.stalledFrom undefined (type *TaskNode has no field or method stalledFrom)\n./conc.go:41:29: n.stalledFrom undefined (type *TaskNode has no field or method stalledFrom)\nCANNOT RUN: translation by go2lean\n"
+ },
+ "C16": {
+  "rc": 1,
+  "seconds": 51.7,
+  "tail": "package types: 32 checks ran\nVIOLATION core.C_TaskCancelledInRun: the property is false\nVIOLATION core.C_TaskService: the property is false\npackage core: 49 checks ran\npackage util: 2 checks ran\n./internal/conc: S_Shutdown: no deadlock, no panic and no data race in 104 reachable states\n./internal/conc: S_Stall: no deadlock, no panic and no data race in 45 reachable states\n./internal/conc: S_Unstall: no deadlock, no panic and no data race in 43 reachable states\n./internal/conc: S_Gen: no deadlock, no panic and no data race in 71 reachable states\n./internal/conc: S_Read: no deadlock, no panic and no data race in 74 reachable states\n./internal/conc: S_LogWriter: no deadlock, no panic and no data race in 53 reachable states\npackage conc: the safety proofs hold\npackage types: 7 contracts proved for all inputs\ntime: 51 s\nRESULT: violation\n"
+ },
+ "C17": {
+  "rc": 1,
+  "seconds": 50.2,
+  "tail": "package types: 32 checks ran\nVIOLATION core.C_ProbeTCP: the property is false\nVIOLATION core.C_ProbeHTTP: the property is false\npackage core: 49 checks ran\npackage util: 2 checks ran\n./internal/conc: S_Shutdown: no deadlock, no panic and no data race in 104 reachable states\n./internal/conc: S_Stall: no deadlock, no panic and no data race in 45 reachable states\n./internal/conc: S_Unstall: no deadlock, no panic and no data race in 43 reachable states\n./internal/conc: S_Gen: no deadlock, no panic and no data race in 71 reachable states\n./internal/conc: S_Read: no deadlock, no panic and no data race in 74 reachable states\n./internal/conc: S_LogWriter: no deadlock, no panic and no data race in 53 reachable states\npackage conc: the safety proofs hold\npackage types: 7 contracts proved for all inputs\ntime: 50 s\nRESULT: violation\n"
+ },
+ "C19": {
+  "rc": 1,
+  "seconds": 50.0,
+  "tail": "package types: 32 checks ran\nVIOLATION core.C_TaskSuccess: the property is false\nVIOLATION core.C_TaskFailNever: the property is false\nVIOLATION core.C_TaskSuccessRestart: the property is false\nVIOLATION core.C_TaskSkip: the property is false\nVIOLATION core.C_TaskMutex: the property is false\nVIOLATION core.C_TaskSemaphore: the property is false\nVIOLATION core.C_TaskCancelledBeforeStart: the property is false\nVIOLATION core.C_TaskCancelledInRun: the property is false\nVIOLATION core.C_TaskLogFileError: the property is false\npackage core: 49 checks ran\npackage util: 2 checks ran\n./internal/conc: S_Shutdown: no deadlock, no panic and no data race in 104 reachable states\n./internal/conc: S_Stall: no deadlock, no panic and no data race in 45 reachable states\n./internal/conc: S_Unstall: no deadlock, no panic and no data race in 43 reachable states\n./internal/conc: S_Gen: no deadlock, no panic and no data race in 71 reachable states\n./internal/conc: S_Read: no deadlock, no panic and no data race in 74 reachable states\n./internal/conc: S_LogWriter: no deadlock, no panic and no data race in 53 reachable states\npackage conc: the safety proofs hold\npackage types: 7 contracts proved for all inputs\ntime: 49 s\nRESULT: violation\n"
+ },
+ "C22": {
+  "rc": 2,
+  "seconds": 13.8,
+  "tail": "internal/types \u2192 internal/types/types_gen.lean\n  note: this model assumes the Unicode 17.0.0 tables of Go 1.27.4 (Std.fmtSprintf, Std.strconvParseInt, Std.strconvParseUint, Std.stringsToLower, Std.urlParse): another Go can give other results for the runes that changed between Unicode versions.\ninternal/verified/envvar \u2192 internal/verified/envvar/envvar_gen.lean\ninternal/verified/hook \u2192 internal/verified/hook/hook_gen.lean\ninternal/verified/phase \u2192 internal/verified/phase/phase_gen.lean\ngo2lean gen: go list: # github.com/kitproj/kit/internal/core\n./core.go:643:12: ze.semaphores undefined (type *Env has no field or method semaphores)\n./core.go:645:27: ze.ctx undefined (type *Env has no field or method ctx)\n./core.go:745:3: undefined: mu\nCANNOT RUN: translation by go2lean\n"
+ },
+ "C26": {
+  "rc": 2,
+  "seconds": 13.1,
+  "tail": "go2lean gen: go list: # github.com/kitproj/kit/internal/types\n./task.go:172:10: cannot use zzTime(0) (constant 0 of int type zzTime) as time.Time value in return statement\n./task.go:175:10: stat.IsDir undefined (type zzInfo has no field or method IsDir)\n./task.go:177:42: cannot use latest (variable of int type zzTime) as time.Time value in argument to info.ModTime().After\n./task.go:178:14: cannot use info.ModTime() (value of struct type time.Time) as zzTime value in assignment\n./task.go:183:9: cannot use latest (variable of int type zzTime) as time.Time value in return statement\n./task.go:199:21: cannot use youngestSource (variable of int type zzTime) as time.Time value in argument to modified.After\n./task.go:200:21: cannot use modified (variable of struct type time.Time) as zzTime value in assignment\n./task.go:211:22: cannot use oldestTarget (variable of int type zzTime) as time.Time value in argument to modified.Before\n./task.go:212:19: cannot use modified (variable of struct type time.Time) as zzTime value in assignment\nCANNOT RUN: translation by go2lean\n"
+ },
+ "C28": {
+  "rc": 2,
+  "seconds": 14.3,
+  "tail": "internal/types \u2192 internal/types/types_gen.lean\n  note: this model assumes the Unicode 17.0.0 tables of Go 1.27.4 (Std.fmtSprintf, Std.strconvParseInt, Std.strconvParseUint, Std.stringsToLower, Std.urlParse): another Go can give other results for the runes that changed between Unicode versions.\ninternal/verified/envvar \u2192 internal/verified/envvar/envvar_gen.lean\ninternal/verified/hook \u2192 internal/verified/hook/hook_gen.lean\ninternal/verified/phase \u2192 internal/verified/phase/phase_gen.lean\ngo2lean gen: go list: # github.com/kitproj/kit/internal/core\n./core.go:380:42: invalid operation: cannot indirect ze.wf (variable of struct type Wf)\nCANNOT RUN: translation by go2lean\n"
+ },
+ "C29": {
+  "rc": 2,
+  "seconds": 12.3,
+  "tail": "go2lean gen: go list: # github.com/kitproj/kit/internal/types\n./envfile.go:43:20: file.Stat undefined (type string has no field or method Stat)\nCANNOT RUN: translation by go2lean\n"
+ },
+ "C31": {
+  "rc": 2,
+  "seconds": 11.6,
+  "tail": "extract: internal/proc/host.go:56:17: an expression *ast.ChanType that the extractor does not know: chan struct{}\nCANNOT RUN: the source of internal\n"
+ },
+ "C34": {
+  "rc": 1,
+  "seconds": 48.1,
+  "tail": "package types: 32 checks ran\nVIOLATION core.C_TaskSuccess: the property is false\nVIOLATION core.C_TaskFailNever: the property is false\nVIOLATION core.C_TaskFailRestart: the property is false\nVIOLATION core.C_TaskSuccessRestart: the property is false\npackage core: 49 checks ran\npackage util: 2 checks ran\n./internal/conc: S_Shutdown: no deadlock, no panic and no data race in 104 reachable states\n./internal/conc: S_Stall: no deadlock, no panic and no data race in 45 reachable states\n./internal/conc: S_Unstall: no deadlock, no panic and no data race in 43 reachable states\n./internal/conc: S_Gen: no deadlock, no panic and no data race in 71 reachable states\n./internal/conc: S_Read: no deadlock, no panic and no data race in 74 reachable states\n./internal/conc: S_LogWriter: no deadlock, no panic and no data race in 53 reachable states\npackage conc: the safety proofs hold\npackage types: 7 contracts proved for all inputs\ntime: 47 s\nRESULT: violation\n"
+ },
+ "C36": {
+  "rc": 2,
+  "seconds": 12.6,
+  "tail": "internal/types \u2192 internal/types/types_gen.lean\n  note: this model assumes the Unicode 17.0.0 tables of Go 1.27.4 (Std.fmtSprintf, Std.strconvParseInt, Std.strconvParseUint, Std.stringsToLower, Std.urlParse): another Go can give other results for the runes that changed between Unicode versions.\ninternal/verified/envvar \u2192 internal/verified/envvar/envvar_gen.lean\ninternal/verified/hook \u2192 internal/verified/hook/hook_gen.lean\ninternal/verified/phase \u2192 internal/verified/phase/phase_gen.lean\ngo2lean gen: go list: # github.com/kitproj/kit/internal/core\n./core.go:769:6: cmd.WaitDelay undefined (type *Cmd has no field or method WaitDelay)\nCANNOT RUN: translation by go2lean\n"
+ },
+ "C37": {
+  "rc": 2,
+  "seconds": 11.7,
+  "tail": "internal/types \u2192 internal/types/types_gen.lean\n  note: this model assumes the Unicode 17.0.0 tables of Go 1.27.4 (Std.fmtSprintf, Std.strconvParseInt, Std.strconvParseUint, Std.stringsToLower, Std.urlParse): another Go can give other results for the runes that changed between Unicode versions.\ninternal/verified/envvar \u2192 internal/verified/envvar/envvar_gen.lean\ninternal/verified/hook \u2192 internal/verified/hook/hook_gen.lean\ninternal/verified/phase \u2192 internal/verified/phase/phase_gen.lean\ngo2lean gen: go list: # github.com/kitproj/kit/internal/core\n./core.go:683:7: undefined: os\nCANNOT RUN: translation by go2lean\n"
+ },
+ "C38": {
+  "rc": 2,
+  "seconds": 9.5,
+  "tail": "extract: internal/proc/host.go:43:15: an expression *ast.FuncLit that the extractor does not know: func() error {\n\treturn h.stop(cmd.Process.Pid)\n}\nCANNOT RUN: the source of internal\n"
+ },
+ "C39": {
+  "rc": 2,
+  "seconds": 11.2,
+  "tail": "internal/types \u2192 internal/types/types_gen.lean\n  note: this model assumes the Unicode 17.0.0 tables of Go 1.27.4 (Std.fmtSprintf, Std.strconvParseInt, Std.strconvParseUint, Std.stringsToLower, Std.urlParse): another Go can give other results for the runes that changed between Unicode versions.\ninternal/verified/envvar \u2192 internal/verified/envvar/envvar_gen.lean\ninternal/verified/hook \u2192 internal/verified/hook/hook_gen.lean\ninternal/verified/phase \u2192 internal/verified/phase/phase_gen.lean\ngo2lean gen: go list: # github.com/kitproj/kit/internal/core\n./core.go:442:13: ze.hookCtx undefined (type *Env has no field or method hookCtx)\n./core.go:709:13: ze.hookCtx undefined (type *Env has no field or method hookCtx)\nCANNOT RUN: translation by go2lean\n"
+ },
+ "N03": {
+  "rc": 2,
+  "seconds": 11.0,
+  "tail": "internal/types \u2192 internal/types/types_gen.lean\n  note: this model assumes the Unicode 17.0.0 tables of Go 1.27.4 (Std.fmtSprintf, Std.strconvParseInt, Std.strconvParseUint, Std.stringsToLower, Std.urlParse): another Go can give other results for the runes that changed between Unicode versions.\ninternal/verified/envvar \u2192 internal/verified/envvar/envvar_gen.lean\ninternal/verified/hook \u2192 internal/verified/hook/hook_gen.lean\ninternal/verified/phase \u2192 internal/verified/phase/phase_gen.lean\ngo2lean gen: go list: # github.com/kitproj/kit/internal/core\n./core.go:468:6: undefined: isComplete\n./core.go:484:4: undefined: logRunningPorts\n./core.go:484:20: undefined: logger\nCANNOT RUN: translation by go2lean\n"
+ },
+ "N04": {
+  "rc": 2,
+  "seconds": 8.9,
+  "tail": "extract: internal/run.go:342:5: a statement *ast.TypeSwitchStmt that the extractor does not know: switch e := x.(type) {\ncase childEvent:\n\ttaskName = string(e)\n\tfromParent = true\nCANNOT RUN: the source of internal\n"
+ },
+ "N05": {
+  "rc": 2,
+  "seconds": 10.9,
+  "tail": "internal/types \u2192 internal/types/types_gen.lean\n  note: this model assumes the Unicode 17.0.0 tables of Go 1.27.4 (Std.fmtSprintf, Std.strconvParseInt, Std.strconvParseUint, Std.stringsToLower, Std.urlParse): another Go can give other results for the runes that changed between Unicode versions.\ninternal/verified/envvar \u2192 internal/verified/envvar/envvar_gen.lean\ninternal/verified/hook \u2192 internal/verified/hook/hook_gen.lean\ninternal/verified/phase \u2192 internal/verified/phase/phase_gen.lean\ngo2lean gen: go list: # github.com/kitproj/kit/internal/core\n./core.go:560:9: undefined: writeAndSync\n./core.go:560:22: undefined: file\nCANNOT RUN: translation by go2lean\n"
+ },
+ "N06": {
+  "rc": 2,
+  "seconds": 12.3,
+  "tail": "internal/types \u2192 internal/types/types_gen.lean\n  note: this model assumes the Unicode 17.0.0 tables of Go 1.27.4 (Std.fmtSprintf, Std.strconvParseInt, Std.strconvParseUint, Std.stringsToLower, Std.urlParse): another Go can give other results for the runes that changed between Unicode versions.\ninternal/verified/envvar \u2192 internal/verified/envvar/envvar_gen.lean\ninternal/verified/hook \u2192 internal/verified/hook/hook_gen.lean\ninternal/verified/phase \u2192 internal/verified/phase/phase_gen.lean\ngo2lean gen: go list: # github.com/kitproj/kit/internal/core\n./core.go:302:11: undefined: runProbe\nCANNOT RUN: translation by go2lean\n"
+ },
+ "N08": {
+  "rc": 2,
+  "seconds": 13.6,
+  "tail": "internal/types \u2192 internal/types/types_gen.lean\n  note: this model assumes the Unicode 17.0.0 tables of Go 1.27.4 (Std.fmtSprintf, Std.strconvParseInt, Std.strconvParseUint, Std.stringsToLower, Std.urlParse): another Go can give other results for the runes that changed between Unicode versions.\ninternal/verified/envvar \u2192 internal/verified/envvar/envvar_gen.lean\ninternal/verified/hook \u2192 internal/verified/hook/hook_gen.lean\ninternal/verified/phase \u2192 internal/verified/phase/phase_gen.lean\ngo2lean gen: go list: # github.com/kitproj/kit/internal/core\n./core.go:765:11: h.newCmd undefined (type *host has no field or method newCmd)\n./core.go:765:18: undefined: ctx\n./core.go:765:32: undefined: stdout\n./core.go:765:40: undefined: stderr\n./core.go:777:18: undefined: pgid\nCANNOT RUN: translation by go2lean\n"
+ }
+}

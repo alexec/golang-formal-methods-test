@@ -1,0 +1,44 @@
+[
+ {
+  "suite": "I3",
+  "id": "C03",
+  "verdict": "yes",
+  "reason": "C_SetNodeStatus (concrete scenario) finds no stall-timer reset when a task changes phase; that reset is exactly what the change removed. Passes (exit 0) when the reset is put back at another place in setNodeStatus."
+ },
+ {
+  "suite": "I3",
+  "id": "C11",
+  "verdict": "yes",
+  "reason": "C_SetNodeStatus finds no stall-timer reset on a phase change. Still fails with the added reset at run start, and passes when the phase-change reset is restored beside it."
+ },
+ {
+  "suite": "I3",
+  "id": "C14",
+  "verdict": "no",
+  "reason": "Fails only because the check requires one period sleep after the last probe (count of sleep1 = number of probes). Callbacks and number of probes are right in the failing cases, and no probe after a cancel occurs: the model cannot cancel during a sleep. Repairing the defect with a second ctx check after the sleep gives the same two violations."
+ },
+ {
+  "suite": "I3",
+  "id": "C16",
+  "verdict": "yes",
+  "reason": "C_TaskCancelledInRun: a run cancelled while the process runs, with a nil error, is recorded as succeeded and runs the success hook and children. C_TaskService fails for the same reason (children queued by the cancelled service). Passes with the check repaired."
+ },
+ {
+  "suite": "I3",
+  "id": "C17",
+  "verdict": "yes",
+  "reason": "C_ProbeTCP/HTTP: failures up to the threshold with no success before them give no callback (e.g. outcomes 0,0 with threshold 2). Passes when changes-only reporting is kept but the first failure is reported."
+ },
+ {
+  "suite": "I3",
+  "id": "C19",
+  "verdict": "yes",
+  "reason": "The end-of-run condition finds no cancel of the run context after a natural end (C_TaskSuccess, C_TaskFailNever and 7 others). Passes when the cancel is deferred in another place."
+ },
+ {
+  "suite": "I3",
+  "id": "C34",
+  "verdict": "no",
+  "reason": "The extractor replaces every 'go func(){...}' with an event and drops its body, so the check says no hook runs, which is false. The closed log file is not modelled. A repair in which the background hook opens its own log file handle gives byte-identical extracted code and the same four violations; if the dropped hook call is put back in the extracted code, all four checks hold. The failure is only triggered by the hook being in a goroutine, not by a property about that."
+ }
+]

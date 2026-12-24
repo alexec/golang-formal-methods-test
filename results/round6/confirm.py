@@ -3,7 +3,7 @@ import json, subprocess, sys
 from pathlib import Path
 R = Path('/home/user/r6')
 done = (R / 'out/confirm.log').read_text() if (R / 'out/confirm.log').exists() else ''
-for s, out in [(a, a) for a in ['I2', 'B', 'D', 'E', 'F', 'H', 'I', 'J']] + [('upstream', 'upstream')]:
+for s, out in [(a, a) for a in ['I3', 'I2', 'B', 'D', 'E', 'F', 'H', 'I', 'J']] + [('upstream', 'upstream')]:
     first = json.loads((R / f'out/{out}.json').read_text())
     ids = ['clean'] + [k for k, v in first.items() if v['rc'] and k != 'clean']
     for n in (2, 3):

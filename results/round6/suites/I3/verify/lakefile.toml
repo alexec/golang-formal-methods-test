@@ -1,0 +1,21 @@
+name = "kit"
+defaultTargets = ["Verify"]
+
+[leanOptions]
+autoImplicit = false
+maxHeartbeats = 4000000
+# Std.WP, vcgen and the loop invariant syntax are experimental in Lean 4.36.
+experimental.vcgen = true
+experimental.intrinsic = true
+
+[[require]]
+name = "go2lean"
+git = "https://github.com/kitproj/go2lean"
+rev = "v0.36.0"
+subDir = "lean"
+
+[[lean_lib]]
+name = "Verify"
+srcDir = "."
+roots = [
+]
